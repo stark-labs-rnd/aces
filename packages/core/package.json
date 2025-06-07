@@ -1,0 +1,13 @@
+{
+  "name": "@aces-core/core",
+  "version": "0.1.2",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc -w"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

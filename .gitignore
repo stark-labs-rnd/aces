@@ -1,0 +1,42 @@
+# Node
+node_modules/
+.pnpm-store/
+dist/
+build/
+
+# Turborepo cache
+turbo/
+
+# Output logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Mac/Linux/Windows system files
+.DS_Store
+Thumbs.db
+
+# Env and secrets
+.env
+.env.*.local
+
+# TypeScript
+*.tsbuildinfo
+
+# VSCode & IDEs
+.vscode/
+.idea/
+
+# Coverage (if you add testing)
+coverage/
+.nyc_output/
+
+# CLI temp (if you create scaffolding tools)
+tmp/
+temp/
+
+# Others
+*.local
+*.lock-wscript
