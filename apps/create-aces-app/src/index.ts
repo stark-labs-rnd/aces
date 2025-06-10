@@ -3,17 +3,20 @@
 import fs from "fs-extra";
 import path from "path";
 import { fileURLToPath } from "url";
-import { execSync } from "child_process";
 import chalk from "chalk";
 import inquirer from "inquirer";
+import ora from "ora";
+import { execSync } from "child_process";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-type TemplateKey = "Contentful Web";
+enum Templates {
+  ContentfulWeb = "Contentful Web",
+}
 
-const templates: Record<TemplateKey, string> = {
-  "Contentful Web": "contentful-web",
+const templates: Record<Templates, string> = {
+  [Templates.ContentfulWeb]: "contentful-web",
 };
 
 async function run() {
@@ -24,7 +27,7 @@ async function run() {
     process.exit(1);
   }
 
-  const { templateKey } = await inquirer.prompt<{ templateKey: TemplateKey }>([
+  const { templateKey } = await inquirer.prompt<{ templateKey: Templates }>([
     {
       type: "list",
       name: "templateKey",
@@ -40,18 +43,31 @@ async function run() {
   const targetDir = path.resolve(process.cwd(), projectName);
 
   if (!fs.existsSync(templateDir)) {
-    console.error(chalk.red(`❌ Template not found: ${templateDir}`));
+    console.error(chalk.red(`❌ Accelerator not found: ${templateDir}`));
     process.exit(1);
   }
 
-  fs.copySync(templateDir, targetDir);
-  console.log(
-    chalk.green(
-      `✅ Created ${projectName} from ${templates[templateKey]} template.`
-    )
+  const spinner = ora("Launching the ACES...").start();
+
+  await fs.copy(templateDir, targetDir);
+
+  spinner.succeed(
+    chalk.green(`✅ Created ${projectName} on ACES ${templates[templateKey]}.`)
   );
 
-  execSync("npm install", { cwd: targetDir, stdio: "inherit" });
+  if (templateKey === Templates.ContentfulWeb) {
+    console.log("📦 Installing dependencies...");
+    execSync(`npm install`, {
+      cwd: targetDir,
+      stdio: "inherit",
+    });
+
+    console.log("⚙️ Creating your ACES Contentful Website...");
+    execSync(`npx create-site ${projectName}`, {
+      cwd: targetDir,
+      stdio: "inherit",
+    });
+  }
 }
 
 run();

@@ -1,6 +1,6 @@
 {
   "name": "create-aces-app",
-  "version": "0.1.1",
+  "version": "0.1.5",
   "type": "module",
   "bin": {
     "create-aces-app": "dist/index.js"
@@ -15,6 +15,7 @@
     "execa": "^7.1.1",
     "fs-extra": "^11.3.0",
     "inquirer": "^12.6.3",
+    "ora": "^8.2.0",
     "path": "^0.12.7"
   },
   "devDependencies": {
