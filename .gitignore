@@ -6,6 +6,7 @@ build/
 
 # Turborepo cache
 turbo/
+.turbo/
 
 # Output logs
 *.log
