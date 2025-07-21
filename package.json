@@ -9,9 +9,11 @@
   ],
   "scripts": {
     "dev": "pnpm turbo run dev --filter='!create-aces-app'",
+    "dev:create-aces-app": "tsx ./apps/create-aces-app/src/index.ts",
     "build": "turbo run build"
   },
   "devDependencies": {
+    "tsx": "^4.20.3",
     "turbo": "^2.5.4",
     "typescript": "^5.3.3"
   }
