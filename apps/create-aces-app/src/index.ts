@@ -36,10 +36,7 @@ async function run() {
     },
   ]);
 
-  const templateDir = path.join(
-    __dirname,
-    `../templates/${templates[templateKey]}`
-  );
+  const templateDir = path.join(__dirname, `../../../apps/contentful-web`);
   const targetDir = path.resolve(process.cwd(), projectName);
 
   if (!fs.existsSync(templateDir)) {
