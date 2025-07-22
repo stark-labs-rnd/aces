@@ -46,12 +46,12 @@ export function middleware(request: NextRequest) {
     defaultLocale;
 
   const pathnameIsMissingLocale = supportedLocales.every(
-    (l) => !pathname.startsWith(`/${l.locale}/`) && pathname !== `/${l.locale}`
+    (l) => !pathname.startsWith(`/${l.locale}/`) && pathname !== `/${l.locale}`,
   );
 
   if (pathnameIsMissingLocale) {
     return NextResponse.rewrite(
-      new URL(`/${localeMatch}${pathname}`, request.url)
+      new URL(`/${localeMatch}${pathname}`, request.url),
     );
   }
 

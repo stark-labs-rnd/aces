@@ -4,11 +4,10 @@ export interface AcesConfig {
   // usedComponents: string[]; // e.g., ["HeroBanner", "PageLayout"]
   // enforceStructure?: boolean;
   // cms?: "contentful" | "storyblok" | "builder"; // extensibility
-  i18n?: {
+  i18n: {
     supportedLocales: {
       locale: string; // e.g., "en-US"
       label?: string; // Optional label like "English"
-      trans?: string; // Optional folder/code like "en" or "en-US"
     }[];
     defaultLocale: string; // e.g., "en-US"
   };
