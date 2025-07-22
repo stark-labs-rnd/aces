@@ -1,6 +1,6 @@
 {
   "name": "aces-contentful-web",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -10,8 +10,8 @@
     "create-site": "create-site"
   },
   "dependencies": {
-    "@aces-core/core": "workspace:*",
-    "@aces-core/contentful": "workspace:*",
+    "@aces-core/core": "0.1.3",
+    "@aces-core/contentful": "0.1.7",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "next": "15.3.3"
