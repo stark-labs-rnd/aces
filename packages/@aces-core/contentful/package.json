@@ -4,11 +4,12 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "bin": {
-    "create-site": "./dist/.bin/create-site.js"
+    "create-site": "./dist/.bin/create-site.js",
+    "import-models": "./dist/.bin/import-models.js"
   },
   "scripts": {
     "clean": "rm -rf dist/bin",
-    "build": "tsc && npm run clean",
+    "build": "npm run clean && tsc",
     "dev": "tsc -w",
     "create-site": "create-site"
   },
@@ -31,6 +32,8 @@
   "devDependencies": {
     "@types/fs-extra": "^11.0.4",
     "@types/node": "^22.15.30",
-    "@types/react": "^19.1.8"
+    "@types/react": "^19.1.8",
+    "copyfiles": "^2.4.1",
+    "globby": "^14.1.0"
   }
 }

@@ -11,5 +11,5 @@
     "skipLibCheck": true,
     "jsx": "react-jsx"
   },
-  "include": ["src", "src/.bin/create-site.ts"]
+  "include": ["src", "src/.bin/create-site.ts", "src/.bin/import-models.ts"]
 }

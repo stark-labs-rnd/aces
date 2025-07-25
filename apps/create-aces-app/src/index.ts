@@ -2,6 +2,7 @@
 
 import fs from "fs-extra";
 import path from "path";
+import { globby } from "globby";
 import { fileURLToPath } from "url";
 import chalk from "chalk";
 import inquirer from "inquirer";
@@ -13,10 +14,12 @@ const __dirname = path.dirname(__filename);
 
 enum Templates {
   ContentfulWeb = "Contentful Web",
+  ContentfulWebPrototype = "Contentful Web Prototype",
 }
 
 const templates: Record<Templates, string> = {
   [Templates.ContentfulWeb]: "contentful-web",
+  [Templates.ContentfulWebPrototype]: "contentful-web-prototype",
 };
 
 async function run() {
@@ -36,7 +39,10 @@ async function run() {
     },
   ]);
 
-  const templateDir = path.join(__dirname, `../../../apps/contentful-web`);
+  const templateDir = path.join(
+    __dirname,
+    `../../../apps/${templates[templateKey]}`
+  );
   const targetDir = path.resolve(process.cwd(), projectName);
 
   if (!fs.existsSync(templateDir)) {
@@ -46,21 +52,49 @@ async function run() {
 
   const spinner = ora("Launching the ACES...").start();
 
-  await fs.copy(templateDir, targetDir);
+  const includePatterns = [
+    "**/*",
+    "!node_modules/**",
+    "!**/node_modules/**",
+    "!**/.git/**",
+    "!**/.next/**",
+    "!**/.turbo/**",
+    "!**/.DS_Store",
+    "!**/dist/**",
+  ];
+
+  const files = await globby(includePatterns, {
+    cwd: templateDir,
+    dot: true,
+    followSymbolicLinks: false,
+  });
+
+  for (const file of files) {
+    const src = path.join(templateDir, file);
+    const dest = path.join(targetDir, file);
+    await fs.ensureDir(path.dirname(dest));
+    await fs.copyFile(src, dest);
+  }
 
   spinner.succeed(
     chalk.green(`✅ Created ${projectName} on ACES ${templates[templateKey]}.`)
   );
 
+  console.log("📦 Installing dependencies...");
+  execSync(`pnpm install`, {
+    cwd: targetDir,
+    stdio: "inherit",
+  });
+
   if (templateKey === Templates.ContentfulWeb) {
-    console.log("📦 Installing dependencies...");
-    execSync(`npm install`, {
+    console.log("⚙️ Creating your ACES Contentful Website...");
+    execSync(`npx create-site ${projectName}`, {
       cwd: targetDir,
       stdio: "inherit",
     });
-
-    console.log("⚙️ Creating your ACES Contentful Website...");
-    execSync(`npx create-site ${projectName}`, {
+  } else if (templateKey === Templates.ContentfulWebPrototype) {
+    console.log("⚙️ Creating your Prototype Site...");
+    execSync(`pnpm run create-site`, {
       cwd: targetDir,
       stdio: "inherit",
     });

@@ -4,6 +4,7 @@ import fs from "fs-extra";
 import path from "path";
 import inquirer from "inquirer";
 import chalk from "chalk";
+import { execSync } from "child_process";
 
 const args = process.argv.slice(2);
 const projectName = args[0] || "my-aces-app";
@@ -114,6 +115,17 @@ NEXT_CF_MANAGEMENT_TOKEN=${answers.cmaToken}
 
   fs.writeFileSync(path.join(targetDir, ".env.local"), envContent);
   console.log("✅ .env.local created with Contentful credentials.");
+
+  execSync(`npx import-models --importFile models/aces-models.json`, {
+    cwd: targetDir,
+    stdio: "inherit",
+    env: {
+      ...process.env,
+      NEXT_PUBLIC_CF_SPACE: answers.spaceId,
+      NEXT_PUBLIC_CF_ENVIRONMENT: answers.env,
+      NEXT_CF_CMA_TOKEN: answers.cmaToken,
+    },
+  });
 
   console.log(
     chalk.greenBright.bold("\n🎉 Your ACES Contentful Website is ready!")

@@ -9,8 +9,8 @@
   ],
   "scripts": {
     "dev": "pnpm turbo run dev --filter='!create-aces-app'",
-    "dev:create-aces-app": "tsx ./apps/create-aces-app/src/index.ts",
-    "build": "turbo run build"
+    "dev:create-aces-app": "npx --yes ./apps/create-aces-app demos/contentful-web",
+    "build": "turbo run build --filter='!contentful-web-prototype'"
   },
   "devDependencies": {
     "tsx": "^4.20.3",

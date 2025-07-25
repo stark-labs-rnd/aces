@@ -7,11 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "create-site": "create-site"
+    "create-site": "create-site",
+    "import-models": "import-models"
   },
   "dependencies": {
-    "@aces-core/core": "0.1.3",
-    "@aces-core/contentful": "0.1.7",
+    "@aces-core/core": "workspace:*",
+    "@aces-core/contentful": "workspace:*",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "next": "15.3.3"
