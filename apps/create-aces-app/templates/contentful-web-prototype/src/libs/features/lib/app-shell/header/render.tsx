@@ -167,7 +167,7 @@ export const Header = ({
                           minHeight={77}
                         >
                           <GlobalSearchButton
-                            color="secondary"
+                            color="primary"
                             variant="standard"
                           />
                         </FlexBox>

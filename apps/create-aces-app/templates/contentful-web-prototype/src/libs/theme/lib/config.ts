@@ -215,26 +215,26 @@ export const common = {
 };
 
 export const primary = {
-  light: "#F9EEED",
-  main: "#E5554F",
-  dark: "#A8322E",
+  light: "#A8D9FF",
+  main: "#007BE8",
+  dark: "#003D72",
 };
 
 export const secondary = {
-  light: "#0a0a0a",
-  main: "#000000",
-  dark: "#000000",
+  light: "#FFB49B",
+  main: "#E94718",
+  dark: "#7A260C",
 };
 
 export const tertiary = {
   grayblue: "#EAEEF3",
-  yellow: "#FFB81C",
+  yellow: "#FFD627",
 };
 
 export const red = {
-  light: "#F9EEED",
-  main: "#E5554F",
-  dark: "#A8322E",
+  light: "#FFB49B",
+  main: "#E94718",
+  dark: "#7A260C",
 };
 
 export const green = {
@@ -258,8 +258,8 @@ export const grey = {
 };
 
 export const gradient = {
-  primaryMainLight90: `linear-gradient(90deg, ${primary.main} 0%, #DE8E85 100%)`,
-  primaryMainLight270: `linear-gradient(270deg, ${primary.main} 0%, #DE8E85 100%)`,
+  primaryMainLight90: `linear-gradient(90deg, ${primary.main} 0%, ${primary.light} 100%)`,
+  primaryMainLight270: `linear-gradient(270deg, ${primary.main} 0%, ${primary.light} 100%)`,
   tertiaryBlueGray90: `linear-gradient(90deg, ${tertiary.grayblue} 0%, ${lighten(tertiary.grayblue, 0.5)} 100%)`,
 };
 
