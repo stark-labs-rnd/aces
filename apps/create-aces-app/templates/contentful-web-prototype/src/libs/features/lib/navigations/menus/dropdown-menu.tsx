@@ -22,7 +22,7 @@ import {
   CfMenuItemType,
   MobileMenuItem,
   mobileMenuPaddingStyle,
-} from "../menus";
+} from ".";
 import { palette } from "@aces/theme";
 
 export interface DropdownMenuProps {

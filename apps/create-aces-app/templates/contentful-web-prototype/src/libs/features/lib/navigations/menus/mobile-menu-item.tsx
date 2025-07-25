@@ -7,7 +7,7 @@ import { CustomCssProps } from "@aces/types";
 import { Text, List, ListItem, ListItemButton, Icon, FlexBox } from "@aces/ui";
 import { CfLink } from "@aces/cf";
 
-import { CfDropDownMenuType, CfMenuItemType } from "../menus";
+import { CfDropDownMenuType, CfMenuItemType } from ".";
 
 export const mobileMenuPaddingStyle = "1rem 1.5rem";
 

@@ -13,12 +13,12 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 enum Templates {
-  ContentfulWeb = "Contentful Web",
+  // ContentfulWeb = "Contentful Web",
   ContentfulWebPrototype = "Contentful Web Prototype",
 }
 
 const templates: Record<Templates, string> = {
-  [Templates.ContentfulWeb]: "contentful-web",
+  // [Templates.ContentfulWeb]: "contentful-web",
   [Templates.ContentfulWebPrototype]: "contentful-web-prototype",
 };
 
@@ -41,7 +41,7 @@ async function run() {
 
   const templateDir = path.join(
     __dirname,
-    `../../../apps/${templates[templateKey]}`
+    `../templates/${templates[templateKey]}`
   );
   const targetDir = path.resolve(process.cwd(), projectName);
 
@@ -86,13 +86,14 @@ async function run() {
     stdio: "inherit",
   });
 
-  if (templateKey === Templates.ContentfulWeb) {
-    console.log("⚙️ Creating your ACES Contentful Website...");
-    execSync(`npx create-site ${projectName}`, {
-      cwd: targetDir,
-      stdio: "inherit",
-    });
-  } else if (templateKey === Templates.ContentfulWebPrototype) {
+  // if (templateKey === Templates.ContentfulWeb) {
+  //   console.log("⚙️ Creating your ACES Contentful Website...");
+  //   execSync(`npx create-site ${projectName}`, {
+  //     cwd: targetDir,
+  //     stdio: "inherit",
+  //   });
+  // } else
+  if (templateKey === Templates.ContentfulWebPrototype) {
     console.log("⚙️ Creating your Prototype Site...");
     execSync(`pnpm run create-site`, {
       cwd: targetDir,
