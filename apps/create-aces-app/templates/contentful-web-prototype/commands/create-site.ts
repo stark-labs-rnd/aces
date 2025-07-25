@@ -99,7 +99,7 @@ async function setupContentfulWeb(targetDir: string, projectName: string) {
 NEXT_PUBLIC_CF_GRAPHQL_URL=https://graphql.contentful.com/content/v1/spaces
 NEXT_PUBLIC_CF_APP_ID=${projectName}
 NEXT_PUBLIC_CF_SPACE=${answers.spaceId}
-NEXT_PUBLIC_CF_ENVIRONMENT=master
+NEXT_PUBLIC_CF_ENVIRONMENT=${answers.env}
 NEXT_PUBLIC_CF_ACCESS_TOKEN=${answers.accessToken}
 NEXT_PUBLIC_CF_PREVIEW_ACCESS_TOKEN=${answers.previewToken}
 NEXT_CF_MANAGEMENT_TOKEN=${answers.cmaToken}
