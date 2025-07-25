@@ -1,6 +1,6 @@
 {
   "name": "create-aces-app",
-  "version": "0.1.12",
+  "version": "0.1.13",
   "type": "module",
   "bin": {
     "create-aces-app": "dist/index.js"
@@ -19,12 +19,12 @@
     "inquirer": "^12.6.3",
     "ora": "^8.2.0",
     "path": "^0.12.7",
-    "ts-node": "^10.9.2"
+    "ts-node": "^10.9.2",
+    "globby": "^14.1.0"
   },
   "devDependencies": {
     "@types/fs-extra": "^11.0.4",
     "@types/node": "^22.15.30",
-    "globby": "^14.1.0",
     "tsx": "^4.20.3",
     "typescript": "^5.8.3"
   }
