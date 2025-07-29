@@ -31,6 +31,7 @@ export const Logo = ({
   return (
     <Box width={width}>
       <CfImage
+        render="ui"
         id={logo.sys?.id || ""}
         internalTitle={logo.internalTitle}
         nested={true}

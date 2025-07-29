@@ -1,41 +1,47 @@
-import type { CfFetchById } from "@aces/types";
+import {
+  CfBaseComponent,
+  CfComponentBaseProps,
+  CfFetchById,
+  CfImageProps,
+  CfRenderMode,
+  CfRichText,
+} from "@aces/types";
 
-import { CfCallout } from "./render";
-import { fetchCalloutData } from "./services";
-import { CalloutSkeleton } from "./skeleton";
+import { CfCalloutServer } from "./server";
+import { CfCalloutClient } from "./client";
+import { CfCalloutUI } from "./ui";
+import { CfCalloutSkeleton } from "./skeleton";
+import { CfButtonUIProps } from "../cf-button";
 
-export interface CfCalloutServerProps extends CfFetchById {}
+export type CfCalloutProps =
+  | ({ render?: "server" | "client" } & CfComponentBaseProps)
+  | ({ render: "ui" } & CfCalloutUIProps)
+  | { render: "skeleton" };
 
-export const CfCalloutServer = async ({
-  id,
-  preview,
-  lang,
-}: CfCalloutServerProps) => {
-  let data;
+export interface CfCalloutUIProps extends CfBaseComponent {
+  headline?: string;
+  bodyCopy?: CfRichText;
+  tags?: string[];
+  buttonsCollection?: {
+    items: CfButtonUIProps[];
+  };
+  media?: CfImageProps;
+}
 
-  try {
-    data = await fetchCalloutData(id, preview, lang);
-  } catch (error) {
-    console.error("Failed to fetch data:", error);
-    return <CalloutSkeleton />;
+export const CfCallout = ({
+  render = "server",
+  ...props
+}: CfCalloutProps & { render?: CfRenderMode }) => {
+  switch (render) {
+    case "server":
+      return <CfCalloutServer {...(props as CfFetchById)} />;
+    case "client":
+      return <CfCalloutClient {...(props as CfFetchById)} />;
+    case "ui":
+      return <CfCalloutUI {...(props as CfCalloutUIProps)} />;
+    case "skeleton":
+      return <CfCalloutSkeleton />;
+    default:
+      throw new Error(`Unsupported render mode: ${render}`);
   }
-
-  if (!data) {
-    return <CalloutSkeleton />;
-  }
-
-  return (
-    <CfCallout
-      internalTitle={data.internalTitle}
-      headline={data.headline}
-      bodyCopy={data.bodyCopy}
-      tags={data.tags}
-      buttonsCollection={data.buttonsCollection}
-      media={data.media}
-      __typename={data.__typename}
-      id={id}
-      lang={lang}
-      preview={preview}
-    />
-  );
 };

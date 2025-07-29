@@ -8,7 +8,7 @@ import { PageProps, RouteDirectory } from "@aces/types";
 import { estimateReadTime, flattenObjectArray, formatDate } from "@aces/utils";
 import { palette, shape } from "@aces/theme";
 import { Box, Container, Divider, FlexBox, H3, H6, Text } from "@aces/ui";
-import { CfImageCoverServer, CfRichTextRender } from "@aces/cf";
+import { CfImageCover, CfRichTextRender } from "@aces/cf";
 import {
   ArticleFeatures,
   ArticlePageBreadcrumbs,
@@ -71,7 +71,8 @@ export default async function ArticlePage({
           }}
           lang={lang}
         />
-        <CfImageCoverServer
+        <CfImageCover
+          render="server"
           id={pageResponse.featuredImage.sys.id}
           lang={lang}
           preview={isEnabled}

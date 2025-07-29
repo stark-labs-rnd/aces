@@ -1,41 +1,51 @@
-import type { CfFetchById, Nested } from "@aces/types";
+import type {
+  CfBaseComponent,
+  CfComponentBaseNestedProps,
+  CfFetchByIdNested,
+  CfImageProps,
+  CfRenderMode,
+  CfRichText,
+  Nested,
+} from "@aces/types";
 
-import { CfAccordions } from "./render";
-import { fetchAccordionsData } from "./services";
-import { AccordionsSkeleton } from "./skeleton";
+import { CfAccordionsServer } from "./server";
+import { CfAccordionsClient } from "./client";
+import { CfAccordionsUI } from "./ui";
+import { CfAccordionsSkeleton } from "./skeleton";
 
-export interface CfAccordionsServerProps extends CfFetchById, Nested {}
+export type CfAccordionsProps =
+  | ({ render?: "server" | "client" } & CfComponentBaseNestedProps)
+  | ({ render: "ui" } & CfAccordionsUIProps)
+  | { render: "skeleton" };
 
-export const CfAccordionsServer = async ({
-  id,
-  preview,
-  lang,
-  nested,
-}: CfAccordionsServerProps) => {
-  let data;
+export interface CfAccordionsUIProps extends CfBaseComponent, Nested {
+  hideOnDesktop: boolean;
+  defaultOpen: boolean;
+  accordionsCollection: {
+    items: {
+      internalTitle: string;
+      icon?: CfImageProps;
+      headline: string;
+      bodyCopy: CfRichText;
+      sys: { id: string };
+    }[];
+  };
+}
 
-  try {
-    data = await fetchAccordionsData(id, preview, lang);
-  } catch (error) {
-    console.error("Failed to fetch data:", error);
-    return <AccordionsSkeleton />;
+export const CfAccordions = ({
+  render = "server",
+  ...props
+}: CfAccordionsProps & { render?: CfRenderMode }) => {
+  switch (render) {
+    case "server":
+      return <CfAccordionsServer {...(props as CfFetchByIdNested)} />;
+    case "client":
+      return <CfAccordionsClient {...(props as CfFetchByIdNested)} />;
+    case "ui":
+      return <CfAccordionsUI {...(props as CfAccordionsUIProps)} />;
+    case "skeleton":
+      return <CfAccordionsSkeleton />;
+    default:
+      throw new Error(`Unsupported render mode: ${render}`);
   }
-
-  if (!data) {
-    return <AccordionsSkeleton />;
-  }
-
-  return (
-    <CfAccordions
-      internalTitle={data.internalTitle}
-      hideOnDesktop={data.hideOnDesktop}
-      defaultOpen={data.defaultOpen}
-      accordionsCollection={data.accordionsCollection}
-      __typename={data.__typename}
-      nested={nested}
-      id={id}
-      lang={lang}
-      preview={preview}
-    />
-  );
 };

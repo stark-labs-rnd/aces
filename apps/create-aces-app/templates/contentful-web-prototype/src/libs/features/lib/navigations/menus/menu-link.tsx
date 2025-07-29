@@ -53,6 +53,7 @@ export const MenuLink = ({
 
   return (
     <CfLink
+      render="ui"
       linkType={link.linkType}
       target={link.target}
       pageLink={link.pageLink}

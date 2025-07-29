@@ -1,40 +1,43 @@
-import type { CfFetchById } from "@aces/types";
+import { HubSpotFormProps, PardotFormProps } from "@aces/features";
+import {
+  CfBaseComponent,
+  CfComponentBaseProps,
+  CfFetchById,
+  CfImageProps,
+  CfRenderMode,
+} from "@aces/types";
 
-import { CfForm } from "./render";
-import { fetchFormData } from "./services";
+import { CfFormServer } from "./server";
+import { CfFormClient } from "./client";
+import { CfFormUI } from "./ui";
 import { CfFormSkeleton } from "./skeleton";
 
-export interface CfFormServerProps extends CfFetchById {}
+export type CfFormProps =
+  | ({ render?: "server" | "client" } & CfComponentBaseProps)
+  | ({ render: "ui" } & CfFormUIProps)
+  | { render: "skeleton" };
 
-export const CfFormServer = async ({
-  id,
-  preview,
-  lang,
-}: CfFormServerProps) => {
-  let data;
+export interface CfFormUIProps extends CfBaseComponent {
+  form: PardotFormProps | HubSpotFormProps;
+  headline?: string;
+  subhead?: string;
+  media?: CfImageProps;
+}
 
-  try {
-    data = await fetchFormData(id, preview, lang);
-  } catch (error) {
-    console.error("Failed to fetch data:", error);
-    return <CfFormSkeleton />;
+export const CfForm = ({
+  render = "server",
+  ...props
+}: CfFormProps & { render?: CfRenderMode }) => {
+  switch (render) {
+    case "server":
+      return <CfFormServer {...(props as CfFetchById)} />;
+    case "client":
+      return <CfFormClient {...(props as CfFetchById)} />;
+    case "ui":
+      return <CfFormUI {...(props as CfFormUIProps)} />;
+    case "skeleton":
+      return <CfFormSkeleton />;
+    default:
+      throw new Error(`Unsupported render mode: ${render}`);
   }
-
-  if (!data) {
-    return <CfFormSkeleton />;
-  }
-
-  return (
-    <CfForm
-      internalTitle={data.internalTitle}
-      form={data.form}
-      headline={data.headline}
-      subhead={data.subhead}
-      media={data.media}
-      __typename={data.__typename}
-      id={id}
-      lang={lang}
-      preview={preview}
-    />
-  );
 };

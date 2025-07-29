@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { gql } from "@apollo/client";
+import gql from "graphql-tag";
 
 import { cfClient } from "@aces/contentful";
 

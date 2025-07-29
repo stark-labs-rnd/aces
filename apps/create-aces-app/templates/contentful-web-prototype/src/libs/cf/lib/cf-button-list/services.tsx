@@ -1,4 +1,4 @@
-import { gql } from "@apollo/client";
+import gql from "graphql-tag";
 
 import { defaultLocale } from "@aces/i18n";
 import { ButtonFragment, cfClient, cfPreviewClient } from "@aces/contentful";

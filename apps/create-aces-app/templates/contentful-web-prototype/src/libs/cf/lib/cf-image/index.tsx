@@ -1,99 +1,114 @@
 import { CSSProperties } from "react";
 
-import type { CfFetchById, Nested, ResponsiveSpacing } from "@aces/types";
+import {
+  CfComponentBaseProps,
+  CfFetchById,
+  CfImageProps as CfImagePropsGlobal,
+  CfRenderMode,
+  Nested,
+  ResponsiveSpacing,
+} from "@aces/types";
 
-import { CfImage, CfImageCover } from "./render";
-import { fetchImageData } from "./services";
-import { ImageSkeleton } from "./skeleton";
+import { CfImageServer, CfImageCoverServer, CfImageFillServer } from "./server";
+import { CfImageClient, CfImageCoverClient, CfImageFillClient } from "./client";
+import { CfImageUI, CfImageCoverUI, CfImageFillUI } from "./ui";
+import { CfImageSkeleton } from "./skeleton";
 
-export interface CfImageServerProps extends CfFetchById, Nested {
+export type CfImageProps =
+  | ({ render?: "server" | "client" } & CfComponentBaseProps)
+  | (
+      | ({ render: "ui" } & CfImagePropsGlobal)
+      | CfImageCoverUIProps
+      | CfImageFillUIProps
+    )
+  | { render: "skeleton" };
+
+export interface CfImageWrapperProps extends CfFetchById, Nested {
   responsive?: boolean;
   style?: CSSProperties;
 }
 
-export const CfImageServer = async ({
-  id,
-  preview,
-  lang,
-  nested,
-  responsive,
-  style,
-}: CfImageServerProps) => {
-  let data;
-
-  try {
-    data = await fetchImageData(id, preview, lang);
-  } catch (error) {
-    console.error("Failed to fetch data:", error);
-    return <ImageSkeleton />;
-  }
-
-  if (!data) {
-    return <ImageSkeleton />;
-  }
-
-  return (
-    <CfImage
-      internalTitle={data.internalTitle}
-      image={data.image}
-      mobileImage={data.mobileImage}
-      altText={data.altText}
-      nativeImageSize={data.nativeImageSize}
-      __typename={data.__typename}
-      nested={nested}
-      responsive={responsive}
-      style={style}
-      id={id}
-      lang={lang}
-      preview={preview}
-    />
-  );
-};
-
-export interface CfImageCoverServerProps extends CfFetchById, Nested {
+export interface CfImageCoverWrapperProps extends CfFetchById, Nested {
   coverWidth: ResponsiveSpacing;
   coverHeight: ResponsiveSpacing;
   borderRadius?: ResponsiveSpacing;
   style?: CSSProperties;
 }
 
-export const CfImageCoverServer = async ({
-  id,
-  preview,
-  lang,
-  borderRadius,
-  coverWidth = "100%",
-  coverHeight = "380px",
-  nested,
-  style,
-}: CfImageCoverServerProps) => {
-  let data;
+export interface CfImageCoverUIProps extends CfImagePropsGlobal {
+  coverWidth?: ResponsiveSpacing;
+  coverHeight?: ResponsiveSpacing;
+  objectFit?: "cover" | "contain";
+  borderRadius?: ResponsiveSpacing;
+}
 
-  try {
-    data = await fetchImageData(id, preview, lang);
-  } catch (error) {
-    console.error("Failed to fetch data:", error);
-    return <ImageSkeleton />;
+export interface CfImageFillWrapperProps extends CfFetchById, Nested {
+  containerMaxWidth?: ResponsiveSpacing;
+  containerHeight?: ResponsiveSpacing;
+  containerMinHeight?: ResponsiveSpacing;
+  containerMaxHeight?: ResponsiveSpacing;
+  borderRadius?: ResponsiveSpacing;
+  style?: CSSProperties;
+}
+
+export interface CfImageFillUIProps extends CfImagePropsGlobal {
+  containerMaxWidth?: ResponsiveSpacing;
+  containerHeight?: ResponsiveSpacing;
+  containerMinHeight?: ResponsiveSpacing;
+  containerMaxHeight?: ResponsiveSpacing;
+  borderRadius?: ResponsiveSpacing;
+}
+
+export const CfImage = ({
+  render = "server",
+  ...props
+}: CfImageProps & { render?: CfRenderMode }) => {
+  switch (render) {
+    case "server":
+      return <CfImageServer {...(props as CfImageWrapperProps)} />;
+    case "client":
+      return <CfImageClient {...(props as CfImageWrapperProps)} />;
+    case "ui":
+      return <CfImageUI {...(props as CfImagePropsGlobal)} />;
+    case "skeleton":
+      return <CfImageSkeleton />;
+    default:
+      throw new Error(`Unsupported render mode: ${render}`);
   }
+};
 
-  if (!data) {
-    return <ImageSkeleton />;
+export const CfImageCover = ({
+  render = "server",
+  ...props
+}: CfImageProps & { render?: CfRenderMode }) => {
+  switch (render) {
+    case "server":
+      return <CfImageCoverServer {...(props as CfImageCoverWrapperProps)} />;
+    case "client":
+      return <CfImageCoverClient {...(props as CfImageCoverWrapperProps)} />;
+    case "ui":
+      return <CfImageCoverUI {...(props as CfImagePropsGlobal)} />;
+    case "skeleton":
+      return <CfImageSkeleton />;
+    default:
+      throw new Error(`Unsupported render mode: ${render}`);
   }
+};
 
-  return (
-    <CfImageCover
-      internalTitle={data.internalTitle}
-      image={data.image}
-      mobileImage={data.mobileImage}
-      borderRadius={borderRadius}
-      coverWidth={coverWidth}
-      coverHeight={coverHeight}
-      nested={nested}
-      style={style}
-      __typename={data.__typename}
-      id={id}
-      lang={lang}
-      preview={preview}
-    />
-  );
+export const CfImageFill = ({
+  render = "server",
+  ...props
+}: CfImageProps & { render?: CfRenderMode }) => {
+  switch (render) {
+    case "server":
+      return <CfImageFillServer {...(props as CfImageFillWrapperProps)} />;
+    case "client":
+      return <CfImageFillClient {...(props as CfImageFillWrapperProps)} />;
+    case "ui":
+      return <CfImageFillUI {...(props as CfImagePropsGlobal)} />;
+    case "skeleton":
+      return <CfImageSkeleton />;
+    default:
+      throw new Error(`Unsupported render mode: ${render}`);
+  }
 };

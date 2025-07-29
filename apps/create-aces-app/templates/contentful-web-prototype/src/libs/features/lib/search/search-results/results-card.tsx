@@ -21,6 +21,7 @@ export const ResultsCard = ({
 
   return (
     <CfLink
+      render="ui"
       linkType={CfLinkTypes.PageLink}
       pageLink={{
         slug: slug,

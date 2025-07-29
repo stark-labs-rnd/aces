@@ -110,7 +110,9 @@ interface ModalContentProps {
 export const ModalContent = ({ children }: ModalContentProps) => {
   return (
     <Box
-      padding="2rem"
+      paddingX={8}
+      paddingTop={0}
+      paddingBottom={12}
       style={{
         width: "100%",
       }}
@@ -129,7 +131,7 @@ interface ModalHeaderProps {
 
 export const ModalHeader = ({ style, children }: ModalHeaderProps) => {
   return (
-    <Box padding={"2rem"} style={style}>
+    <Box padding={8} style={style}>
       {children}
     </Box>
   );

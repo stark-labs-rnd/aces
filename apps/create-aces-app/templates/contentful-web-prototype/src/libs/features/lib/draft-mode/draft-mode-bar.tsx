@@ -34,6 +34,7 @@ export const DraftModeBar = () => {
             <strong>Draft Mode</strong>
           </Text.Small>
           <CfLink
+            render="ui"
             linkType={CfLinkTypes.CustomLink}
             target="_self"
             pageLink={undefined}

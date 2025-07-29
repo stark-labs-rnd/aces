@@ -1,19 +1,19 @@
 import {
-  CfAccordionsServer,
-  CfBannerServer,
-  CfCodeEmbedServer,
-  CfFormServer,
-  CfHeaderServer,
-  CfImageServer,
-  CfGridServer,
-  CfLockupServer,
-  CfRichTextSectionServer,
-  CfVideoEmbedServer,
-  CfTestimonialsServer,
-  CfTeamListingServer,
-  CfCalloutServer,
-  CfFeatureHighlightServer,
-  CfListItemServer,
+  CfAccordions,
+  CfBanner,
+  CfCallout,
+  CfCodeEmbed,
+  CfFeatureHighlight,
+  CfForm,
+  CfGrid,
+  CfHeader,
+  CfImage,
+  CfListItem,
+  CfLockup,
+  CfRichTextSection,
+  CfTeamListing,
+  CfTestimonials,
+  CfVideoEmbed,
 } from "@aces/cf";
 
 import { PageBodyProps } from "./page-body-types";
@@ -35,7 +35,8 @@ export const DefaultPageBody = ({ items, preview, lang }: PageBodyProps) => {
         switch (typename) {
           case "Accordions":
             return (
-              <CfAccordionsServer
+              <CfAccordions
+                render="server"
                 id={item?.sys?.id || ""}
                 preview={preview}
                 lang={lang}
@@ -44,97 +45,8 @@ export const DefaultPageBody = ({ items, preview, lang }: PageBodyProps) => {
             );
           case "Banner":
             return (
-              <CfBannerServer
-                id={item?.sys?.id || ""}
-                preview={preview}
-                lang={lang}
-                key={index}
-              />
-            );
-          case "CodeEmbed":
-            return (
-              <CfCodeEmbedServer
-                id={item?.sys?.id || ""}
-                preview={preview}
-                lang={lang}
-                key={index}
-              />
-            );
-          case "Form":
-            return (
-              <CfFormServer
-                id={item?.sys?.id || ""}
-                preview={preview}
-                lang={lang}
-                key={index}
-              />
-            );
-          case "Header":
-            return (
-              <CfHeaderServer
-                id={item?.sys?.id || ""}
-                preview={preview}
-                lang={lang}
-                key={index}
-              />
-            );
-          case "Image":
-            return (
-              <CfImageServer
-                id={item?.sys?.id || ""}
-                preview={preview}
-                lang={lang}
-                key={index}
-              />
-            );
-          case "GridUpdated":
-            return (
-              <CfGridServer
-                id={item?.sys?.id || ""}
-                preview={preview}
-                lang={lang}
-                key={index}
-              />
-            );
-          case "Lockup":
-            return (
-              <CfLockupServer
-                id={item?.sys?.id || ""}
-                preview={preview}
-                lang={lang}
-                key={index}
-              />
-            );
-          case "RichTextSection":
-            return (
-              <CfRichTextSectionServer
-                id={item?.sys?.id || ""}
-                preview={preview}
-                lang={lang}
-                key={index}
-              />
-            );
-          case "VideoEmbed":
-            return (
-              <CfVideoEmbedServer
-                id={item?.sys?.id || ""}
-                preview={preview}
-                lang={lang}
-                key={index}
-              />
-            );
-          case "Testimonials":
-            return (
-              <CfTestimonialsServer
-                id={item?.sys?.id || ""}
-                preview={preview}
-                lang={lang}
-                key={index}
-              />
-            );
-          case "TeamListing":
-            return (
-              <CfTeamListingServer
+              <CfBanner
+                render="server"
                 id={item?.sys?.id || ""}
                 preview={preview}
                 lang={lang}
@@ -143,7 +55,18 @@ export const DefaultPageBody = ({ items, preview, lang }: PageBodyProps) => {
             );
           case "Callout":
             return (
-              <CfCalloutServer
+              <CfCallout
+                render="server"
+                id={item?.sys?.id || ""}
+                preview={preview}
+                lang={lang}
+                key={index}
+              />
+            );
+          case "CodeEmbed":
+            return (
+              <CfCodeEmbed
+                render="server"
                 id={item?.sys?.id || ""}
                 preview={preview}
                 lang={lang}
@@ -152,7 +75,48 @@ export const DefaultPageBody = ({ items, preview, lang }: PageBodyProps) => {
             );
           case "FeatureHighlight":
             return (
-              <CfFeatureHighlightServer
+              <CfFeatureHighlight
+                render="server"
+                id={item?.sys?.id || ""}
+                preview={preview}
+                lang={lang}
+                key={index}
+              />
+            );
+          case "Form":
+            return (
+              <CfForm
+                render="server"
+                id={item?.sys?.id || ""}
+                preview={preview}
+                lang={lang}
+                key={index}
+              />
+            );
+          case "Grid":
+            return (
+              <CfGrid
+                render="server"
+                id={item?.sys?.id || ""}
+                preview={preview}
+                lang={lang}
+                key={index}
+              />
+            );
+          case "Header":
+            return (
+              <CfHeader
+                render="server"
+                id={item?.sys?.id || ""}
+                preview={preview}
+                lang={lang}
+                key={index}
+              />
+            );
+          case "Image":
+            return (
+              <CfImage
+                render="server"
                 id={item?.sys?.id || ""}
                 preview={preview}
                 lang={lang}
@@ -161,7 +125,58 @@ export const DefaultPageBody = ({ items, preview, lang }: PageBodyProps) => {
             );
           case "ListItem":
             return (
-              <CfListItemServer
+              <CfListItem
+                render="server"
+                id={item?.sys?.id || ""}
+                preview={preview}
+                lang={lang}
+                key={index}
+              />
+            );
+          case "Lockup":
+            return (
+              <CfLockup
+                render="server"
+                id={item?.sys?.id || ""}
+                preview={preview}
+                lang={lang}
+                key={index}
+              />
+            );
+          case "RichTextSection":
+            return (
+              <CfRichTextSection
+                render="server"
+                id={item?.sys?.id || ""}
+                preview={preview}
+                lang={lang}
+                key={index}
+              />
+            );
+          case "TeamListing":
+            return (
+              <CfTeamListing
+                render="server"
+                id={item?.sys?.id || ""}
+                preview={preview}
+                lang={lang}
+                key={index}
+              />
+            );
+          case "Testimonials":
+            return (
+              <CfTestimonials
+                render="server"
+                id={item?.sys?.id || ""}
+                preview={preview}
+                lang={lang}
+                key={index}
+              />
+            );
+          case "VideoEmbed":
+            return (
+              <CfVideoEmbed
+                render="server"
                 id={item?.sys?.id || ""}
                 preview={preview}
                 lang={lang}

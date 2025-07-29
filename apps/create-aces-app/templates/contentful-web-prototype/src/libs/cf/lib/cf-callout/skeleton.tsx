@@ -1,7 +1,7 @@
 import { componentSpacing } from "@aces/theme";
 import { Box, Container, Skeleton } from "@aces/ui";
 
-export const CalloutSkeleton = () => {
+export const CfCalloutSkeleton = () => {
   return (
     <Container>
       <Box marginY={{ xs: componentSpacing.lg, md: componentSpacing.xl }}>

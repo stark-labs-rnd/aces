@@ -1,4 +1,4 @@
-import { gql } from "@apollo/client";
+import gql from "graphql-tag";
 
 export const AppQuery = gql`
   query ($appId: String!, $preview: Boolean!) {

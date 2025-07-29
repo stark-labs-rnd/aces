@@ -4,7 +4,7 @@ export interface ImageSkeletonProps {
   height?: number | string;
 }
 
-export const ImageSkeleton = ({
+export const CfImageSkeleton = ({
   height = 340,
   ...rest
 }: ImageSkeletonProps) => {

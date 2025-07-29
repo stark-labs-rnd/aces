@@ -1,45 +1,55 @@
-import type { CfAlignment, CfFetchById, Nested } from "@aces/types";
+import {
+  CfAlignment,
+  CfBaseComponent,
+  CfContainerWidth,
+  CfFetchById,
+  CfHeaderType,
+  CfRenderMode,
+  Nested,
+} from "@aces/types";
 
-import { CfHeader } from "./render";
-import { fetchHeaderData } from "./services";
-import { HeaderSkeleton } from "./skeleton";
+import { CfHeaderServer } from "./server";
+import { CfHeaderClient } from "./client";
+import { CfHeaderUI } from "./ui";
+import { CfHeaderSkeleton } from "./skeleton";
 
-export interface CfHeaderServerProps extends CfFetchById, Nested {
+export interface CfHeaderWrapperProps extends CfFetchById, Nested {
   alignment?: CfAlignment;
 }
 
-export const CfHeaderServer = async ({
-  id,
-  preview,
-  lang,
-  nested,
-  alignment,
-}: CfHeaderServerProps) => {
-  let data;
+export type CfHeaderProps =
+  | ({ render?: "server" | "client" } & CfHeaderWrapperProps)
+  | ({ render: "ui" } & CfHeaderUIProps)
+  | { render: "skeleton" };
 
-  try {
-    data = await fetchHeaderData(id, preview);
-  } catch (error) {
-    console.error("Failed to fetch data:", error);
-    return <HeaderSkeleton />;
+export interface CfHeaderUIProps extends CfBaseComponent, Nested {
+  headline: string;
+  headerType?: CfHeaderType;
+  alignment?: CfAlignment;
+  containerWidth?: CfContainerWidth;
+  marginBottom?: {
+    xs?: string | number;
+    sm?: string | number;
+    md?: string | number;
+    lg?: string | number;
+    xl?: string | number;
+  };
+}
+
+export const CfHeader = ({
+  render = "server",
+  ...props
+}: CfHeaderProps & { render?: CfRenderMode }) => {
+  switch (render) {
+    case "server":
+      return <CfHeaderServer {...(props as CfFetchById)} />;
+    case "client":
+      return <CfHeaderClient {...(props as CfFetchById)} />;
+    case "ui":
+      return <CfHeaderUI {...(props as CfHeaderUIProps)} />;
+    case "skeleton":
+      return <CfHeaderSkeleton />;
+    default:
+      throw new Error(`Unsupported render mode: ${render}`);
   }
-
-  if (!data) {
-    return <HeaderSkeleton />;
-  }
-
-  return (
-    <CfHeader
-      internalTitle={data.internalTitle}
-      headline={data.headline}
-      headerType={data.headerType}
-      alignment={alignment ? alignment : data.alignment}
-      containerWidth={data.containerWidth}
-      nested={nested}
-      __typename={data.__typename}
-      id={id}
-      lang={lang}
-      preview={preview}
-    />
-  );
 };

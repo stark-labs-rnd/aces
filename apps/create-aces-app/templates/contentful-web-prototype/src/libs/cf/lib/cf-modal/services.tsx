@@ -1,4 +1,4 @@
-import { gql } from "@apollo/client";
+import gql from "graphql-tag";
 
 import { defaultLocale } from "@aces/i18n";
 import {
@@ -40,7 +40,7 @@ export const fetchModalData = async (
       query: ModalQuery,
       variables: { id, preview, locale },
     });
-
+    console.log("Response from Contentful:", response);
     return response.data.modal;
   } catch (error) {
     console.error("Error fetching data:", error);

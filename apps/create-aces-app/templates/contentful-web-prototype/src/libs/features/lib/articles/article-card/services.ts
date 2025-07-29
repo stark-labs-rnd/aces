@@ -1,4 +1,5 @@
-import { gql } from "@apollo/client";
+import gql from "graphql-tag";
+
 import { ImageFragment } from "@aces/contentful";
 
 export const ArticleCardFragment = gql`

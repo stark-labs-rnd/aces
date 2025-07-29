@@ -4,7 +4,7 @@ import { ContentfulLivePreview } from "@contentful/live-preview";
 
 import { CfBaseComponent } from "@aces/types";
 import { Box, Divider, List } from "@aces/ui";
-import { CfButton, CfButtonProps } from "@aces/cf";
+import { CfButton, CfButtonUIProps } from "@aces/cf";
 
 import {
   CfMenuItemType,
@@ -17,7 +17,7 @@ import { typography } from "@aces/theme";
 
 interface SecondaryNavigationMobileProps
   extends Pick<CfBaseComponent, "id" | "lang"> {
-  data: (CfMenuItemType | CfButtonProps)[];
+  data: (CfMenuItemType | CfButtonUIProps)[];
 }
 
 export const SecondaryNavigationMobile = ({
@@ -64,8 +64,10 @@ export const SecondaryNavigationMobile = ({
               return (
                 <Box key={index} marginY={2} paddingX={6}>
                   <CfButton
+                    render="ui"
                     internalTitle={item.internalTitle}
                     buttonStyle={item.buttonStyle}
+                    size="small"
                     title={item.title}
                     link={item.link}
                     rightIcon={item.rightIcon}

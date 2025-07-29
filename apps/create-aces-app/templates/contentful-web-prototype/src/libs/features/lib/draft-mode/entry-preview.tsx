@@ -1,22 +1,22 @@
 import { defaultLocale } from "@aces/i18n";
 import {
-  CfDefaultHeroServer,
-  CfImageOverlayHeroServer,
-  CfAccordionsServer,
-  CfBannerServer,
-  CfCodeEmbedServer,
-  CfFormServer,
-  CfHeaderServer,
-  CfImageServer,
-  CfGridServer,
-  CfLockupServer,
-  CfRichTextSectionServer,
-  CfVideoEmbedServer,
-  CfTestimonialsServer,
-  CfTeamListingServer,
-  CfCalloutServer,
-  CfFeatureHighlightServer,
-  CfButtonServer,
+  CfDefaultHero,
+  CfImageOverlayHero,
+  CfAccordions,
+  CfBanner,
+  CfCodeEmbed,
+  CfForm,
+  CfHeader,
+  CfImage,
+  CfGrid,
+  CfLockup,
+  CfRichTextSection,
+  CfVideoEmbed,
+  CfTestimonials,
+  CfTeamListing,
+  CfCallout,
+  CfFeatureHighlight,
+  CfButton,
 } from "@aces/cf";
 
 export const EntriesPreview = ({
@@ -33,7 +33,8 @@ export const EntriesPreview = ({
   switch (typename) {
     case "DefaultHero":
       return (
-        <CfDefaultHeroServer
+        <CfDefaultHero
+          render="server"
           id={item?.sys?.id || ""}
           preview={preview}
           lang={lang}
@@ -41,7 +42,8 @@ export const EntriesPreview = ({
       );
     case "ImageOverlayHero":
       return (
-        <CfImageOverlayHeroServer
+        <CfImageOverlayHero
+          render="server"
           id={item?.sys?.id || ""}
           preview={preview}
           lang={lang}
@@ -49,7 +51,8 @@ export const EntriesPreview = ({
       );
     case "Accordions":
       return (
-        <CfAccordionsServer
+        <CfAccordions
+          render="server"
           id={item?.sys?.id || ""}
           preview={preview}
           lang={lang}
@@ -57,7 +60,8 @@ export const EntriesPreview = ({
       );
     case "Banner":
       return (
-        <CfBannerServer
+        <CfBanner
+          render="server"
           id={item?.sys?.id || ""}
           preview={preview}
           lang={lang}
@@ -65,7 +69,8 @@ export const EntriesPreview = ({
       );
     case "CodeEmbed":
       return (
-        <CfCodeEmbedServer
+        <CfCodeEmbed
+          render="server"
           id={item?.sys?.id || ""}
           preview={preview}
           lang={lang}
@@ -73,11 +78,17 @@ export const EntriesPreview = ({
       );
     case "Form":
       return (
-        <CfFormServer id={item?.sys?.id || ""} preview={preview} lang={lang} />
+        <CfForm
+          render="server"
+          id={item?.sys?.id || ""}
+          preview={preview}
+          lang={lang}
+        />
       );
     case "Header":
       return (
-        <CfHeaderServer
+        <CfHeader
+          render="server"
           id={item?.sys?.id || ""}
           preview={preview}
           lang={lang}
@@ -85,15 +96,26 @@ export const EntriesPreview = ({
       );
     case "Image":
       return (
-        <CfImageServer id={item?.sys?.id || ""} preview={preview} lang={lang} />
+        <CfImage
+          render="server"
+          id={item?.sys?.id || ""}
+          preview={preview}
+          lang={lang}
+        />
       );
     case "GridUpdated":
       return (
-        <CfGridServer id={item?.sys?.id || ""} preview={preview} lang={lang} />
+        <CfGrid
+          render="server"
+          id={item?.sys?.id || ""}
+          preview={preview}
+          lang={lang}
+        />
       );
     case "Lockup":
       return (
-        <CfLockupServer
+        <CfLockup
+          render="server"
           id={item?.sys?.id || ""}
           preview={preview}
           lang={lang}
@@ -101,7 +123,8 @@ export const EntriesPreview = ({
       );
     case "RichTextSection":
       return (
-        <CfRichTextSectionServer
+        <CfRichTextSection
+          render="server"
           id={item?.sys?.id || ""}
           preview={preview}
           lang={lang}
@@ -109,7 +132,8 @@ export const EntriesPreview = ({
       );
     case "VideoEmbed":
       return (
-        <CfVideoEmbedServer
+        <CfVideoEmbed
+          render="server"
           id={item?.sys?.id || ""}
           preview={preview}
           lang={lang}
@@ -117,7 +141,8 @@ export const EntriesPreview = ({
       );
     case "Testimonials":
       return (
-        <CfTestimonialsServer
+        <CfTestimonials
+          render="server"
           id={item?.sys?.id || ""}
           preview={preview}
           lang={lang}
@@ -125,7 +150,8 @@ export const EntriesPreview = ({
       );
     case "TeamListing":
       return (
-        <CfTeamListingServer
+        <CfTeamListing
+          render="server"
           id={item?.sys?.id || ""}
           preview={preview}
           lang={lang}
@@ -133,7 +159,8 @@ export const EntriesPreview = ({
       );
     case "Callout":
       return (
-        <CfCalloutServer
+        <CfCallout
+          render="server"
           id={item?.sys?.id || ""}
           preview={preview}
           lang={lang}
@@ -141,7 +168,8 @@ export const EntriesPreview = ({
       );
     case "FeatureHighlight":
       return (
-        <CfFeatureHighlightServer
+        <CfFeatureHighlight
+          render="server"
           id={item?.sys?.id || ""}
           preview={preview}
           lang={lang}
@@ -149,7 +177,8 @@ export const EntriesPreview = ({
       );
     case "Button":
       return (
-        <CfButtonServer
+        <CfButton
+          render="server"
           id={item?.sys?.id || ""}
           preview={preview}
           lang={lang}

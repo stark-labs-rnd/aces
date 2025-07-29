@@ -1,7 +1,7 @@
 import { componentSpacing, palette } from "@aces/theme";
 import { Box, Container, FlexBox, Skeleton } from "@aces/ui";
 
-export const BannerSkeleton = () => {
+export const CfBannerSkeleton = () => {
   return (
     <Container>
       <FlexBox

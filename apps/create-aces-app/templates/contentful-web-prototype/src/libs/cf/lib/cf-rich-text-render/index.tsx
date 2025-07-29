@@ -6,15 +6,15 @@ import { CfAlignment, CfBaseComponent } from "@aces/types";
 import { maxTextWidth, palette, typography } from "@aces/theme";
 import { Box, FlexBox, H1, H2, H3, H4, H5, H6, Text } from "@aces/ui";
 import {
-  CfAccordionsServer,
-  CfButtonServer,
-  CfCodeEmbedServer,
-  CfHeaderServer,
-  CfImageServer,
-  CfLinkTextServer,
-  CfGridServer,
-  CfLockupServer,
-  CfVideoEmbedServer,
+  CfAccordions,
+  CfButton,
+  CfCodeEmbed,
+  CfGrid,
+  CfHeader,
+  CfImage,
+  CfLinkText,
+  CfLockup,
+  CfVideoEmbed,
 } from "@aces/cf";
 
 import { fetchRichTextEmbedEntry } from "./services";
@@ -208,7 +208,8 @@ export const CfRichTextRender = ({
         switch (typename) {
           case "Accordions":
             return (
-              <CfAccordionsServer
+              <CfAccordions
+                render="server"
                 id={id}
                 preview={preview}
                 lang={lang}
@@ -217,11 +218,18 @@ export const CfRichTextRender = ({
             );
           case "CodeEmbed":
             return (
-              <CfCodeEmbedServer id={id} preview={preview} lang={lang} nested />
+              <CfCodeEmbed
+                render="server"
+                id={id}
+                preview={preview}
+                lang={lang}
+                nested
+              />
             );
           case "Header":
             return (
-              <CfHeaderServer
+              <CfHeader
+                render="server"
                 id={id}
                 preview={preview}
                 lang={lang}
@@ -232,20 +240,39 @@ export const CfRichTextRender = ({
           case "Image":
             return (
               <FlexBox marginY={2} justifyContent={flexMapAlignment(alignment)}>
-                <CfImageServer id={id} preview={preview} lang={lang} nested />
+                <CfImage
+                  render="server"
+                  id={id}
+                  preview={preview}
+                  lang={lang}
+                  nested
+                />
               </FlexBox>
             );
           case "GridUpdated":
             return (
-              <CfGridServer id={id} preview={preview} lang={lang} nested />
+              <CfGrid
+                render="server"
+                id={id}
+                preview={preview}
+                lang={lang}
+                nested
+              />
             );
           case "Lockup":
             return (
-              <CfLockupServer id={id} preview={preview} lang={lang} nested />
+              <CfLockup
+                render="server"
+                id={id}
+                preview={preview}
+                lang={lang}
+                nested
+              />
             );
           case "VideoEmbed":
             return (
-              <CfVideoEmbedServer
+              <CfVideoEmbed
+                render="server"
                 id={id}
                 preview={preview}
                 lang={lang}
@@ -264,10 +291,13 @@ export const CfRichTextRender = ({
 
         switch (typename) {
           case "Button":
-            return <CfButtonServer id={id} preview={preview} lang={lang} />;
+            return (
+              <CfButton render="server" id={id} preview={preview} lang={lang} />
+            );
           case "LinkText":
             return (
-              <CfLinkTextServer
+              <CfLinkText
+                render="server"
                 id={id}
                 preview={preview}
                 lang={lang}

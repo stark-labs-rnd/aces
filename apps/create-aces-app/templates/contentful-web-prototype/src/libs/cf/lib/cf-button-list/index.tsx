@@ -1,38 +1,42 @@
-import type { CfFetchById } from "@aces/types";
+import {
+  CfBaseComponent,
+  CfComponentBaseProps,
+  CfFetchById,
+  CfRenderMode,
+} from "@aces/types";
 
-import { CfButtonList } from "./render";
-import { fetchButtonListData } from "./services";
-import { ButtonListSkeleton } from "./skeleton";
+import { CfButtonListServer } from "./server";
+import { CfButtonClient } from "./client";
+import { CfButtonListingUIProps, CfButtonListUI } from "./ui";
+import { CfButtonListSkeleton } from "./skeleton";
+import { ButtonStyleType } from "../cf-button";
 
-export interface CfButtonListServerProps extends CfFetchById {}
+export type CfButtonListProps =
+  | ({ render?: "server" | "client" } & CfComponentBaseProps)
+  | ({ render: "ui" } & CfButtonListUIProps)
+  | { render: "skeleton" };
 
-export const CfButtonListServer = async ({
-  id,
-  preview,
-  lang,
-}: CfButtonListServerProps) => {
-  let data;
+export interface CfButtonListUIProps extends CfBaseComponent {
+  buttonStyle: ButtonStyleType;
+  buttonsCollection: {
+    items: CfButtonListingUIProps[];
+  };
+}
 
-  try {
-    data = await fetchButtonListData(id, preview, lang);
-  } catch (error) {
-    console.error("Failed to fetch data:", error);
-    return <ButtonListSkeleton />;
+export const CfButtonList = ({
+  render = "server",
+  ...props
+}: CfButtonListProps & { render?: CfRenderMode }) => {
+  switch (render) {
+    case "server":
+      return <CfButtonListServer {...(props as CfFetchById)} />;
+    case "client":
+      return <CfButtonClient {...(props as CfFetchById)} />;
+    case "ui":
+      return <CfButtonListUI {...(props as CfButtonListUIProps)} />;
+    case "skeleton":
+      return <CfButtonListSkeleton />;
+    default:
+      throw new Error(`Unsupported render mode: ${render}`);
   }
-
-  if (!data) {
-    return <ButtonListSkeleton />;
-  }
-
-  return (
-    <CfButtonList
-      internalTitle={data.internalTitle}
-      buttonStyle={data.buttonStyle}
-      buttonsCollection={data.buttonsCollection}
-      __typename={data.__typename}
-      id={id}
-      lang={lang}
-      preview={preview}
-    />
-  );
 };

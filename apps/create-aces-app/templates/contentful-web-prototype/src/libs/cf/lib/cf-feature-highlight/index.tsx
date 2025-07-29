@@ -1,39 +1,42 @@
-import type { CfFetchById } from "@aces/types";
+import {
+  CfBaseComponent,
+  CfComponentBaseProps,
+  CfFetchById,
+  CfImageProps,
+  CfRenderMode,
+  CfRichText,
+} from "@aces/types";
 
-import { CfFeatureHighlight } from "./render";
-import { fetchFeatureHighlightData } from "./services";
-import { FeatureHighlightSkeleton } from "./skeleton";
+import { CfFeatureHighlightServer } from "./server";
+import { CfFeatureHighlightClient } from "./client";
+import { CfFeatureHighlightUI } from "./ui";
+import { CfFeatureHighlightSkeleton } from "./skeleton";
 
-export interface CfFeatureHighlightServerProps extends CfFetchById {}
+export type CfFeatureHighlightProps =
+  | ({ render?: "server" | "client" } & CfComponentBaseProps)
+  | ({ render: "ui" } & CfFeatureHighlightUIProps)
+  | { render: "skeleton" };
 
-export const CfFeatureHighlightServer = async ({
-  id,
-  preview,
-  lang,
-}: CfFeatureHighlightServerProps) => {
-  let data;
+export interface CfFeatureHighlightUIProps extends CfBaseComponent {
+  headline: string;
+  bodyCopy: CfRichText;
+  media: CfImageProps;
+}
 
-  try {
-    data = await fetchFeatureHighlightData(id, preview, lang);
-  } catch (error) {
-    console.error("Failed to fetch data:", error);
-    return <FeatureHighlightSkeleton />;
+export const CfFeatureHighlight = ({
+  render = "server",
+  ...props
+}: CfFeatureHighlightProps & { render?: CfRenderMode }) => {
+  switch (render) {
+    case "server":
+      return <CfFeatureHighlightServer {...(props as CfFetchById)} />;
+    case "client":
+      return <CfFeatureHighlightClient {...(props as CfFetchById)} />;
+    case "ui":
+      return <CfFeatureHighlightUI {...(props as CfFeatureHighlightUIProps)} />;
+    case "skeleton":
+      return <CfFeatureHighlightSkeleton />;
+    default:
+      throw new Error(`Unsupported render mode: ${render}`);
   }
-
-  if (!data) {
-    return <FeatureHighlightSkeleton />;
-  }
-
-  return (
-    <CfFeatureHighlight
-      internalTitle={data.internalTitle}
-      headline={data.headline}
-      bodyCopy={data.bodyCopy}
-      media={data.media}
-      __typename={data.__typename}
-      id={id}
-      lang={lang}
-      preview={preview}
-    />
-  );
 };

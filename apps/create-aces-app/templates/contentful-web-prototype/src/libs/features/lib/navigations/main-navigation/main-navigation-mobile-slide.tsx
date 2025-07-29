@@ -4,7 +4,7 @@ import { ContentfulLivePreview } from "@contentful/live-preview";
 
 import { CfBaseComponent } from "@aces/types";
 import { Box } from "@aces/ui";
-import { CfButton, CfButtonProps } from "@aces/cf";
+import { CfButton, CfButtonUIProps } from "@aces/cf";
 
 import {
   CfDropDownMenuType,
@@ -18,7 +18,7 @@ import {
 
 interface MainNavigationMobileSlideTopLevelProps
   extends Pick<CfBaseComponent, "id" | "lang"> {
-  data: (CfMenuItemType | CfDropDownMenuType | CfButtonProps)[];
+  data: (CfMenuItemType | CfDropDownMenuType | CfButtonUIProps)[];
 }
 
 export const MainNavigationMobileSlideTopLevel = ({
@@ -57,8 +57,10 @@ export const MainNavigationMobileSlideTopLevel = ({
               return (
                 <Box key={index} marginY={2} paddingX={6}>
                   <CfButton
+                    render="ui"
                     internalTitle={item.internalTitle}
                     buttonStyle={item.buttonStyle}
+                    size="small"
                     title={item.title}
                     link={item.link}
                     rightIcon={item.rightIcon}

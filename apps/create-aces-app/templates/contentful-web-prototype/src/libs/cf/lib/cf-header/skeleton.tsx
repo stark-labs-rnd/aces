@@ -1,5 +1,5 @@
 import { Skeleton } from "@aces/ui";
 
-export const HeaderSkeleton = () => {
+export const CfHeaderSkeleton = () => {
   return <Skeleton width={"100%"} height={275} />;
 };

@@ -1,39 +1,41 @@
-import type { CfFetchById } from "@aces/types";
+import {
+  CfBaseComponent,
+  CfComponentBaseProps,
+  CfFetchById,
+  CfImageProps,
+  CfRenderMode,
+} from "@aces/types";
 
-import { CfDefaultHero } from "./render";
-import { fetchDefaultHeroData } from "./services";
-import { DefaultHeroSkeleton } from "./skeleton";
+import { CfDefaultHeroServer } from "./server";
+import { CfDefaultHeroClient } from "./client";
+import { CfDefaultHeroUI } from "./ui";
+import { CfDefaultHeroSkeleton } from "./skeleton";
 
-export interface CfDefaultHeroServerProps extends CfFetchById {}
+export type CfDefaultHeroProps =
+  | ({ render?: "server" | "client" } & CfComponentBaseProps)
+  | ({ render: "ui" } & CfDefaultHeroPropsUI)
+  | { render: "skeleton" };
 
-export const CfDefaultHeroServer = async ({
-  id,
-  preview,
-  lang,
-}: CfDefaultHeroServerProps) => {
-  let data;
+export interface CfDefaultHeroPropsUI extends CfBaseComponent {
+  headline?: string;
+  subhead?: string;
+  media?: CfImageProps;
+}
 
-  try {
-    data = await fetchDefaultHeroData(id, preview, lang);
-  } catch (error) {
-    console.error("Failed to fetch data:", error);
-    return <DefaultHeroSkeleton />;
+export const CfDefaultHero = ({
+  render = "server",
+  ...props
+}: CfDefaultHeroProps & { render?: CfRenderMode }) => {
+  switch (render) {
+    case "server":
+      return <CfDefaultHeroServer {...(props as CfFetchById)} />;
+    case "client":
+      return <CfDefaultHeroClient {...(props as CfFetchById)} />;
+    case "ui":
+      return <CfDefaultHeroUI {...(props as CfDefaultHeroPropsUI)} />;
+    case "skeleton":
+      return <CfDefaultHeroSkeleton />;
+    default:
+      throw new Error(`Unsupported render mode: ${render}`);
   }
-
-  if (!data) {
-    return <DefaultHeroSkeleton />;
-  }
-
-  return (
-    <CfDefaultHero
-      internalTitle={data.internalTitle}
-      headline={data.headline}
-      subhead={data.subhead}
-      media={data.media}
-      __typename={data.__typename}
-      id={id}
-      lang={lang}
-      preview={preview}
-    />
-  );
 };

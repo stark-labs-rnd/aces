@@ -21,6 +21,21 @@ export interface CfFetchById {
   lang: string;
 }
 
+export interface Nested {
+  nested?: boolean;
+}
+
+export interface CfFetchByIdNested extends CfFetchById, Nested {}
+
+export interface CfComponentBaseProps extends CfFetchById {
+  render?: CfRenderMode;
+  __typename?: string;
+}
+
+export interface CfComponentBaseNestedProps extends CfFetchById, Nested {
+  render?: CfRenderMode;
+}
+
 export interface CfBaseComponent extends CfTypeName {
   id: string;
   internalTitle: string;
@@ -36,10 +51,6 @@ export interface WithMock {
   mockData?: React.ReactElement;
 }
 
-export interface Nested {
-  nested?: boolean;
-}
-
 export interface SmallPadding {
   smallPadding?: boolean;
 }
@@ -48,6 +59,8 @@ export type CfLocale = {
   locale: string;
   label: string;
 };
+
+export type CfRenderMode = "server" | "client" | "ui" | "skeleton";
 
 // Author Component Selection Types
 
@@ -135,15 +148,6 @@ export interface CfImageProps extends CfBaseComponent, Nested {
   nativeImageSize?: boolean;
   responsive?: boolean;
   style?: CSSProperties;
-}
-
-export interface CfVideoAssetProps extends CfBaseComponent {
-  videoFile: {
-    sys: {
-      id: string;
-    };
-    url: string;
-  };
 }
 
 export interface CfTeamMember {

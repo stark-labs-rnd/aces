@@ -1,39 +1,39 @@
-import type { CfFetchById, Nested } from "@aces/types";
+import {
+  CfBaseComponent,
+  CfComponentBaseNestedProps,
+  CfFetchById,
+  CfRenderMode,
+  Nested,
+} from "@aces/types";
 
-import { CfCodeEmbed } from "./render";
-import { fetchCodeEmbedData } from "./services";
-import { CodeEmbedSkeleton } from "./skeleton";
+import { CfCodeEmbedServer } from "./server";
+import { CfCodeEmbedClient } from "./client";
+import { CfCodeEmbedUI } from "./ui";
+import { CfCodeEmbedSkeleton } from "./skeleton";
 
-export interface CfCodeEmbedServerProps extends CfFetchById, Nested {}
+export type CfCodeEmebedProps =
+  | ({ render?: "server" | "client" } & CfComponentBaseNestedProps)
+  | ({ render: "ui" } & CfCodeEmbedUIProps)
+  | { render: "skeleton" };
 
-export const CfCodeEmbedServer = async ({
-  id,
-  preview,
-  lang,
-  nested,
-}: CfCodeEmbedServerProps) => {
-  let data;
+export interface CfCodeEmbedUIProps extends CfBaseComponent, Nested {
+  embedCode: string;
+}
 
-  try {
-    data = await fetchCodeEmbedData(id, preview, lang);
-  } catch (error) {
-    console.error("Failed to fetch data:", error);
-    return <CodeEmbedSkeleton />;
+export const CfCodeEmbed = ({
+  render = "server",
+  ...props
+}: CfCodeEmebedProps & { render?: CfRenderMode }) => {
+  switch (render) {
+    case "server":
+      return <CfCodeEmbedServer {...(props as CfFetchById)} />;
+    case "client":
+      return <CfCodeEmbedClient {...(props as CfFetchById)} />;
+    case "ui":
+      return <CfCodeEmbedUI {...(props as CfCodeEmbedUIProps)} />;
+    case "skeleton":
+      return <CfCodeEmbedSkeleton />;
+    default:
+      throw new Error(`Unsupported render mode: ${render}`);
   }
-
-  if (!data) {
-    return <CodeEmbedSkeleton />;
-  }
-
-  return (
-    <CfCodeEmbed
-      internalTitle={data.internalTitle}
-      embedCode={data.embedCode}
-      nested={nested}
-      __typename={data.__typename}
-      id={id}
-      lang={lang}
-      preview={preview}
-    />
-  );
 };

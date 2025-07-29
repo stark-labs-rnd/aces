@@ -1,9 +1,10 @@
-import { gql } from "@apollo/client";
+import gql from "graphql-tag";
 
 import { defaultLocale } from "@aces/i18n";
 import {
   cfClient,
   cfPreviewClient,
+  HubSpotFormFragment,
   ImageFragment,
   PardotFormFragment,
 } from "@aces/contentful";
@@ -11,12 +12,14 @@ import {
 export const FormQuery = gql`
   ${ImageFragment}
   ${PardotFormFragment}
+  ${HubSpotFormFragment}
 
   query ($id: String!, $preview: Boolean!, $locale: String) {
     form(id: $id, preview: $preview, locale: $locale) {
       internalTitle
       form {
         ...PardotForm
+        ...HubSpotForm
       }
       headline
       subhead

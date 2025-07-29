@@ -20,6 +20,7 @@
     ],
     "paths": {
       "@aces/cf": ["./src/libs/cf/index.ts"],
+      "@aces/config": ["./src/aces.config.ts"],
       "@aces/contentful": ["./src/libs/clients/contentful/index.ts"],
       "@aces/features": ["./src/libs/features/index.ts"],
       "@aces/hooks": ["./src/libs/hooks/index.ts"],

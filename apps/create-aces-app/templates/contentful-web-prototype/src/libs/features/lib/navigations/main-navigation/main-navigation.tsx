@@ -2,7 +2,7 @@ import { ContentfulLivePreview } from "@contentful/live-preview";
 
 import { CfBaseComponent } from "@aces/types";
 import { Box, FlexBox, MenuItem } from "@aces/ui";
-import { CfButton, CfButtonProps } from "@aces/cf";
+import { CfButton, CfButtonUIProps } from "@aces/cf";
 
 import {
   CfDropDownMenuType,
@@ -16,7 +16,7 @@ import {
 import { headerFont, typography } from "@aces/theme";
 
 interface MainNavigationProps extends Pick<CfBaseComponent, "id" | "lang"> {
-  data: (CfMenuItemType | CfDropDownMenuType | CfButtonProps)[];
+  data: (CfMenuItemType | CfDropDownMenuType | CfButtonUIProps)[];
 }
 
 export const MainNavigation = ({ data, id, lang }: MainNavigationProps) => {
@@ -76,8 +76,10 @@ export const MainNavigation = ({ data, id, lang }: MainNavigationProps) => {
               return (
                 <Box key={index} marginY={2} paddingX={2}>
                   <CfButton
+                    render="ui"
                     internalTitle={item.internalTitle}
                     buttonStyle={item.buttonStyle}
+                    size="small"
                     title={item.title}
                     link={item.link}
                     rightIcon={item.rightIcon}

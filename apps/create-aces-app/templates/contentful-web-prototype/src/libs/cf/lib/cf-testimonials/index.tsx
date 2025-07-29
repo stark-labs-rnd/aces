@@ -1,38 +1,54 @@
-import type { CfFetchById } from "@aces/types";
+import {
+  CfFetchById,
+  CfBaseComponent,
+  CfImageProps,
+  CfRichText,
+  CfRenderMode,
+} from "@aces/types";
 
-import { CfTestimonials } from "./render";
-import { fetchTestimonialsData } from "./services";
-import { TestimonialsSkeleton } from "./skeleton";
+import { CfTestimonialsServer } from "./server";
+import { CfTestimonalsClient } from "./client";
+import { CfTestimonialsUI } from "./ui";
+import { CfTestimonialsSkeleton } from "./skeleton";
 
-export interface CfTestimonialsServerProps extends CfFetchById {}
+export type CfTestimonialsProps =
+  | ({ render?: "server" | "client" } & CfTestimonialsWrapperProps)
+  | ({ render: "ui" } & CfTestimonialsUIProps)
+  | { render: "skeleton" };
 
-export const CfTestimonialsServer = async ({
-  id,
-  preview,
-  lang,
-}: CfTestimonialsServerProps) => {
-  let data;
+export interface CfTestimonialsWrapperProps extends CfFetchById {}
 
-  try {
-    data = await fetchTestimonialsData(id, preview, lang);
-  } catch (error) {
-    console.error("Failed to fetch data:", error);
-    return <TestimonialsSkeleton />;
+export interface TestimonialUIProps {
+  name: string;
+  role: string;
+  description: CfRichText;
+  profileImage: CfImageProps;
+  id: string;
+  lang: string;
+  preview: boolean;
+}
+
+export interface CfTestimonialsUIProps extends CfBaseComponent {
+  headline?: string;
+  testimonials: TestimonialUIProps[];
+}
+
+export const CfTestimonials = ({
+  render = "server",
+  ...props
+}: CfTestimonialsProps & { render?: CfRenderMode }) => {
+  switch (render) {
+    case "server":
+      return (
+        <CfTestimonialsServer {...(props as CfTestimonialsWrapperProps)} />
+      );
+    case "client":
+      return <CfTestimonalsClient {...(props as CfTestimonialsWrapperProps)} />;
+    case "ui":
+      return <CfTestimonialsUI {...(props as CfTestimonialsUIProps)} />;
+    case "skeleton":
+      return <CfTestimonialsSkeleton />;
+    default:
+      throw new Error(`Unsupported render mode: ${render}`);
   }
-
-  if (!data) {
-    return <TestimonialsSkeleton />;
-  }
-
-  return (
-    <CfTestimonials
-      internalTitle={data.internalTitle}
-      headline={data.headline}
-      testimonials={data.testimonialsCollection?.items}
-      __typename={data.__typename}
-      id={id}
-      lang={lang}
-      preview={preview}
-    />
-  );
 };

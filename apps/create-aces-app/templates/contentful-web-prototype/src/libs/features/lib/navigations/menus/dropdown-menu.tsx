@@ -59,6 +59,7 @@ export const DropdownMenu = ({
             }}
           >
             <CfLink
+              render="ui"
               linkType={menuItem.link.linkType}
               target={menuItem.link.target}
               pageLink={menuItem.link.pageLink}

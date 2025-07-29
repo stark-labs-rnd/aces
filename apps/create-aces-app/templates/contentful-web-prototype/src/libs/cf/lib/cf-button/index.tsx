@@ -1,9 +1,34 @@
-import type { CfFetchById } from "@aces/types";
-import { ButtonColor, ButtonVariant } from "@aces/ui";
+import {
+  CfBaseComponent,
+  CfComponentBaseProps,
+  CfFetchById,
+  CfLinkProps,
+  CfRenderMode,
+  CustomCssProps,
+} from "@aces/types";
 
-import { CfButton } from "./render";
-import { fetchButton } from "./services";
-import { ButtonSkeleton } from "./skeleton";
+import { CfButtonServer } from "./server";
+import { CfBannerClient } from "./client";
+import { CfButtonUI } from "./ui";
+import { CfButtonSkeleton } from "./skeleton";
+import { CfModalUIProps } from "../cf-modal";
+import { ButtonColor, ButtonVariant, IconEnum } from "@aces/ui";
+
+export type CfButtonProps =
+  | ({ render?: "server" | "client" } & CfComponentBaseProps)
+  | ({ render: "ui" } & CfButtonUIProps)
+  | { render: "skeleton" };
+
+export interface CfButtonUIProps extends CfBaseComponent {
+  title: string;
+  link: CfLinkProps | CfModalUIProps;
+  buttonStyle: ButtonStyleType;
+  size?: "small" | "medium" | "large";
+  rightIcon?: IconEnum;
+  fullWidth?: boolean;
+  fullWidthMobile?: boolean;
+  customStyles?: CustomCssProps;
+}
 
 export enum ButtonStyleType {
   PrimaryOutline = "Primary Outline",
@@ -26,32 +51,20 @@ export const buttonStyles: Record<
   },
 };
 
-export const CfButtonServer = async ({ id, preview, lang }: CfFetchById) => {
-  let data;
-
-  try {
-    data = await fetchButton(id, preview, lang);
-  } catch (error) {
-    console.error("Failed to fetch data:", error);
-    return <ButtonSkeleton />;
+export const CfButton = ({
+  render = "server",
+  ...props
+}: CfButtonProps & { render?: CfRenderMode }) => {
+  switch (render) {
+    case "server":
+      return <CfButtonServer {...(props as CfFetchById)} />;
+    case "client":
+      return <CfBannerClient {...(props as CfFetchById)} />;
+    case "ui":
+      return <CfButtonUI {...(props as CfButtonUIProps)} />;
+    case "skeleton":
+      return <CfButtonSkeleton />;
+    default:
+      throw new Error(`Unsupported render mode: ${render}`);
   }
-
-  if (!data) {
-    return <ButtonSkeleton />;
-  }
-
-  return (
-    <CfButton
-      internalTitle={data.internalTitle}
-      title={data.title}
-      link={data.link}
-      buttonStyle={data.buttonStyle}
-      rightIcon={data.rightIcon}
-      fullWidthMobile={data.fullWidthMobile}
-      __typename={data.__typename}
-      id={id}
-      lang={lang}
-      preview={preview}
-    />
-  );
 };

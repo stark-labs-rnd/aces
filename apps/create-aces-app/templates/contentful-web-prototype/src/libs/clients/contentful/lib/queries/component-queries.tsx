@@ -1,4 +1,4 @@
-import { gql } from "@apollo/client";
+import gql from "graphql-tag";
 
 export const EntryQuery = gql`
   query ($id: String!, $preview: Boolean!, $locale: String!) {
@@ -12,7 +12,6 @@ export const EntryQuery = gql`
         sys {
           id
         }
-        __typename
       }
     }
   }
@@ -84,14 +83,24 @@ export const ButtonFragment = gql`
     sys {
       id
     }
-    __typename
   }
 `;
 
 export const PardotFormFragment = gql`
   fragment PardotForm on PardotForm {
     internalTitle
-    pardotFormUrl
+    pardotFormIframe
+    sys {
+      id
+    }
+  }
+`;
+
+export const HubSpotFormFragment = gql`
+  fragment HubSpotForm on HubSpotForm {
+    internalTitle
+    hsPortalId
+    hsFormId
     sys {
       id
     }
@@ -115,19 +124,6 @@ export const ImageFragment = gql`
     nativeImageSize
     sys {
       id
-    }
-    __typename
-  }
-`;
-
-export const VideoAssetFragment = gql`
-  fragment VideoAsset on VideoAsset {
-    internalTitle
-    videoFile {
-      url
-      sys {
-        id
-      }
     }
   }
 `;

@@ -5,17 +5,17 @@ import { Box } from "@aces/ui";
 
 export interface PardotFormProps {
   internalTitle: string;
-  pardotFormUrl: string;
+  pardotFormIframe: string;
   height?: ResponsiveSpacing;
   __typename?: string;
 }
 
-export const PardotForm = ({ pardotFormUrl }: PardotFormProps) => {
+export const PardotForm = ({ pardotFormIframe }: PardotFormProps) => {
   return (
     <Box style={{ width: "100%" }}>
       <div
         style={{ width: "100%" }}
-        dangerouslySetInnerHTML={{ __html: pardotFormUrl }}
+        dangerouslySetInnerHTML={{ __html: pardotFormIframe }}
       />
     </Box>
   );

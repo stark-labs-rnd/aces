@@ -41,6 +41,7 @@ export const ArticleCard = ({
         }}
       >
         <CfImageCover
+          render="ui"
           internalTitle={featuredImage.internalTitle}
           image={featuredImage.image}
           coverWidth={"100%"}

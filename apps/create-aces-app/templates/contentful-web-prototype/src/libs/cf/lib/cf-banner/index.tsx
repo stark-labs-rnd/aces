@@ -1,37 +1,49 @@
-import type { CfFetchById } from "@aces/types";
+import {
+  CfAlignment,
+  CfBaseComponent,
+  CfComponentBaseProps,
+  CfFetchById,
+  CfImageProps,
+  CfRenderMode,
+  CfRichText,
+} from "@aces/types";
 
-import { CfBanner } from "./render";
-import { fetchBannerData } from "./services";
-import { BannerSkeleton } from "./skeleton";
+import { CfBannerServer } from "./server";
+import { CfBannerClient } from "./client";
+import { CfBannerUI } from "./ui";
+import { CfBannerSkeleton } from "./skeleton";
+import { CfButtonUIProps } from "../cf-button";
 
-export const CfBannerServer = async ({ id, preview, lang }: CfFetchById) => {
-  let data;
+export type CfBannerProps =
+  | ({ render?: "server" | "client" } & CfComponentBaseProps)
+  | ({ render: "ui" } & CfBannerUIProps)
+  | { render: "skeleton" };
 
-  try {
-    data = await fetchBannerData(id, preview);
-  } catch (error) {
-    console.error("Failed to fetch data:", error);
-    return <BannerSkeleton />;
+export interface CfBannerUIProps extends CfBaseComponent {
+  headline?: string;
+  bodyCopy?: CfRichText;
+  buttonsCollection?: {
+    items: CfButtonUIProps[];
+  };
+  media: CfImageProps | null;
+  mediaAlignment: CfAlignment;
+  theme: string;
+}
+
+export const CfBanner = ({
+  render = "server",
+  ...props
+}: CfBannerProps & { render?: CfRenderMode }) => {
+  switch (render) {
+    case "server":
+      return <CfBannerServer {...(props as CfFetchById)} />;
+    case "client":
+      return <CfBannerClient {...(props as CfFetchById)} />;
+    case "ui":
+      return <CfBannerUI {...(props as CfBannerUIProps)} />;
+    case "skeleton":
+      return <CfBannerSkeleton />;
+    default:
+      throw new Error(`Unsupported render mode: ${render}`);
   }
-
-  if (!data) {
-    return <BannerSkeleton />;
-  }
-
-  return (
-    <CfBanner
-      internalTitle={data.internalTitle}
-      headline={data.headline}
-      bodyCopy={data.bodyCopy}
-      button={data.button}
-      buttonsCollection={data.buttonsCollection}
-      theme={data.theme}
-      media={data.media}
-      mediaAlignment={data.mediaAlignment}
-      __typename={data.__typename}
-      id={id}
-      lang={lang}
-      preview={preview}
-    />
-  );
 };

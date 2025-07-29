@@ -1,5 +1,5 @@
 import { Skeleton } from "@aces/ui";
 
-export const RichTextSectionSkeleton = () => {
+export const CfRichTextSectionSkeleton = () => {
   return <Skeleton width="100%" height={275} />;
 };

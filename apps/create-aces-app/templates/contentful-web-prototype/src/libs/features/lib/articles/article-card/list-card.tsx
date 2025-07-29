@@ -35,6 +35,7 @@ export const ArticleListCard = ({
       <Row alignItems={"center"} columnSpacing={5}>
         <Col size={{ xs: 12, md: 4 }}>
           <CfImageCover
+            render="ui"
             internalTitle={featuredImage.internalTitle}
             image={featuredImage.image}
             coverWidth={"100%"}

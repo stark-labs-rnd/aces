@@ -1,49 +1,65 @@
-import type { CfFetchById, Nested, SmallPadding } from "@aces/types";
+import {
+  CfFetchById,
+  CfAlignment,
+  CfBaseComponent,
+  CfBorderSelector,
+  CfComponentSpacing,
+  CfContainerWidth,
+  CfRichText,
+  Nested,
+  SmallPadding,
+  CfRenderMode,
+} from "@aces/types";
 
-import { CfRichTextSection } from "./render";
-import { fetchRichTextSectionData } from "./services";
-import { RichTextSectionSkeleton } from "./skeleton";
+import { CfRichTextSectionServer } from "./server";
+import { CfRichTextSectionClient } from "./client";
+import { CfRichTextSectionUI } from "./ui";
+import { CfRichTextSectionSkeleton } from "./skeleton";
 
-export interface CfRichTextSectionServerProps
+export type CfRichTextSectionProps =
+  | ({ render?: "server" | "client" } & CfRichTextSectionWrapperProps)
+  | ({ render: "ui" } & CfRichTextSectionUIProps)
+  | { render: "skeleton" };
+
+export interface CfRichTextSectionWrapperProps
   extends CfFetchById,
     Nested,
     SmallPadding {}
 
-export const CfRichTextSectionServer = async ({
-  id,
-  preview,
-  lang,
-  nested,
-  smallPadding,
-}: CfRichTextSectionServerProps) => {
-  let data;
+export interface CfRichTextSectionUIProps
+  extends CfBaseComponent,
+    Nested,
+    SmallPadding {
+  alignment: CfAlignment;
+  containerWidth: CfContainerWidth;
+  cfComponentSpacing?: CfComponentSpacing;
+  backgroundColor: "None" | "Gray" | "Primary Gradient" | null;
+  bodyCopy: CfRichText;
+  border: CfBorderSelector;
+}
 
-  try {
-    data = await fetchRichTextSectionData(id, preview);
-  } catch (error) {
-    console.error("Failed to fetch data:", error);
-    return <RichTextSectionSkeleton />;
+export const CfRichTextSection = ({
+  render = "server",
+  ...props
+}: CfRichTextSectionProps & { render?: CfRenderMode }) => {
+  switch (render) {
+    case "server":
+      return (
+        <CfRichTextSectionServer
+          {...(props as CfRichTextSectionWrapperProps)}
+        />
+      );
+    case "client":
+      return (
+        <CfRichTextSectionClient
+          {...(props as CfRichTextSectionWrapperProps)}
+        />
+      );
+    case "ui":
+      return <CfRichTextSectionUI {...(props as CfRichTextSectionUIProps)} />;
+    case "skeleton":
+      return <CfRichTextSectionSkeleton />;
+    default:
+      throw new Error(`Unsupported render mode: ${render}`);
   }
-
-  if (!data) {
-    return <RichTextSectionSkeleton />;
-  }
-
-  return (
-    <CfRichTextSection
-      internalTitle={data.internalTitle}
-      alignment={data.alignment}
-      containerWidth={data.containerWidth}
-      cfComponentSpacing={data.componentSpacing}
-      backgroundColor={data.backgroundColor}
-      bodyCopy={data.bodyCopy}
-      border={data.border}
-      __typename={data.__typename}
-      nested={nested}
-      smallPadding={smallPadding}
-      id={id}
-      lang={lang}
-      preview={preview}
-    />
-  );
 };

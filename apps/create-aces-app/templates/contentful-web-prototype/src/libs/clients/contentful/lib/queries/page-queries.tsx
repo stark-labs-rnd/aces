@@ -1,4 +1,4 @@
-import { gql } from "@apollo/client";
+import gql from "graphql-tag";
 
 export const MetadataFragment = gql`
   fragment Metadata on Metadata {
@@ -51,7 +51,7 @@ export const DefaultPageBodyQuery = gql`
               id
             }
           }
-          ... on GridUpdated {
+          ... on Grid {
             sys {
               id
             }

@@ -395,7 +395,7 @@ export const Cf${reactCasedName} = ({
     </Box>
   );
 };`,
-    "services.tsx": `import { gql } from "@apollo/client";
+    "services.tsx": `import gql from "graphql-tag";
 
 import { defaultLocale } from "@aces/i18n";
 import { cfClient, cfPreviewClient } from "@aces/contentful";

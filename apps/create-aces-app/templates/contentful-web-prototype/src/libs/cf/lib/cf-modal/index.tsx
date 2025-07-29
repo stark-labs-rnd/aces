@@ -2,14 +2,23 @@
 
 import { useEffect, useState } from "react";
 
-import type { CfFetchById } from "@aces/types";
+import type { CfFetchById, CfBaseComponent } from "@aces/types";
+import { HubSpotFormProps, PardotFormProps } from "@aces/features";
 
-import { CfModal } from "./render";
+import { CfModalUI } from "./ui";
 import { fetchModalData } from "./services";
+import { CfRichTextSectionUIProps } from "../cf-rich-text-section";
 
-export interface CfModalClientProps extends CfFetchById {}
+export interface CfModalProps extends CfFetchById {}
 
-export const CfModalClient = ({ id, preview, lang }: CfModalClientProps) => {
+export interface CfModalUIProps extends CfBaseComponent {
+  modalHeader?: string;
+  modalBodyCollection: {
+    items: (PardotFormProps | HubSpotFormProps | CfRichTextSectionUIProps)[];
+  };
+}
+
+export const CfModal = ({ id, preview, lang }: CfModalProps) => {
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
@@ -33,7 +42,7 @@ export const CfModalClient = ({ id, preview, lang }: CfModalClientProps) => {
   }
 
   return (
-    <CfModal
+    <CfModalUI
       internalTitle={data.internalTitle}
       modalHeader={data.modalHeader}
       modalBodyCollection={data.modalBodyCollection}

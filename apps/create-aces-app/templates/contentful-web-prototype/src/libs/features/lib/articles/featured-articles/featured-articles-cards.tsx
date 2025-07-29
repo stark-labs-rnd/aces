@@ -61,6 +61,7 @@ export const PrimaryFeaturedArticlesCard = ({
         }}
       >
         <CfImageFill
+          render="ui"
           internalTitle={featuredImage.internalTitle}
           image={featuredImage.image}
           containerMaxWidth={"100%"}
@@ -160,6 +161,7 @@ export const FeaturedArticlesCard = ({
         <Row columnSpacing={4} rowSpacing={4} flexDirection={{ xs: "row" }}>
           <Col size={{ xs: 6 }}>
             <CfImageCover
+              render="ui"
               internalTitle={featuredImage.internalTitle}
               image={featuredImage.image}
               coverWidth={"100%"}

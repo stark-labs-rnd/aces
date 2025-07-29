@@ -36,6 +36,7 @@ export const MobileMenuItem = ({
 
   return (
     <CfLink
+      render="ui"
       linkType={item.link.linkType}
       target={item.link.target}
       pageLink={item.link.pageLink}

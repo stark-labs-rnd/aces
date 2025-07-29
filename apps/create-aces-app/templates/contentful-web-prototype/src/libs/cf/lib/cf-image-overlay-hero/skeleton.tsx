@@ -1,6 +1,6 @@
 import { Box, Skeleton } from "@aces/ui";
 
-export const ImageOverlayHeroSkeleton = () => {
+export const CfImageOverlayHeroSkeleton = () => {
   return (
     <Box style={{ position: "relative" }}>
       <Skeleton width={"100%"} height={400} />

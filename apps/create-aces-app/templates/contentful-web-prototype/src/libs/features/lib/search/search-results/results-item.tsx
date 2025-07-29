@@ -15,6 +15,7 @@ export const ResultsItem = ({
   return (
     <Box id={generateId(slug)}>
       <CfLink
+        render="ui"
         linkType={CfLinkTypes.PageLink}
         pageLink={{
           slug: slug,
@@ -54,6 +55,7 @@ export const ResultsItem = ({
         </Box>
       )}
       <CfLink
+        render="ui"
         linkType={CfLinkTypes.PageLink}
         pageLink={{
           slug: slug,

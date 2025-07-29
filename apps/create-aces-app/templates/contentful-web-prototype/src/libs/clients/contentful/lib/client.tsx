@@ -1,41 +1,100 @@
-import { ApolloClient, InMemoryCache, HttpLink } from "@apollo/client";
+import { DocumentNode, parse, print, visit } from "graphql";
 
-const uri = `${process.env.NEXT_PUBLIC_CF_GRAPHQL_URL}/${process.env.NEXT_PUBLIC_CF_SPACE}/environments/${process.env.NEXT_PUBLIC_CF_ENVIRONMENT}`;
+type GraphQLRequest<T = any> = {
+  query: string | DocumentNode;
+  variables?: Record<string, any>;
+  next?: {
+    revalidate?: number | false;
+    tags?: string[];
+  };
+};
+
+type GraphQLResponse<T> = {
+  data?: T;
+  errors?: { message: string }[];
+};
+
+type ExtendedFetchOptions = RequestInit & {
+  next?: {
+    revalidate?: number | false;
+    tags?: string[];
+  };
+};
+
+function addTypenameToDocument(doc: DocumentNode): DocumentNode {
+  return visit(doc, {
+    SelectionSet(node) {
+      if (
+        node.selections.some((selection) => {
+          return (
+            selection.kind === "Field" && selection.name.value === "__typename"
+          );
+        })
+      ) {
+        return;
+      }
+      return {
+        ...node,
+        selections: [
+          ...node.selections,
+          {
+            kind: "Field",
+            name: { kind: "Name", value: "__typename" },
+          },
+        ],
+      };
+    },
+  });
+}
 
 const createClient = (preview = false) => {
+  const uri = `${process.env.NEXT_PUBLIC_CF_GRAPHQL_URL}/${process.env.NEXT_PUBLIC_CF_SPACE}/environments/${process.env.NEXT_PUBLIC_CF_ENVIRONMENT}`;
   const accessToken = preview
     ? process.env.NEXT_PUBLIC_CF_PREVIEW_ACCESS_TOKEN
     : process.env.NEXT_PUBLIC_CF_ACCESS_TOKEN;
 
-  const httpLink = new HttpLink({
-    uri: uri,
-    headers: {
-      "Cache-Control": "no-cache",
-      "content-type": "application/json",
-      authorization: `Bearer ${accessToken}`,
-    },
-  });
+  return {
+    async query<T = any>({
+      query,
+      variables = {},
+      next,
+    }: GraphQLRequest<T>): Promise<{ data: T }> {
+      let queryToSend: string;
 
-  return new ApolloClient({
-    link: httpLink,
-    cache: new InMemoryCache(),
-    uri: uri,
-    defaultOptions: {
-      watchQuery: {
-        fetchPolicy: "no-cache",
-        errorPolicy: "ignore",
-      },
-      query: {
-        fetchPolicy: "no-cache",
-        errorPolicy: "all",
-      },
-      mutate: {
-        fetchPolicy: "no-cache",
-        errorPolicy: "all",
-      },
+      if (typeof query === "string") {
+        const ast = parse(query);
+        const astWithTypename = addTypenameToDocument(ast);
+        queryToSend = print(astWithTypename);
+      } else {
+        const astWithTypename = addTypenameToDocument(query);
+        queryToSend = print(astWithTypename);
+      }
+
+      const res = await fetch(uri, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${accessToken}`,
+        },
+        body: JSON.stringify({ query: queryToSend, variables }),
+        next: next ?? { revalidate: preview ? 0 : 60 },
+      } as ExtendedFetchOptions);
+
+      const json: GraphQLResponse<T> = await res.json();
+
+      if (json.errors) {
+        console.error(json.errors);
+        throw new Error("GraphQL query failed");
+      }
+
+      if (!json.data) {
+        throw new Error("No data returned");
+      }
+
+      return { data: json.data };
     },
-  });
+  };
 };
 
-export const cfClient = createClient();
+export const cfClient = createClient(false);
 export const cfPreviewClient = createClient(true);

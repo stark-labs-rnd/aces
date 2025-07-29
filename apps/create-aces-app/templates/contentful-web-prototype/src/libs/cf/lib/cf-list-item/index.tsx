@@ -1,41 +1,46 @@
-import type { CfFetchById } from "@aces/types";
+import {
+  CfBaseComponent,
+  CfComponentBaseProps,
+  CfFetchById,
+  CfImageProps,
+  CfRenderMode,
+  CfRichText,
+} from "@aces/types";
 
-import { CfListItem } from "./render";
-import { fetchListItemData } from "./services";
-import { ListItemSkeleton } from "./skeleton";
+import { CfListItemServer } from "./server";
+import { CfListItemClient } from "./client";
+import { CfListItemUI } from "./ui";
+import { CfListItemSkeleton } from "./skeleton";
 
-export interface CfListItemServerProps extends CfFetchById {}
+export type CfListItemProps =
+  | ({ render?: "server" | "client" } & CfComponentBaseProps)
+  | ({ render: "ui" } & CfListItemUIProps)
+  | { render: "skeleton" };
 
-export const CfListItemServer = async ({
-  id,
-  preview,
-  lang,
-}: CfListItemServerProps) => {
-  let data;
+export interface CfListItemWrapperProps extends CfFetchById {}
 
-  try {
-    data = await fetchListItemData(id, preview, lang);
-  } catch (error) {
-    console.error("Failed to fetch data:", error);
-    return <ListItemSkeleton />;
+export interface CfListItemUIProps extends CfBaseComponent {
+  headline: string;
+  bodyCopy: CfRichText;
+  listCopy?: CfRichText;
+  columns: string;
+  media: CfImageProps;
+}
+
+export const CfListItem = ({
+  render = "server",
+  ...props
+}: CfListItemProps & { render?: CfRenderMode }) => {
+  switch (render) {
+    case "server":
+      return <CfListItemServer {...(props as CfListItemWrapperProps)} />;
+    case "client":
+      return <CfListItemClient {...(props as CfListItemWrapperProps)} />;
+    case "ui":
+      return <CfListItemUI {...(props as CfListItemUIProps)} />;
+    case "skeleton":
+      return <CfListItemSkeleton />;
+    default:
+      throw new Error(`Unsupported render mode: ${render}`);
   }
-
-  if (!data) {
-    return <ListItemSkeleton />;
-  }
-
-  return (
-    <CfListItem
-      internalTitle={data.internalTitle}
-      headline={data.headline}
-      bodyCopy={data.bodyCopy}
-      listCopy={data.listCopy}
-      columns={data.columns}
-      media={data.media}
-      __typename={data.__typename}
-      id={id}
-      lang={lang}
-      preview={preview}
-    />
-  );
 };

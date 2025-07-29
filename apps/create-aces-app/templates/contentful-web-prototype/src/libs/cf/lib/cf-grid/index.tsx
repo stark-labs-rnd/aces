@@ -1,43 +1,48 @@
-import type { CfFetchById, Nested } from "@aces/types";
+import {
+  CfBaseComponent,
+  CfComponentBaseNestedProps,
+  CfFetchById,
+  CfGridItemsStyleTypes,
+  CfImageProps,
+  CfRenderMode,
+  CfVerticalAlignment,
+  Nested,
+} from "@aces/types";
 
-import { CfGrid } from "./render";
-import { fetchGridData } from "./services";
-import { GridSkeleton } from "./skeleton";
+import { CfRichTextSectionUIProps } from "../cf-rich-text-section";
 
-export interface CfGridServerProps extends CfFetchById, Nested {}
+import { CfGridServer } from "./server";
+import { CfGridClient } from "./client";
+import { CfGridUI } from "./ui";
+import { CfGridSkeleton } from "./skeleton";
 
-export const CfGridServer = async ({
-  id,
-  preview,
-  lang,
-  nested,
-}: CfGridServerProps) => {
-  let data;
+export type CfGridProps =
+  | ({ render?: "server" | "client" } & CfComponentBaseNestedProps)
+  | ({ render: "ui" } & CfGridUIProps)
+  | { render: "skeleton" };
 
-  try {
-    data = await fetchGridData(id, preview, lang);
-  } catch (error) {
-    console.error("Failed to fetch data:", error);
-    return <GridSkeleton />;
+export interface CfGridUIProps extends CfBaseComponent, Nested {
+  showDividers: boolean;
+  gridColumnCount: number;
+  gridItemsStyle: CfGridItemsStyleTypes;
+  verticalAlignment: CfVerticalAlignment;
+  listItems: (CfImageProps | CfRichTextSectionUIProps)[];
+}
+
+export const CfGrid = ({
+  render = "server",
+  ...props
+}: CfGridProps & { render?: CfRenderMode }) => {
+  switch (render) {
+    case "server":
+      return <CfGridServer {...(props as CfFetchById)} />;
+    case "client":
+      return <CfGridClient {...(props as CfFetchById)} />;
+    case "ui":
+      return <CfGridUI {...(props as CfGridUIProps)} />;
+    case "skeleton":
+      return <CfGridSkeleton />;
+    default:
+      throw new Error(`Unsupported render mode: ${render}`);
   }
-
-  if (!data) {
-    return <GridSkeleton />;
-  }
-
-  return (
-    <CfGrid
-      internalTitle={data.internalTitle}
-      showDividers={data.showDividers}
-      gridColumnCount={data.gridColumnCount}
-      gridItemsStyle={data.gridItemsStyle}
-      verticalAlignment={data.verticalAlignment}
-      listItems={data.listItemsCollection.items}
-      __typename={data.__typename}
-      nested={nested}
-      id={id}
-      lang={lang}
-      preview={preview}
-    />
-  );
 };

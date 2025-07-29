@@ -1,6 +1,7 @@
 import localFont from "next/font/local";
-import { createTheme, lighten } from "@mui/material/styles";
+import { createTheme, darken, lighten } from "@mui/material/styles";
 
+import { ACESConfig } from "@aces/config";
 import { PaletteMode, Shape, Size } from "@aces/types";
 
 declare module "@mui/material/styles" {
@@ -215,21 +216,18 @@ export const common = {
 };
 
 export const primary = {
-  light: "#A8D9FF",
-  main: "#007BE8",
-  dark: "#003D72",
+  light: lighten(ACESConfig.designSystem.palette.primary, 0.75),
+  main: ACESConfig.designSystem.palette.primary,
+  dark: darken(ACESConfig.designSystem.palette.primary, 0.75),
 };
 
 export const secondary = {
-  light: "#FFB49B",
-  main: "#E94718",
-  dark: "#7A260C",
+  light: lighten(ACESConfig.designSystem.palette.secondary, 0.75),
+  main: ACESConfig.designSystem.palette.secondary,
+  dark: darken(ACESConfig.designSystem.palette.secondary, 0.75),
 };
 
-export const tertiary = {
-  grayblue: "#EAEEF3",
-  yellow: "#FFD627",
-};
+export const tertiary = ACESConfig.designSystem.palette.tertiary || {};
 
 export const red = {
   light: "#FFB49B",

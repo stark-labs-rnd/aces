@@ -1,5 +1,5 @@
 import { defaultLocale } from "@aces/i18n";
-import { CfDefaultHeroServer, CfImageOverlayHeroServer } from "@aces/cf";
+import { CfDefaultHero, CfImageOverlayHero } from "@aces/cf";
 
 import { PageHeroProps } from "./page-hero-types";
 
@@ -15,7 +15,8 @@ export const DefaultPageHero = ({
   switch (item.__typename) {
     case "DefaultHero":
       return (
-        <CfDefaultHeroServer
+        <CfDefaultHero
+          render="server"
           id={item?.sys?.id || ""}
           preview={preview}
           lang={lang}
@@ -23,7 +24,8 @@ export const DefaultPageHero = ({
       );
     case "ImageOverlayHero":
       return (
-        <CfImageOverlayHeroServer
+        <CfImageOverlayHero
+          render="server"
           id={item?.sys?.id || ""}
           preview={preview}
           lang={lang}

@@ -14,10 +14,12 @@ export const fetchPageSysData = async (
   locale: Locale = defaultLocale,
 ) => {
   const client = preview ? cfPreviewClient : cfClient;
+
   try {
     const pageResponse = await client.query({
       query: PageQuery,
       variables: { slug, preview, locale },
+      next: !preview ? { revalidate: 60 } : {},
     });
 
     return pageResponse;

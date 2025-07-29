@@ -1,7 +1,7 @@
 import { componentSpacing, palette } from "@aces/theme";
 import { Box, Container, FlexBox, Icon, Skeleton } from "@aces/ui";
 
-export const AccordionsSkeleton = () => {
+export const CfAccordionsSkeleton = () => {
   return (
     <Container>
       <Box marginY={{ xs: componentSpacing.md, md: componentSpacing.lg }}>
