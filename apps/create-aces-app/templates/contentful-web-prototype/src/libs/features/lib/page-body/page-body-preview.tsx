@@ -169,7 +169,6 @@ export const PreviewPageBody = ({ items, preview, lang }: PageBodyProps) => {
                 key={generateId(`${item?.sys?.id ?? "no-id"}-${index}`)}
               />
             );
-
           default:
             return null;
         }

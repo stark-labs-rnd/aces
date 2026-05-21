@@ -104,6 +104,16 @@ const pageBodyFilePath = join(
   "page-body",
   "page-body-default.tsx",
 );
+const pageBodyPreviewFilePath = join(
+  __dirname,
+  "..",
+  "src",
+  "libs",
+  "features",
+  "lib",
+  "page-body",
+  "page-body-preview.tsx",
+);
 
 // Contentful API Credentials
 const SPACE_ID = process.env.NEXT_PUBLIC_CF_SPACE!;
@@ -435,6 +445,49 @@ export const fetch${reactCasedName}Data = async (
 export const ${reactCasedName}Skeleton = () => {
   return <Skeleton width={"100%"} height={280} />;
 };`,
+    "client.tsx": `"use client";
+
+import { useEffect, useState } from "react";
+import { useContentfulLiveUpdates } from "@contentful/live-preview/react";
+
+import type { CfFetchById } from "@aces/types";
+
+import { Cf${reactCasedName} } from "./render";
+import { fetch${reactCasedName}Data } from "./services";
+import { ${reactCasedName}Skeleton } from "./skeleton";
+
+export interface Cf${reactCasedName}ClientProps extends CfFetchById {}
+
+export const Cf${reactCasedName}Client = ({
+  id,
+  preview,
+  lang,
+}: Cf${reactCasedName}ClientProps) => {
+  const [data, setData] = useState<any>(null);
+
+  useEffect(() => {
+    fetch${reactCasedName}Data(id, preview, lang)
+      .then(setData)
+      .catch((err) => {
+        console.error("Client fetch failed:", err);
+      });
+  }, [id, preview, lang]);
+
+  const updatedData = useContentfulLiveUpdates(data);
+
+  if (!updatedData) return <${reactCasedName}Skeleton />;
+
+  return (
+    <Cf${reactCasedName}
+      internalTitle={updatedData.internalTitle}
+      //TODO: Add more props here
+      __typename={updatedData.__typename}
+      id={id}
+      lang={lang}
+      preview={preview}
+    />
+  );
+};`,
   };
 
   // Create component directory & files
@@ -446,7 +499,7 @@ export const ${reactCasedName}Skeleton = () => {
   });
 
   // Update index.ts exports
-  const exportLines = `\nexport * from "./lib/${componentDir}";\nexport * from "./lib/${componentDir}/render";\nexport * from "./lib/${componentDir}/services";\nexport * from "./lib/${componentDir}/skeleton";\n`;
+  const exportLines = `\nexport * from "./lib/${componentDir}";\nexport * from "./lib/${componentDir}/client";\nexport * from "./lib/${componentDir}/render";\nexport * from "./lib/${componentDir}/services";\nexport * from "./lib/${componentDir}/skeleton";\n`;
 
   if (!existsSync(indexFilePath)) {
     writeFileSync(indexFilePath, exportLines);
@@ -558,6 +611,67 @@ const updateDefaultPageBodyComponent = (reactCasedName: string) => {
   }
 };
 
+// Function to update Preview Page Body component
+const updatePreviewPageBodyComponent = (reactCasedName: string) => {
+  if (!existsSync(pageBodyPreviewFilePath)) {
+    console.error(
+      "❌ Preview Page Body file not found. Manually add the component.",
+    );
+    return;
+  }
+
+  try {
+    let fileContent = readFileSync(pageBodyPreviewFilePath, "utf8");
+
+    const importStatement = `Cf${reactCasedName}Client`;
+    if (!fileContent.includes(importStatement)) {
+      console.log(
+        `🚀 Adding "${reactCasedName}" to Preview Page Body imports...`,
+      );
+
+      const importRegex = /import \{([\s\S]*?)\} from "@aces\/cf";/;
+      fileContent = fileContent.replace(importRegex, (match, group) => {
+        const cleanedGroup = group.trim().replace(/,\s*$/, "");
+        return `import {\n  ${cleanedGroup},\n  ${importStatement}\n} from "@aces/cf";`;
+      });
+
+      console.log(`✅ Added "${reactCasedName}" to preview imports.`);
+    } else {
+      console.log(
+        `ℹ️ Component "${reactCasedName}" is already in the preview imports.`,
+      );
+    }
+
+    if (!fileContent.includes(`case "${reactCasedName}":`)) {
+      console.log(
+        `🚀 Adding "${reactCasedName}" to the Preview Page Body switch statement...`,
+      );
+
+      const switchCaseRegex = /(\s+default:\s+return null;)/;
+      const newCase = `\n          case "${reactCasedName}":\n            return (\n              <Cf${reactCasedName}Client\n                id={item?.sys?.id || ""}\n                preview={preview}\n                lang={lang}\n                key={generateId(\`\${item?.sys?.id ?? "no-id"}-\${index}\`)}\n              />\n            );\n`;
+
+      fileContent = fileContent.replace(switchCaseRegex, newCase + "$1");
+
+      console.log(`✅ Added "${reactCasedName}" to preview switch statement.`);
+    } else {
+      console.log(
+        `ℹ️ Component "${reactCasedName}" is already in the preview switch statement.`,
+      );
+    }
+
+    fileContent = fileContent
+      .replace(/\n{3,}/g, "\n\n")
+      .replace(/,(\s*})/g, "$1");
+
+    writeFileSync(pageBodyPreviewFilePath, fileContent, "utf8");
+    console.log(
+      `✅ Successfully updated Preview Page Body with "${reactCasedName}".`,
+    );
+  } catch (error) {
+    console.error("❌ Error updating Preview Page Body:", error);
+  }
+};
+
 // 🚀 Run the script
 (async () => {
   const { createContentModel, componentType, addToPageBody } =
@@ -574,6 +688,7 @@ const updateDefaultPageBodyComponent = (reactCasedName: string) => {
     await updatePageBodyValidation(camelCasedName);
     updateDefaultPageBodyQuery(reactCasedName);
     updateDefaultPageBodyComponent(reactCasedName);
+    updatePreviewPageBodyComponent(reactCasedName);
   }
 
   console.log(`🎉 Component "${componentDir}" scaffold created successfully!`);

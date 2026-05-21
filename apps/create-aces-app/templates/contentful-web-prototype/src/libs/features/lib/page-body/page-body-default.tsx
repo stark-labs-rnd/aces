@@ -168,7 +168,6 @@ export const DefaultPageBody = ({ items, preview, lang }: PageBodyProps) => {
                 key={index}
               />
             );
-
           default:
             return null;
         }
