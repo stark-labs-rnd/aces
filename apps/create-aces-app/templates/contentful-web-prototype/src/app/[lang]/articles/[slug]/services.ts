@@ -14,10 +14,9 @@ export const ArticlePageQuery = gql`
   ${ImageFragment}
   ${TeamMemberFragment}
   ${CategoriesFragment}
+  ${MetadataFragment}
 
   query ($slug: String!, $preview: Boolean!, $locale: String!) {
-      ${MetadataFragment}
-    
     articleCollection(
       where: { slug: $slug }
       limit: 1
@@ -70,6 +69,23 @@ export const fetchArticlePageData = async (
     return pageResponse.data.articleCollection.items[0];
   } catch (error) {
     console.error("Error fetching page data:", error);
+    throw error;
+  }
+};
+
+export const fetchArticlePageDataPreview = async (
+  slug: string,
+  locale: string = defaultLocale,
+) => {
+  try {
+    const pageResponse = await cfPreviewClient.query({
+      query: ArticlePageQuery,
+      variables: { slug, preview: true, locale },
+    });
+
+    return pageResponse.data.articleCollection.items[0];
+  } catch (error) {
+    console.error("Error fetching article preview data:", error);
     throw error;
   }
 };

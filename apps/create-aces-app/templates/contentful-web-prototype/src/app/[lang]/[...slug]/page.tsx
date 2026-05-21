@@ -10,6 +10,7 @@ import {
   buildMetadata,
   DefaultPageBody,
   DefaultPageHero,
+  PagePreviewClient,
 } from "@aces/features";
 
 export async function generateMetadata({
@@ -28,6 +29,8 @@ export async function generateMetadata({
   if (!pageResponse) {
     notFound();
   }
+
+  if (!pageResponse.seo) return {};
 
   return await buildMetadata(pageResponse.seo, {});
 }
@@ -49,11 +52,15 @@ export default async function Page({
     notFound();
   }
 
+  specialtyPageRedirect(pageResponse.specialtyPage);
+
+  if (isEnabled) {
+    return <PagePreviewClient slug={sliceSlug(slug)} />;
+  }
+
   const pageHeroResponse = pageData.pageHeroResponse.data.page.pageHero;
   const pageBodyResponse =
     pageData.pageBodyResponse.data.page.pageBodyCollection.items;
-
-  specialtyPageRedirect(pageResponse.specialtyPage);
 
   return (
     <>

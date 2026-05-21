@@ -14,7 +14,7 @@ import { Box, Container, H3, Row, Col, FlexBox } from "@aces/ui";
 
 import { CfButton, CfButtonProps } from "../cf-button/render";
 import { CfImage } from "../cf-image/render";
-import { CfRichTextRender } from "../cf-rich-text-render";
+import { CfRichTextRenderClient } from "../cf-rich-text-render/client";
 
 export interface CfBannerProps extends CfBaseComponent {
   headline?: string;
@@ -102,7 +102,7 @@ export const CfBanner = ({
                   </H3>
                 )}
                 {bodyCopy && (
-                  <CfRichTextRender
+                  <CfRichTextRenderClient
                     alignment={textAlign}
                     color={color}
                     richTextDocument={bodyCopy.json}

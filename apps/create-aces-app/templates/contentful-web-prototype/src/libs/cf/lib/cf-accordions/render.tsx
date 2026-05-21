@@ -15,7 +15,7 @@ import {
   FlexBox,
 } from "@aces/ui";
 
-import { CfRichTextRender } from "../cf-rich-text-render";
+import { CfRichTextRenderClient } from "../cf-rich-text-render/client";
 import { useMediaQuery } from "@aces/hooks";
 import { CfImage } from "../cf-image/render";
 
@@ -103,7 +103,7 @@ export const CfAccordions = ({
                   paddingX: 4,
                 }}
               >
-                <CfRichTextRender
+                <CfRichTextRenderClient
                   richTextDocument={item.bodyCopy.json}
                   lang={lang}
                   preview={preview}

@@ -1,3 +1,5 @@
+"use client";
+
 import { ContentfulLivePreview } from "@contentful/live-preview";
 
 import { CfBaseComponent, CfImageProps } from "@aces/types";

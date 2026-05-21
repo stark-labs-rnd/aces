@@ -37,27 +37,31 @@ export const Testimonial = ({
 }: TestimonialProps) => {
   return (
     <FlexBox flexDirection={"column"}>
-      <CfRichTextRender
-        lang={lang}
-        preview={preview}
-        richTextDocument={description.json}
-        {...ContentfulLivePreview.getProps({
-          entryId: id,
-          fieldId: "body",
-          locale: lang,
-        })}
-      />
-      <FlexBox alignItems={"center"} paddingTop={5} gap={2}>
-        <CfImage
-          __typename=""
-          id=""
-          image={profileImage.image}
-          internalTitle=""
+      {description?.json && (
+        <CfRichTextRender
           lang={lang}
           preview={preview}
-          nested
-          style={{ borderRadius: "50%" }}
+          richTextDocument={description.json}
+          {...ContentfulLivePreview.getProps({
+            entryId: id,
+            fieldId: "body",
+            locale: lang,
+          })}
         />
+      )}
+      <FlexBox alignItems={"center"} paddingTop={5} gap={2}>
+        {profileImage?.image && (
+          <CfImage
+            __typename=""
+            id=""
+            image={profileImage.image}
+            internalTitle=""
+            lang={lang}
+            preview={preview}
+            nested
+            style={{ borderRadius: "50%" }}
+          />
+        )}
         <FlexBox flexDirection={"column"}>
           <Text
             fontWeight={"700"}
@@ -123,7 +127,7 @@ export const CfTestimonials = ({
           loop
           offsetSlideBoxShadow
         >
-          {testimonials.map((testimonial, index) => {
+          {(testimonials || []).map((testimonial, index) => {
             return (
               <Testimonial
                 description={testimonial.description}

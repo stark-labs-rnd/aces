@@ -39,9 +39,11 @@ interface BuildMetadataOptions {
 }
 
 export async function buildMetadata(
-  seo: CfSeoData,
+  seo: CfSeoData | null | undefined,
   options: BuildMetadataOptions,
 ): Promise<Metadata> {
+  if (!seo) return {};
+
   const isNoFollow = seo.searchEngineVisibility === "nofollow";
   const isNoIndex = seo.index === "noindex";
 

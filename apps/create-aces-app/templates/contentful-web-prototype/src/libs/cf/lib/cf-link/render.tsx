@@ -11,10 +11,10 @@ import {
 
 export interface BaseLinkProps {
   children: React.ReactNode;
-  linkType: CfLinkTypes;
+  linkType?: CfLinkTypes;
   pageLink?: PageLinkProps;
   customLink?: string;
-  target: CfLinkTarget;
+  target?: CfLinkTarget;
   className?: string;
   style?: React.CSSProperties;
   lang?: string;

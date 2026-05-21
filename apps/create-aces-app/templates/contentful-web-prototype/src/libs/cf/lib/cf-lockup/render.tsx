@@ -1,3 +1,5 @@
+"use client";
+
 import { ContentfulLivePreview } from "@contentful/live-preview";
 
 import {
@@ -20,7 +22,7 @@ import { Box, Col, Container, FlexBox, H3, Row, Text } from "@aces/ui";
 
 import { CfButton, CfButtonProps } from "../cf-button/render";
 import { CfImage } from "../cf-image/render";
-import { CfRichTextRender } from "../cf-rich-text-render";
+import { CfRichTextRenderClient } from "../cf-rich-text-render/client";
 import { CfVideoEmbed, CfVideoEmbedProps } from "../cf-video-embed/render";
 import { CfButtonList, CfButtonListProps } from "../cf-button-list/render";
 
@@ -122,7 +124,7 @@ export const CfLockup = ({
                 </H3>
               )}
               {bodyCopy && (
-                <CfRichTextRender
+                <CfRichTextRenderClient
                   alignment="Left"
                   richTextDocument={bodyCopy.json}
                   lang={lang}
@@ -227,7 +229,7 @@ export const CfLockup = ({
                 }
                 width="100%"
               >
-                {media.__typename === "Image" && isCfImage(media) && (
+                {media?.__typename === "Image" && isCfImage(media) && (
                   <CfImage
                     internalTitle={media.internalTitle}
                     image={media.image}
@@ -239,17 +241,18 @@ export const CfLockup = ({
                     preview={preview}
                   />
                 )}
-                {media.__typename === "VideoEmbed" && isCfVideoEmbed(media) && (
-                  <CfVideoEmbed
-                    internalTitle={media.internalTitle}
-                    embedCode={media.embedCode}
-                    nested={nested}
-                    __typename={media.__typename}
-                    id={media?.sys?.id || ""}
-                    lang={lang}
-                    preview={preview}
-                  />
-                )}
+                {media?.__typename === "VideoEmbed" &&
+                  isCfVideoEmbed(media) && (
+                    <CfVideoEmbed
+                      internalTitle={media.internalTitle}
+                      embedCode={media.embedCode}
+                      nested={nested}
+                      __typename={media.__typename}
+                      id={media?.sys?.id || ""}
+                      lang={lang}
+                      preview={preview}
+                    />
+                  )}
               </Box>
             ) : (
               <>{mockData}</>

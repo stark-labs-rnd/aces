@@ -59,23 +59,24 @@ export const CfImageOverlayHero = ({
           locale: lang,
         })}
       >
-        {isSmallerThanMd && !fullOverlay ? (
-          <Image
-            url={image.image.url}
-            alt={image.altText}
-            width={image.image.width}
-            height={image.image.height}
-            responsive
-          />
-        ) : (
-          <ImageFill
-            url={image.image.url}
-            alt={image.altText}
-            width={image.image.width}
-            height={image.image.height}
-            containerMaxWidth={breakpoints.values.xxl}
-          />
-        )}
+        {image?.image?.url &&
+          (isSmallerThanMd && !fullOverlay ? (
+            <Image
+              url={image.image.url}
+              alt={image.altText}
+              width={image.image.width}
+              height={image.image.height}
+              responsive
+            />
+          ) : (
+            <ImageFill
+              url={image.image.url}
+              alt={image.altText}
+              width={image.image.width}
+              height={image.image.height}
+              containerMaxWidth={breakpoints.values.xxl}
+            />
+          ))}
 
         {fullOverlay &&
           (headline ||

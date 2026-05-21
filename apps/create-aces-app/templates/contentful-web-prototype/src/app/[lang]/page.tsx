@@ -9,6 +9,7 @@ import {
   buildMetadata,
   DefaultPageBody,
   DefaultPageHero,
+  PagePreviewClient,
 } from "@aces/features";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -22,6 +23,8 @@ export async function generateMetadata(): Promise<Metadata> {
   if (!pageResponse) {
     notFound();
   }
+
+  if (!pageResponse.seo) return {};
 
   return await buildMetadata(pageResponse.seo, {});
 }
@@ -45,6 +48,10 @@ export default async function Homepage({
 
   if (!pageResponse) {
     notFound();
+  }
+
+  if (isEnabled) {
+    return <PagePreviewClient slug={pageResponse.slug} />;
   }
 
   const pageHeroResponse = pageData.pageHeroResponse.data.page.pageHero;

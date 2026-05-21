@@ -36,6 +36,42 @@ export const CfTextLink = ({
     setHover(hover);
   };
 
+  const content = (
+    <FlexBox
+      alignItems="center"
+      justifyContent={flexAlignment}
+      component="span"
+      style={typography.link}
+      {...ContentfulLivePreview.getProps({
+        entryId: id,
+        fieldId: "title",
+        locale: lang,
+      })}
+    >
+      <InlineBox
+        style={{
+          color: hover ? typography.link.color : palette.text.primary,
+          textDecoration: "underline",
+        }}
+      >
+        {title}
+      </InlineBox>
+      {externalLinkIcon && (
+        <Icon
+          icon="OpenInNew"
+          size={16}
+          marginLeft={2}
+          color={hover ? typography.link.color : "inherit"}
+          aria-label="opens in new window"
+          aria-hidden={false}
+          role="img"
+        />
+      )}
+    </FlexBox>
+  );
+
+  if (!link) return content;
+
   return (
     <CfLink
       linkType={link.linkType}
@@ -47,37 +83,7 @@ export const CfTextLink = ({
       onMouseLeave={() => handleHover(false)}
       style={{ display: "inline-block" }}
     >
-      <FlexBox
-        alignItems="center"
-        justifyContent={flexAlignment}
-        component="span"
-        style={typography.link}
-        {...ContentfulLivePreview.getProps({
-          entryId: id,
-          fieldId: "title",
-          locale: lang,
-        })}
-      >
-        <InlineBox
-          style={{
-            color: hover ? typography.link.color : palette.text.primary,
-            textDecoration: "underline",
-          }}
-        >
-          {title}
-        </InlineBox>
-        {externalLinkIcon && (
-          <Icon
-            icon="OpenInNew"
-            size={16}
-            marginLeft={2}
-            color={hover ? typography.link.color : "inherit"}
-            aria-label="opens in new window"
-            aria-hidden={false}
-            role="img"
-          />
-        )}
-      </FlexBox>
+      {content}
     </CfLink>
   );
 };

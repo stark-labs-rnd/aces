@@ -64,10 +64,12 @@ export const CfForm = ({
               <FlexBox
                 position="relative"
                 marginBottom={{
-                  xs: media
+                  xs: media?.image
                     ? `calc(${media.image.height}px - ${media.image.height / 4}px)`
                     : "",
-                  md: media ? `calc(${media.image.height}px - 100px)` : "",
+                  md: media?.image
+                    ? `calc(${media.image.height}px - 100px)`
+                    : "",
                 }}
                 paddingTop={componentSpacing.lg}
                 paddingRight={{ xs: 0, md: 8 }}
@@ -87,7 +89,7 @@ export const CfForm = ({
                   </H2>
                 )}
               </FlexBox>
-              {media && (
+              {media?.image?.url && (
                 <Image
                   url={media.image.url}
                   alt={media.altText}

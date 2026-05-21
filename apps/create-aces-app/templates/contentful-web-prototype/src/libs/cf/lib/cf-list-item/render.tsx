@@ -50,16 +50,18 @@ export const CfListItem = ({
                 >
                   {headline}
                 </H5>
-                <CfRichTextRender
-                  lang={lang}
-                  preview={preview}
-                  richTextDocument={bodyCopy.json}
-                  {...ContentfulLivePreview.getProps({
-                    entryId: id,
-                    fieldId: "bodyCopy",
-                    locale: lang,
-                  })}
-                />
+                {bodyCopy?.json && (
+                  <CfRichTextRender
+                    lang={lang}
+                    preview={preview}
+                    richTextDocument={bodyCopy.json}
+                    {...ContentfulLivePreview.getProps({
+                      entryId: id,
+                      fieldId: "bodyCopy",
+                      locale: lang,
+                    })}
+                  />
+                )}
                 {listCopy && (
                   <CfRichTextRender
                     lang={lang}
@@ -76,18 +78,20 @@ export const CfListItem = ({
               </FlexBox>
             </Col>
             <Col size={{ xs: 12, md: 5 }}>
-              <CfImageCover
-                __typename={media.__typename}
-                id={media.id}
-                image={media.image}
-                altText={media.altText}
-                internalTitle={media.internalTitle}
-                lang={lang}
-                preview={preview}
-                coverHeight={320}
-                borderRadius={shape.borderRadius}
-                nested
-              />
+              {media && (
+                <CfImageCover
+                  __typename={media.__typename}
+                  id={media.id}
+                  image={media.image}
+                  altText={media.altText}
+                  internalTitle={media.internalTitle}
+                  lang={lang}
+                  preview={preview}
+                  coverHeight={320}
+                  borderRadius={shape.borderRadius}
+                  nested
+                />
+              )}
             </Col>
           </Row>
         </FlexBox>

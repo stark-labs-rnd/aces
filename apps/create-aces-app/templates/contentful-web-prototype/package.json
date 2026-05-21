@@ -15,7 +15,8 @@
     "import-content": "tsx commands/import-content.ts",
     "import-models-only": "tsx commands/import-models-only.ts",
     "create-cf-component": "tsx commands/create-cf-component.ts",
-    "create-site": "tsx commands/create-site.ts"
+    "create-site": "tsx commands/create-site.ts",
+    "create-previews": "tsx commands/create-previews.ts"
   },
   "engines": {
     "node": ">=20.5.1"

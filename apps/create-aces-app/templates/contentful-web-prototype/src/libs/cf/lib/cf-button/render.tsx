@@ -57,11 +57,11 @@ export const CfButton = ({
   const { setActiveModal } = useUIState();
 
   const isCfLink = (link: any): link is CfLinkProps => {
-    return "linkType" in link;
+    return !!link && "linkType" in link;
   };
 
   const isCfModal = (link: any): link is CfModalProps => {
-    return "internalTitle" in link;
+    return !!link && "internalTitle" in link;
   };
 
   if (!Button || !style) return null;
@@ -189,11 +189,11 @@ export const CfButtonListing = ({
   style,
 }: CfButtonListingProps) => {
   const isCfLink = (link: any): link is CfLinkProps => {
-    return "linkType" in link;
+    return !!link && "linkType" in link;
   };
 
   const isCfModal = (link: any): link is CfModalProps => {
-    return "internalTitle" in link;
+    return !!link && "internalTitle" in link;
   };
 
   if (!Button || !style) return null;

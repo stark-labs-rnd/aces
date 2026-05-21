@@ -1,3 +1,5 @@
+"use client";
+
 import { ContentfulLivePreview } from "@contentful/live-preview";
 
 import { CfBaseComponent, CfImageProps, CfRichText } from "@aces/types";
@@ -5,7 +7,7 @@ import { generateId, isLast } from "@aces/utils";
 import { componentSpacing, palette } from "@aces/theme";
 import { Box, Col, Container, FlexBox, H3, Icon, Row, Text } from "@aces/ui";
 import { CfImage } from "../cf-image/render";
-import { CfRichTextRender } from "../cf-rich-text-render";
+import { CfRichTextRenderClient } from "../cf-rich-text-render/client";
 import { CfButton, CfButtonProps } from "../cf-button/render";
 
 export interface CfCalloutProps extends CfBaseComponent {
@@ -64,7 +66,7 @@ export const CfCallout = ({
                   </H3>
                 )}
                 {bodyCopy && (
-                  <CfRichTextRender
+                  <CfRichTextRenderClient
                     richTextDocument={bodyCopy.json}
                     lang={lang}
                     preview={preview}

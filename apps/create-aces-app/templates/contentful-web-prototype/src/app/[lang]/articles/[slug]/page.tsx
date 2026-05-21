@@ -21,6 +21,7 @@ import {
   SocialShareToolbar,
 } from "@aces/features";
 
+import ArticlePreviewClient from "./article-preview-client";
 import { fetchArticlePageData } from "./services";
 
 export async function generateMetadata({
@@ -38,6 +39,8 @@ export async function generateMetadata({
     notFound();
   }
 
+  if (!pageResponse.seo) return {};
+
   return await buildMetadata(pageResponse.seo, {});
 }
 
@@ -53,11 +56,16 @@ export default async function ArticlePage({
 
   const t = await getLocale(lang, "common");
   const pageResponse = await fetchArticlePageData(slug, isEnabled, lang);
-  const readTime = estimateReadTime(pageResponse.bodyCopy.json);
 
   if (!pageResponse || !EnableArticles) {
     notFound();
   }
+
+  if (isEnabled) {
+    return <ArticlePreviewClient slug={slug} />;
+  }
+
+  const readTime = estimateReadTime(pageResponse.bodyCopy?.json || null);
 
   const templateRailsWidth = "240px";
 
@@ -71,15 +79,17 @@ export default async function ArticlePage({
           }}
           lang={lang}
         />
-        <CfImageCoverServer
-          id={pageResponse.featuredImage.sys.id}
-          lang={lang}
-          preview={isEnabled}
-          borderRadius={shape.borderRadius}
-          coverWidth="100%"
-          coverHeight={{ xs: "320px", md: "580px" }}
-          nested={true}
-        />
+        {pageResponse.featuredImage?.sys?.id && (
+          <CfImageCoverServer
+            id={pageResponse.featuredImage.sys.id}
+            lang={lang}
+            preview={isEnabled}
+            borderRadius={shape.borderRadius}
+            coverWidth="100%"
+            coverHeight={{ xs: "320px", md: "580px" }}
+            nested={true}
+          />
+        )}
         <FlexBox flexDirection={{ xs: "column", lg: "row" }}>
           <FlexBox
             flexDirection="column"
@@ -144,7 +154,7 @@ export default async function ArticlePage({
               >
                 {pageResponse.title}
               </H3>
-              {pageResponse.categoriesCollection.items && (
+              {pageResponse.categoriesCollection?.items && (
                 <ArticleTags
                   categoriesCollection={pageResponse.categoriesCollection}
                   {...ContentfulLivePreview.getProps({
@@ -193,7 +203,7 @@ export default async function ArticlePage({
           <RelatedArticlesServer
             title={t.postType.relatedArticlesTitle}
             categories={flattenObjectArray(
-              pageResponse.categoriesCollection.items,
+              pageResponse.categoriesCollection?.items || [],
               "slug",
             )}
             excludeSlug={[slug]}

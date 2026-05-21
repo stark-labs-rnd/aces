@@ -1,6 +1,6 @@
 import { gql } from "@apollo/client";
 
-import { cfClient } from "@aces/contentful";
+import { cfClient, cfPreviewClient } from "@aces/contentful";
 import { defaultLocale } from "@aces/i18n";
 
 export const RichTextRenderQuery = gql`
@@ -25,13 +25,14 @@ export const fetchRichTextEmbedEntry = async (
   preview = false,
   locale: string = defaultLocale,
 ) => {
+  const client = preview ? cfPreviewClient : cfClient;
   try {
-    const response = await cfClient.query({
+    const response = await client.query({
       query: RichTextRenderQuery,
       variables: { id, preview, locale },
     });
 
-    if (response.data.entryCollection.items.length) {
+    if (response?.data?.entryCollection?.items?.length) {
       return response.data.entryCollection.items[0];
     }
 
