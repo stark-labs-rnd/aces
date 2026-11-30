@@ -19,3 +19,6 @@ next-env.d.ts
 .vscode/
 .idea/
 *.log
+
+# Contentful import/export error logs
+contentful-*-error-log-*.json

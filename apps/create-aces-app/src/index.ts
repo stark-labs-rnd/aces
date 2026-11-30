@@ -267,7 +267,19 @@ async function main(dirArg: string | undefined, opts: Options) {
   }
 
   log.step(`Installing dependencies with ${pm}`);
-  if (!run(pm, ["install"], target)) throw new UserError(`${pm} install failed`);
+  // npm prints deprecation notices for transitive dependencies of Contentful's
+  // own packages (nothing a project can act on). Show errors only, then run
+  // our own audit so real vulnerabilities still surface.
+  const installArgs = pm === "npm" ? ["install", "--no-fund", "--no-audit", "--loglevel=error"] : ["install"];
+  if (!run(pm, installArgs, target)) throw new UserError(`${pm} install failed`);
+  log.ok("Dependencies installed");
+  if (pm === "npm") {
+    if (run("npm", ["audit", "--audit-level=moderate"], target, { quiet: true })) {
+      log.ok("npm audit: no vulnerabilities");
+    } else {
+      log.warn("npm audit reported vulnerabilities. Run `npm audit` in the project for details.");
+    }
+  }
 
   let setupOk = true;
   if (opts.skipSetup) {

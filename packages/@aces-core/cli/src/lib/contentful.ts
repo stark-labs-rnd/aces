@@ -1,5 +1,5 @@
-import { mkdirSync } from "node:fs";
-import { basename, dirname } from "node:path";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { basename, dirname, join, relative } from "node:path";
 import { createRequire } from "node:module";
 import { createClient } from "contentful-management";
 
@@ -25,6 +25,18 @@ const quietRequire = (id: string): Run => {
 const contentfulImport = quietRequire("contentful-import");
 const contentfulExport = quietRequire("contentful-export");
 
+/** contentful-import/export already print each error; replace their stack dump with one line. */
+const withReadableErrors = async (label: string, fn: () => Promise<unknown>) => {
+  try {
+    await fn();
+  } catch (error) {
+    if ((error as { name?: string }).name === "ContentfulMultiError") {
+      throw new CliError(`${label} finished with errors (listed above; details in the contentful-*-error-log file).`);
+    }
+    throw error;
+  }
+};
+
 export const cmaClient = (creds: CfCredentials) =>
   createClient({ accessToken: creds.managementToken }, { type: "plain" });
 
@@ -34,7 +46,7 @@ export const importFile = async (
   mode: "models" | "content",
   assetsDirectory?: string,
 ) => {
-  await contentfulImport({
+  await withReadableErrors(`${mode} import`, () => contentfulImport({
     spaceId: creds.spaceId,
     environmentId: creds.environmentId,
     managementToken: creds.managementToken,
@@ -47,25 +59,52 @@ export const importFile = async (
           // source URLs (some CDNs block Contentful's fetcher).
           ...(assetsDirectory ? { uploadAssets: true, assetsDirectory } : {}),
         }),
-  });
+  }));
 };
 
 export const exportFile = async (
   creds: CfCredentials,
   contentFile: string,
   mode: "models" | "content",
+  assetsDirectory?: string,
 ) => {
-  mkdirSync(dirname(contentFile), { recursive: true });
-  await contentfulExport({
+  const base = {
     spaceId: creds.spaceId,
     environmentId: creds.environmentId,
     managementToken: creds.managementToken,
-    exportDir: dirname(contentFile),
-    contentFile: basename(contentFile),
-    ...(mode === "models"
-      ? { skipContent: true, skipRoles: true, skipWebhooks: true }
-      : { skipContentModel: true, skipRoles: true, skipWebhooks: true, skipEditorInterfaces: true }),
+    skipRoles: true,
+    skipWebhooks: true,
+  };
+
+  if (mode === "models") {
+    mkdirSync(dirname(contentFile), { recursive: true });
+    await contentfulExport({
+      ...base,
+      exportDir: dirname(contentFile),
+      contentFile: basename(contentFile),
+      skipContent: true,
+    });
+    return;
+  }
+
+  // Assets download to <assetsDirectory>/<cdn host>/..., which is the layout
+  // `importFile` (uploadAssets) reads back.
+  const assets = assetsDirectory ?? join(dirname(contentFile), "assets");
+  mkdirSync(assets, { recursive: true });
+  await contentfulExport({
+    ...base,
+    exportDir: assets,
+    contentFile: relative(assets, contentFile),
+    skipContentModel: true,
+    skipEditorInterfaces: true,
+    downloadAssets: true,
   });
+
+  // Tags travel with the content model (models.json). Re-importing them with
+  // content fails ("updateDestinationWithSourceData: unsupported type Tag").
+  const data = JSON.parse(readFileSync(contentFile, "utf8"));
+  delete data.tags;
+  writeFileSync(contentFile, `${JSON.stringify(data, null, 2)}\n`);
 };
 
 /* ---------- Live Preview environments (REST; not in the plain client) ---------- */

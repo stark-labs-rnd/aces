@@ -22,6 +22,6 @@ export async function exportCommand(mode: Mode) {
   const creds = requireCma(project.env);
   const file = mode === "models" ? project.paths.models : project.paths.content;
   log.step(`Exporting ${mode} from ${creds.spaceId}/${creds.environmentId}`);
-  await exportFile(creds, file, mode);
+  await exportFile(creds, file, mode, mode === "content" ? project.paths.assets : undefined);
   log.ok(`Wrote ${relative(project.root, file)}`);
 }
