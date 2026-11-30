@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 
 import { useQueryParam } from "@aces/hooks";
 import { Tab, Tabs } from "@aces/ui";
@@ -13,26 +12,15 @@ import {
 
 export const SearchTabs = () => {
   const { getQueryParam, setQueryParam } = useQueryParam();
-  const [tabValue, setTabValue] = useState<SearchableContentTypes>(
-    SearchConfig.DefaultSearchContentType,
-  );
-
-  useEffect(() => {
-    const contentTypeQuery = getQueryParam(SearchContentTypeQuery);
-
-    if (
-      Object.values(SearchableContentTypes).includes(
-        contentTypeQuery as SearchableContentTypes,
-      )
-    ) {
-      setTabValue(contentTypeQuery as SearchableContentTypes);
-    } else {
-      setTabValue(SearchConfig.DefaultSearchContentType);
-    }
-  }, [getQueryParam]);
+  // The URL is the source of truth for the active tab.
+  const contentTypeQuery = getQueryParam(SearchContentTypeQuery);
+  const tabValue = Object.values(SearchableContentTypes).includes(
+    contentTypeQuery as SearchableContentTypes,
+  )
+    ? (contentTypeQuery as SearchableContentTypes)
+    : SearchConfig.DefaultSearchContentType;
 
   const handleTabClick = (value: SearchableContentTypes) => {
-    setTabValue(value);
     setQueryParam(SearchContentTypeQuery, value);
   };
 

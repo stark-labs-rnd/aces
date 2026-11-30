@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { defaultLocale, Locale } from "@aces/i18n";
 import { useGetLocale, useQueryParam } from "@aces/hooks";
@@ -24,13 +24,35 @@ interface ArticlesSortProps {
   lang: Locale;
 }
 
+const parseOrderType = (
+  order: string,
+): { orderSelected: OrderSelectValueTypes; orderBy: OrderByTypes } => {
+  switch (order) {
+    case OrderTypes.DateASC:
+      return { orderSelected: "date", orderBy: "ASC" };
+    case OrderTypes.DateDESC:
+      return { orderSelected: "date", orderBy: "DESC" };
+    case OrderTypes.AlphaASC:
+      return { orderSelected: "title", orderBy: "ASC" };
+    case OrderTypes.AlphaDESC:
+      return { orderSelected: "title", orderBy: "DESC" };
+    default:
+      return { orderSelected: "date", orderBy: "DESC" };
+  }
+};
+
 export const ArticlesSort = ({ lang = defaultLocale }: ArticlesSortProps) => {
   const { t, loading } = useGetLocale(lang, "common");
   const { getQueryParam, setQueryParam } = useQueryParam();
 
-  const [orderSelected, setOrderSelected] =
-    useState<OrderSelectValueTypes>("date");
-  const [orderBy, setOrderBy] = useState<OrderByTypes>("DESC");
+  // Initial state comes from the URL (?order=...), defaulting to newest first.
+  const [initialOrder] = useState(() =>
+    parseOrderType(getQueryParam(Query.order) ?? ""),
+  );
+  const [orderSelected, setOrderSelected] = useState<OrderSelectValueTypes>(
+    initialOrder.orderSelected,
+  );
+  const [orderBy, setOrderBy] = useState<OrderByTypes>(initialOrder.orderBy);
 
   const getOrderType = (
     orderSelectValue: OrderSelectValueTypes,
@@ -52,23 +74,6 @@ export const ArticlesSort = ({ lang = defaultLocale }: ArticlesSortProps) => {
     throw new Error("Invalid orderSelectValue or orderBy combination");
   };
 
-  const parseOrderType = (
-    order: string,
-  ): { orderSelected: OrderSelectValueTypes; orderBy: OrderByTypes } => {
-    switch (order) {
-      case OrderTypes.DateASC:
-        return { orderSelected: "date", orderBy: "ASC" };
-      case OrderTypes.DateDESC:
-        return { orderSelected: "date", orderBy: "DESC" };
-      case OrderTypes.AlphaASC:
-        return { orderSelected: "title", orderBy: "ASC" };
-      case OrderTypes.AlphaDESC:
-        return { orderSelected: "title", orderBy: "DESC" };
-      default:
-        return { orderSelected: "date", orderBy: "DESC" };
-    }
-  };
-
   // @ts-expect-error: SelectChangeEvent type is not correct
   const handleOrderChange = (event: SelectChangeEvent<string>) => {
     const newValue = event.target.value as OrderSelectValueTypes;
@@ -83,15 +88,6 @@ export const ArticlesSort = ({ lang = defaultLocale }: ArticlesSortProps) => {
     setOrderBy(newValue);
     setQueryParam(Query.order, getOrderType(orderSelected, newValue));
   };
-
-  useEffect(() => {
-    const orderParam = getQueryParam(Query.order);
-    if (orderParam) {
-      const parsedOrder = parseOrderType(orderParam);
-      setOrderSelected(parsedOrder.orderSelected);
-      setOrderBy(parsedOrder.orderBy);
-    }
-  }, []);
 
   return (
     <FlexBox alignItems={"center"} marginLeft={{ xs: 0, sm: 5 }}>

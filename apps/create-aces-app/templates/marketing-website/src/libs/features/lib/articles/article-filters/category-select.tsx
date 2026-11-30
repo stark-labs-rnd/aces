@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { defaultLocale, Locale } from "@aces/i18n";
 import { cfCollectionToSelectOptions } from "@aces/utils";
@@ -22,7 +22,9 @@ export const CategorySelect = ({
   const { t, loading } = useGetLocale(lang, "common");
   const { getQueryParam, setQueryParam } = useQueryParam();
 
-  const [categorySelected, setCategorySelected] = useState<string>("");
+  const [categorySelected, setCategorySelected] = useState<string>(
+    () => getQueryParam(Query.categories) || "",
+  );
 
   const categories = cfCollectionToSelectOptions(
     categoriesCollection.items,
@@ -42,13 +44,6 @@ export const CategorySelect = ({
     setCategorySelected("");
     setQueryParam(Query.categories, null);
   };
-
-  useEffect(() => {
-    const categoriesParam = getQueryParam(Query.categories);
-    if (categoriesParam) {
-      setCategorySelected(categoriesParam);
-    }
-  }, []);
 
   return (
     <Select

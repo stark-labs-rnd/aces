@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { defaultLocale, Locale } from "@aces/i18n";
 import { useGetLocale, useQueryParam } from "@aces/hooks";
@@ -27,7 +27,9 @@ export const CategoryToggle = ({
   const { getQueryParam, setQueryParam } = useQueryParam();
 
   const allValue = "all";
-  const [categorySelected, setCategorySelected] = useState<string>(allValue);
+  const [categorySelected, setCategorySelected] = useState<string>(
+    () => getQueryParam(Query.categories) || allValue,
+  );
 
   const handleCategoriesChange = (
     event: React.MouseEvent<HTMLElement>,
@@ -43,13 +45,6 @@ export const CategoryToggle = ({
       setQueryParam(Query.categories, newValue);
     }
   };
-
-  useEffect(() => {
-    const categoriesParam = getQueryParam(Query.categories);
-    if (categoriesParam) {
-      setCategorySelected(categoriesParam);
-    }
-  }, []);
 
   if (loading) {
     return (

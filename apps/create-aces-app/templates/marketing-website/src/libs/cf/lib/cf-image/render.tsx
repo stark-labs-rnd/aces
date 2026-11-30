@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+
 import { ContentfulLivePreview } from "@contentful/live-preview";
 
 import { useMediaQuery } from "@aces/hooks";
@@ -26,16 +26,8 @@ export const CfImage = ({
   id,
   lang,
 }: CfImageProps) => {
-  const [source, setSource] = useState(image);
   const { isSmallerThanMd } = useMediaQuery();
-
-  useEffect(() => {
-    if (isSmallerThanMd && mobileImage) {
-      setSource(mobileImage);
-    } else {
-      setSource(image);
-    }
-  }, [image, mobileImage, isSmallerThanMd]);
+  const source = isSmallerThanMd && mobileImage ? mobileImage : image;
 
   return (
     <Box
@@ -107,16 +99,8 @@ export const CfImageCover = ({
   id,
   lang,
 }: CfImageCoverProps) => {
-  const [source, setSource] = useState(image);
   const { isSmallerThanMd } = useMediaQuery();
-
-  useEffect(() => {
-    if (isSmallerThanMd && mobileImage) {
-      setSource(mobileImage);
-    } else {
-      setSource(image);
-    }
-  }, [image, mobileImage, isSmallerThanMd]);
+  const source = isSmallerThanMd && mobileImage ? mobileImage : image;
 
   return (
     <Box
@@ -183,16 +167,8 @@ export const CfImageFill = ({
   id,
   lang,
 }: CfImageFillProps) => {
-  const [source, setSource] = useState(image);
   const { isSmallerThanMd } = useMediaQuery();
-
-  useEffect(() => {
-    if (isSmallerThanMd && mobileImage) {
-      setSource(mobileImage);
-    } else {
-      setSource(image);
-    }
-  }, [image, mobileImage, isSmallerThanMd]);
+  const source = isSmallerThanMd && mobileImage ? mobileImage : image;
 
   return (
     <Box
