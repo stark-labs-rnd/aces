@@ -1,6 +1,8 @@
-// Enable/Disable Features
+import acesConfig from "../../../aces.config";
 
-export const EnableArticles = true;
+// Feature switches come from aces.config.ts; UI options below are per template.
+
+export const EnableArticles = acesConfig.features.articles;
 
 type FilterTypes = "select" | "toggle" | false;
 
@@ -22,6 +24,6 @@ export const ArticleFeatures: ArticleFeaturesType = {
   ShowSocialShare: true,
 };
 
-export const EnableSearch = true;
+export const EnableSearch = acesConfig.features.search;
 
 export const PaginationUrlParam = "page";

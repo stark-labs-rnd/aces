@@ -1,112 +1,20 @@
-import type { Metadata } from "next";
+import {
+  buildMetadata as buildAcesMetadata,
+  type BuildMetadataOptions,
+  type CfSeoData,
+} from "@aces-core/core/metadata";
 
-import { defaultLocale, type Locale } from "@aces/i18n";
+import acesConfig from "../../../../../aces.config";
 
-type CfSocialImage = {
-  fields: {
-    file: {
-      [key: Locale]: {
-        url: string;
-        details: {
-          image: {
-            width: number;
-            height: number;
-            type: string;
-          };
-        };
-        contentType?: string;
-      };
-    };
-  };
-};
+export type { CfSeoData };
 
-export interface CfSeoData {
-  title: string;
-  description: string;
-  socialTitle?: string;
-  socialDescription?: string;
-  socialImage?: CfSocialImage;
-  searchEngineVisibility?: string;
-  index?: string;
-  canonicalUrl?: string;
-  schema?: object;
-  keywords?: string[];
-}
-
-interface BuildMetadataOptions {
-  titleAbsolute?: boolean;
-  alternates?: Metadata["alternates"];
-}
-
-export async function buildMetadata(
+/** Next.js Metadata from a Contentful SEO entry, with aces.config defaults. */
+export const buildMetadata = (
   seo: CfSeoData | null | undefined,
-  options: BuildMetadataOptions,
-): Promise<Metadata> {
-  if (!seo) return {};
-
-  const isNoFollow = seo.searchEngineVisibility === "nofollow";
-  const isNoIndex = seo.index === "noindex";
-
-  const title = options.titleAbsolute
-    ? {
-        absolute: seo.title,
-      }
-    : seo.title;
-  const socialTitle = seo.socialTitle ? seo.socialTitle : seo.title;
-  const socialDescription = seo.socialDescription
-    ? seo.socialDescription
-    : seo.description;
-  // GraphQL returns { url, width, height, contentType }; the CMA shape has fields.file.
-  const gqlImage = seo.socialImage as unknown as
-    | { url?: string; width?: number; height?: number; contentType?: string }
-    | undefined;
-  const socialImage = gqlImage?.url
-    ? {
-        url: gqlImage.url,
-        width: gqlImage.width,
-        height: gqlImage.height,
-        type: gqlImage.contentType ?? "image/jpeg",
-      }
-    : seo.socialImage?.fields?.file
-    ? {
-        url: `https://${seo.socialImage.fields.file[defaultLocale].url}`,
-        width: seo.socialImage.fields.file[defaultLocale].details.image.width,
-        height: seo.socialImage.fields.file[defaultLocale].details.image.height,
-        type: seo.socialImage.fields.file[defaultLocale].contentType,
-      }
-    : {
-        url: "/images/og-image.jpg",
-        width: 2400,
-        height: 1600,
-        type: "image/jpeg",
-      };
-
-  return {
-    title: title,
-    description: seo.description,
-    ...(seo.keywords && { keywords: seo.keywords.join(", ") }),
-    openGraph: {
-      title: socialTitle,
-      description: socialDescription,
-      images: [socialImage],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: socialTitle,
-      description: socialDescription,
-      images: [socialImage],
-    },
-    ...(seo.schema && { schema: seo.schema }),
-    robots: {
-      follow: !isNoFollow,
-      index: !isNoIndex,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
-    alternates: {
-      ...(seo.canonicalUrl && { canonical: seo.canonicalUrl }),
-      ...options.alternates,
-    },
-  };
-}
+  options: BuildMetadataOptions = {},
+) =>
+  buildAcesMetadata(seo, {
+    defaultLocale: acesConfig.i18n.defaultLocale,
+    defaultImage: acesConfig.seo.defaultImage,
+    ...options,
+  });

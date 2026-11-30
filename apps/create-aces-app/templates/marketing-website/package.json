@@ -20,6 +20,7 @@
     "node": ">=22"
   },
   "dependencies": {
+    "@aces-core/core": "workspace:*",
     "@base-ui/react": "^1.9.0",
     "@contentful/live-preview": "^4.10.28",
     "@contentful/rich-text-react-renderer": "^16.2.2",

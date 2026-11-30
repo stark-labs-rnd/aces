@@ -1,6 +1,11 @@
 packages:
   - "apps/*"
-  - "packages/*/*"
+  - "apps/create-aces-app/templates/*"
+  - "packages/@aces-core/*"
 
 allowBuilds:
   esbuild: true
+  sharp: true
+  unrs-resolver: true
+  core-js-pure: false
+  spawn-sync: false
