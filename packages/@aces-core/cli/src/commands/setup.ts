@@ -1,0 +1,92 @@
+import { existsSync } from "node:fs";
+import { input, password } from "@inquirer/prompts";
+
+import { importFile } from "../lib/contentful.js";
+import { CliError, log } from "../lib/log.js";
+import { loadProject, requireCma, writeEnv } from "../lib/project.js";
+import { generateSecret, previewSecret } from "../lib/secret.js";
+import { printChecks, runChecks } from "./doctor.js";
+import { buildPreviewConfigurations } from "./previews.js";
+import { upsertPreviewEnvironment } from "../lib/contentful.js";
+
+export interface SetupOptions {
+  space?: string;
+  environment?: string;
+  deliveryToken?: string;
+  previewToken?: string;
+  managementToken?: string;
+  siteUrl?: string;
+  gtmId?: string;
+  yes?: boolean;
+  models: boolean;
+  content: boolean;
+  previews: boolean;
+}
+
+const FIELDS = [
+  { key: "NEXT_PUBLIC_CF_SPACE", opt: "space", label: "Contentful space ID", secret: false },
+  { key: "NEXT_PUBLIC_CF_ENVIRONMENT", opt: "environment", label: "Environment", secret: false, fallback: "master" },
+  { key: "NEXT_PUBLIC_CF_ACCESS_TOKEN", opt: "deliveryToken", label: "Content Delivery API token", secret: true },
+  { key: "NEXT_PUBLIC_CF_PREVIEW_ACCESS_TOKEN", opt: "previewToken", label: "Content Preview API token", secret: true },
+  { key: "NEXT_CF_MANAGEMENT_TOKEN", opt: "managementToken", label: "Content Management API token", secret: true },
+  { key: "NEXT_PUBLIC_SITE_URL", opt: "siteUrl", label: "Site URL", secret: false, fallback: "http://localhost:3000" },
+] as const;
+
+/**
+ * One-shot project setup: write .env.local, import the content model and
+ * seed content, create Live Preview URLs, then run doctor.
+ * Values come from flags, then existing env, then prompts (unless --yes).
+ */
+export async function setupCommand(opts: SetupOptions) {
+  const project = await loadProject();
+  const values: Record<string, string> = {};
+
+  for (const f of FIELDS) {
+    const fromFlag = opts[f.opt as keyof SetupOptions] as string | undefined;
+    let value = fromFlag || project.env[f.key] || "";
+    if (!value && !opts.yes) {
+      value = f.secret
+        ? await password({ message: f.label, mask: "*" })
+        : await input({ message: f.label, default: "fallback" in f ? f.fallback : undefined });
+    }
+    if (!value && "fallback" in f) value = f.fallback;
+    if (value) values[f.key] = value;
+  }
+  if (opts.gtmId) values.NEXT_PUBLIC_CF_GTM_ID = opts.gtmId;
+  values.NEXT_PUBLIC_CF_GRAPHQL_URL =
+    project.env.NEXT_PUBLIC_CF_GRAPHQL_URL || "https://graphql.contentful.com/content/v1/spaces";
+  values.NEXT_PUBLIC_CF_APP_ID = project.env.NEXT_PUBLIC_CF_APP_ID || project.config.site.appId;
+  values.CF_PREVIEW_SECRET = previewSecret(project.env) || generateSecret();
+
+  const missing = FIELDS.filter((f) => !values[f.key]).map((f) => `--${f.opt.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`);
+  if (missing.length) throw new CliError(`Missing values: ${missing.join(", ")}`);
+
+  writeEnv(project.envFile, values);
+  log.ok("Wrote .env.local");
+  Object.assign(project.env, values);
+
+  const creds = requireCma(project.env);
+  if (opts.models) {
+    log.step("Importing content model");
+    await importFile(creds, project.paths.models, "models");
+  }
+  if (opts.content) {
+    log.step("Importing seed content");
+    await importFile(creds, project.paths.content, "content", existsSync(project.paths.assets) ? project.paths.assets : undefined);
+  }
+  if (opts.previews) {
+    log.step("Live Preview URLs");
+    const configs = await buildPreviewConfigurations(project, values.NEXT_PUBLIC_SITE_URL, values.CF_PREVIEW_SECRET);
+    log.ok(`Preview environment ${await upsertPreviewEnvironment(creds, configs)}`);
+  }
+
+  log.step("Doctor");
+  const checks = await runChecks(project);
+  printChecks(checks);
+  if (checks.some((c) => c.status === "fail")) {
+    process.exitCode = 1;
+    log.error("Setup finished with problems (see above).");
+  } else {
+    log.ok("Ready: run `pnpm dev`");
+  }
+}

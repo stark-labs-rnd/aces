@@ -1,0 +1,183 @@
+import { mkdirSync } from "node:fs";
+import { basename, dirname } from "node:path";
+import * as exportModule from "contentful-export";
+import * as importModule from "contentful-import";
+import { createClient } from "contentful-management";
+
+import type { CfCredentials } from "./project.js";
+import { CliError, log } from "./log.js";
+
+
+// contentful-import/export are CommonJS; resolve the callable under ESM.
+type Fn<A> = (opts: A) => Promise<unknown>;
+const callable = <A>(mod: unknown): Fn<A> => {
+  const m = mod as { default?: unknown };
+  const inner = (m.default as { default?: unknown } | undefined)?.default ?? m.default ?? mod;
+  return inner as Fn<A>;
+};
+const contentfulImport = callable<Record<string, unknown>>(importModule);
+const contentfulExport = callable<Record<string, unknown>>(exportModule);
+
+export const cmaClient = (creds: CfCredentials) =>
+  createClient({ accessToken: creds.managementToken }, { type: "plain" });
+
+export const importFile = async (
+  creds: CfCredentials,
+  contentFile: string,
+  mode: "models" | "content",
+  assetsDirectory?: string,
+) => {
+  await contentfulImport({
+    spaceId: creds.spaceId,
+    environmentId: creds.environmentId,
+    managementToken: creds.managementToken,
+    contentFile,
+    ...(mode === "models"
+      ? { contentModelOnly: true }
+      : {
+          skipContentModel: true,
+          // Upload bundled asset files instead of having Contentful fetch the
+          // source URLs (some CDNs block Contentful's fetcher).
+          ...(assetsDirectory ? { uploadAssets: true, assetsDirectory } : {}),
+        }),
+  });
+};
+
+export const exportFile = async (
+  creds: CfCredentials,
+  contentFile: string,
+  mode: "models" | "content",
+) => {
+  mkdirSync(dirname(contentFile), { recursive: true });
+  await contentfulExport({
+    spaceId: creds.spaceId,
+    environmentId: creds.environmentId,
+    managementToken: creds.managementToken,
+    exportDir: dirname(contentFile),
+    contentFile: basename(contentFile),
+    ...(mode === "models"
+      ? { skipContent: true, skipRoles: true, skipWebhooks: true }
+      : { skipContentModel: true, skipRoles: true, skipWebhooks: true, skipEditorInterfaces: true }),
+  });
+};
+
+/* ---------- Live Preview environments (REST; not in the plain client) ---------- */
+
+export interface PreviewConfiguration {
+  contentType: string;
+  url: string;
+  enabled: boolean;
+  example: boolean;
+}
+
+const PREVIEW_ENV_NAME = "ACES Live Preview";
+
+export const upsertPreviewEnvironment = async (
+  creds: CfCredentials,
+  configurations: PreviewConfiguration[],
+) => {
+  const base = `https://api.contentful.com/spaces/${creds.spaceId}/preview_environments`;
+  const headers = {
+    Authorization: `Bearer ${creds.managementToken}`,
+    "Content-Type": "application/vnd.contentful.management.v1+json",
+  };
+
+  const listRes = await fetch(base, { headers });
+  if (!listRes.ok) {
+    throw new CliError(`Could not list preview environments (${listRes.status}): ${await listRes.text()}`);
+  }
+  const list = (await listRes.json()) as {
+    items: { sys: { id: string; version: number }; name: string; configurations: PreviewConfiguration[] }[];
+  };
+  const existing = list.items.find((e) => e.name === PREVIEW_ENV_NAME);
+
+  // Keep configurations for content types we don't manage.
+  const merged = new Map<string, PreviewConfiguration>();
+  existing?.configurations.forEach((c) => merged.set(c.contentType, c));
+  configurations.forEach((c) => merged.set(c.contentType, c));
+
+  const body = JSON.stringify({
+    name: PREVIEW_ENV_NAME,
+    description: "Live Preview URLs managed by `aces previews`",
+    configurations: [...merged.values()],
+  });
+
+  const res = existing
+    ? await fetch(`${base}/${existing.sys.id}`, {
+        method: "PUT",
+        headers: { ...headers, "X-Contentful-Version": String(existing.sys.version) },
+        body,
+      })
+    : await fetch(base, { method: "POST", headers, body });
+
+  if (!res.ok) {
+    throw new CliError(`Could not save preview environment (${res.status}): ${await res.text()}`);
+  }
+  return existing ? "updated" : "created";
+};
+
+/* ---------- Content types for new components ---------- */
+
+export const ensureComponentContentType = async (
+  creds: CfCredentials,
+  { id, name, kind }: { id: string; name: string; kind: "Block" | "Hero" },
+) => {
+  const client = cmaClient(creds);
+  const params = { spaceId: creds.spaceId, environmentId: creds.environmentId };
+
+  try {
+    await client.contentType.get({ ...params, contentTypeId: id });
+    log.info(`Content type "${id}" already exists`);
+    return;
+  } catch {
+    // Not found: create it below.
+  }
+
+  const created = await client.contentType.createWithId(
+    { ...params, contentTypeId: id },
+    {
+      name: `${kind === "Hero" ? "💠" : "🔷"} ${name}`,
+      displayField: "internalTitle",
+      fields: [
+        {
+          id: "internalTitle",
+          name: "Internal Title",
+          type: "Symbol",
+          required: true,
+          localized: false,
+          validations: [{ unique: true }],
+        },
+      ],
+    },
+  );
+  await client.contentType.publish({ ...params, contentTypeId: id }, created);
+  log.ok(`Created and published content type "${id}"`);
+};
+
+/** Allow `contentTypeId` in Page.pageBody (or Page.pageHero). */
+export const allowOnPage = async (
+  creds: CfCredentials,
+  contentTypeId: string,
+  field: "pageBody" | "pageHero",
+) => {
+  const client = cmaClient(creds);
+  const params = { spaceId: creds.spaceId, environmentId: creds.environmentId, contentTypeId: "page" };
+  const page = await client.contentType.get(params);
+  const target = page.fields.find((f) => f.id === field);
+  if (!target) throw new CliError(`Page model has no "${field}" field.`);
+
+  const validations = (field === "pageBody" ? target.items?.validations : target.validations) ?? [];
+  const rule = validations.find((v) => Array.isArray(v.linkContentType));
+  const allowed: string[] = rule?.linkContentType ?? [];
+  if (allowed.includes(contentTypeId)) {
+    log.info(`"${contentTypeId}" is already allowed in Page.${field}`);
+    return;
+  }
+  const next = [...validations.filter((v) => v !== rule), { linkContentType: [...allowed, contentTypeId] }];
+  if (field === "pageBody" && target.items) target.items.validations = next;
+  else target.validations = next;
+
+  const updated = await client.contentType.update(params, page);
+  await client.contentType.publish(params, updated);
+  log.ok(`Allowed "${contentTypeId}" in Page.${field}`);
+};

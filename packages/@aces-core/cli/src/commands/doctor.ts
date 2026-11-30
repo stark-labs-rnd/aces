@@ -1,0 +1,125 @@
+import pc from "picocolors";
+
+import { cmaClient } from "../lib/contentful.js";
+import { loadProject, loadRegistry, type Project } from "../lib/project.js";
+import { previewSecret } from "../lib/secret.js";
+
+type Status = "ok" | "warn" | "fail";
+interface Check {
+  name: string;
+  status: Status;
+  detail?: string;
+}
+
+const graphql = async (
+  env: Record<string, string>,
+  token: string | undefined,
+  query: string,
+  variables: Record<string, unknown> = {},
+) => {
+  const url = `${env.NEXT_PUBLIC_CF_GRAPHQL_URL || "https://graphql.contentful.com/content/v1/spaces"}/${env.NEXT_PUBLIC_CF_SPACE}/environments/${env.NEXT_PUBLIC_CF_ENVIRONMENT || "master"}`;
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ query, variables }),
+  });
+  const json = (await res.json().catch(() => ({}))) as {
+    data?: Record<string, { items?: unknown[] }>;
+    errors?: { message: string }[];
+  };
+  return { ok: res.ok, status: res.status, json };
+};
+
+export const runChecks = async (project: Project): Promise<Check[]> => {
+  const { env, config } = project;
+  const checks: Check[] = [{ name: "aces.config.ts", status: "ok", detail: config.site.name }];
+
+  const required = [
+    "NEXT_PUBLIC_CF_SPACE",
+    "NEXT_PUBLIC_CF_ACCESS_TOKEN",
+    "NEXT_PUBLIC_CF_PREVIEW_ACCESS_TOKEN",
+    "NEXT_PUBLIC_SITE_URL",
+  ];
+  const missing = required.filter((k) => !env[k]);
+  checks.push(
+    missing.length
+      ? { name: "Env vars", status: "fail", detail: `missing ${missing.join(", ")}` }
+      : { name: "Env vars", status: "ok" },
+  );
+  checks.push(
+    previewSecret(env)
+      ? { name: "Preview secret", status: env.CF_PREVIEW_SECRET ? "ok" : "warn", detail: env.CF_PREVIEW_SECRET ? undefined : "using NEXT_PUBLIC_CF_PREVIEW_SECRET; rename to CF_PREVIEW_SECRET (server-only)" }
+      : { name: "Preview secret", status: "fail", detail: "CF_PREVIEW_SECRET not set" },
+  );
+  if (!env.NEXT_PUBLIC_CF_SPACE) return checks;
+
+  const appQuery = `query ($appId: String!, $preview: Boolean!) {
+    appsCollection(where: { appId: $appId }, limit: 1, preview: $preview) { items { sys { id } } }
+  }`;
+  for (const [name, token, preview] of [
+    ["Delivery token (CDA)", env.NEXT_PUBLIC_CF_ACCESS_TOKEN, false],
+    ["Preview token (CPA)", env.NEXT_PUBLIC_CF_PREVIEW_ACCESS_TOKEN, true],
+  ] as const) {
+    if (!token) continue;
+    try {
+      const r = await graphql(env, token, appQuery, { appId: config.site.appId, preview });
+      if (!r.ok && !r.json.data) {
+        checks.push({ name, status: "fail", detail: `HTTP ${r.status} ${r.json.errors?.[0]?.message ?? ""}`.trim() });
+        continue;
+      }
+      checks.push({ name, status: "ok" });
+      const found = r.json.data?.appsCollection?.items?.length;
+      checks.push({
+        name: `Apps entry "${config.site.appId}"${preview ? " (preview)" : ""}`,
+        status: found ? "ok" : "fail",
+        detail: found ? undefined : "not found: run `aces content import` or fix site.appId",
+      });
+    } catch (error) {
+      checks.push({ name, status: "fail", detail: (error as Error).message });
+    }
+  }
+
+  if (!env.NEXT_CF_MANAGEMENT_TOKEN) {
+    checks.push({ name: "Management token (CMA)", status: "warn", detail: "not set; only needed for CLI commands" });
+    return checks;
+  }
+  try {
+    const client = cmaClient({
+      spaceId: env.NEXT_PUBLIC_CF_SPACE,
+      environmentId: env.NEXT_PUBLIC_CF_ENVIRONMENT || "master",
+      managementToken: env.NEXT_CF_MANAGEMENT_TOKEN,
+    });
+    const types = await client.contentType.getMany({
+      spaceId: env.NEXT_PUBLIC_CF_SPACE,
+      environmentId: env.NEXT_PUBLIC_CF_ENVIRONMENT || "master",
+      query: { limit: 1000 },
+    });
+    checks.push({ name: "Management token (CMA)", status: "ok" });
+    const ids = new Set(types.items.map((t) => t.sys.id));
+    const absent = (await loadRegistry(project)).filter((c) => !ids.has(c.contentType));
+    checks.push(
+      absent.length
+        ? { name: "Registry content types", status: "fail", detail: `missing in space: ${absent.map((c) => c.contentType).join(", ")}` }
+        : { name: "Registry content types", status: "ok" },
+    );
+  } catch (error) {
+    checks.push({ name: "Management token (CMA)", status: "fail", detail: (error as Error).message.split("\n")[0] });
+  }
+  return checks;
+};
+
+const ICON: Record<Status, string> = { ok: pc.green("✓"), warn: pc.yellow("!"), fail: pc.red("✗") };
+
+export const printChecks = (checks: Check[]) => {
+  for (const c of checks) {
+    console.log(`${ICON[c.status]} ${c.name}${c.detail ? pc.dim(`  ${c.detail}`) : ""}`);
+  }
+};
+
+export async function doctorCommand(opts: { json?: boolean }) {
+  const project = await loadProject();
+  const checks = await runChecks(project);
+  if (opts.json) console.log(JSON.stringify({ ok: !checks.some((c) => c.status === "fail"), checks }, null, 2));
+  else printChecks(checks);
+  if (checks.some((c) => c.status === "fail")) process.exitCode = 1;
+}
