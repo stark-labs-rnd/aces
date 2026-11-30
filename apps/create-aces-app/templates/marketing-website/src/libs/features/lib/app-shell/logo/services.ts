@@ -1,4 +1,4 @@
-import { gql } from "@apollo/client";
+import { gql } from "@aces/contentful";
 
 import { cfClient, cfPreviewClient, ImageFragment } from "@aces/contentful";
 

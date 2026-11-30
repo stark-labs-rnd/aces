@@ -1,4 +1,4 @@
-import { gql } from "@apollo/client";
+import { gql } from "../client";
 
 export const EntryQuery = gql`
   query ($id: String!, $preview: Boolean!, $locale: String!) {

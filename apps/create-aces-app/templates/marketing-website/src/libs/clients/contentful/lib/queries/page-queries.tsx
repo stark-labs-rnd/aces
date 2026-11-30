@@ -1,4 +1,4 @@
-import { gql } from "@apollo/client";
+import { gql } from "../client";
 
 export const MetadataFragment = gql`
   fragment Metadata on Metadata {

@@ -1,4 +1,4 @@
-import { gql } from "@apollo/client";
+import { gql } from "../client";
 import { MetadataFragment } from "./page-queries";
 
 export const PageSearchResultFragment = gql`
