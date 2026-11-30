@@ -61,7 +61,11 @@ const listTemplates = () =>
     .filter((d) => d.isDirectory() && existsSync(join(TEMPLATES_DIR, d.name, "aces.config.ts")))
     .map((d) => {
       const pkg = JSON.parse(readFileSync(join(TEMPLATES_DIR, d.name, "package.json"), "utf8"));
-      return { name: d.name, description: (pkg.description as string) ?? "" };
+      return {
+        name: d.name,
+        title: (pkg.aces?.title as string) ?? d.name,
+        description: (pkg.description as string) ?? "",
+      };
     });
 
 const toPackageName = (dir: string) =>
@@ -223,11 +227,14 @@ async function main(dirArg: string | undefined, opts: Options) {
   if (!templates.length) throw new UserError(`No templates found in ${TEMPLATES_DIR}`);
   const template =
     opts.template ||
-    (templates.length === 1 || !interactive
+    (!interactive
       ? templates[0].name
       : await select({
-          message: "Template",
-          choices: templates.map((t) => ({ value: t.name, name: t.name, description: t.description })),
+          message: "Which template?",
+          choices: [
+            ...templates.map((t) => ({ value: t.name, name: t.title, description: t.description })),
+            { value: "", name: "More coming soon", disabled: " " },
+          ],
         }));
   if (!templates.some((t) => t.name === template)) {
     throw new UserError(`Unknown template "${template}". Available: ${templates.map((t) => t.name).join(", ")}`);

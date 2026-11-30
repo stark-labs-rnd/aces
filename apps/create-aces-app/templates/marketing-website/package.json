@@ -48,5 +48,8 @@
   },
   "type": "module",
   "packageManager": "pnpm@12.23.0",
-  "description": "Marketing website: Next.js App Router + Contentful (Live Preview, page builder, articles, search)."
+  "description": "Marketing website: Next.js App Router + Contentful (Live Preview, page builder, articles, search).",
+  "aces": {
+    "title": "Marketing Site"
+  }
 }
