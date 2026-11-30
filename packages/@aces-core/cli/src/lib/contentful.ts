@@ -1,4 +1,5 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { basename, dirname, join, relative } from "node:path";
 import { createRequire } from "node:module";
 import { createClient } from "contentful-management";
@@ -37,6 +38,30 @@ const withReadableErrors = async (label: string, fn: () => Promise<unknown>) => 
   }
 };
 
+/**
+ * contentful-import can create tags but not update them, so re-running an
+ * import against a space that already has a tag fails. Drop tags that exist
+ * (writing a temp copy of the file) so imports can be re-run safely.
+ */
+const withoutExistingTags = async (creds: CfCredentials, contentFile: string) => {
+  const data = JSON.parse(readFileSync(contentFile, "utf8")) as { tags?: { sys: { id: string } }[] };
+  if (!data.tags?.length) return contentFile;
+
+  const existing = await cmaClient(creds).tag.getMany({
+    spaceId: creds.spaceId,
+    environmentId: creds.environmentId,
+    query: { limit: 1000 },
+  });
+  const ids = new Set(existing.items.map((t) => t.sys.id));
+  const remaining = data.tags.filter((t) => !ids.has(t.sys.id));
+  if (remaining.length === data.tags.length) return contentFile;
+
+  log.info(`Skipping ${data.tags.length - remaining.length} tag(s) that already exist`);
+  const tmp = join(mkdtempSync(join(tmpdir(), "aces-import-")), basename(contentFile));
+  writeFileSync(tmp, JSON.stringify({ ...data, tags: remaining }));
+  return tmp;
+};
+
 export const cmaClient = (creds: CfCredentials) =>
   createClient({ accessToken: creds.managementToken }, { type: "plain" });
 
@@ -46,11 +71,12 @@ export const importFile = async (
   mode: "models" | "content",
   assetsDirectory?: string,
 ) => {
+  const file = await withoutExistingTags(creds, contentFile);
   await withReadableErrors(`${mode} import`, () => contentfulImport({
     spaceId: creds.spaceId,
     environmentId: creds.environmentId,
     managementToken: creds.managementToken,
-    contentFile,
+    contentFile: file,
     ...(mode === "models"
       ? { contentModelOnly: true }
       : {
