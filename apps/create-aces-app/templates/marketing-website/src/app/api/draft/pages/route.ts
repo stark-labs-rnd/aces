@@ -1,17 +1,15 @@
-import { cookies, draftMode } from "next/headers";
-import { redirect } from "next/navigation";
-import { gql } from "@aces/contentful";
+import { createDraftHandler } from "@aces-core/contentful/draft";
 
-import { cfClient, cfPreviewClient } from "@aces/contentful";
-import { defaultLocale } from "@aces/i18n";
-import { specialtyPageRedirect } from "@aces/utils";
+import { cfPreviewClient, gql } from "@aces/contentful";
+import { EnableArticles } from "@aces/features";
+import { RouteDirectory, SpecialtyPages } from "@aces/types";
 
 const PageQuery = gql`
-  query ($slug: String!, $preview: Boolean!, $locale: String!) {
+  query ($slug: String!, $locale: String!) {
     pageCollection(
       where: { slug: $slug }
       limit: 1
-      preview: $preview
+      preview: true
       locale: $locale
     ) {
       items {
@@ -20,77 +18,28 @@ const PageQuery = gql`
         parentPage {
           slug
         }
-        sys {
-          id
-        }
       }
     }
   }
 `;
 
-const fetchPageData = async (
-  slug: string,
-  preview = true,
-  locale: string = defaultLocale,
-) => {
-  const client = preview ? cfPreviewClient : cfClient;
-  try {
-    const pageResponse = await client.query({
+/** Live Preview for Page entries: /api/draft/pages?secret&slug&locale */
+export const GET = createDraftHandler({
+  required: ["slug"],
+  resolve: async ({ params, locale }) => {
+    const slug = params.get("slug")!;
+    const { data } = await cfPreviewClient.query({
       query: PageQuery,
-      variables: { slug, preview, locale },
+      variables: { slug, locale },
     });
+    const page = data?.pageCollection?.items?.[0];
+    if (!page) return null;
 
-    return pageResponse.data.pageCollection.items;
-  } catch (error) {
-    console.error("Error fetching page data:", error);
-    throw error;
-  }
-};
-
-export async function GET(request: Request) {
-  const draft = await draftMode();
-
-  const { searchParams } = new URL(request.url);
-  const secret = searchParams.get("secret");
-  const slug = searchParams.get("slug");
-  const locale = searchParams.get("locale");
-
-  if (secret !== process.env.NEXT_PUBLIC_CF_PREVIEW_SECRET || !slug) {
-    return new Response("Invalid token", { status: 401 });
-  }
-
-  if (!locale) {
-    return new Response("Invalid locale", { status: 401 });
-  }
-
-  const pageData = await fetchPageData(slug, true, locale);
-
-  if (!pageData[0]) {
-    return new Response("Invalid slug", { status: 401 });
-  }
-
-  draft.enable();
-
-  const cookieStore = await cookies();
-  const cookie = cookieStore.get("__prerender_bypass")!;
-  cookieStore.set({
-    name: "__prerender_bypass",
-    value: cookie?.value,
-    httpOnly: true,
-    path: "/",
-    secure: true,
-    sameSite: "none",
-  });
-
-  const parentPage = pageData.parentPage;
-  const specialtyPage = pageData.specialtyPage;
-
-  specialtyPageRedirect(specialtyPage);
-
-  if (parentPage) {
-    redirect(`/${locale}/${parentPage.slug}/${slug}`);
-  }
-
-  // Locale-prefixed so the middleware switches to (and remembers) the previewed language.
-  redirect(`/${locale}/${slug}`);
-}
+    if (page.specialtyPage === SpecialtyPages.Homepage)
+      return RouteDirectory.Homepage;
+    if (page.specialtyPage === SpecialtyPages.Articles && EnableArticles)
+      return RouteDirectory.Articles;
+    if (page.parentPage?.slug) return `/${page.parentPage.slug}/${slug}`;
+    return `/${slug}`;
+  },
+});

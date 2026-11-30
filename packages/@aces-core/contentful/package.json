@@ -1,0 +1,37 @@
+{
+  "name": "@aces-core/contentful",
+  "version": "0.2.0",
+  "description": "ACES framework Contentful layer: GraphQL client, draft/preview route handlers, Live Preview helpers.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": false,
+  "files": ["dist"],
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./client": { "types": "./dist/client/index.d.ts", "import": "./dist/client/index.js" },
+    "./draft": { "types": "./dist/draft/index.d.ts", "import": "./dist/draft/index.js" },
+    "./preview": { "types": "./dist/preview/index.d.ts", "import": "./dist/preview/index.js" }
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "graphql": "^16.11.0",
+    "graphql-tag": "^2.12.6"
+  },
+  "peerDependencies": {
+    "@contentful/live-preview": ">=4",
+    "next": ">=16",
+    "react": ">=19"
+  },
+  "devDependencies": {
+    "@contentful/live-preview": "^4.10.28",
+    "@types/react": "^19.3.3",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "typescript": "^6.0.3"
+  },
+  "publishConfig": { "access": "public" }
+}

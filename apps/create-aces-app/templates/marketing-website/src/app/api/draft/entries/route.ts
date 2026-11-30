@@ -1,42 +1,13 @@
-import { cookies, draftMode } from "next/headers";
-import { redirect } from "next/navigation";
+import { createDraftHandler } from "@aces-core/contentful/draft";
 
 import { fetchEntryData } from "@aces/contentful";
 
-export async function GET(request: Request) {
-  const draft = await draftMode();
-
-  const { searchParams } = new URL(request.url);
-  const secret = searchParams.get("secret");
-  const id = searchParams.get("id");
-  const locale = searchParams.get("locale");
-
-  if (secret !== process.env.NEXT_PUBLIC_CF_PREVIEW_SECRET || !id) {
-    return new Response("Invalid token", { status: 401 });
-  }
-
-  if (!locale) {
-    return new Response("Invalid locale", { status: 401 });
-  }
-
-  const entryData = await fetchEntryData(id, true, locale);
-
-  if (!entryData[0]) {
-    return new Response("Invalid id", { status: 401 });
-  }
-
-  draft.enable();
-
-  const cookieStore = await cookies();
-  const cookie = cookieStore.get("__prerender_bypass")!;
-  cookieStore.set({
-    name: "__prerender_bypass",
-    value: cookie?.value,
-    httpOnly: true,
-    path: "/",
-    secure: true,
-    sameSite: "none",
-  });
-
-  redirect(`/${locale}/draft/entries?id=${id}`);
-}
+/** Live Preview for a single component entry: /api/draft/entries?secret&id&locale */
+export const GET = createDraftHandler({
+  required: ["id"],
+  resolve: async ({ params, locale }) => {
+    const id = params.get("id")!;
+    const entry = await fetchEntryData(id, true, locale);
+    return entry?.[0] ? `/draft/entries?id=${encodeURIComponent(id)}` : null;
+  },
+});

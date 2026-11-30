@@ -1,4 +1,4 @@
-import { NextResponse, type NextRequest } from "next/server.js";
+import { NextResponse, type NextRequest } from "next/server";
 
 import type { AcesConfig } from "../config/index.js";
 import { LocaleCookie, LocaleHeader } from "./constants.js";

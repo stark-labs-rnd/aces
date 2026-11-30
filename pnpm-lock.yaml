@@ -240,6 +240,9 @@ importers:
 
   apps/create-aces-app/templates/marketing-website:
     dependencies:
+      '@aces-core/contentful':
+        specifier: workspace:*
+        version: link:../../../../packages/@aces-core/contentful
       '@aces-core/core':
         specifier: workspace:*
         version: link:../../../../packages/@aces-core/core
@@ -248,7 +251,7 @@ importers:
         version: 1.9.0(@types/react@19.3.3)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@contentful/live-preview':
         specifier: ^4.10.28
-        version: 4.10.28(graphql@17.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 4.10.28(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@contentful/rich-text-react-renderer':
         specifier: ^16.2.2
         version: 16.2.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -264,12 +267,6 @@ importers:
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
-      graphql:
-        specifier: ^17.1.0
-        version: 17.1.0
-      graphql-tag:
-        specifier: ^2.12.7
-        version: 2.12.7(graphql@17.1.0)
       inquirer:
         specifier: ^14.3.1
         version: 14.3.1(@types/node@26.6.11)
@@ -352,6 +349,31 @@ importers:
       tsx:
         specifier: ^4.23.15
         version: 4.23.15
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+
+  packages/@aces-core/contentful:
+    dependencies:
+      graphql:
+        specifier: ^16.11.0
+        version: 16.15.0
+      graphql-tag:
+        specifier: ^2.12.6
+        version: 2.12.7(graphql@16.15.0)
+    devDependencies:
+      '@contentful/live-preview':
+        specifier: ^4.10.28
+        version: 4.10.28(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@types/react':
+        specifier: ^19.3.3
+        version: 19.3.3
+      next:
+        specifier: ^16.4.6
+        version: 16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -2876,9 +2898,9 @@ packages:
     peerDependencies:
       graphql: ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
 
-  graphql@17.1.0:
-    resolution: {integrity: sha512-JKCOa7rSQNrket/JFhuua86hljUO+IIpyUHfKxlKD6FEfbrLX8jc1FDrA0KPKI+s8OspBCF/5npYccAICHXPpQ==}
-    engines: {node: ^22.0.0 || ^24.0.0 || >=26.0.0}
+  graphql@16.15.0:
+    resolution: {integrity: sha512-32kz9FecohDiC/tgcViwnRXM7HFBVTPiW7pHO+DikKOI5KjhU/jNULOReXsrFqt2WAYbE9xFXsTffJw6iTO8qw==}
+    engines: {node: ^12.22.0 || ^14.16.0 || ^16.0.0 || >=17.0.0}
 
   has-ansi@2.0.0:
     resolution: {integrity: sha512-C8vBJ8DwUCx19vhm7urhTuUsr4/IyP6l4VzNQDv+ryHQObW3TTTp9yB68WpYgRe2bbaGuZ/se74IqFeVnMnLZg==}
@@ -4781,12 +4803,12 @@ snapshots:
       '@vercel/stega': 1.1.0
       json-pointer: 0.6.2
 
-  '@contentful/live-preview@4.10.28(graphql@17.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@contentful/live-preview@4.10.28(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@contentful/content-source-maps': 0.12.3
       '@contentful/rich-text-types': 17.2.7
       flatted: 3.4.4
-      graphql-tag: 2.12.7(graphql@17.1.0)
+      graphql-tag: 2.12.7(graphql@16.15.0)
       json-pointer: 0.6.2
       lodash.isequal: 4.5.0
       react: 19.3.1
@@ -7191,12 +7213,12 @@ snapshots:
 
   graceful-fs@4.2.12: {}
 
-  graphql-tag@2.12.7(graphql@17.1.0):
+  graphql-tag@2.12.7(graphql@16.15.0):
     dependencies:
-      graphql: 17.1.0
+      graphql: 16.15.0
       tslib: 2.9.1
 
-  graphql@17.1.0: {}
+  graphql@16.15.0: {}
 
   has-ansi@2.0.0:
     dependencies:

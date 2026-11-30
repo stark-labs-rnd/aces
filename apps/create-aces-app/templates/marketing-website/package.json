@@ -20,6 +20,7 @@
     "node": ">=22"
   },
   "dependencies": {
+    "@aces-core/contentful": "workspace:*",
     "@aces-core/core": "workspace:*",
     "@base-ui/react": "^1.9.0",
     "@contentful/live-preview": "^4.10.28",
@@ -28,8 +29,6 @@
     "@tailwindcss/postcss": "^4.3.5",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "graphql": "^17.1.0",
-    "graphql-tag": "^2.12.7",
     "inquirer": "^14.3.1",
     "lucide-react": "^1.84.0",
     "next": "16.4.6",

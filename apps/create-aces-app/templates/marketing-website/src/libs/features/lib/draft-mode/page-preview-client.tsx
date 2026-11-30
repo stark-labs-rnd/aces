@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import { ContentfulLivePreview } from "@contentful/live-preview";
+import { useRefetchOnSave } from "@aces-core/contentful/preview";
 import {
   ContentfulLivePreviewProvider,
   useContentfulLiveUpdates,
@@ -27,40 +27,13 @@ export default function PagePreviewClient({ slug }: { slug: string }) {
   }, [slug, lang]);
 
   // Blocks newly added to the hero or Page Body arrive as bare links, so
-  // re-fetch the page on save. Live Preview initialises after mount (and only
-  // inside Contentful), so retry the subscription until it is ready.
-  useEffect(() => {
-    if (slug === undefined) return;
-    let refetch: ReturnType<typeof setTimeout> | undefined;
-    let retry: ReturnType<typeof setTimeout> | undefined;
-    let unsubscribe: VoidFunction | undefined;
-
-    const trySubscribe = (attempt = 0) => {
-      try {
-        unsubscribe = ContentfulLivePreview.subscribe("save", {
-          callback: () => {
-            clearTimeout(refetch);
-            refetch = setTimeout(() => {
-              fetchPageDataPreview(slug, lang)
-                .then(setPageData)
-                .catch(console.error);
-            }, 400);
-          },
-        });
-      } catch {
-        if (attempt < 10) {
-          retry = setTimeout(() => trySubscribe(attempt + 1), 500);
-        }
-      }
-    };
-
-    retry = setTimeout(() => trySubscribe(), 300);
-    return () => {
-      clearTimeout(refetch);
-      clearTimeout(retry);
-      unsubscribe?.();
-    };
-  }, [slug, lang]);
+  // re-fetch the page when the editor saves.
+  useRefetchOnSave(
+    () => {
+      fetchPageDataPreview(slug, lang).then(setPageData).catch(console.error);
+    },
+    { enabled: slug !== undefined },
+  );
 
   const updatedPageEntry = useContentfulLiveUpdates(pageData?.pageEntry);
   const content = pageData
