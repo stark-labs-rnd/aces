@@ -21,77 +21,8 @@ export const DefaultPageBodyQuery = gql`
     page(id: $id, preview: $preview, locale: $locale) {
       pageBodyCollection {
         items {
-          ... on Accordions {
-            sys {
-              id
-            }
-          }
-          ... on Banner {
-            sys {
-              id
-            }
-          }
-          ... on CodeEmbed {
-            sys {
-              id
-            }
-          }
-          ... on Form {
-            sys {
-              id
-            }
-          }
-          ... on Header {
-            sys {
-              id
-            }
-          }
-          ... on Image {
-            sys {
-              id
-            }
-          }
-          ... on GridUpdated {
-            sys {
-              id
-            }
-          }
-          ... on Lockup {
-            sys {
-              id
-            }
-          }
-          ... on RichTextSection {
-            sys {
-              id
-            }
-          }
-          ... on VideoEmbed {
-            sys {
-              id
-            }
-          }
-          ... on Testimonials {
-            sys {
-              id
-            }
-          }
-          ... on TeamListing {
-            sys {
-              id
-            }
-          }
-          ... on Callout {
-            sys {
-              id
-            }
-          }
-          ... on FeatureHighlight {
-            sys {
-              id
-            }
-          }
-          ... on ListItem {
+          # Any entry: __typename picks the component from the registry.
+          ... on Entry {
             sys {
               id
             }
@@ -107,12 +38,7 @@ export const DefaultPageHeroQuery = gql`
   query ($id: String!, $preview: Boolean!, $locale: String) {
     page(id: $id, preview: $preview, locale: $locale) {
       pageHero {
-        ... on ImageOverlayHero {
-          sys {
-            id
-          }
-        }
-        ... on DefaultHero {
+        ... on Entry {
           sys {
             id
           }

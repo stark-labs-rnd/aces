@@ -1,8 +1,9 @@
 import { defaultLocale } from "@aces/i18n";
-import { CfDefaultHeroServer, CfImageOverlayHeroServer } from "@aces/cf";
+import { cfServerComponents } from "@aces/cf/registry/server";
 
 import { PageHeroProps } from "./page-hero-types";
 
+/** Renders the page hero via the component registry (src/libs/cf/registry). */
 export const DefaultPageHero = ({
   item,
   preview = false,
@@ -12,24 +13,10 @@ export const DefaultPageHero = ({
     return null;
   }
 
-  switch (item.__typename) {
-    case "DefaultHero":
-      return (
-        <CfDefaultHeroServer
-          id={item?.sys?.id || ""}
-          preview={preview}
-          lang={lang}
-        />
-      );
-    case "ImageOverlayHero":
-      return (
-        <CfImageOverlayHeroServer
-          id={item?.sys?.id || ""}
-          preview={preview}
-          lang={lang}
-        />
-      );
-    default:
-      return null;
-  }
+  const Component = item?.__typename
+    ? cfServerComponents[item.__typename]
+    : undefined;
+  if (!Component) return null;
+
+  return <Component id={item?.sys?.id || ""} preview={preview} lang={lang} />;
 };
