@@ -22,5 +22,31 @@ export default defineConfig([
       "react-hooks/refs": "warn",
     },
   },
+  {
+    // UI libraries are an implementation detail of the ACES UI layer.
+    // Everything else imports primitives from @aces/ui.
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/libs/ui/**"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: [
+                "@base-ui/*",
+                "lucide-react",
+                "class-variance-authority",
+                "tailwind-merge",
+                "@mui/*",
+                "@emotion/*",
+              ],
+              message: "Import UI primitives from @aces/ui instead.",
+            },
+          ],
+        },
+      ],
+    },
+  },
   globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
 ]);
