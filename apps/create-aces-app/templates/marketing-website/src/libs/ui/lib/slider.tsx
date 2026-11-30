@@ -6,7 +6,7 @@ import { Autoplay, Pagination, Navigation, Thumbs } from "swiper/modules";
 
 import { ResponsiveSpacing } from "@aces/types";
 import { useMediaQuery } from "@aces/hooks";
-import { palette, breakpoints } from "@aces/theme";
+import { alpha, breakpoints, palette } from "@aces/theme";
 
 import { Box } from "./box";
 import { IconButtonProps, IconButton } from "./icon-button";
@@ -71,7 +71,7 @@ const bulletStyle = {
 
 const activeBulletStyle = {
   ...bulletStyle,
-  background: `rgba(${palette.common.white}, .75)`,
+  background: alpha(palette.common.white, 0.75),
 };
 
 const bulletStyleString = Object.entries(bulletStyle)

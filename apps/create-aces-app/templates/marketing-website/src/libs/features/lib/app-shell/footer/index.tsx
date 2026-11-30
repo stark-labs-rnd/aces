@@ -44,7 +44,7 @@ export const FooterServer = async ({
     };
   } catch (error) {
     console.error("Failed to fetch combined header data:", error);
-    throw error;
+    // Degrade to the skeleton instead of failing the whole page.
   }
 
   if (!data) {

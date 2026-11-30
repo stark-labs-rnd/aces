@@ -1,148 +1,39 @@
 import { Inter, Montserrat } from "next/font/google";
-import { createTheme, lighten } from "@mui/material/styles";
 
-import { PaletteMode, Shape, Size } from "@aces/types";
+/*
+ * Brand values live in src/app/styles.css (@theme). This file exposes them to
+ * JS as CSS variable references, so `palette.primary.main` etc. always match
+ * the stylesheet. Swap the two Google fonts here per brand.
+ */
 
-declare module "@mui/material/styles" {
-  interface BreakpointOverrides {
-    xs: true;
-    sm: true;
-    md: true;
-    lg: true;
-    xl: true;
-    xxl: true;
-  }
-}
-
-interface CustomPalette {
-  gradient: {
-    primaryMainLight90: string;
-  };
-  tertiary: {
-    grayblue: string;
-    yellow: string;
-  };
-  foreground: {
-    default: string;
-  };
-  border: {
-    light: string;
-    default: string;
-    input: string;
-  };
-}
-
-declare module "@mui/material/styles/createPalette" {
-  interface ColorRange {
-    50: string;
-    100: string;
-    200: string;
-    300: string;
-    400: string;
-    500: string;
-    600: string;
-    700: string;
-    800: string;
-    900: string;
-    950: string;
-  }
-
-  interface Palette extends CustomPalette {}
-  interface PaletteOptions extends CustomPalette {}
-}
-
-declare module "@mui/material/Button" {
-  interface ButtonPropsColorOverrides {
-    light: true;
-    gradient: true;
-  }
-
-  interface ButtonOwnProps {
-    shape?: Shape;
-  }
-}
-
-declare module "@mui/material/IconButton" {
-  interface IconButtonPropsColorOverrides {
-    light: true;
-  }
-
-  interface IconButtonOwnProps {
-    variant?: "standard" | "contained" | "outlined";
-    shape?: Shape;
-  }
-}
-
-declare module "@mui/material/Chip" {
-  interface ChipPropsColorOverrides {
-    light: true;
-  }
-
-  interface ChipOwnProps {
-    shape?: Shape;
-  }
-}
-
-declare module "@mui/material/Backdrop" {
-  interface BackdropOwnProps {
-    mode: PaletteMode;
-  }
-}
-
-declare module "@mui/material/FormControlLabel" {
-  interface FormControlLabelProps {
-    size?: Size;
-  }
-}
-
-declare module "@mui/material/styles" {
-  interface TypographyVariants {
-    textTransform?: string;
-  }
-
-  interface TypographyVariantsOptions {
-    textTransform?: string;
-  }
-}
-
-declare module "@mui/material/Typography" {
-  interface TypographyPropsVariantOverrides {
-    caption2: true;
-  }
-}
-
-const defaultTheme = createTheme();
-
-// Google fonts: swap these per brand. Any next/font/google family works.
 const headerFontLoader = Montserrat({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-header",
+  variable: "--font-header-face",
   display: "swap",
 });
 
 const primaryFontLoader = Inter({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-primary",
+  variable: "--font-primary-face",
   display: "swap",
 });
 
-// Reference fonts through their CSS variables (the .variable classes are set
-// on <html> in the root layout). Using next/font's generated family names
-// directly makes server and client compute different Emotion class hashes,
-// which causes hydration mismatches.
-const fontVar = (
-  loader: { variable: string; className: string },
-  cssVar: string,
-) => ({
-  variable: loader.variable,
-  className: loader.className,
-  style: { fontFamily: `var(${cssVar}), "Helvetica Neue", Arial, sans-serif` },
-});
+// Put the `.variable` classes on <html> (root layout) and reference the
+// families through CSS variables only; this keeps server and client markup
+// identical.
+export const headerFont = {
+  variable: headerFontLoader.variable,
+  className: headerFontLoader.className,
+  style: { fontFamily: "var(--font-header)" },
+};
 
-export const headerFont = fontVar(headerFontLoader, "--font-header");
-export const primaryFont = fontVar(primaryFontLoader, "--font-primary");
+export const primaryFont = {
+  variable: primaryFontLoader.variable,
+  className: primaryFontLoader.className,
+  style: { fontFamily: "var(--font-primary)" },
+};
 
 export const fontWeights = {
   thin: 100,
@@ -156,15 +47,22 @@ export const fontWeights = {
   black: 900,
 };
 
+/** Keep in sync with --breakpoint-* in styles.css. */
+export const breakpointValues = {
+  xs: 0,
+  sm: 600,
+  md: 960,
+  lg: 1080,
+  xl: 1440,
+  xxl: 1920,
+} as const;
+
+export type BreakpointKey = keyof typeof breakpointValues;
+
 export const breakpoints = {
-  values: {
-    xs: 0,
-    sm: 600,
-    md: 960,
-    lg: 1080,
-    xl: 1440,
-    xxl: 1920,
-  },
+  values: breakpointValues,
+  up: (key: BreakpointKey) => `(min-width:${breakpointValues[key]}px)`,
+  down: (key: BreakpointKey) => `(max-width:${breakpointValues[key] - 0.05}px)`,
 };
 
 export const componentSpacing = {
@@ -184,56 +82,68 @@ export const containerPadding = {
   xl: 15,
 };
 
+/** px per spacing unit (Tailwind --spacing). */
 export const spacing = 4;
 
-export const maxTextWidth = "815px";
+export const maxTextWidth = "var(--container-text)";
 
-export const common = {
-  white: "#ffffff",
-  black: "#000000",
-};
+const v = (name: string) => `var(--color-${name})`;
+
+/** Mix a color with transparency (CSS color-mix; works with CSS variables). */
+export const alpha = (color: string, opacity: number) =>
+  `color-mix(in srgb, ${color} ${Math.round(opacity * 100)}%, transparent)`;
+
+/** Lighten a color towards white by `amount` (0..1). */
+export const lighten = (color: string, amount: number) =>
+  `color-mix(in srgb, ${color} ${Math.round((1 - amount) * 100)}%, white)`;
+
+/** Darken a color towards black by `amount` (0..1). */
+export const darken = (color: string, amount: number) =>
+  `color-mix(in srgb, ${color} ${Math.round((1 - amount) * 100)}%, black)`;
+
+export const common = { white: v("white"), black: v("black") };
 
 export const primary = {
-  light: "#A8D9FF",
-  main: "#007BE8",
-  dark: "#003D72",
+  light: v("primary-light"),
+  main: v("primary"),
+  dark: v("primary-dark"),
 };
 
 export const secondary = {
-  light: "#FFB49B",
-  main: "#E94718",
-  dark: "#7A260C",
+  light: v("secondary-light"),
+  main: v("secondary"),
+  dark: v("secondary-dark"),
 };
 
 export const tertiary = {
-  grayblue: "#EAEEF3",
-  yellow: "#FFD627",
+  grayblue: v("tertiary-grayblue"),
+  yellow: v("tertiary-yellow"),
 };
 
 export const red = {
-  light: "#FFB49B",
-  main: "#E94718",
-  dark: "#7A260C",
+  light: v("error-light"),
+  main: v("error"),
+  dark: v("error-dark"),
 };
 
 export const green = {
-  light: "#9DC44B",
-  main: "#5BA64F",
-  dark: "#439652",
+  light: v("success-light"),
+  main: v("success"),
+  dark: v("success-dark"),
 };
 
 export const grey = {
-  50: "#fafafa",
-  100: "#F4F4F4",
-  200: "#f0f0f0",
-  300: "#d4d4d4",
-  400: "#a3a3a3",
-  500: "#737373",
-  600: "#525252",
-  700: "#404040",
-  800: "#262626",
-  900: "#171717",
-  950: "#0a0a0a",
+  50: v("grey-50"),
+  100: v("grey-100"),
+  200: v("grey-200"),
+  300: v("grey-300"),
+  400: v("grey-400"),
+  500: v("grey-500"),
+  600: v("grey-600"),
+  700: v("grey-700"),
+  800: v("grey-800"),
+  900: v("grey-900"),
+  950: v("grey-950"),
 };
 
 export const gradient = {
@@ -243,163 +153,58 @@ export const gradient = {
 };
 
 export const palette = {
-  mode: "light",
-  common: {
-    white: common.white,
-    black: common.black,
-  },
-  primary: {
-    light: primary.light,
-    main: primary.main,
-    dark: primary.dark,
-    contrastText: common.white,
-  },
-  secondary: {
-    main: secondary.main,
-    light: secondary.light,
-    dark: secondary.dark,
-    contrastText: common.white,
-  },
-  tertiary: {
-    grayblue: tertiary.grayblue,
-    yellow: tertiary.yellow,
-  },
-  error: {
-    light: red.light,
-    main: red.main,
-    dark: red.dark,
-    contrastText: common.white,
-  },
-  success: {
-    light: green.light,
-    main: green.main,
-    dark: green.dark,
-    contrastText: common.white,
-  },
-  grey: {
-    ...grey,
-  },
-  gradient: {
-    primaryMainLight90: gradient.primaryMainLight90,
-    primaryMainLight270: gradient.primaryMainLight270,
-    tertiaryBlueGray90: gradient.tertiaryBlueGray90,
-  },
-  divider: grey[100],
-  text: {
-    primary: common.black,
-    secondary: grey[600],
-  },
-  background: {
-    default: common.white,
-    paper: common.white,
-  },
-  foreground: {
-    default: common.black,
-  },
+  mode: "light" as const,
+  common,
+  primary: { ...primary, contrastText: v("primary-contrast") },
+  secondary: { ...secondary, contrastText: v("secondary-contrast") },
+  tertiary,
+  error: { ...red, contrastText: v("white") },
+  success: { ...green, contrastText: v("white") },
+  grey,
+  gradient,
+  divider: v("divider"),
+  text: { primary: v("text"), secondary: v("text-secondary") },
+  background: { default: v("background"), paper: v("background") },
+  foreground: { default: v("foreground") },
   border: {
-    light: grey[200],
-    default: grey[300],
-    input: grey[400],
+    light: v("border-light"),
+    default: v("border"),
+    input: v("border-input"),
   },
 };
 
 export const shape = {
+  /** px; sx borderRadius numbers are multiplied by this (legacy MUI). */
   borderRadius: 2.5,
 };
 
+const text = (name: string) => ({
+  fontSize: `var(--text-${name})`,
+  lineHeight: `var(--text-${name}--line-height)`,
+});
+
+/** Typography values for inline use. Components use the .typo-* classes. */
 export const typography = {
   fontFamily: primaryFont.style.fontFamily,
-  h1: {
-    fontFamily: headerFont.style.fontFamily,
-    fontSize: defaultTheme.typography.pxToRem(100),
-    lineHeight: defaultTheme.typography.pxToRem(80),
-    fontWeight: 400,
-    [`@media (max-width:${breakpoints.values.md}px)`]: {
-      fontSize: defaultTheme.typography.pxToRem(50),
-      lineHeight: defaultTheme.typography.pxToRem(50),
-    },
-  },
-  h2: {
-    fontFamily: headerFont.style.fontFamily,
-    fontSize: defaultTheme.typography.pxToRem(80),
-    lineHeight: defaultTheme.typography.pxToRem(80),
-    fontWeight: 400,
-    [`@media (max-width:${breakpoints.values.md}px)`]: {
-      fontSize: defaultTheme.typography.pxToRem(48),
-      lineHeight: defaultTheme.typography.pxToRem(48),
-    },
-  },
-  h3: {
-    fontFamily: headerFont.style.fontFamily,
-    fontSize: defaultTheme.typography.pxToRem(50),
-    lineHeight: defaultTheme.typography.pxToRem(50),
-    fontWeight: 400,
-    [`@media (max-width:${breakpoints.values.md}px)`]: {
-      fontSize: defaultTheme.typography.pxToRem(40),
-      lineHeight: defaultTheme.typography.pxToRem(44),
-    },
-  },
-  h4: {
-    fontFamily: headerFont.style.fontFamily,
-    fontSize: defaultTheme.typography.pxToRem(40),
-    lineHeight: defaultTheme.typography.pxToRem(44),
-    fontWeight: 400,
-    [`@media (max-width:${breakpoints.values.md}px)`]: {
-      fontSize: defaultTheme.typography.pxToRem(36),
-      lineHeight: defaultTheme.typography.pxToRem(40),
-    },
-  },
-  h5: {
-    fontFamily: headerFont.style.fontFamily,
-    fontSize: defaultTheme.typography.pxToRem(30),
-    lineHeight: defaultTheme.typography.pxToRem(36),
-    fontWeight: 400,
-    [`@media (max-width:${breakpoints.values.md}px)`]: {
-      fontSize: defaultTheme.typography.pxToRem(30),
-      lineHeight: defaultTheme.typography.pxToRem(36),
-    },
-  },
-  h6: {
-    fontFamily: primaryFont.style.fontFamily,
-    fontSize: defaultTheme.typography.pxToRem(14),
-    lineHeight: defaultTheme.typography.pxToRem(21),
-    fontWeight: 400,
-    [`@media (max-width:${breakpoints.values.md}px)`]: {
-      fontSize: defaultTheme.typography.pxToRem(14),
-      lineHeight: defaultTheme.typography.pxToRem(18),
-    },
-  },
-  subtitle1: {
-    fontSize: defaultTheme.typography.pxToRem(18),
-    lineHeight: defaultTheme.typography.pxToRem(24),
-  },
+  h1: text("h1"),
+  h2: text("h2"),
+  h3: text("h3"),
+  h4: text("h4"),
+  h5: text("h5"),
+  h6: text("h6"),
+  subtitle1: text("subtitle1"),
   subtitle2: {
-    fontSize: defaultTheme.typography.pxToRem(14),
-    lineHeight: defaultTheme.typography.pxToRem(24),
+    ...text("subtitle2"),
     fontWeight: 700,
     textTransform: "uppercase",
     letterSpacing: "0.1em",
   },
-  body1: {
-    fontSize: defaultTheme.typography.pxToRem(16),
-    lineHeight: defaultTheme.typography.pxToRem(21),
-  },
-  body2: {
-    fontSize: defaultTheme.typography.pxToRem(18),
-    lineHeight: defaultTheme.typography.pxToRem(24),
-  },
-  caption: {
-    fontSize: defaultTheme.typography.pxToRem(11),
-    lineHeight: defaultTheme.typography.pxToRem(12),
-  },
-  caption2: {
-    fontSize: defaultTheme.typography.pxToRem(12),
-    lineHeight: defaultTheme.typography.pxToRem(14),
-  },
+  body1: text("body1"),
+  body2: text("body2"),
+  caption: text("caption"),
+  caption2: text("caption2"),
   link: {
-    color: palette.primary.main,
-    "&:hover": {
-      color: palette.primary.light,
-    },
+    color: primary.main,
+    "&:hover": { color: primary.light },
   },
 };

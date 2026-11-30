@@ -1,91 +1,93 @@
 import React from "react";
-import MuiList, { ListProps as MuiListProps } from "@mui/material/List";
-import MuiListItem, {
-  ListItemProps as MuiListItemProps,
-} from "@mui/material/ListItem";
-import MuiListItemButton, {
-  ListItemButtonProps as MuiListItemButtonProps,
-} from "@mui/material/ListItemButton";
 
-import { CustomCssProps } from "@aces/types";
+import type { CustomCssProps } from "@aces/types";
 
-interface ListItemButtonProps
-  extends Pick<MuiListItemButtonProps, "alignItems" | "children" | "onClick"> {
+import { Box } from "./box";
+import { cn } from "./system";
+
+interface ListItemButtonProps {
+  alignItems?: "flex-start" | "center";
+  selected?: boolean;
+  onClick?: React.MouseEventHandler<HTMLElement>;
   style?: CustomCssProps;
+  className?: string;
+  children?: React.ReactNode;
 }
 
 export const ListItemButton = ({
   alignItems = "flex-start",
+  selected,
   onClick,
   children,
   style,
-}: ListItemButtonProps) => {
-  return (
-    <MuiListItemButton
-      alignItems={alignItems}
-      onClick={onClick}
-      sx={{
-        position: "relative",
-        ...style,
-      }}
-    >
-      {children}
-    </MuiListItemButton>
-  );
-};
+  className,
+}: ListItemButtonProps) => (
+  <Box
+    component="div"
+    role="button"
+    tabIndex={0}
+    data-selected={selected ? "" : undefined}
+    aria-selected={selected}
+    onClick={onClick}
+    onKeyDown={(e: React.KeyboardEvent<HTMLElement>) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        (e.currentTarget as HTMLElement).click();
+      }
+    }}
+    display="flex"
+    alignItems={alignItems}
+    className={cn(
+      "relative w-full cursor-pointer px-4 py-2 text-left transition-colors hover:bg-black/[0.04] focus-visible:bg-black/[0.08] focus-visible:outline-none data-[selected]:bg-primary/[0.08]",
+      className,
+    )}
+    style={style}
+  >
+    {children}
+  </Box>
+);
 
-interface ListItemProps
-  extends Pick<
-    MuiListItemProps,
-    | "component"
-    | "disablePadding"
-    | "children"
-    | "onClick"
-    | "onMouseEnter"
-    | "onMouseLeave"
-  > {
+interface ListItemProps {
+  component?: React.ElementType;
+  disablePadding?: boolean;
+  onClick?: React.MouseEventHandler<HTMLElement>;
+  onMouseEnter?: React.MouseEventHandler<HTMLElement>;
+  onMouseLeave?: React.MouseEventHandler<HTMLElement>;
   style?: CustomCssProps;
+  className?: string;
+  children?: React.ReactNode;
 }
 
 export const ListItem = ({
   component = "li",
   disablePadding,
-  style,
-  children,
-  onClick,
-  onMouseEnter,
-  onMouseLeave,
-}: ListItemProps) => {
-  return (
-    <MuiListItem
-      component={component}
-      disablePadding={disablePadding}
-      sx={{
-        position: "relative",
-        ...style,
-      }}
-      onClick={onClick}
-      onMouseEnter={onMouseEnter}
-      onMouseLeave={onMouseLeave}
-    >
-      {children}
-    </MuiListItem>
-  );
-};
+  className,
+  ...props
+}: ListItemProps) => (
+  <Box
+    component={component}
+    display="flex"
+    alignItems="center"
+    className={cn(
+      "relative w-full justify-start text-left",
+      !disablePadding && "px-4 py-2",
+      className,
+    )}
+    {...props}
+  />
+);
 
-interface ListProps extends Pick<MuiListProps, "component" | "children"> {
+interface ListProps {
+  component?: React.ElementType;
   style?: CustomCssProps;
+  className?: string;
+  children?: React.ReactNode;
 }
 
-export const List = ({
-  component = "ul",
-  style,
-  children,
-  ...rest
-}: ListProps) => {
-  return (
-    <MuiList component={component} sx={style} {...rest}>
-      {children}
-    </MuiList>
-  );
-};
+export const List = ({ component = "ul", className, ...rest }: ListProps) => (
+  <Box
+    component={component}
+    className={cn("relative m-0 list-none py-2 pl-0", className)}
+    {...rest}
+  />
+);

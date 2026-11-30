@@ -1,73 +1,105 @@
-import MuiFormControl, {
-  FormControlProps as MuiFormControlProps,
-} from "@mui/material/FormControl";
-import MuiFormControlLabel, {
-  FormControlLabelProps as MuiFormControlLabelProps,
-} from "@mui/material/FormControlLabel";
-import MuiFormGroup, {
-  FormGroupProps as MuiFormGroupProps,
-} from "@mui/material/FormGroup";
-import MuiFormLabel, {
-  FormLabelProps as MuiFormLabelProps,
-} from "@mui/material/FormLabel";
+import React from "react";
 
-import { CustomCssProps } from "@aces/types";
+import type { CustomCssProps, Size } from "@aces/types";
 
-interface FormGroupProps extends Pick<MuiFormGroupProps, "children"> {
+import { cn, renderSx } from "./system";
+
+interface FormGroupProps {
   style?: CustomCssProps;
+  className?: string;
+  children?: React.ReactNode;
 }
 
-export function FormGroup({ style, children }: FormGroupProps) {
-  return <MuiFormGroup sx={{ ...style }}>{children}</MuiFormGroup>;
-}
-
-interface FormLabelProps extends Pick<MuiFormLabelProps, "id" | "children"> {
-  style?: CustomCssProps;
-}
-
-export function FormLabel({ id, style, children }: FormLabelProps) {
+export function FormGroup({ style, className, children }: FormGroupProps) {
+  const { className: sxClass, styles } = renderSx(style);
   return (
-    <MuiFormLabel id={id} sx={style}>
-      {children}
-    </MuiFormLabel>
+    <>
+      {styles}
+      <div className={cn("flex flex-col flex-wrap", sxClass, className)}>
+        {children}
+      </div>
+    </>
   );
 }
 
-interface FormControlProps
-  extends Pick<
-    MuiFormControlProps,
-    "variant" | "size" | "fullWidth" | "children"
-  > {
+interface FormLabelProps {
+  id?: string;
   style?: CustomCssProps;
+  className?: string;
+  children?: React.ReactNode;
+}
+
+export function FormLabel({ id, style, className, children }: FormLabelProps) {
+  const { className: sxClass, styles } = renderSx(style);
+  return (
+    <>
+      {styles}
+      <label
+        id={id}
+        className={cn(
+          "block overflow-hidden text-ellipsis whitespace-nowrap text-base leading-[1.4375em] text-text",
+          sxClass,
+          className,
+        )}
+      >
+        {children}
+      </label>
+    </>
+  );
+}
+
+interface FormControlProps {
+  variant?: "outlined" | "standard" | "filled";
+  size?: Size;
+  fullWidth?: boolean;
+  style?: CustomCssProps;
+  className?: string;
+  children?: React.ReactNode;
 }
 
 export function FormControl({
-  variant,
-  size,
   fullWidth,
   style,
+  className,
   children,
 }: FormControlProps) {
+  const { className: sxClass, styles } = renderSx(style);
   return (
-    <MuiFormControl
-      variant={variant}
-      size={size}
-      fullWidth={fullWidth}
-      sx={style}
-    >
-      {children}
-    </MuiFormControl>
+    <>
+      {styles}
+      <div
+        className={cn(
+          "relative m-0 inline-flex min-w-0 flex-col border-0 p-0 align-top",
+          fullWidth && "w-full",
+          sxClass,
+          className,
+        )}
+      >
+        {children}
+      </div>
+    </>
   );
 }
 
-interface FormControlLabelProps
-  extends Pick<
-    MuiFormControlLabelProps,
-    "value" | "control" | "label" | "size" | "checked" | "disabled" | "onChange"
-  > {
+interface FormControlLabelProps {
+  value?: unknown;
+  control: React.ReactElement<Record<string, unknown>>;
+  label: React.ReactNode;
+  size?: Size;
+  checked?: boolean;
+  disabled?: boolean;
+  onChange?: (event: Event | undefined, checked: boolean) => void;
   style?: CustomCssProps;
+  className?: string;
 }
 
+const offset: Record<Size, string> = {
+  small: "-ml-[0.375rem]",
+  medium: "-ml-[7px]",
+  large: "-ml-2",
+};
+
+/** Label + control (e.g. Checkbox). Props are forwarded to the control like MUI. */
 export function FormControlLabel({
   label,
   value,
@@ -77,17 +109,37 @@ export function FormControlLabel({
   disabled,
   onChange,
   style,
+  className,
 }: FormControlLabelProps) {
+  const { className: sxClass, styles } = renderSx(style);
+  const forwarded: Record<string, unknown> = {};
+  if (checked !== undefined && control.props.checked === undefined)
+    forwarded.checked = checked;
+  if (disabled !== undefined && control.props.disabled === undefined)
+    forwarded.disabled = disabled;
+  if (onChange && control.props.onChange === undefined)
+    forwarded.onChange = onChange;
+  if (value !== undefined && control.props.value === undefined)
+    forwarded.value = value;
+  if (control.props.size === undefined) forwarded.size = size;
+
   return (
-    <MuiFormControlLabel
-      label={label}
-      value={value}
-      control={control}
-      size={size}
-      checked={checked}
-      disabled={disabled}
-      onChange={onChange}
-      sx={style}
-    />
+    <>
+      {styles}
+      <label
+        className={cn(
+          "m-0 inline-flex cursor-pointer items-center align-middle [-webkit-tap-highlight-color:transparent]",
+          offset[size],
+          disabled && "cursor-default",
+          sxClass,
+          className,
+        )}
+      >
+        {React.cloneElement(control, forwarded)}
+        <span className="mt-[0.125rem] text-[length:var(--text-body2)] leading-[var(--text-body2--line-height)] text-text">
+          {label}
+        </span>
+      </label>
+    </>
   );
 }

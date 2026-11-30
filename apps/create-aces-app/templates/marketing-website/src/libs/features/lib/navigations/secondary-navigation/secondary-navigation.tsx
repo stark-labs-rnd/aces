@@ -1,12 +1,11 @@
 import { ContentfulLivePreview } from "@contentful/live-preview";
 
 import { CfBaseComponent } from "@aces/types";
-import { FlexBox, MenuItem } from "@aces/ui";
+import { Box, FlexBox, MenuItem } from "@aces/ui";
 import { CfButton, CfButtonProps } from "@aces/cf";
 
 import { CfMenuItemType, isCfButton, isCfMenuItem, MenuLink } from "../menus";
 import { palette, typography } from "@aces/theme";
-import { Box } from "@mui/material";
 
 interface SecondaryNavigationProps
   extends Pick<CfBaseComponent, "id" | "lang"> {

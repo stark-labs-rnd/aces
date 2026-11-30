@@ -1,15 +1,9 @@
-import {
-  PaletteMode as MuiPaletteMode,
-  SxProps as MuiSxProps,
-} from "@mui/material";
-import { GridSpacing } from "@mui/material/Grid";
-import { ResponsiveStyleValue } from "@mui/system";
+import type { Responsive, SxProps } from "../../ui/lib/system/sx";
 
-import { theme } from "@aces/theme";
+/** sx-style object accepted by `style` on ACES UI primitives. */
+export type CustomCssProps = SxProps;
 
-export type CustomCssProps = MuiSxProps<typeof theme>;
-
-export type PaletteMode = MuiPaletteMode;
+export type PaletteMode = "light" | "dark";
 
 export type Size = "small" | "medium" | "large";
 
@@ -24,10 +18,11 @@ export type SelectOption = {
   label: string;
 };
 
-export type ResponsiveSpacing = ResponsiveStyleValue<string | number>;
+export type ResponsiveStyleValue<T> = Responsive<T>;
 
-export type Spacing = number | ResponsiveStyleValue<GridSpacing>;
+export type ResponsiveSpacing = Responsive<string | number>;
+
+export type Spacing = Responsive<number | string>;
 
 export type ResponsiveBoolean =
-  | boolean
-  | Partial<Record<"xs" | "sm" | "md" | "lg" | "xl", boolean>>;
+  boolean | Partial<Record<"xs" | "sm" | "md" | "lg" | "xl", boolean>>;

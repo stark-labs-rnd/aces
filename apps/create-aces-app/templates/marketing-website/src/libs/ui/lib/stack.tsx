@@ -1,31 +1,48 @@
 import React from "react";
-import MuiStack, { StackProps as MuiStackProps } from "@mui/material/Stack";
 
-import { CustomCssProps } from "@aces/types";
+import type { CustomCssProps, ResponsiveStyleValue } from "@aces/types";
 
-interface StackProps
-  extends Pick<
-    MuiStackProps,
-    "direction" | "spacing" | "divider" | "children"
-  > {
+import { FlexBox } from "./box";
+
+interface StackProps {
+  direction?: ResponsiveStyleValue<
+    "row" | "row-reverse" | "column" | "column-reverse"
+  >;
+  spacing?: ResponsiveStyleValue<number | string>;
+  divider?: React.ReactNode;
   style?: CustomCssProps;
+  className?: string;
+  children?: React.ReactNode;
 }
 
 export function Stack({
-  direction,
+  direction = "column",
   spacing,
   divider,
   style,
+  className,
   children,
 }: StackProps) {
+  const items = React.Children.toArray(children).filter(Boolean);
   return (
-    <MuiStack
-      direction={direction}
-      spacing={spacing}
-      divider={divider}
-      sx={style}
+    <FlexBox
+      flexDirection={direction}
+      gap={spacing}
+      style={style}
+      className={className}
     >
-      {children}
-    </MuiStack>
+      {divider
+        ? items.flatMap((child, i) =>
+            i === 0
+              ? [child]
+              : [
+                  <React.Fragment key={`divider-${i}`}>
+                    {divider}
+                  </React.Fragment>,
+                  child,
+                ],
+          )
+        : items}
+    </FlexBox>
   );
 }

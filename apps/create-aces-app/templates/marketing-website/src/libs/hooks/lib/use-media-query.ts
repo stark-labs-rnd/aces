@@ -1,44 +1,46 @@
 "use client";
 
-import MuiuseMediaQuery from "@mui/material/useMediaQuery";
+import { useSyncExternalStore } from "react";
 
-import { useTheme } from "./use-theme";
+import { breakpoints } from "@aces/theme";
+
+/**
+ * matchMedia hook. Returns false during SSR and the first client render
+ * (same as MUI's default), then the real value.
+ */
+export function useMatchMedia(query: string): boolean {
+  return useSyncExternalStore(
+    (onChange) => {
+      if (!query) return () => {};
+      const mql = window.matchMedia(query);
+      mql.addEventListener("change", onChange);
+      return () => mql.removeEventListener("change", onChange);
+    },
+    () => (query ? window.matchMedia(query).matches : false),
+    () => false,
+  );
+}
 
 export function useMediaQuery() {
-  const theme = useTheme();
-
-  const isLargerThanMd = MuiuseMediaQuery(theme.breakpoints.up("md"));
-  const isLargerThanSm = MuiuseMediaQuery(theme.breakpoints.up("sm"));
-  const isLargerThanLg = MuiuseMediaQuery(theme.breakpoints.up("lg"));
-  const isLargerThanXs = MuiuseMediaQuery(theme.breakpoints.up("xs"));
-
-  const isSmallerThanMd = MuiuseMediaQuery(theme.breakpoints.down("md"));
-  const isSmallerThanLg = MuiuseMediaQuery(theme.breakpoints.down("lg"));
-  const isSmallerThanSm = MuiuseMediaQuery(theme.breakpoints.down("sm"));
-  const isSmallerThanXs = MuiuseMediaQuery(theme.breakpoints.down("xs"));
-
   return {
-    isLargerThanMd,
-    isLargerThanLg,
-    isLargerThanSm,
-    isLargerThanXs,
-    isSmallerThanMd,
-    isSmallerThanSm,
-    isSmallerThanXs,
-    isSmallerThanLg,
+    isLargerThanXs: useMatchMedia(breakpoints.up("xs")),
+    isLargerThanSm: useMatchMedia(breakpoints.up("sm")),
+    isLargerThanMd: useMatchMedia(breakpoints.up("md")),
+    isLargerThanLg: useMatchMedia(breakpoints.up("lg")),
+    isSmallerThanXs: useMatchMedia(breakpoints.down("xs")),
+    isSmallerThanSm: useMatchMedia(breakpoints.down("sm")),
+    isSmallerThanMd: useMatchMedia(breakpoints.down("md")),
+    isSmallerThanLg: useMatchMedia(breakpoints.down("lg")),
   };
 }
 
 export function useCustomMediaQuery(customBreakpoint: number) {
-  const isSmallerThanCustom = customBreakpoint
-    ? MuiuseMediaQuery(`(max-width:${customBreakpoint}px)`)
-    : false;
-  const isLargerThanCustom = customBreakpoint
-    ? MuiuseMediaQuery(`(min-width:${customBreakpoint}px)`)
-    : false;
-
   return {
-    isLargerThanCustom,
-    isSmallerThanCustom,
+    isLargerThanCustom: useMatchMedia(
+      customBreakpoint ? `(min-width:${customBreakpoint}px)` : "",
+    ),
+    isSmallerThanCustom: useMatchMedia(
+      customBreakpoint ? `(max-width:${customBreakpoint}px)` : "",
+    ),
   };
 }

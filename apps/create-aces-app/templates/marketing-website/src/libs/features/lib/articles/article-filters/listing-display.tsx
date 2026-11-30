@@ -87,7 +87,7 @@ const ListingToggleButton = ({
         whiteSpace: "nowrap",
         width: "40px",
         height: "40px",
-        "&.Mui-selected, &.Mui-selected:hover": {
+        "&[data-selected], &[data-selected]:hover": {
           color: palette.primary.main,
           background: palette.common.white,
         },

@@ -1,16 +1,14 @@
 import React from "react";
-import MuiBreadcrumbs, {
-  BreadcrumbsProps as MuiBreadcrumbsProps,
-} from "@mui/material/Breadcrumbs";
 
-import { CustomCssProps, ResponsiveSpacing } from "@aces/types";
+import type { CustomCssProps, ResponsiveSpacing } from "@aces/types";
+
 import { Box } from "./box";
 
-interface BreadcrumbsProps
-  extends Pick<
-    MuiBreadcrumbsProps,
-    "children" | "separator" | "aria-label" | "maxItems"
-  > {
+interface BreadcrumbsProps {
+  children?: React.ReactNode;
+  separator?: React.ReactNode;
+  "aria-label"?: string;
+  maxItems?: number;
   margin?: ResponsiveSpacing;
   marginX?: ResponsiveSpacing;
   marginY?: ResponsiveSpacing;
@@ -22,37 +20,39 @@ interface BreadcrumbsProps
 }
 
 export function Breadcrumbs({
-  "aria-label": ariaLabel,
+  "aria-label": ariaLabel = "breadcrumb",
   children,
-  separator,
-  maxItems,
-  margin,
-  marginX,
-  marginY,
-  marginTop,
-  marginBottom,
-  marginLeft,
-  marginRight,
+  separator = "/",
+  maxItems = 8,
   style,
+  ...spacing
 }: BreadcrumbsProps) {
+  let items = React.Children.toArray(children).filter(Boolean);
+  if (items.length > maxItems) {
+    items = [items[0], <span key="ellipsis">…</span>, items[items.length - 1]];
+  }
+
   return (
-    <Box
-      margin={margin}
-      marginX={marginX}
-      marginY={marginY}
-      marginTop={marginTop}
-      marginBottom={marginBottom}
-      marginLeft={marginLeft}
-      marginRight={marginRight}
-    >
-      <MuiBreadcrumbs
+    <Box {...spacing}>
+      <Box
+        component="nav"
         aria-label={ariaLabel}
-        separator={separator}
-        maxItems={maxItems}
-        sx={style}
+        className="text-text-secondary"
+        style={style}
       >
-        {children}
-      </MuiBreadcrumbs>
+        <ol className="m-0 flex list-none flex-wrap items-center p-0">
+          {items.map((item, i) => (
+            <React.Fragment key={i}>
+              {i > 0 && (
+                <li aria-hidden="true" className="mx-2 flex select-none">
+                  {separator}
+                </li>
+              )}
+              <li className="flex items-center">{item}</li>
+            </React.Fragment>
+          ))}
+        </ol>
+      </Box>
     </Box>
   );
 }

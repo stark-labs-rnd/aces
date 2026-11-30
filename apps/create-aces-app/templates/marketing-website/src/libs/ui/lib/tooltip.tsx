@@ -1,33 +1,73 @@
 "use client";
 
-import MuiTooltip, {
-  TooltipProps as MuiTooltipProps,
-} from "@mui/material/Tooltip";
+import React from "react";
+import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 
-import { CustomCssProps } from "@aces/types";
+import type { CustomCssProps } from "@aces/types";
 
-interface TooltipProps
-  extends Pick<MuiTooltipProps, "title" | "placement" | "children"> {
+import { cn, renderSx } from "./system";
+
+type Placement =
+  | "top"
+  | "top-start"
+  | "top-end"
+  | "bottom"
+  | "bottom-start"
+  | "bottom-end"
+  | "left"
+  | "left-start"
+  | "left-end"
+  | "right"
+  | "right-start"
+  | "right-end";
+
+interface TooltipProps {
+  title: React.ReactNode;
+  placement?: Placement;
   maxWidth?: number | "none";
   style?: CustomCssProps;
+  /** A single element that receives the trigger props. */
+  children: React.ReactElement;
 }
 
 export function Tooltip({
   title,
-  placement,
+  placement = "bottom",
   maxWidth = "none",
   style,
   children,
-  ...props
 }: TooltipProps) {
+  const [side, align] = placement.split("-") as [
+    "top" | "bottom" | "left" | "right",
+    "start" | "end" | undefined,
+  ];
+  const { className, styles } = renderSx([{ maxWidth }, style]);
+
+  if (!title) return children;
+
   return (
-    <MuiTooltip
-      title={title}
-      placement={placement}
-      sx={{ maxWidth: maxWidth, ...style }}
-      {...props}
-    >
-      {children}
-    </MuiTooltip>
+    <BaseTooltip.Root>
+      <BaseTooltip.Trigger
+        render={children as React.ReactElement<Record<string, unknown>>}
+      />
+      <BaseTooltip.Portal>
+        {styles}
+        <BaseTooltip.Positioner
+          side={side}
+          align={align ?? "center"}
+          sideOffset={14}
+          className="z-[1500]"
+        >
+          <BaseTooltip.Popup
+            className={cn(
+              "max-w-[300px] rounded-[4px] bg-black px-2 py-1 text-[0.6875rem] font-medium leading-[1.4em] text-white transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0",
+              className,
+            )}
+          >
+            {title}
+          </BaseTooltip.Popup>
+        </BaseTooltip.Positioner>
+      </BaseTooltip.Portal>
+    </BaseTooltip.Root>
   );
 }

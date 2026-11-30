@@ -3,158 +3,111 @@
 import React from "react";
 import Image from "next/image";
 import {
-  AccessTime as AccessTimeIcon,
-  AccessTimeFilled as AccessTimeFilledIcon,
-  Accessibility as AccessibilityIcon,
-  AccountBalance as AccountBalanceIcon,
-  AccountCircle as AccountCircleIcon,
-  AccountCircleOutlined as AccountCircleOutlinedIcon,
-  Add as AddIcon,
-  AddCard as AddCardIcon,
-  AddCircle as AddCircleIcon,
-  AddCircleOutline as AddCircleOutlineIcon,
-  Alarm as AlarmIcon,
-  AlarmOff as AlarmOffIcon,
-  Apps as AppsIcon,
-  ArrowBack as ArrowBackIcon,
-  ArrowCircleDown as ArrowCircleDownIcon,
-  ArrowCircleUp as ArrowCircleUpIcon,
-  ArrowCircleLeft as ArrowCircleLeftIcon,
-  ArrowCircleRight as ArrowCircleRightIcon,
-  ArrowDropDown as ArrowDropDownIcon,
-  ArrowDropUp as ArrowDropUpIcon,
-  ArrowLeft as ArrowLeftIcon,
-  ArrowRight as ArrowRightIcon,
-  ArrowForward as ArrowForwardIcon,
-  AttachFile as AttachFileIcon,
-  Block as BlockIcon,
-  CalendarMonth as CalendarMonthIcon,
-  CalendarToday as CalendarTodayIcon,
-  Cancel as CancelIcon,
-  Check as CheckIcon,
-  CheckBox as CheckBoxIcon,
-  CheckBoxOutlineBlank as CheckBoxOutlineBlankIcon,
-  CheckCircle as CheckCircleIcon,
-  CheckCircleOutline as CheckCircleOutlineIcon,
-  ChevronLeft as ChevronLeftIcon,
-  ChevronRight as ChevronRightIcon,
-  Close as CloseIcon,
-  Comment as CommentIcon,
-  ContentCopy as ContentCopyIcon,
-  Create as CreateIcon,
-  Delete as DeleteIcon,
-  DeleteOutline as DeleteOutlineIcon,
-  Discount as DiscountIcon,
-  Download as DownloadIcon,
-  DownloadDone as DownloadDoneIcon,
-  Edit as EditIcon,
-  Event as EventIcon,
-  EventAvailable as EventAvailableIcon,
-  ExpandLess as ExpandLessIcon,
-  ExpandMore as ExpandMoreIcon,
-  Facebook as FacebookIcon,
-  FacebookOutlined as FacebookOutlinedIcon,
-  Favorite as FavoriteIcon,
-  FavoriteBorder as FavoriteBorderIcon,
-  FormatListBulleted as FormatListBulletedIcon,
-  Group as GroupIcon,
-  Help as HelpIcon,
-  HelpOutline as HelpOutlineIcon,
-  History as HistoryIcon,
-  Home as HomeIcon,
-  Image as ImageIcon,
-  Info as InfoIcon,
-  InfoOutlined as InfoOutlinedIcon,
-  Instagram as InstagramIcon,
-  Language as LanguageIcon,
-  LinkedIn as LinkedInIcon,
-  LocalGroceryStore as LocalGroceryStoreIcon,
-  LocalGroceryStoreOutlined as LocalGroceryStoreOutlinedIcon,
-  LocalOffer as LocalOfferIcon,
-  LocalOfferOutlined as LocalOfferOutlinedIcon,
-  Lock as LockIcon,
-  LockOpen as LockOpenIcon,
-  Logout as LogoutIcon,
-  Loop as LoopIcon,
-  Mail as MailIcon,
-  MailOutline as MailOutlineIcon,
-  Map as MapIcon,
-  Menu as MenuIcon,
-  MoreHoriz as MoreHorizIcon,
-  MoreVert as MoreVertIcon,
-  North as NorthIcon,
-  Notifications as NotificationsIcon,
-  NotificationsActive as NotificationsActiveIcon,
-  NotificationsNone as NotificationsNoneIcon,
-  NotificationsOff as NotificationsOffIcon,
-  NotificationsPaused as NotificationsPausedIcon,
-  OpenInNew as OpenInNewIcon,
-  Payment as PaymentIcon,
-  PaymentOutlined as PaymentOutlinedIcon,
-  Person as PersonIcon,
-  PersonAdd as PersonAddIcon,
-  PersonOutline as PersonOutlineIcon,
-  PersonOutlineOutlined as PersonOutlineOutlinedIcon,
-  PersonPin as PersonPinIcon,
-  PersonPinOutlined as PersonPinOutlinedIcon,
-  PinDrop as PinDropIcon,
-  PinDropOutlined as PinDropOutlinedIcon,
-  Place as PlaceIcon,
-  PlaceOutlined as PlaceOutlinedIcon,
-  PlayArrow as PlayArrowIcon,
-  PlayCircle as PlayCircleIcon,
-  Print as PrintIcon,
-  PrintOutlined as PrintOutlinedIcon,
-  Public as PublicIcon,
-  PublicOutlined as PublicOutlinedIcon,
-  Refresh as RefreshIcon,
-  Remove as RemoveIcon,
-  RemoveCircle as RemoveCircleIcon,
-  Report as ReportIcon,
-  ReportProblem as ReportProblemIcon,
-  ReportProblemOutlined as ReportProblemOutlinedIcon,
-  Save as SaveIcon,
-  Schedule as ScheduleIcon,
-  Search as SearchIcon,
-  Send as SendIcon,
-  Settings as SettingsIcon,
-  Share as ShareIcon,
-  ShoppingCart as ShoppingCartIcon,
-  ShoppingCartOutlined as ShoppingCartOutlinedIcon,
-  South as SouthIcon,
-  Sort as SortIcon,
-  SortByAlpha as SortByAlphaIcon,
-  SortByAlphaOutlined as SortByAlphaOutlinedIcon,
-  SortOutlined as SortOutlinedIcon,
-  Star as StarIcon,
-  StarBorder as StarBorderIcon,
-  StarHalf as StarHalfIcon,
-  Storefront as StorefrontIcon,
-  StorefrontOutlined as StorefrontOutlinedIcon,
-  Sync as SyncIcon,
-  SyncDisabled as SyncDisabledIcon,
-  Today as TodayIcon,
-  TodayOutlined as TodayOutlinedIcon,
-  ToggleOff as ToggleOffIcon,
-  ToggleOn as ToggleOnIcon,
-  X as XIcon,
-  Update as UpdateIcon,
-  UpdateOutlined as UpdateOutlinedIcon,
-  Verified as VerifiedIcon,
-  VerifiedOutlined as VerifiedOutlinedIcon,
-  Visibility as VisibilityIcon,
-  VisibilityOff as VisibilityOffIcon,
-  Warning as WarningIcon,
-  WarningOutlined as WarningOutlinedIcon,
-  YouTube as YouTubeIcon,
-  ZoomIn as ZoomInIcon,
-  ZoomOut as ZoomOutIcon,
-} from "@mui/icons-material";
+  Accessibility,
+  AlarmClock,
+  AlarmClockOff,
+  ArrowDown,
+  ArrowDownAZ,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUp,
+  ArrowUpDown,
+  BadgeCheck,
+  BadgePercent,
+  Ban,
+  Bell,
+  BellMinus,
+  BellOff,
+  BellRing,
+  Calendar,
+  CalendarCheck,
+  CalendarDays,
+  Check,
+  CheckCheck,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  CircleArrowDown,
+  CircleArrowLeft,
+  CircleArrowRight,
+  CircleArrowUp,
+  CircleCheck,
+  CircleHelp,
+  CircleMinus,
+  CirclePlay,
+  CirclePlus,
+  CircleUser,
+  CircleUserRound,
+  CircleX,
+  Clock,
+  Copy,
+  CreditCard,
+  Download,
+  Ellipsis,
+  EllipsisVertical,
+  ExternalLink,
+  Eye,
+  EyeOff,
+  Globe,
+  Grid3x3,
+  Heart,
+  History,
+  House,
+  Image as ImageLucide,
+  Info,
+  Landmark,
+  List,
+  Lock,
+  LockOpen,
+  LogOut,
+  Mail,
+  Map,
+  MapPin,
+  MapPinned,
+  Menu,
+  MessageSquare,
+  Minus,
+  OctagonAlert,
+  Paperclip,
+  Pencil,
+  Play,
+  Plus,
+  Printer,
+  RefreshCcw,
+  RefreshCw,
+  RefreshCwOff,
+  Repeat,
+  Save,
+  Search,
+  Send,
+  Settings,
+  Share2,
+  ShoppingCart,
+  Square,
+  SquareCheck,
+  Star,
+  StarHalf,
+  Store,
+  Tag,
+  ToggleLeft,
+  ToggleRight,
+  Trash,
+  Trash2,
+  TriangleAlert,
+  User,
+  UserPlus,
+  Users,
+  X,
+  ZoomIn,
+  ZoomOut,
+  type LucideIcon,
+} from "lucide-react";
 
 import { CustomCssProps, ResponsiveSpacing } from "@aces/types";
-import { SvgIcon } from "@mui/material";
 
 import { InlineBox } from "./box";
+import { cn } from "./system";
 
 import BottleJarIcon from "../assets/bottle-jar.svg";
 import BoxDispenserIcon from "../assets/box-dispenser.svg";
@@ -202,6 +155,192 @@ import TeaLeavesIcon from "../assets/tea-leaves.svg";
 import TeaPowderIcon from "../assets/tea-powder.svg";
 import TruckIcon from "../assets/truck.svg";
 import VariousBeveragesIcon from "../assets/various-beverages.svg";
+
+// Material Design icons (Apache-2.0) for brands; lucide no longer ships logos.
+type SvgIconComponent = React.FC<
+  React.SVGProps<SVGSVGElement> & { size?: number | string }
+>;
+const brandIcon = (name: string, d: string): SvgIconComponent => {
+  const C: SvgIconComponent = ({ size = 24, ...props }) => (
+    <svg
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      fill="currentColor"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d={d} />
+    </svg>
+  );
+  C.displayName = name;
+  return C;
+};
+
+const AccessTimeIcon: LucideIcon = Clock;
+const AccessTimeFilledIcon: LucideIcon = Clock;
+const AccessibilityIcon: LucideIcon = Accessibility;
+const AccountBalanceIcon: LucideIcon = Landmark;
+const AccountCircleIcon: LucideIcon = CircleUserRound;
+const AccountCircleOutlinedIcon: LucideIcon = CircleUser;
+const AddIcon: LucideIcon = Plus;
+const AddCardIcon: LucideIcon = CreditCard;
+const AddCircleIcon: LucideIcon = CirclePlus;
+const AddCircleOutlineIcon: LucideIcon = CirclePlus;
+const AlarmIcon: LucideIcon = AlarmClock;
+const AlarmOffIcon: LucideIcon = AlarmClockOff;
+const AppsIcon: LucideIcon = Grid3x3;
+const ArrowBackIcon: LucideIcon = ArrowLeft;
+const ArrowCircleDownIcon: LucideIcon = CircleArrowDown;
+const ArrowCircleUpIcon: LucideIcon = CircleArrowUp;
+const ArrowCircleLeftIcon: LucideIcon = CircleArrowLeft;
+const ArrowCircleRightIcon: LucideIcon = CircleArrowRight;
+const ArrowDropDownIcon: LucideIcon = ChevronDown;
+const ArrowDropUpIcon: LucideIcon = ChevronUp;
+const ArrowLeftIcon: LucideIcon = ChevronLeft;
+const ArrowRightIcon: LucideIcon = ChevronRight;
+const ArrowForwardIcon: LucideIcon = ArrowRight;
+const AttachFileIcon: LucideIcon = Paperclip;
+const BlockIcon: LucideIcon = Ban;
+const CalendarMonthIcon: LucideIcon = CalendarDays;
+const CalendarTodayIcon: LucideIcon = Calendar;
+const CancelIcon: LucideIcon = CircleX;
+const CheckIcon: LucideIcon = Check;
+const CheckBoxIcon: LucideIcon = SquareCheck;
+const CheckBoxOutlineBlankIcon: LucideIcon = Square;
+const CheckCircleIcon: LucideIcon = CircleCheck;
+const CheckCircleOutlineIcon: LucideIcon = CircleCheck;
+const ChevronLeftIcon: LucideIcon = ChevronLeft;
+const ChevronRightIcon: LucideIcon = ChevronRight;
+const CloseIcon: LucideIcon = X;
+const CommentIcon: LucideIcon = MessageSquare;
+const ContentCopyIcon: LucideIcon = Copy;
+const CreateIcon: LucideIcon = Pencil;
+const DeleteIcon: LucideIcon = Trash2;
+const DeleteOutlineIcon: LucideIcon = Trash;
+const DiscountIcon: LucideIcon = BadgePercent;
+const DownloadIcon: LucideIcon = Download;
+const DownloadDoneIcon: LucideIcon = CheckCheck;
+const EditIcon: LucideIcon = Pencil;
+const EventIcon: LucideIcon = CalendarDays;
+const EventAvailableIcon: LucideIcon = CalendarCheck;
+const ExpandLessIcon: LucideIcon = ChevronUp;
+const ExpandMoreIcon: LucideIcon = ChevronDown;
+const FavoriteIcon: LucideIcon = Heart;
+const FavoriteBorderIcon: LucideIcon = Heart;
+const FormatListBulletedIcon: LucideIcon = List;
+const GroupIcon: LucideIcon = Users;
+const HelpIcon: LucideIcon = CircleHelp;
+const HelpOutlineIcon: LucideIcon = CircleHelp;
+const HistoryIcon: LucideIcon = History;
+const HomeIcon: LucideIcon = House;
+const ImageIcon: LucideIcon = ImageLucide;
+const InfoIcon: LucideIcon = Info;
+const InfoOutlinedIcon: LucideIcon = Info;
+const LanguageIcon: LucideIcon = Globe;
+const LocalGroceryStoreIcon: LucideIcon = ShoppingCart;
+const LocalGroceryStoreOutlinedIcon: LucideIcon = ShoppingCart;
+const LocalOfferIcon: LucideIcon = Tag;
+const LocalOfferOutlinedIcon: LucideIcon = Tag;
+const LockIcon: LucideIcon = Lock;
+const LockOpenIcon: LucideIcon = LockOpen;
+const LogoutIcon: LucideIcon = LogOut;
+const LoopIcon: LucideIcon = Repeat;
+const MailIcon: LucideIcon = Mail;
+const MailOutlineIcon: LucideIcon = Mail;
+const MapIcon: LucideIcon = Map;
+const MenuIcon: LucideIcon = Menu;
+const MoreHorizIcon: LucideIcon = Ellipsis;
+const MoreVertIcon: LucideIcon = EllipsisVertical;
+const NorthIcon: LucideIcon = ArrowUp;
+const NotificationsIcon: LucideIcon = Bell;
+const NotificationsActiveIcon: LucideIcon = BellRing;
+const NotificationsNoneIcon: LucideIcon = Bell;
+const NotificationsOffIcon: LucideIcon = BellOff;
+const NotificationsPausedIcon: LucideIcon = BellMinus;
+const OpenInNewIcon: LucideIcon = ExternalLink;
+const PaymentIcon: LucideIcon = CreditCard;
+const PaymentOutlinedIcon: LucideIcon = CreditCard;
+const PersonIcon: LucideIcon = User;
+const PersonAddIcon: LucideIcon = UserPlus;
+const PersonOutlineIcon: LucideIcon = User;
+const PersonOutlineOutlinedIcon: LucideIcon = User;
+const PersonPinIcon: LucideIcon = MapPinned;
+const PersonPinOutlinedIcon: LucideIcon = MapPinned;
+const PinDropIcon: LucideIcon = MapPin;
+const PinDropOutlinedIcon: LucideIcon = MapPin;
+const PlaceIcon: LucideIcon = MapPin;
+const PlaceOutlinedIcon: LucideIcon = MapPin;
+const PlayArrowIcon: LucideIcon = Play;
+const PlayCircleIcon: LucideIcon = CirclePlay;
+const PrintIcon: LucideIcon = Printer;
+const PrintOutlinedIcon: LucideIcon = Printer;
+const PublicIcon: LucideIcon = Globe;
+const PublicOutlinedIcon: LucideIcon = Globe;
+const RefreshIcon: LucideIcon = RefreshCw;
+const RemoveIcon: LucideIcon = Minus;
+const RemoveCircleIcon: LucideIcon = CircleMinus;
+const ReportIcon: LucideIcon = OctagonAlert;
+const ReportProblemIcon: LucideIcon = TriangleAlert;
+const ReportProblemOutlinedIcon: LucideIcon = TriangleAlert;
+const SaveIcon: LucideIcon = Save;
+const ScheduleIcon: LucideIcon = Clock;
+const SearchIcon: LucideIcon = Search;
+const SendIcon: LucideIcon = Send;
+const SettingsIcon: LucideIcon = Settings;
+const ShareIcon: LucideIcon = Share2;
+const ShoppingCartIcon: LucideIcon = ShoppingCart;
+const ShoppingCartOutlinedIcon: LucideIcon = ShoppingCart;
+const SouthIcon: LucideIcon = ArrowDown;
+const SortIcon: LucideIcon = ArrowUpDown;
+const SortByAlphaIcon: LucideIcon = ArrowDownAZ;
+const SortByAlphaOutlinedIcon: LucideIcon = ArrowDownAZ;
+const SortOutlinedIcon: LucideIcon = ArrowUpDown;
+const StarIcon: LucideIcon = Star;
+const StarBorderIcon: LucideIcon = Star;
+const StarHalfIcon: LucideIcon = StarHalf;
+const StorefrontIcon: LucideIcon = Store;
+const StorefrontOutlinedIcon: LucideIcon = Store;
+const SyncIcon: LucideIcon = RefreshCcw;
+const SyncDisabledIcon: LucideIcon = RefreshCwOff;
+const TodayIcon: LucideIcon = CalendarDays;
+const TodayOutlinedIcon: LucideIcon = CalendarDays;
+const ToggleOffIcon: LucideIcon = ToggleLeft;
+const ToggleOnIcon: LucideIcon = ToggleRight;
+const UpdateIcon: LucideIcon = History;
+const UpdateOutlinedIcon: LucideIcon = History;
+const VerifiedIcon: LucideIcon = BadgeCheck;
+const VerifiedOutlinedIcon: LucideIcon = BadgeCheck;
+const VisibilityIcon: LucideIcon = Eye;
+const VisibilityOffIcon: LucideIcon = EyeOff;
+const WarningIcon: LucideIcon = TriangleAlert;
+const WarningOutlinedIcon: LucideIcon = TriangleAlert;
+const ZoomInIcon: LucideIcon = ZoomIn;
+const ZoomOutIcon: LucideIcon = ZoomOut;
+const FacebookIcon = brandIcon(
+  "Facebook",
+  "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2m13 2h-2.5A3.5 3.5 0 0 0 12 8.5V11h-2v3h2v7h3v-7h3v-3h-3V9a1 1 0 0 1 1-1h2V5z",
+);
+const FacebookOutlinedIcon = brandIcon(
+  "FacebookOutlined",
+  "M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z",
+);
+const InstagramIcon = brandIcon(
+  "Instagram",
+  "M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z",
+);
+const LinkedInIcon = brandIcon(
+  "LinkedIn",
+  "M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z",
+);
+const YouTubeIcon = brandIcon(
+  "YouTube",
+  "M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z",
+);
+const XIcon = brandIcon(
+  "X",
+  "M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z",
+);
 
 export enum IconEnum {
   AccessTime = "AccessTime",
@@ -1267,48 +1406,37 @@ export const Icon = ({
       break;
   }
 
+  const wrapperProps = {
+    className: cn(
+      "inline-flex shrink-0 items-center justify-center leading-none pointer-events-none [&>svg]:h-[1em] [&>svg]:w-[1em]",
+      className,
+    ),
+    marginTop,
+    marginBottom,
+    marginRight,
+    marginLeft,
+    marginY,
+    marginX,
+    style: [
+      {
+        color: color || "inherit",
+        fontSize: iconSize,
+      },
+      style as CustomCssProps,
+    ] as CustomCssProps,
+    role,
+  };
+
   if (IconComponent && IconType === IconTypeEnum.Mui) {
     return (
-      <IconComponent
-        className={className}
-        sx={{
-          color: color || "inherit",
-          fontSize: iconSize,
-          marginTop: marginTop !== null ? marginTop : 0,
-          marginBottom: marginBottom !== null ? marginBottom : 0,
-          marginRight: marginRight !== null ? marginRight : 0,
-          marginLeft: marginLeft !== null ? marginLeft : 0,
-          marginY: marginY !== null ? marginY : 0,
-          marginX: marginX !== null ? marginX : 0,
-          pointerEvents: "none",
-          ...style,
-        }}
-        role={role}
-        {...rest}
-      />
+      <InlineBox {...wrapperProps}>
+        <IconComponent aria-hidden="true" {...rest} />
+      </InlineBox>
     );
   }
 
   if (IconComponent && IconType === IconTypeEnum.CustomSvg) {
-    return (
-      <SvgIcon
-        className={className}
-        sx={{
-          color: color || "inherit",
-          fontSize: iconSize,
-          marginTop: marginTop !== null ? marginTop : 0,
-          marginBottom: marginBottom !== null ? marginBottom : 0,
-          marginRight: marginRight !== null ? marginRight : 0,
-          marginLeft: marginLeft !== null ? marginLeft : 0,
-          marginY: marginY !== null ? marginY : 0,
-          marginX: marginX !== null ? marginX : 0,
-          pointerEvents: "none",
-          ...style,
-        }}
-      >
-        {IconComponent}
-      </SvgIcon>
-    );
+    return <InlineBox {...wrapperProps}>{IconComponent}</InlineBox>;
   }
 
   if (IconComponent && IconType === IconTypeEnum.CustomImg) {

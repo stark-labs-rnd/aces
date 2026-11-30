@@ -151,7 +151,7 @@ const CategoryToggleButton = ({
         fontSize: typography.caption2,
         padding: 2.5,
         whiteSpace: "nowrap",
-        "&.Mui-selected, &.Mui-selected:hover": {
+        "&[data-selected], &[data-selected]:hover": {
           background: palette.primary.main,
           borderColor: `${palette.primary.main} !important`,
           color: palette.primary.contrastText,

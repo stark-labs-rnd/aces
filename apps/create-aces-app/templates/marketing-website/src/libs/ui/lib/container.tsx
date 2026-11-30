@@ -1,15 +1,28 @@
-import MuiContainer, {
-  ContainerProps as MuiContainerProps,
-} from "@mui/material/Container";
+import React from "react";
 
 import { containerPadding } from "@aces/theme";
 
-interface ContainerProps extends Omit<MuiContainerProps, "sx"> {
+import { Box, type BoxProps } from "./box";
+import { mergeSx } from "./system";
+
+type MaxWidth = "xs" | "sm" | "md" | "lg" | "xl" | "xxl" | false;
+
+interface ContainerProps extends Omit<BoxProps, "maxWidth"> {
   noPadding?: boolean;
   smallPadding?: boolean;
   nested?: boolean;
-  style?: object;
+  disableGutters?: boolean;
+  maxWidth?: MaxWidth;
 }
+
+const MAX: Record<Exclude<MaxWidth, false>, string> = {
+  xs: "444px",
+  sm: "600px",
+  md: "960px",
+  lg: "1080px",
+  xl: "1440px",
+  xxl: "1920px",
+};
 
 export const Container = ({
   nested = false,
@@ -18,28 +31,35 @@ export const Container = ({
   maxWidth = nested ? false : "xl",
   smallPadding = false,
   style,
-  children,
   ...props
 }: ContainerProps) => {
+  // ACES padding unless noPadding; otherwise the legacy MUI default gutters
+  // (16px / 24px) unless disableGutters.
+  const pad = !noPadding
+    ? smallPadding
+      ? containerPadding.sm
+      : containerPadding
+    : !disableGutters
+      ? { xs: 4, sm: 6 }
+      : undefined;
+  const gutters = pad ? { paddingLeft: pad, paddingRight: pad } : {};
+
   return (
-    <MuiContainer
-      maxWidth={maxWidth}
-      disableGutters={disableGutters}
-      sx={{
-        ...(!noPadding && {
-          paddingLeft: smallPadding
-            ? { xs: containerPadding.sm }
-            : containerPadding,
-          paddingRight: smallPadding
-            ? { xs: containerPadding.sm }
-            : containerPadding,
-        }),
-        flexDirection: "column",
-        ...style,
-      }}
+    <Box
+      style={mergeSx(
+        {
+          width: "100%",
+          marginLeft: "auto",
+          marginRight: "auto",
+          boxSizing: "border-box",
+          display: "block",
+          flexDirection: "column",
+          ...(maxWidth ? { maxWidth: MAX[maxWidth] } : {}),
+        },
+        gutters,
+        style,
+      )}
       {...props}
-    >
-      {children}
-    </MuiContainer>
+    />
   );
 };

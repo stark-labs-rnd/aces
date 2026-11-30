@@ -1,59 +1,52 @@
-import React, { CSSProperties } from "react";
+import React, { type CSSProperties } from "react";
 
-import {
+import type {
   CustomCssProps,
   ImageSize,
   ResponsiveSpacing,
   Spacing,
 } from "@aces/types";
-import MuiCard from "@mui/material/Card";
-import MuiCardContent, {
-  CardContentProps as MuiCardContentProps,
-} from "@mui/material/CardContent";
-import MuiCardMedia from "@mui/material/CardMedia";
-import MuiCardActions, {
-  CardActionsProps as MuiCardActionsProps,
-} from "@mui/material/CardActions";
-import MuiCardActionArea from "@mui/material/CardActionArea";
+
+import { Box } from "./box";
+import { cn } from "./system";
 
 interface CardProps {
   id?: string;
+  component?: React.ElementType;
   raised?: boolean;
   borderRadius?: CSSProperties["borderRadius"];
   fullWidth?: boolean;
   fullHeight?: boolean;
   style?: CustomCssProps;
+  className?: string;
   children: React.ReactNode;
 }
 
 export const Card = ({
-  id,
   raised = false,
   borderRadius,
   fullWidth = true,
   fullHeight = false,
+  className,
   style,
-  children,
   ...props
-}: CardProps) => {
-  return (
-    <MuiCard
-      id={id}
-      raised={raised}
-      sx={{
-        borderRadius: borderRadius,
-        display: "flex",
-        flexDirection: "column",
-        width: fullWidth ? "100%" : "auto",
-        height: fullHeight ? "100%" : "auto",
-        ...style,
-      }}
-      {...props}
-    >
-      {children}
-    </MuiCard>
-  );
-};
+}: CardProps) => (
+  <Box
+    display="flex"
+    flexDirection="column"
+    className={cn(
+      "overflow-hidden rounded-[2.5px] bg-background text-text",
+      raised
+        ? "shadow-[0px_5px_5px_-3px_rgba(0,0,0,0.2),0px_8px_10px_1px_rgba(0,0,0,0.14),0px_3px_14px_2px_rgba(0,0,0,0.12)]"
+        : "shadow-[0px_2px_8px_0px_rgba(98,122,153,0.16)]",
+      fullWidth ? "w-full" : "w-auto",
+      fullHeight ? "h-full" : "h-auto",
+      className,
+    )}
+    style={[{ borderRadius }, style] as CustomCssProps}
+    {...props}
+  />
+);
 
 interface CardMediaProps {
   component?: React.ElementType;
@@ -65,105 +58,80 @@ interface CardMediaProps {
 }
 
 const CardMedia = ({
+  component = "img",
   alt,
   image,
   imageSize = "fill",
   height = "260px",
   style,
-  ...props
-}: CardMediaProps) => {
-  return (
-    <MuiCardMedia
-      component="img"
-      alt={alt}
-      image={image}
-      sx={{
-        ...style,
-        ...(imageSize === "native" ? { width: "auto", objectFit: "none" } : {}),
-        height: imageSize !== "native" ? height : "auto",
-      }}
-      {...props}
-    />
-  );
-};
-
+}: CardMediaProps) => (
+  <Box
+    component={component}
+    alt={alt}
+    src={image}
+    className={cn(
+      "block w-full",
+      imageSize === "native" ? "w-auto object-none" : "object-cover",
+    )}
+    style={
+      [
+        style,
+        { height: imageSize !== "native" ? height : "auto" },
+      ] as CustomCssProps
+    }
+  />
+);
 Card.Media = CardMedia;
 
-interface CardContentProps extends Pick<MuiCardContentProps, "children"> {
+interface CardContentProps {
   paddingX?: Spacing;
   paddingY?: Spacing;
   style?: CustomCssProps;
+  className?: string;
+  children?: React.ReactNode;
 }
 
 const CardContent = ({
   style,
   paddingX,
   paddingY,
+  className,
   children,
-  ...props
-}: CardContentProps) => {
-  return (
-    <MuiCardContent
-      sx={{
-        marginX: 0,
-        marginY: 0,
-        paddingX: paddingX,
-        paddingY: paddingY,
-        width: "100%",
-        flex: 1,
-        ...style,
-      }}
-      {...props}
-    >
-      {children}
-    </MuiCardContent>
-  );
-};
-
+}: CardContentProps) => (
+  <Box
+    className={cn("m-0 w-full flex-1 p-4 last:pb-6", className)}
+    paddingX={paddingX}
+    paddingY={paddingY}
+    style={style}
+  >
+    {children}
+  </Box>
+);
 Card.Content = CardContent;
 
-interface CardActionsProps extends Pick<MuiCardActionsProps, "children"> {
+interface CardActionsProps {
   marginX?: Spacing;
   marginY?: Spacing;
   marginTop?: Spacing;
   marginBottom?: Spacing;
   style?: CustomCssProps;
+  className?: string;
+  children?: React.ReactNode;
 }
 
-const CardActions = ({
-  style,
-  marginX,
-  marginTop,
-  marginBottom,
-  children,
-  ...props
-}: CardActionsProps) => {
-  return (
-    <MuiCardActions
-      sx={{
-        marginX: marginX,
-        marginTop: marginTop,
-        marginBottom: marginBottom,
-        ...style,
-      }}
-      {...props}
-    >
-      {children}
-    </MuiCardActions>
-  );
-};
-
+const CardActions = ({ className, ...props }: CardActionsProps) => (
+  <Box
+    display="flex"
+    alignItems="center"
+    className={cn("gap-2 p-2", className)}
+    {...props}
+  />
+);
 Card.Actions = CardActions;
 
-const CardActionArea = ({ children }: { children: React.ReactNode }) => {
-  return (
-    <MuiCardActionArea
-      component="a"
-      sx={{ display: "block", flexDirection: "column" }}
-    >
-      {children}
-    </MuiCardActionArea>
-  );
-};
-
+const CardActionArea = ({ children }: { children: React.ReactNode }) => (
+  <a className="block w-full cursor-pointer text-inherit hover:bg-black/[0.04]">
+    {children}
+  </a>
+);
 Card.ActionArea = CardActionArea;

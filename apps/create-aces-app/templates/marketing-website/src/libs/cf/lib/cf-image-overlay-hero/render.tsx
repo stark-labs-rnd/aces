@@ -1,12 +1,17 @@
 "use client";
 
-import { alpha } from "@mui/material";
 import { ContentfulLivePreview } from "@contentful/live-preview";
 
 import { CfBaseComponent, CfImageProps } from "@aces/types";
 import { useMediaQuery } from "@aces/hooks";
 import { generateId } from "@aces/utils";
-import { breakpoints, containerPadding, palette, shape } from "@aces/theme";
+import {
+  alpha,
+  breakpoints,
+  containerPadding,
+  palette,
+  shape,
+} from "@aces/theme";
 import { Box, Container, ImageFill, FlexBox, Text, Image, H2 } from "@aces/ui";
 
 import { CfButton, CfButtonProps } from "../cf-button/render";

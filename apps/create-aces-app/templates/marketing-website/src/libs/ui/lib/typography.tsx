@@ -1,54 +1,54 @@
-import MuiTypography, {
-  TypographyProps as MuiTypographyProps,
-} from "@mui/material/Typography";
+import React from "react";
 
-import { CustomCssProps } from "@aces/types";
+import type { CustomCssProps } from "@aces/types";
 
-interface TextBaseProps
-  extends Pick<
-    MuiTypographyProps,
-    | "align"
-    | "color"
-    | "variant"
-    | "component"
-    | "fontWeight"
-    | "letterSpacing"
-    | "lineHeight"
-    | "marginTop"
-    | "marginBottom"
-    | "children"
-  > {
+import { Box } from "./box";
+import { cn, type Responsive } from "./system";
+
+type Variant =
+  | "h1"
+  | "h2"
+  | "h3"
+  | "h4"
+  | "h5"
+  | "h6"
+  | "subtitle1"
+  | "subtitle2"
+  | "body1"
+  | "body2"
+  | "caption"
+  | "caption2";
+
+interface TextBaseProps {
+  align?: "left" | "center" | "right" | "justify" | "inherit";
+  color?: string;
+  variant?: Variant;
+  component?: React.ElementType;
+  fontWeight?: Responsive<number | string>;
+  letterSpacing?: Responsive<number | string>;
+  lineHeight?: Responsive<number | string>;
+  marginTop?: Responsive<number | string>;
+  marginBottom?: Responsive<number | string>;
+  id?: string;
+  className?: string;
   style?: CustomCssProps;
+  children?: React.ReactNode;
 }
 
 const TextBase = ({
   component = "div",
-  variant,
+  variant = "body1",
   align,
-  color,
-  fontWeight,
-  letterSpacing,
-  lineHeight,
-  style,
-  children,
+  className,
   ...props
-}: TextBaseProps) => {
-  return (
-    <MuiTypography
-      variant={variant}
-      align={align}
-      component={component}
-      color={color}
-      fontWeight={fontWeight}
-      letterSpacing={letterSpacing}
-      lineHeight={lineHeight}
-      sx={style}
-      {...props}
-    >
-      {children}
-    </MuiTypography>
-  );
-};
+}: TextBaseProps) => (
+  <Box
+    component={component}
+    textAlign={align && align !== "inherit" ? align : undefined}
+    className={cn(`typo-${variant}`, className)}
+    {...props}
+  />
+);
 
 export const H1 = ({ component = "h1", ...props }: TextBaseProps) => (
   <TextBase variant="h1" component={component} {...props} />

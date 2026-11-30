@@ -1,15 +1,39 @@
-import MuiPaper, { PaperProps as MuiPaperProps } from "@mui/material/Paper";
+import React from "react";
 
-import { CustomCssProps } from "@aces/types";
+import type { CustomCssProps } from "@aces/types";
 
-interface PaperProps extends Pick<MuiPaperProps, "elevation" | "children"> {
+import { Box } from "./box";
+import { cn } from "./system";
+
+interface PaperProps {
+  elevation?: number;
   style?: CustomCssProps;
+  className?: string;
+  children?: React.ReactNode;
 }
 
-export function Paper({ elevation = 1, style, children }: PaperProps) {
+const SHADOWS: Record<number, string> = {
+  0: "shadow-none",
+  1: "shadow-[0px_2px_8px_0px_rgba(98,122,153,0.16)]",
+  2: "shadow-[0px_1px_12px_rgba(0,0,0,0.15)]",
+};
+
+export function Paper({
+  elevation = 1,
+  style,
+  className,
+  children,
+}: PaperProps) {
   return (
-    <MuiPaper elevation={elevation} sx={style}>
+    <Box
+      className={cn(
+        "bg-background",
+        SHADOWS[elevation] ?? SHADOWS[2],
+        className,
+      )}
+      style={style}
+    >
       {children}
-    </MuiPaper>
+    </Box>
   );
 }
