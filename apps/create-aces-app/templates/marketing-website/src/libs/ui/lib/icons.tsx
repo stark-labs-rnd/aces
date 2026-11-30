@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import {
   Accessibility,
   AlarmClock,
@@ -108,53 +107,6 @@ import { CustomCssProps, ResponsiveSpacing } from "@aces/types";
 
 import { InlineBox } from "./box";
 import { cn } from "./system";
-
-import BottleJarIcon from "../assets/bottle-jar.svg";
-import BoxDispenserIcon from "../assets/box-dispenser.svg";
-import CoffeeMugTogoCupIcon from "../assets/coffee-mug-and-togo-cup.svg";
-import ColdBrewBottleIcon from "../assets/cold-brew-bottle.svg";
-import ColdBrewBottleLgIcon from "../assets/cold-brew-bottle-lg.svg";
-import DrumContainerIcon from "../assets/drum-container.svg";
-import EnergyDrinkCansIcon from "../assets/energy-drink-cans.svg";
-import FFSPouchIcon from "../assets/ffs-pouch.svg";
-import FrozenTreatIcon from "../assets/frozen-treat.svg";
-import GlassDrinkIcon from "../assets/glass-drink.svg";
-import HeartMonitorIcon from "../assets/heart-monitor.svg";
-import MartiniGlassIcon from "../assets/martini-glass.svg";
-import PailIcon from "../assets/pail.svg";
-import PlasticBottlesIcon from "../assets/plastic-bottles.svg";
-import SmoothieIcon from "../assets/smoothie.svg";
-import SportsDrinkBottleIcon from "../assets/sports-drink-bottle.svg";
-import TeabagsIcon from "../assets/tea-bags.svg";
-import ToteIcon from "../assets/tote.svg";
-import TwoColdDrinksIcon from "../assets/two-cold-drinks.svg";
-import WaterBottleIcon from "../assets/water-bottle.svg";
-import BowlsOfPowderIcon from "../assets/bowls-of-powder.svg";
-import CoffeeBeanIcon from "../assets/coffee-bean.svg";
-import CoffeeConcentrateIcon from "../assets/coffee-concentrate.svg";
-import CoffeeConcentrateLgIcon from "../assets/coffee-concentrate-lg.svg";
-import CoffeeCupIcon from "../assets/coffee-cup.svg";
-import CoffeeFilterIcon from "../assets/coffee-filter.svg";
-import CoffeePowderIcon from "../assets/coffee-powder.svg";
-import CoffeeRoasterIcon from "../assets/coffee-roaster.svg";
-import ColdBrewIcon from "../assets/cold-brew.svg";
-import DiamondIcon from "../assets/diamond.svg";
-import HandWithLeavesIcon from "../assets/hand-with-leaves.svg";
-import HerbLeafIcon from "../assets/herb-leaf.svg";
-import HotBrewIcon from "../assets/hot-brew.svg";
-import IcedBeverageIcon from "../assets/iced-beverage.svg";
-import MagnifyingLensIcon from "../assets/magnifying-lens.svg";
-import PouringBeverageIcon from "../assets/pouring-beverage.svg";
-import PremiumBadgeIcon from "../assets/premium-badge.svg";
-import ShipIcon from "../assets/ship.svg";
-import BoxIcon from "../assets/box.svg";
-import SparklingTeardropIcon from "../assets/sparkling-teardrop.svg";
-import StrawberryIcon from "../assets/strawberry.svg";
-import TeaConcentrateIcon from "../assets/tea-concentrate.svg";
-import TeaLeavesIcon from "../assets/tea-leaves.svg";
-import TeaPowderIcon from "../assets/tea-powder.svg";
-import TruckIcon from "../assets/truck.svg";
-import VariousBeveragesIcon from "../assets/various-beverages.svg";
 
 // Material Design icons (Apache-2.0) for brands; lucide no longer ships logos.
 type SvgIconComponent = React.FC<
@@ -368,8 +320,6 @@ export enum IconEnum {
   ArrowForward = "ArrowForward",
   ArrowTopRight = "ArrowTopRight",
   AttachFile = "AttachFile",
-  BottleJar = "BottleJar",
-  BoxDispenser = "BoxDispenser",
   Block = "Block",
   CalendarMonth = "CalendarMonth",
   CalendarToday = "CalendarToday",
@@ -382,9 +332,6 @@ export enum IconEnum {
   ChevronLeft = "ChevronLeft",
   ChevronRight = "ChevronRight",
   Close = "Close",
-  CoffeeMugTogoCup = "CoffeeMugTogoCup",
-  ColdBrewBottle = "ColdBrewBottle",
-  ColdBrewBottleLg = "ColdBrewBottleLg",
   Comment = "Comment",
   ContentCopy = "ContentCopy",
   Create = "Create",
@@ -393,9 +340,7 @@ export enum IconEnum {
   Discount = "Discount",
   Download = "Download",
   DownloadDone = "DownloadDone",
-  DrumContainer = "DrumContainer",
   Edit = "Edit",
-  EnergyDrinkCans = "EnergyDrinkCans",
   Event = "Event",
   EventAvailable = "EventAvailable",
   ExpandLess = "ExpandLess",
@@ -405,11 +350,7 @@ export enum IconEnum {
   Favorite = "Favorite",
   FavoriteBorder = "FavoriteBorder",
   FormatListBulleted = "FormatListBulleted",
-  FFSPouch = "FFSPouch",
-  FrozenTreat = "FrozenTreat",
-  GlassDrink = "GlassDrink",
   Group = "Group",
-  HeartMonitor = "HeartMonitor",
   Help = "Help",
   HelpOutline = "HelpOutline",
   History = "History",
@@ -432,7 +373,6 @@ export enum IconEnum {
   Mail = "Mail",
   MailOutline = "MailOutline",
   Map = "Map",
-  MartiniGlass = "MartiniGlass",
   Menu = "Menu",
   MoreHoriz = "MoreHoriz",
   MoreVert = "MoreVert",
@@ -443,7 +383,6 @@ export enum IconEnum {
   NotificationsOff = "NotificationsOff",
   NotificationsPaused = "NotificationsPaused",
   OpenInNew = "OpenInNew",
-  Pail = "Pail",
   Payment = "Payment",
   PaymentOutlined = "PaymentOutlined",
   Person = "Person",
@@ -456,7 +395,6 @@ export enum IconEnum {
   PinDropOutlined = "PinDropOutlined",
   Place = "Place",
   PlaceOutlined = "PlaceOutlined",
-  PlasticBottles = "PlasticBottles",
   PlayArrow = "PlayArrow",
   PlayCircle = "PlayCircle",
   Print = "Print",
@@ -482,8 +420,6 @@ export enum IconEnum {
   SortByAlpha = "SortByAlpha",
   SortByAlphaOutlined = "SortByAlphaOutlined",
   SortOutlined = "SortOutlined",
-  Smoothie = "Smoothie",
-  SportsDrinkBottle = "SportsDrinkBottle",
   Star = "Star",
   StarBorder = "StarBorder",
   StarHalf = "StarHalf",
@@ -491,13 +427,10 @@ export enum IconEnum {
   StorefrontOutlined = "StorefrontOutlined",
   Sync = "Sync",
   SyncDisabled = "SyncDisabled",
-  Teabags = "Teabags",
   Today = "Today",
   TodayOutlined = "TodayOutlined",
   ToggleOff = "ToggleOff",
   ToggleOn = "ToggleOn",
-  Tote = "Tote",
-  TwoColdDrinks = "TwoColdDrinks",
   X = "X",
   Update = "Update",
   UpdateOutlined = "UpdateOutlined",
@@ -505,45 +438,17 @@ export enum IconEnum {
   VerifiedOutlined = "VerifiedOutlined",
   Visibility = "Visibility",
   VisibilityOff = "VisibilityOff",
-  WaterBottle = "WaterBottle",
   Warning = "Warning",
   WarningOutlined = "WarningOutlined",
   YouTube = "YouTube",
   Zebra = "Zebra",
   ZoomIn = "ZoomIn",
   ZoomOut = "ZoomOut",
-  BowlsOfPowder = "BowlsOfPowder",
-  CoffeeBean = "CoffeeBean",
-  CoffeeConcentrate = "CoffeeConcentrate",
-  CoffeeConcentrateLg = "CoffeeConcentrateLg",
-  CoffeeCup = "CoffeeCup",
-  CoffeeFilter = "CoffeeFilter",
-  CoffeePowder = "CoffeePowder",
-  CoffeeRoaster = "CoffeeRoaster",
-  ColdBrew = "ColdBrew",
-  Diamond = "Diamond",
-  HandWithLeaves = "HandWithLeaves",
-  HerbLeaf = "HerbLeaf",
-  HotBrew = "HotBrew",
-  IcedBeverage = "IcedBeverage",
-  MagnifyingLens = "MagnifyingLens",
-  PouringBeverage = "PouringBeverage",
-  PremiumBadge = "PremiumBadge",
-  Ship = "Ship",
-  Box = "Box",
-  SparklingTeardrop = "SparklingTeardrop",
-  Strawberry = "Strawberry",
-  TeaConcentrate = "TeaConcentrate",
-  TeaLeaves = "TeaLeaves",
-  TeaPowder = "TeaPowder",
-  Truck = "Truck",
-  VariousBeverages = "VariousBeverages",
 }
 
 enum IconTypeEnum {
   Mui = "Mui",
   CustomSvg = "CustomSvg",
-  CustomImg = "CustomImg",
 }
 
 export type IconSize = number | string;
@@ -696,14 +601,6 @@ export const Icon = ({
       IconComponent = AttachFileIcon;
       IconType = IconTypeEnum.Mui;
       break;
-    case IconEnum.BottleJar:
-      IconComponent = BottleJarIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
-    case IconEnum.BoxDispenser:
-      IconComponent = BoxDispenserIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
     case IconEnum.Block:
       IconComponent = BlockIcon;
       IconType = IconTypeEnum.Mui;
@@ -752,18 +649,6 @@ export const Icon = ({
       IconComponent = CloseIcon;
       IconType = IconTypeEnum.Mui;
       break;
-    case IconEnum.CoffeeMugTogoCup:
-      IconComponent = CoffeeMugTogoCupIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
-    case IconEnum.ColdBrewBottle:
-      IconComponent = ColdBrewBottleIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
-    case IconEnum.ColdBrewBottleLg:
-      IconComponent = ColdBrewBottleLgIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
     case IconEnum.Comment:
       IconComponent = CommentIcon;
       IconType = IconTypeEnum.Mui;
@@ -796,17 +681,9 @@ export const Icon = ({
       IconComponent = DownloadDoneIcon;
       IconType = IconTypeEnum.Mui;
       break;
-    case IconEnum.DrumContainer:
-      IconComponent = DrumContainerIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
     case IconEnum.Edit:
       IconComponent = EditIcon;
       IconType = IconTypeEnum.Mui;
-      break;
-    case IconEnum.EnergyDrinkCans:
-      IconComponent = EnergyDrinkCansIcon;
-      IconType = IconTypeEnum.CustomImg;
       break;
     case IconEnum.Event:
       IconComponent = EventIcon;
@@ -840,29 +717,13 @@ export const Icon = ({
       IconComponent = FavoriteBorderIcon;
       IconType = IconTypeEnum.Mui;
       break;
-    case IconEnum.FFSPouch:
-      IconComponent = FFSPouchIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
     case IconEnum.FormatListBulleted:
       IconComponent = FormatListBulletedIcon;
       IconType = IconTypeEnum.Mui;
       break;
-    case IconEnum.FrozenTreat:
-      IconComponent = FrozenTreatIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
-    case IconEnum.GlassDrink:
-      IconComponent = GlassDrinkIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
     case IconEnum.Group:
       IconComponent = GroupIcon;
       IconType = IconTypeEnum.Mui;
-      break;
-    case IconEnum.HeartMonitor:
-      IconComponent = HeartMonitorIcon;
-      IconType = IconTypeEnum.CustomImg;
       break;
     case IconEnum.Help:
       IconComponent = HelpIcon;
@@ -959,10 +820,6 @@ export const Icon = ({
       IconComponent = MapIcon;
       IconType = IconTypeEnum.Mui;
       break;
-    case IconEnum.MartiniGlass:
-      IconComponent = MartiniGlassIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
     case IconEnum.Menu:
       IconComponent = MenuIcon;
       IconType = IconTypeEnum.Mui;
@@ -1007,10 +864,6 @@ export const Icon = ({
       IconComponent = PaymentIcon;
       IconType = IconTypeEnum.Mui;
       break;
-    case IconEnum.Pail:
-      IconComponent = PailIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
     case IconEnum.PaymentOutlined:
       IconComponent = PaymentOutlinedIcon;
       IconType = IconTypeEnum.Mui;
@@ -1054,10 +907,6 @@ export const Icon = ({
     case IconEnum.PlaceOutlined:
       IconComponent = PlaceOutlinedIcon;
       IconType = IconTypeEnum.Mui;
-      break;
-    case IconEnum.PlasticBottles:
-      IconComponent = PlasticBottlesIcon;
-      IconType = IconTypeEnum.CustomImg;
       break;
     case IconEnum.PlayArrow:
       IconComponent = PlayArrowIcon;
@@ -1159,14 +1008,6 @@ export const Icon = ({
       IconComponent = SortOutlinedIcon;
       IconType = IconTypeEnum.Mui;
       break;
-    case IconEnum.Smoothie:
-      IconComponent = SmoothieIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
-    case IconEnum.SportsDrinkBottle:
-      IconComponent = SportsDrinkBottleIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
     case IconEnum.Star:
       IconComponent = StarIcon;
       IconType = IconTypeEnum.Mui;
@@ -1195,10 +1036,6 @@ export const Icon = ({
       IconComponent = SyncDisabledIcon;
       IconType = IconTypeEnum.Mui;
       break;
-    case IconEnum.Teabags:
-      IconComponent = TeabagsIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
     case IconEnum.Today:
       IconComponent = TodayIcon;
       IconType = IconTypeEnum.Mui;
@@ -1214,14 +1051,6 @@ export const Icon = ({
     case IconEnum.ToggleOn:
       IconComponent = ToggleOnIcon;
       IconType = IconTypeEnum.Mui;
-      break;
-    case IconEnum.Tote:
-      IconComponent = ToteIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
-    case IconEnum.TwoColdDrinks:
-      IconComponent = TwoColdDrinksIcon;
-      IconType = IconTypeEnum.CustomImg;
       break;
     case IconEnum.X:
       IconComponent = XIcon;
@@ -1250,10 +1079,6 @@ export const Icon = ({
     case IconEnum.VisibilityOff:
       IconComponent = VisibilityOffIcon;
       IconType = IconTypeEnum.Mui;
-      break;
-    case IconEnum.WaterBottle:
-      IconComponent = WaterBottleIcon;
-      IconType = IconTypeEnum.CustomImg;
       break;
     case IconEnum.Warning:
       IconComponent = WarningIcon;
@@ -1296,110 +1121,6 @@ export const Icon = ({
       IconComponent = ZoomOutIcon;
       IconType = IconTypeEnum.Mui;
       break;
-    case IconEnum.BowlsOfPowder:
-      IconComponent = BowlsOfPowderIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
-    case IconEnum.CoffeeBean:
-      IconComponent = CoffeeBeanIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
-    case IconEnum.CoffeeConcentrate:
-      IconComponent = CoffeeConcentrateIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
-    case IconEnum.CoffeeConcentrateLg:
-      IconComponent = CoffeeConcentrateLgIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
-    case IconEnum.CoffeeCup:
-      IconComponent = CoffeeCupIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
-    case IconEnum.CoffeeFilter:
-      IconComponent = CoffeeFilterIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
-    case IconEnum.CoffeePowder:
-      IconComponent = CoffeePowderIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
-    case IconEnum.CoffeeRoaster:
-      IconComponent = CoffeeRoasterIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
-    case IconEnum.ColdBrew:
-      IconComponent = ColdBrewIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
-    case IconEnum.Diamond:
-      IconComponent = DiamondIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
-    case IconEnum.HandWithLeaves:
-      IconComponent = HandWithLeavesIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
-    case IconEnum.HerbLeaf:
-      IconComponent = HerbLeafIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
-    case IconEnum.HotBrew:
-      IconComponent = HotBrewIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
-    case IconEnum.IcedBeverage:
-      IconComponent = IcedBeverageIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
-    case IconEnum.MagnifyingLens:
-      IconComponent = MagnifyingLensIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
-    case IconEnum.PouringBeverage:
-      IconComponent = PouringBeverageIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
-    case IconEnum.PremiumBadge:
-      IconComponent = PremiumBadgeIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
-    case IconEnum.Ship:
-      IconComponent = ShipIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
-    case IconEnum.Box:
-      IconComponent = BoxIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
-    case IconEnum.SparklingTeardrop:
-      IconComponent = SparklingTeardropIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
-    case IconEnum.Strawberry:
-      IconComponent = StrawberryIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
-    case IconEnum.TeaConcentrate:
-      IconComponent = TeaConcentrateIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
-    case IconEnum.TeaLeaves:
-      IconComponent = TeaLeavesIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
-    case IconEnum.TeaPowder:
-      IconComponent = TeaPowderIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
-    case IconEnum.Truck:
-      IconComponent = TruckIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
-    case IconEnum.VariousBeverages:
-      IconComponent = VariousBeveragesIcon;
-      IconType = IconTypeEnum.CustomImg;
-      break;
     default:
       IconComponent = null;
       IconType = null;
@@ -1437,38 +1158,6 @@ export const Icon = ({
 
   if (IconComponent && IconType === IconTypeEnum.CustomSvg) {
     return <InlineBox {...wrapperProps}>{IconComponent}</InlineBox>;
-  }
-
-  if (IconComponent && IconType === IconTypeEnum.CustomImg) {
-    return (
-      <InlineBox
-        style={style}
-        marginY={marginY}
-        marginX={marginX}
-        marginTop={marginTop}
-        marginBottom={marginBottom}
-        marginRight={marginRight}
-        marginLeft={marginLeft}
-        width={iconSize}
-        className={className}
-      >
-        <Image
-          src={IconComponent}
-          alt={""}
-          width={400}
-          height={400}
-          style={{
-            maxWidth: "100%",
-            maxHeight: "100%",
-            height: "auto",
-            pointerEvents: "none",
-            objectFit: "contain",
-          }}
-          role={role}
-          {...rest}
-        />
-      </InlineBox>
-    );
   }
 
   return null;
