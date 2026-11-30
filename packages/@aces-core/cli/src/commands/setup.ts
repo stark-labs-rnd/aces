@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { input, password } from "@inquirer/prompts";
+import { confirm, input, password } from "@inquirer/prompts";
 
 import { importFile } from "../lib/contentful.js";
 import { CliError, log } from "../lib/log.js";
@@ -20,6 +20,8 @@ export interface SetupOptions {
   yes?: boolean;
   models: boolean;
   content: boolean;
+  /** Demo pages/navigation (default) vs a minimal starter (Apps entry + empty Home). */
+  demoContent?: boolean;
   previews: boolean;
 }
 
@@ -71,8 +73,14 @@ export async function setupCommand(opts: SetupOptions) {
     await importFile(creds, project.paths.models, "models");
   }
   if (opts.content) {
-    log.step("Importing seed content");
-    await importFile(creds, project.paths.content, "content", existsSync(project.paths.assets) ? project.paths.assets : undefined);
+    const demo =
+      opts.demoContent ??
+      (opts.yes
+        ? true
+        : await confirm({ message: "Include demo content (sample pages and navigation)?", default: true }));
+    const file = demo || !existsSync(project.paths.starter) ? project.paths.content : project.paths.starter;
+    log.step(demo ? "Importing demo content" : "Importing starter content (Apps entry + empty Home page)");
+    await importFile(creds, file, "content", existsSync(project.paths.assets) ? project.paths.assets : undefined);
   }
   if (opts.previews) {
     log.step("Live Preview URLs");

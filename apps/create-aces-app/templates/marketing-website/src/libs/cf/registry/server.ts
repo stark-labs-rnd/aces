@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 
-import type { CfFetchById } from "@aces/types";
+import type { CfAlignment, CfFetchById } from "@aces/types";
 
 import {
   CfAccordionsServer,
@@ -18,8 +18,22 @@ import {
   // aces:server-imports
 } from "../index";
 
-/** __typename -> server component (live site). */
-export const cfServerComponents: Record<string, ComponentType<CfFetchById>> = {
+/** Props every registered component accepts (extras are optional). */
+export type CfRegistryProps = CfFetchById & {
+  nested?: boolean;
+  alignment?: CfAlignment;
+};
+
+type Registry = Record<string, ComponentType<CfRegistryProps>>;
+let registry: Registry | undefined;
+
+/**
+ * __typename -> server component (live site).
+ * Built on first call: cf components and the rich text renderer import
+ * each other, so the map can't be read while modules are still loading.
+ */
+export const cfServerComponents = (): Registry =>
+  (registry ??= {
   Accordions: CfAccordionsServer,
   Banner: CfBannerServer,
   CodeEmbed: CfCodeEmbedServer,
@@ -33,4 +47,4 @@ export const cfServerComponents: Record<string, ComponentType<CfFetchById>> = {
   Callout: CfCalloutServer,
   Hero: CfHeroServer,
   // aces:server-components
-};
+  });

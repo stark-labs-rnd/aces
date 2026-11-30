@@ -10,9 +10,11 @@ import {
 } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { input, select } from "@inquirer/prompts";
+import { checkbox, confirm, input, select } from "@inquirer/prompts";
 import { Command } from "commander";
 import pc from "picocolors";
+
+import { pruneComponents, readTemplateComponents, withRequirements } from "./prune.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const TEMPLATES_DIR = join(here, "../templates");
@@ -28,6 +30,8 @@ interface Options {
   skipSetup?: boolean;
   yes?: boolean;
   local?: string;
+  components?: string;
+  demoContent?: boolean;
   space?: string;
   environment?: string;
   deliveryToken?: string;
@@ -249,8 +253,51 @@ async function main(dirArg: string | undefined, opts: Options) {
 
   const pm = opts.pm ?? detectPM();
 
+  // Components: --components a,b | all, otherwise ask (all selected by default).
+  const available = readTemplateComponents(join(TEMPLATES_DIR, template));
+  let selected = available.map((c) => c.id);
+  if (opts.components && opts.components !== "all") {
+    const wanted = opts.components.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
+    const unknown = wanted.filter(
+      (w) => !available.some((c) => c.id.toLowerCase() === w || c.title.toLowerCase() === w),
+    );
+    if (unknown.length) {
+      throw new UserError(
+        `Unknown component(s): ${unknown.join(", ")}. Available: ${available.map((c) => c.title).join(", ")}`,
+      );
+    }
+    selected = available
+      .filter((c) => wanted.includes(c.id.toLowerCase()) || wanted.includes(c.title.toLowerCase()))
+      .map((c) => c.id);
+  } else if (!opts.components && interactive && available.length) {
+    selected = await checkbox({
+      message: "Which page components? (Image and Rich Text are always included)",
+      choices: available.map((c) => ({
+        value: c.id,
+        name: c.title,
+        description: c.description,
+        checked: true,
+      })),
+      pageSize: Math.min(available.length, 12),
+    });
+  }
+  const withDeps = withRequirements(available, selected);
+  const added = withDeps.filter((id) => !selected.includes(id));
+
+  // Demo content: --demo-content / --no-demo-content, otherwise ask (default yes).
+  const demoContent =
+    opts.demoContent ??
+    (interactive && !opts.skipSetup && opts.install
+      ? await confirm({ message: "Include demo content (sample pages and navigation)?", default: true })
+      : undefined);
+
   log.step(`Creating ${pc.cyan(relative(process.cwd(), target) || ".")} from ${template}`);
   copyTemplate(template, target);
+  const removed = pruneComponents(target, available, withDeps);
+  if (added.length) {
+    log.ok(`Added required: ${added.map((id) => available.find((c) => c.id === id)?.title).join(", ")}`);
+  }
+  if (removed.length) log.ok(`Left out: ${removed.map((c) => c.title).join(", ")}`);
   const local = opts.local ? packLocal(resolve(opts.local), target) : undefined;
   if (local) writeFileSync(join(target, ".gitignore"), `${readFileSync(join(target, ".gitignore"), "utf8")}\n# create-aces-app --local\n.aces-local/\n`);
   rewritePackageJson(target, pm, local);
@@ -294,6 +341,7 @@ async function main(dirArg: string | undefined, opts: Options) {
     flag("preview-token", opts.previewToken);
     flag("management-token", opts.managementToken);
     flag("site-url", opts.siteUrl);
+    if (demoContent !== undefined) pass.push(demoContent ? "--demo-content" : "--no-demo-content");
     if (!interactive) pass.push("--yes");
     const [cmd, args] = execArgs(pm, "aces", ["setup", ...pass]);
     if (!run(cmd, args, target)) {
@@ -332,6 +380,9 @@ const program = new Command()
   .option("--no-git", "skip git init")
   .option("--skip-setup", "skip `aces setup` (Contentful)")
   .option("-y, --yes", "never prompt (CI / harness)")
+  .option("--components <list>", 'components to include, comma-separated titles or ids, or "all" (default: ask / all)')
+  .option("--demo-content", "import demo content (default)")
+  .option("--no-demo-content", "import only a minimal starter (Apps entry + empty Home page)")
   .option("--local <path>", "install @aces-core packages packed from a local ACES repo (testing)")
   .option("--space <id>", "Contentful space ID (passed to aces setup)")
   .option("--environment <id>", "Contentful environment")

@@ -25,7 +25,9 @@ program
   .option("--gtm-id <id>", "Google Tag Manager ID")
   .option("-y, --yes", "Never prompt; fail if a value is missing")
   .option("--no-models", "Skip the content model import")
-  .option("--no-content", "Skip the seed content import")
+  .option("--demo-content", "Import demo content (sample pages and navigation) (default with --yes)")
+  .option("--no-demo-content", "Import only a minimal starter (Apps entry + empty Home page)")
+  .option("--no-content", "Skip content import entirely")
   .option("--no-previews", "Skip Live Preview URLs")
   .action(setupCommand);
 

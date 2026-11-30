@@ -50,7 +50,114 @@
   "packageManager": "pnpm@12.23.0",
   "description": "Marketing website: Next.js App Router + Contentful (Live Preview, page builder, articles, search).",
   "aces": {
-    "title": "Marketing Site"
+    "title": "Marketing Site",
+    "components": [
+      {
+        "id": "Hero",
+        "title": "Hero",
+        "description": "Full-width hero with image, headline and buttons",
+        "name": "Hero",
+        "dir": "cf-hero",
+        "contentTypes": [
+          "hero"
+        ]
+      },
+      {
+        "id": "Accordions",
+        "title": "Accordions",
+        "description": "Expandable FAQ-style sections",
+        "name": "Accordions",
+        "dir": "cf-accordions",
+        "contentTypes": [
+          "accordions",
+          "accordion"
+        ]
+      },
+      {
+        "id": "Banner",
+        "title": "Banner",
+        "description": "Headline, copy, buttons and media in a coloured band",
+        "name": "Banner",
+        "dir": "cf-banner",
+        "contentTypes": [
+          "banner"
+        ]
+      },
+      {
+        "id": "Callout",
+        "title": "Callout",
+        "description": "Highlighted message with tags, buttons and media",
+        "name": "Callout",
+        "dir": "cf-callout",
+        "contentTypes": [
+          "callout"
+        ]
+      },
+      {
+        "id": "CodeEmbed",
+        "title": "Code Embed",
+        "description": "Raw HTML/script embed",
+        "name": "CodeEmbed",
+        "dir": "cf-code-embed",
+        "contentTypes": [
+          "codeEmbed"
+        ]
+      },
+      {
+        "id": "GridUpdated",
+        "title": "Grid",
+        "description": "Grid of images and rich text items",
+        "name": "Grid",
+        "dir": "cf-grid",
+        "contentTypes": [
+          "gridUpdated"
+        ]
+      },
+      {
+        "id": "Header",
+        "title": "Header",
+        "description": "Section heading",
+        "name": "Header",
+        "dir": "cf-header",
+        "contentTypes": [
+          "header"
+        ]
+      },
+      {
+        "id": "Lockup",
+        "title": "Lockup",
+        "description": "Text and media side by side (includes Video Embed)",
+        "name": "Lockup",
+        "dir": "cf-lockup",
+        "contentTypes": [
+          "lockup"
+        ],
+        "requires": [
+          "VideoEmbed"
+        ]
+      },
+      {
+        "id": "Testimonials",
+        "title": "Testimonials",
+        "description": "Quotes with name, role and photo",
+        "name": "Testimonials",
+        "dir": "cf-testimonials",
+        "contentTypes": [
+          "testimonials",
+          "testimonial"
+        ]
+      },
+      {
+        "id": "VideoEmbed",
+        "title": "Video Embed",
+        "description": "Embedded video player",
+        "name": "VideoEmbed",
+        "dir": "cf-video-embed",
+        "contentTypes": [
+          "videoEmbed"
+        ]
+      }
+    ]
   },
   "overrides": {
     "uuid": "^11.1.1",

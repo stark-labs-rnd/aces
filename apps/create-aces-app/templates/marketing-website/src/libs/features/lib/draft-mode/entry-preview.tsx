@@ -22,7 +22,7 @@ export const EntriesPreview = ({
 }) => {
   const typename = item?.__typename;
   const Component = typename
-    ? (cfServerComponents[typename] ?? standalone[typename])
+    ? (cfServerComponents()[typename] ?? standalone[typename])
     : undefined;
   if (!Component) return null;
 

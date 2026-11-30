@@ -6,7 +6,7 @@ page builder, articles, search, Live Preview and Draft Mode.
 ## Quick start
 
 ```bash
-pnpm aces:setup     # writes .env.local, imports the content model + seed content, creates Live Preview URLs
+pnpm aces:setup     # writes .env.local, imports the content model + demo (or starter) content, creates Live Preview URLs
 pnpm dev            # http://localhost:3000
 pnpm aces:doctor    # checks env, tokens and the Contentful space
 ```
@@ -27,10 +27,10 @@ pnpm exec aces setup --yes --space <id> --delivery-token <cda> \
 | `src/app/styles.css` | Brand tokens (`@theme`): colors, fonts, spacing, type scale |
 | `src/libs/theme/lib/config.ts` | The two Google fonts |
 | `src/libs/cf/lib/cf-*` | Contentful components (`index` server, `client` preview, `render`, `services`, `skeleton`) |
-| `src/libs/cf/registry` | Which content types render as Page Body / Page Hero sections |
+| `src/libs/cf/registry` | Which content types render as Page Body sections (and rich-text embeds) |
 | `src/libs/ui` | UI primitives (`@aces/ui`, Tailwind + Base UI). Import UI from here only |
 | `src/libs/features` | App shell, navigation, articles, search, draft mode |
-| `contentful/` | Content model, seed content and seed assets used by `aces setup` |
+| `contentful/` | Content model (`models.json`), demo content (`content.json`), minimal starter (`starter.json`) and seed assets |
 
 ## Common tasks
 
@@ -47,6 +47,14 @@ pnpm exec aces content export                   # save entries/assets to content
 
 **Rebrand:** edit the `@theme` block in `src/app/styles.css` and the fonts in
 `src/libs/theme/lib/config.ts`.
+
+## Content model
+
+Pages are a single **Page Body**: Hero, Rich Text Section, Image and the other
+components are blocks editors add and reorder. Links are **Internal Link**
+(page, article or PDF, optional #anchor) or **External Link** (URL, mailto:,
+tel:). Buttons point at either kind of link or a **Modal**. Articles are
+filtered by Contentful **tags**, and their author is an **Author** entry.
 
 ## Environment
 

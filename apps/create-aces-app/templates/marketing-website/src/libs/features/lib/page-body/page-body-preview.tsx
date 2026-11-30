@@ -11,7 +11,7 @@ export const PreviewPageBody = ({ items, preview, lang }: PageBodyProps) => {
     <>
       {items.map((item, index) => {
         const Component = item?.__typename
-          ? cfClientComponents[item.__typename]
+          ? cfClientComponents()[item.__typename]
           : undefined;
         if (!Component) return null;
         return (

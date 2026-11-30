@@ -5,16 +5,11 @@ import { BLOCKS, Document, INLINES, Node } from "@contentful/rich-text-types";
 import { CfAlignment, CfBaseComponent } from "@aces/types";
 import { maxTextWidth, palette, typography } from "@aces/theme";
 import { Box, FlexBox, H1, H2, H3, H4, H5, H6, Text } from "@aces/ui";
+import { cfServerComponents } from "@aces/cf/registry/server";
 import {
-  CfAccordionsServer,
   CfButtonServer,
-  CfCodeEmbedServer,
-  CfHeaderServer,
   CfImageServer,
   CfHyperlinkServer,
-  CfGridServer,
-  CfLockupServer,
-  CfVideoEmbedServer,
 } from "@aces/cf";
 
 import { fetchRichTextEmbedEntry } from "./services";
@@ -203,56 +198,25 @@ export const CfRichTextRender = ({
         const entry = await fetchRichTextEmbedEntry(id);
         const typename = entry.__typename;
 
-        switch (typename) {
-          case "Accordions":
-            return (
-              <CfAccordionsServer
-                id={id}
-                preview={preview}
-                lang={lang}
-                nested
-              />
-            );
-          case "CodeEmbed":
-            return (
-              <CfCodeEmbedServer id={id} preview={preview} lang={lang} nested />
-            );
-          case "Header":
-            return (
-              <CfHeaderServer
-                id={id}
-                preview={preview}
-                lang={lang}
-                nested
-                alignment={alignment}
-              />
-            );
-          case "Image":
-            return (
-              <FlexBox marginY={2} justifyContent={flexMapAlignment(alignment)}>
-                <CfImageServer id={id} preview={preview} lang={lang} nested />
-              </FlexBox>
-            );
-          case "GridUpdated":
-            return (
-              <CfGridServer id={id} preview={preview} lang={lang} nested />
-            );
-          case "Lockup":
-            return (
-              <CfLockupServer id={id} preview={preview} lang={lang} nested />
-            );
-          case "VideoEmbed":
-            return (
-              <CfVideoEmbedServer
-                id={id}
-                preview={preview}
-                lang={lang}
-                nested
-              />
-            );
-          default:
-            return null;
+        if (typename === "Image") {
+          return (
+            <FlexBox marginY={2} justifyContent={flexMapAlignment(alignment)}>
+              <CfImageServer id={id} preview={preview} lang={lang} nested />
+            </FlexBox>
+          );
         }
+
+        // Any registered component can be embedded as a block.
+        const Component = typename ? cfServerComponents()[typename] : undefined;
+        return Component ? (
+          <Component
+            id={id}
+            preview={preview}
+            lang={lang}
+            nested
+            alignment={alignment}
+          />
+        ) : null;
       },
       [INLINES.EMBEDDED_ENTRY]: async (node: Node) => {
         const id = node.data.target.sys.id;

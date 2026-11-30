@@ -7,15 +7,8 @@ import { BLOCKS, Document, INLINES, Node } from "@contentful/rich-text-types";
 import { CfAlignment, CfBaseComponent } from "@aces/types";
 import { maxTextWidth, palette, typography } from "@aces/theme";
 import { Box, FlexBox, H1, H2, H3, H4, H5, H6, Text } from "@aces/ui";
-import {
-  CfAccordionsClient,
-  CfCodeEmbedClient,
-  CfHeaderClient,
-  CfImageClient,
-  CfGridClient,
-  CfLockupClient,
-  CfVideoEmbedClient,
-} from "@aces/cf";
+import { CfImageClient } from "@aces/cf";
+import { cfClientComponents } from "@aces/cf/registry/client";
 
 import { CfButton } from "../cf-button/render";
 import { fetchButton } from "../cf-button/services";
@@ -91,40 +84,25 @@ const RichTextEmbedBlock = ({
 
   if (!typename) return null;
 
-  switch (typename) {
-    case "Accordions":
-      return (
-        <CfAccordionsClient id={id} preview={preview} lang={lang} nested />
-      );
-    case "CodeEmbed":
-      return <CfCodeEmbedClient id={id} preview={preview} lang={lang} nested />;
-    case "Header":
-      return (
-        <CfHeaderClient
-          id={id}
-          preview={preview}
-          lang={lang}
-          nested
-          alignment={alignment}
-        />
-      );
-    case "Image":
-      return (
-        <FlexBox marginY={2} justifyContent={flexMapAlignment(alignment)}>
-          <CfImageClient id={id} preview={preview} lang={lang} nested />
-        </FlexBox>
-      );
-    case "GridUpdated":
-      return <CfGridClient id={id} preview={preview} lang={lang} nested />;
-    case "Lockup":
-      return <CfLockupClient id={id} preview={preview} lang={lang} nested />;
-    case "VideoEmbed":
-      return (
-        <CfVideoEmbedClient id={id} preview={preview} lang={lang} nested />
-      );
-    default:
-      return null;
+  if (typename === "Image") {
+    return (
+      <FlexBox marginY={2} justifyContent={flexMapAlignment(alignment)}>
+        <CfImageClient id={id} preview={preview} lang={lang} nested />
+      </FlexBox>
+    );
   }
+
+  // Any registered component can be embedded as a block.
+  const Component = cfClientComponents()[typename];
+  return Component ? (
+    <Component
+      id={id}
+      preview={preview}
+      lang={lang}
+      nested
+      alignment={alignment}
+    />
+  ) : null;
 };
 
 interface RichTextEmbedInlineProps extends Pick<

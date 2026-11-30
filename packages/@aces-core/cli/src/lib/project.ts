@@ -22,6 +22,7 @@ export interface Project {
   paths: {
     models: string;
     content: string;
+    starter: string;
     assets: string;
     cfLib: string;
     cfIndex: string;
@@ -82,6 +83,7 @@ export const loadProject = async (start?: string): Promise<Project> => {
     paths: {
       models: join(root, "contentful/models.json"),
       content: join(root, "contentful/content.json"),
+      starter: join(root, "contentful/starter.json"),
       assets: join(root, "contentful/assets"),
       cfLib,
       cfIndex: join(cfLib, "index.ts"),

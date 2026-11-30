@@ -21,8 +21,12 @@ npx create-aces-app my-site --yes --space <id> --delivery-token <cda> \
   --preview-token <cpa> --management-token <cma>   # unattended
 ```
 
-It uses the package manager you ran it with (`--pm` to override), installs,
-then runs `aces setup`.
+It asks for the template, which page components to include (`--components
+"Hero,Lockup"` or `all`), and whether to import demo content
+(`--no-demo-content` imports only an Apps entry and an empty Home page). Then it
+installs with the package manager you ran it with (`--pm` to override) and runs
+`aces setup`. Image and Rich Text are always included; components that others
+depend on are added automatically.
 
 ## Develop the framework
 

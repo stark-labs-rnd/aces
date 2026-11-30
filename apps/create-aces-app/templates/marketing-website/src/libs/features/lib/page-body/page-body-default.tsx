@@ -10,7 +10,7 @@ export const DefaultPageBody = ({ items, preview, lang }: PageBodyProps) => {
     <>
       {items.map((item, index) => {
         const Component = item?.__typename
-          ? cfServerComponents[item.__typename]
+          ? cfServerComponents()[item.__typename]
           : undefined;
         if (!Component) return null;
         return (
