@@ -134,15 +134,24 @@ export const replaceLinkTarget = ({ models }: ExportFiles, from: string, to: str
 export const getContentType = (models: Json, id: string) =>
   (models.contentTypes ?? []).find((c: Json) => c.sys.id === id);
 
+const pruneLayout = (items: Json[], fieldId: string): Json[] =>
+  items
+    .filter((item) => item.fieldId !== fieldId)
+    .map((item) => (Array.isArray(item.items) ? { ...item, items: pruneLayout(item.items, fieldId) } : item));
+
 /** Remove a field from a content type, its editor-interface control, and entry values. */
 export const removeField = ({ models, content }: ExportFiles, typeId: string, fieldId: string) => {
   const ct = getContentType(models, typeId);
   if (!ct) return;
   ct.fields = ct.fields.filter((f: Json) => f.id !== fieldId);
   for (const ei of models.editorInterfaces ?? []) {
-    if (ei.sys?.contentType?.sys?.id === typeId && Array.isArray(ei.controls)) {
+    if (ei.sys?.contentType?.sys?.id !== typeId) continue;
+    if (Array.isArray(ei.controls)) {
       ei.controls = ei.controls.filter((c: Json) => c.fieldId !== fieldId);
     }
+    // Editor layout (tabs / field groups) lists field ids too; Contentful
+    // rejects the editor interface if any of them don't exist.
+    if (Array.isArray(ei.editorLayout)) ei.editorLayout = pruneLayout(ei.editorLayout, fieldId);
   }
   for (const e of content?.entries ?? []) {
     if (e.sys.contentType.sys.id === typeId) delete e.fields?.[fieldId];

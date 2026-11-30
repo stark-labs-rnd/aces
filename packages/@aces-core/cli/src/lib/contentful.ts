@@ -38,6 +38,48 @@ const withReadableErrors = async (label: string, fn: () => Promise<unknown>) => 
   }
 };
 
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/**
+ * Pre-flight check of a content model export: link validations must point at
+ * content types in the file, and editor-interface controls / layout entries
+ * must point at existing fields. Contentful rejects these mid-import.
+ */
+export const checkModelFile = (contentFile: string): string[] => {
+  const m = JSON.parse(readFileSync(contentFile, "utf8"));
+  const types = new Map<string, Set<string>>(
+    (m.contentTypes ?? []).map((ct: any) => [ct.sys.id, new Set(ct.fields.map((f: any) => f.id))]),
+  );
+  const problems: string[] = [];
+  const walk = (node: any, where: string) => {
+    if (Array.isArray(node)) node.forEach((n) => walk(n, where));
+    else if (node && typeof node === "object") {
+      for (const id of node.linkContentType ?? []) {
+        if (!types.has(id)) problems.push(`${where} links to missing content type "${id}"`);
+      }
+      Object.values(node).forEach((v) => walk(v, where));
+    }
+  };
+  for (const ct of m.contentTypes ?? []) for (const f of ct.fields) walk(f, `${ct.sys.id}.${f.id}`);
+  const layoutIds = (items: any[]): string[] =>
+    items.flatMap((i) => (i.fieldId ? [i.fieldId] : layoutIds(i.items ?? [])));
+  for (const ei of m.editorInterfaces ?? []) {
+    const id = ei.sys?.contentType?.sys?.id;
+    const fields = types.get(id);
+    if (!fields) {
+      problems.push(`editor interface for missing content type "${id}"`);
+      continue;
+    }
+    for (const c of ei.controls ?? []) {
+      if (!fields.has(c.fieldId)) problems.push(`${id}: control for missing field "${c.fieldId}"`);
+    }
+    for (const fid of layoutIds(ei.editorLayout ?? [])) {
+      if (!fields.has(fid)) problems.push(`${id}: editor layout lists missing field "${fid}"`);
+    }
+  }
+  return problems;
+};
+/* eslint-enable @typescript-eslint/no-explicit-any */
+
 /**
  * contentful-import can create tags but not update them, so re-running an
  * import against a space that already has a tag fails. Drop tags that exist
@@ -71,6 +113,14 @@ export const importFile = async (
   mode: "models" | "content",
   assetsDirectory?: string,
 ) => {
+  if (mode === "models") {
+    const problems = checkModelFile(contentFile);
+    if (problems.length) {
+      throw new CliError(
+        `${basename(contentFile)} is inconsistent; nothing was imported:\n  - ${problems.slice(0, 20).join("\n  - ")}`,
+      );
+    }
+  }
   const file = await withoutExistingTags(creds, contentFile);
   await withReadableErrors(`${mode} import`, () => contentfulImport({
     spaceId: creds.spaceId,

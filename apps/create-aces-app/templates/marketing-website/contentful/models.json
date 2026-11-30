@@ -4564,9 +4564,6 @@
               "fieldId": "title"
             },
             {
-              "fieldId": "pageHero"
-            },
-            {
               "fieldId": "pageBody"
             },
             {
@@ -5999,9 +5996,6 @@
                 },
                 {
                   "fieldId": "featured"
-                },
-                {
-                  "fieldId": "categories"
                 },
                 {
                   "fieldId": "excerpt"
