@@ -1,53 +1,17 @@
-# Change Log
+# Changelog
 
-All notable changes to this project will be documented in this file.
-
-The format is based on [Keep a Changelog](http://keepachangelog.com/)
-and this project adheres to [Semantic Versioning](http://semver.org/).
-
-## [1.0.0] - 2025-02-24
-
-Production Release
-
-### Added
-
-- App Shell
-  - Drawers
-    - Globale Navigations Drawer
-    - Globale Search Drawer
-  - Footer
-  - Header
-  - Logo
-  - Socials
-- Articles
-  - Article Cards
-  - Article Listing
-  - Related Articles
-- Draft Mode
-- Forms
-  - HubSpot Forms
-  - Pardot Forms
-- Metadata
-- Navigations
-  - Footer Navigation
-  - Main Navigation
-  - Menus
-    - 2 Level
-    - Dropdown Menu
-    - Menu Link
-  - Privacy Navigation
-  - Sedcondary Navigation
-- Page Body
-  - 15 CF Components
-- Page Hero
-  - 1 CF Page Hero
-
-## [x.x.x] - yyyy-mm-dd
-
-Description of release.
-
-### Added
-
-### Changed
+## [Unreleased]
 
 ### Fixed
+- Root layout reads the locale from a middleware header (no sync `params` on the root layout).
+- Middleware remembers the locale in a cookie, forwards it as `x-aces-locale`, keeps the query string on `/en-US` redirects, and skips static files.
+- Fonts are referenced through CSS variables to avoid Emotion hydration mismatches.
+- Draft routes redirect with the locale prefix.
+- Live Preview re-fetches the page on save so new Page Body blocks appear.
+- SEO social image handles the GraphQL asset shape.
+- `/api/draft/entries` no longer echoes the preview secret.
+- `vite.config.ts` only inlines `NEXT_PUBLIC_*` vars into public scripts.
+- Added missing `@mui/system` and `@types/react-transition-group`.
+
+### Added
+- CSP `frame-ancestors` for Contentful Live Preview.

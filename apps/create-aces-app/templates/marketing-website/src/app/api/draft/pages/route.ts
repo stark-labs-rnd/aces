@@ -88,8 +88,9 @@ export async function GET(request: Request) {
   specialtyPageRedirect(specialtyPage);
 
   if (parentPage) {
-    redirect(`/${parentPage.slug}/${slug}`);
+    redirect(`/${locale}/${parentPage.slug}/${slug}`);
   }
 
-  redirect(`/${slug}`);
+  // Locale-prefixed so the middleware switches to (and remembers) the previewed language.
+  redirect(`/${locale}/${slug}`);
 }

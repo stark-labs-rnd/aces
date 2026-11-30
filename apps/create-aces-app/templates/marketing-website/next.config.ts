@@ -7,18 +7,25 @@ const nextConfig: NextConfig = {
   },
   images: {
     remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.ctfassets.net",
-        port: "",
-      },
-      {
-        protocol: "https",
-        hostname: "downloads.ctfassets.net",
-        port: "",
-      },
+      { protocol: "https", hostname: "images.ctfassets.net" },
+      { protocol: "https", hostname: "downloads.ctfassets.net" },
+      { protocol: "https", hostname: "videos.ctfassets.net" },
     ],
     dangerouslyAllowSVG: true,
+  },
+  async headers() {
+    return [
+      {
+        // Allow the site to load inside Contentful's Live Preview iframe.
+        source: "/:path*",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: "frame-ancestors 'self' https://app.contentful.com",
+          },
+        ],
+      },
+    ];
   },
 };
 

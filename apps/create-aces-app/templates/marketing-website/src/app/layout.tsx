@@ -1,12 +1,12 @@
 import React from "react";
 import Script from "next/script";
-import { draftMode } from "next/headers";
+import { draftMode, headers } from "next/headers";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v13-appRouter";
 import { ThemeProvider } from "@mui/material/styles";
 
-import { defaultLocale } from "@aces/i18n";
-import { palette, theme } from "@aces/theme";
+import { defaultLocale, LocaleHeader, locales } from "@aces/i18n";
+import { headerFont, palette, primaryFont, theme } from "@aces/theme";
 import { FlexBox } from "@aces/ui";
 import { DraftModeBar, HeaderServer, FooterServer } from "@aces/features";
 
@@ -27,19 +27,29 @@ export async function generateMetadata() {
 
 export default async function RootLayout({
   children,
-  params: { lang = defaultLocale },
 }: Readonly<{
   children: React.ReactNode;
-  params: { lang?: string };
 }>) {
+  // The root layout sits above app/[lang], so it gets no lang param. The
+  // middleware passes the resolved locale in a request header instead.
+  const requested = (await headers()).get(LocaleHeader) || defaultLocale;
+  const lang = locales.some((l) => l.locale === requested)
+    ? requested
+    : defaultLocale;
   const { isEnabled } = await draftMode();
   const appId = process.env.NEXT_PUBLIC_CF_APP_ID || "";
   const gtmId = process.env.NEXT_PUBLIC_CF_GTM_ID || "";
 
   return (
-    <html lang={lang}>
+    <html
+      lang={lang}
+      className={`${headerFont.variable} ${primaryFont.variable}`}
+    >
       {gtmId && <GoogleTagManager gtmId={gtmId} />}
-      <body style={{ backgroundColor: palette.background.default }}>
+      <body
+        style={{ backgroundColor: palette.background.default }}
+        suppressHydrationWarning
+      >
         <AppRouterCacheProvider>
           <ThemeProvider theme={theme}>
             <HeaderServer

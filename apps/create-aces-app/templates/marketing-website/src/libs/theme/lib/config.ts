@@ -113,7 +113,7 @@ declare module "@mui/material/Typography" {
 
 const defaultTheme = createTheme();
 
-export const headerFont = localFont({
+const headerFontLoader = localFont({
   src: [
     {
       path: "../../../../public/fonts/BeausiteFit-Regular.woff2",
@@ -129,7 +129,7 @@ export const headerFont = localFont({
   variable: "--font-header",
 });
 
-export const primaryFont = localFont({
+const primaryFontLoader = localFont({
   src: [
     {
       path: "../../../../public/fonts/Gotham-Book.woff2",
@@ -164,6 +164,22 @@ export const primaryFont = localFont({
   ],
   variable: "--font-primary",
 });
+
+// Reference fonts through their CSS variables (the .variable classes are set
+// on <html> in the root layout). Using next/font's generated family names
+// directly makes server and client compute different Emotion class hashes,
+// which causes hydration mismatches.
+const fontVar = (
+  loader: { variable: string; className: string },
+  cssVar: string,
+) => ({
+  variable: loader.variable,
+  className: loader.className,
+  style: { fontFamily: `var(${cssVar}), "Helvetica Neue", Arial, sans-serif` },
+});
+
+export const headerFont = fontVar(headerFontLoader, "--font-header");
+export const primaryFont = fontVar(primaryFontLoader, "--font-primary");
 
 export const fontWeights = {
   thin: 100,

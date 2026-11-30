@@ -56,7 +56,18 @@ export async function buildMetadata(
   const socialDescription = seo.socialDescription
     ? seo.socialDescription
     : seo.description;
-  const socialImage = seo.socialImage
+  // GraphQL returns { url, width, height, contentType }; the CMA shape has fields.file.
+  const gqlImage = seo.socialImage as unknown as
+    | { url?: string; width?: number; height?: number; contentType?: string }
+    | undefined;
+  const socialImage = gqlImage?.url
+    ? {
+        url: gqlImage.url,
+        width: gqlImage.width,
+        height: gqlImage.height,
+        type: gqlImage.contentType ?? "image/jpeg",
+      }
+    : seo.socialImage?.fields?.file
     ? {
         url: `https://${seo.socialImage.fields.file[defaultLocale].url}`,
         width: seo.socialImage.fields.file[defaultLocale].details.image.width,

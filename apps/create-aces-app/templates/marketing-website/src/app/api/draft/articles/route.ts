@@ -78,5 +78,5 @@ export async function GET(request: Request) {
     sameSite: "none",
   });
 
-  redirect(`${RouteDirectory.Articles}/${slug}`);
+  redirect(`/${locale}${RouteDirectory.Articles}/${slug}`);
 }

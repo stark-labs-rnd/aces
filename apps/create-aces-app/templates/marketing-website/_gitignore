@@ -1,0 +1,21 @@
+# Renamed to .gitignore by create-aces-app (npm strips .gitignore from published packages).
+node_modules/
+.pnpm-store/
+
+# Next.js / builds
+.next/
+out/
+build/
+storybook-static/
+*.tsbuildinfo
+next-env.d.ts
+
+# Env and secrets
+.env
+.env*.local
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+*.log

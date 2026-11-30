@@ -38,5 +38,5 @@ export async function GET(request: Request) {
     sameSite: "none",
   });
 
-  redirect(`/draft/entries?id=${id}`);
+  redirect(`/${locale}/draft/entries?id=${id}`);
 }
