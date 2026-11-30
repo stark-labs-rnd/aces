@@ -9,7 +9,6 @@ import { fetchPageData } from "@aces/contentful";
 import {
   buildMetadata,
   DefaultPageBody,
-  DefaultPageHero,
   PagePreviewClient,
 } from "@aces/features";
 
@@ -58,17 +57,11 @@ export default async function Page({
     return <PagePreviewClient slug={sliceSlug(slug)} />;
   }
 
-  const pageHeroResponse = pageData.pageHeroResponse.data.page.pageHero;
   const pageBodyResponse =
     pageData.pageBodyResponse.data.page.pageBodyCollection.items;
 
   return (
     <>
-      <DefaultPageHero
-        item={pageHeroResponse}
-        preview={isEnabled}
-        lang={lang}
-      />
       <DefaultPageBody
         items={pageBodyResponse}
         preview={isEnabled}

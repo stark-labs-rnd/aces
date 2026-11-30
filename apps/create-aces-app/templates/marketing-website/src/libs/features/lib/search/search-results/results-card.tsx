@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { generateId, truncate } from "@aces/utils";
-import { CfLinkTypes, PageLinkTypes } from "@aces/types";
+import { PageLinkTypes } from "@aces/types";
 import { fontWeights, palette, shape, typography } from "@aces/theme";
 import { Box, Card, Chip, FlexBox, Skeleton, Text } from "@aces/ui";
 import { CfLink } from "@aces/cf";
@@ -21,13 +21,13 @@ export const ResultsCard = ({
 
   return (
     <CfLink
-      linkType={CfLinkTypes.PageLink}
-      pageLink={{
-        slug: slug,
-        __typename: __typename as PageLinkTypes,
+      link={{
+        __typename: "InternalLink",
+        page: {
+          slug: slug,
+          __typename: __typename as PageLinkTypes,
+        },
       }}
-      customLink={undefined}
-      target="_self"
       style={{
         display: "flex",
         width: "100%",

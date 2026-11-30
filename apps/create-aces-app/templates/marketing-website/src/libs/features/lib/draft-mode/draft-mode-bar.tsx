@@ -1,4 +1,3 @@
-import { CfLinkTypes } from "@aces/types";
 import { Box, Button, Container, Text } from "@aces/ui";
 import { CfLink } from "@aces/cf";
 
@@ -33,12 +32,7 @@ export const DraftModeBar = () => {
           >
             <strong>Draft Mode</strong>
           </Text.Small>
-          <CfLink
-            linkType={CfLinkTypes.CustomLink}
-            target="_self"
-            pageLink={undefined}
-            customLink="/api/disable-draft"
-          >
+          <CfLink href="/api/disable-draft">
             <Button>
               <Text.Small>Exit Draft Mode</Text.Small>
             </Button>

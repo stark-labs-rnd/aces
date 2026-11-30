@@ -10,9 +10,16 @@ export enum OrderTypes {
 }
 
 export enum Query {
-  categories = "categories",
+  tags = "tags",
   order = "order",
 }
+
+/** Older links used ?categories=...; still honoured as an alias for ?tags=. */
+export const LegacyTagsQuery = "categories";
+
+/** Selected tag ids from the URL (?tags=, falling back to ?categories=). */
+export const getTagParam = (getQueryParam: (key: string) => string | null) =>
+  getQueryParam(Query.tags) ?? getQueryParam(LegacyTagsQuery);
 
 export const ArticleListingConfig = {
   ArticlesLimit: 16,

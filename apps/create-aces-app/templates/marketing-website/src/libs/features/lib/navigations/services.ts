@@ -14,7 +14,8 @@ export const MenuItemFragment = gql`
     internalTitle
     title
     link {
-      ...Link
+      ...InternalLink
+      ...ExternalLink
     }
     hideOnDesktop
     hideOnMobile

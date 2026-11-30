@@ -24,8 +24,10 @@ import {
 } from "../drawers";
 import { EnableSearch } from "../../../config";
 
-interface HeaderProps
-  extends Omit<CfBaseComponent, "internalTitle" | "__typename"> {
+interface HeaderProps extends Omit<
+  CfBaseComponent,
+  "internalTitle" | "__typename"
+> {
   logos: LogosType;
   navigations: {
     mainNavigation: [];

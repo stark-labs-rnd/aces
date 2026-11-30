@@ -11,7 +11,6 @@ import {
 import { fetchPageDataPreview } from "@aces/contentful";
 
 import { PreviewPageBody } from "../page-body";
-import { PreviewPageHero } from "../page-hero";
 
 export default function PagePreviewClient({ slug }: { slug: string }) {
   const [pageData, setPageData] = useState<any>(null);
@@ -47,7 +46,6 @@ export default function PagePreviewClient({ slug }: { slug: string }) {
 
   return (
     <ContentfulLivePreviewProvider locale={lang}>
-      <PreviewPageHero item={content.pageEntry.pageHero} preview lang={lang} />
       <PreviewPageBody
         items={content.pageEntry.pageBodyCollection.items}
         preview

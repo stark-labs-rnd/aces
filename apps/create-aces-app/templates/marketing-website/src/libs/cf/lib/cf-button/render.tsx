@@ -3,7 +3,12 @@
 import { ContentfulLivePreview } from "@contentful/live-preview";
 
 import { useUIState } from "@aces/store";
-import { CfBaseComponent, CfLinkProps, CustomCssProps } from "@aces/types";
+import {
+  CfBaseComponent,
+  CfLinkProps,
+  CustomCssProps,
+  isCfLink,
+} from "@aces/types";
 import { generateId } from "@aces/utils";
 import { palette } from "@aces/theme";
 import { Button, ButtonColor, ButtonVariant, Icon, IconEnum } from "@aces/ui";
@@ -56,10 +61,6 @@ export const CfButton = ({
 
   const { setActiveModal } = useUIState();
 
-  const isCfLink = (link: any): link is CfLinkProps => {
-    return !!link && "linkType" in link;
-  };
-
   const isCfModal = (link: any): link is CfModalProps => {
     return !!link && "internalTitle" in link;
   };
@@ -69,10 +70,7 @@ export const CfButton = ({
   if (isCfLink(link)) {
     return (
       <CfLink
-        linkType={link.linkType}
-        pageLink={link.pageLink}
-        customLink={link.customLink}
-        target={link.target}
+        link={link}
         lang={lang}
         style={{
           width: fullWidth ? "100%" : "auto",
@@ -188,10 +186,6 @@ export const CfButtonListing = ({
   link,
   style,
 }: CfButtonListingProps) => {
-  const isCfLink = (link: any): link is CfLinkProps => {
-    return !!link && "linkType" in link;
-  };
-
   const isCfModal = (link: any): link is CfModalProps => {
     return !!link && "internalTitle" in link;
   };
@@ -200,12 +194,7 @@ export const CfButtonListing = ({
 
   if (isCfLink(link)) {
     return (
-      <CfLink
-        linkType={link.linkType}
-        target={link.target}
-        pageLink={link.pageLink}
-        customLink={link.customLink}
-      >
+      <CfLink link={link}>
         <Button
           key={generateId(internalTitle)}
           id={generateId(internalTitle)}

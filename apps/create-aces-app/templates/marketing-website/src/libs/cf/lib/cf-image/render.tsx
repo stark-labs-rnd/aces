@@ -1,6 +1,5 @@
 "use client";
 
-
 import { ContentfulLivePreview } from "@contentful/live-preview";
 
 import { useMediaQuery } from "@aces/hooks";

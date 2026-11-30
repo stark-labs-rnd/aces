@@ -205,16 +205,7 @@ const ArticlePreviewBody = ({ slug }: ArticlePreviewClientProps) => {
             >
               {article.title}
             </H3>
-            {article.categoriesCollection?.items && (
-              <ArticleTags
-                categoriesCollection={article.categoriesCollection}
-                {...ContentfulLivePreview.getProps({
-                  entryId: article.sys.id,
-                  fieldId: "categories",
-                  locale: lang,
-                })}
-              />
-            )}
+            <ArticleTags tags={article.contentfulMetadata?.tags} />
           </Box>
           <Box marginY={8}>
             {article.bodyCopy?.json && (
@@ -242,7 +233,10 @@ const ArticlePreviewBody = ({ slug }: ArticlePreviewClientProps) => {
           </Box>
         </Container>
         <Box width={{ xs: "100%", lg: templateRailsWidth }}>
-          <FlexBox justifyContent="center" display={{ xs: "flex", lg: "none " }}>
+          <FlexBox
+            justifyContent="center"
+            display={{ xs: "flex", lg: "none " }}
+          >
             <PreviewBackToListing lang={lang} />
           </FlexBox>
         </Box>

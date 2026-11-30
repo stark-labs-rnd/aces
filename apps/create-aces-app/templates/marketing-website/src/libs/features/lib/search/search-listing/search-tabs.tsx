@@ -1,6 +1,5 @@
 "use client";
 
-
 import { useQueryParam } from "@aces/hooks";
 import { Tab, Tabs } from "@aces/ui";
 

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 
-import { fetchAllCategories, fetchSpecialtyPageData } from "@aces/contentful";
+import { fetchArticleTags, fetchSpecialtyPageData } from "@aces/contentful";
 import { defaultLocale, getLocale } from "@aces/i18n";
 import { PageProps, SpecialtyPages } from "@aces/types";
 import { toSingleValueArray } from "@aces/utils";
@@ -56,14 +56,19 @@ export default async function ArticlesPage({
   searchParams,
 }: {
   params: Promise<PageProps>;
-  searchParams: Promise<{ categories?: string[]; order?: OrderTypes }>;
+  // ?categories= is the legacy name for ?tags=.
+  searchParams: Promise<{
+    tags?: string | string[];
+    categories?: string | string[];
+    order?: OrderTypes;
+  }>;
 }) {
   const resolvedParams = await Promise.resolve(params);
   const resolvedSearchParams = await Promise.resolve(searchParams);
 
-  const categories = resolvedSearchParams?.categories
-    ? toSingleValueArray(resolvedSearchParams?.categories)
-    : null;
+  const tagParam =
+    resolvedSearchParams?.tags ?? resolvedSearchParams?.categories;
+  const tags = tagParam ? toSingleValueArray(tagParam) : null;
   const order =
     resolvedSearchParams?.order || ArticleListingConfig.DefaultOrder;
 
@@ -75,7 +80,7 @@ export default async function ArticlesPage({
   }
 
   const initialArticles = await fetchArticles(
-    categories,
+    tags,
     ArticleListingConfig.ArticlesLimit,
     0,
     order,
@@ -92,11 +97,7 @@ export default async function ArticlesPage({
     lang,
   );
 
-  const categoriesCollection = await fetchAllCategories(
-    excludedSlugs,
-    isEnabled,
-    lang,
-  );
+  const articleTags = await fetchArticleTags(excludedSlugs, isEnabled, lang);
 
   return (
     <Box marginY={8}>
@@ -120,7 +121,7 @@ export default async function ArticlesPage({
             <ArticleListing
               initialArticles={initialArticles.items}
               initialTotal={initialArticles.total}
-              categoriesCollection={categoriesCollection}
+              tags={articleTags}
               allArticlesTotal={allArticlesTotal}
               excludedSlugs={excludedSlugs}
               preview={isEnabled}

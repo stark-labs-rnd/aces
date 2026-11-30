@@ -9,8 +9,10 @@ import { Logo, LogosType } from "../logo/render";
 import { Socials } from "../socials/render";
 import { palette } from "@aces/theme";
 
-interface FooterProps
-  extends Omit<CfBaseComponent, "internalTitle" | "__typename"> {
+interface FooterProps extends Omit<
+  CfBaseComponent,
+  "internalTitle" | "__typename"
+> {
   logos: LogosType;
   navigations: {
     footerNavigation: [];

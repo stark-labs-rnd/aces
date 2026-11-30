@@ -5,9 +5,7 @@ import { fetchRichTextSectionData } from "./services";
 import { RichTextSectionSkeleton } from "./skeleton";
 
 export interface CfRichTextSectionServerProps
-  extends CfFetchById,
-    Nested,
-    SmallPadding {}
+  extends CfFetchById, Nested, SmallPadding {}
 
 export const CfRichTextSectionServer = async ({
   id,

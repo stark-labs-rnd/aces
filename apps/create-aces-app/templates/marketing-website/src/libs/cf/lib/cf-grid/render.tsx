@@ -11,7 +11,6 @@ import { generateId } from "@aces/utils";
 import { componentSpacing, maxTextWidth, palette, shape } from "@aces/theme";
 import { Box, Col, Container, Row } from "@aces/ui";
 
-import { CfCardProps } from "../cf-card/render";
 import { CfRichTextSectionProps } from "../cf-rich-text-section/render";
 import { CfRichTextSectionServer } from "../cf-rich-text-section";
 import { CfImageServer } from "../cf-image";
@@ -21,7 +20,7 @@ export interface CfGridProps extends CfBaseComponent, Nested {
   gridColumnCount: number;
   gridItemsStyle: CfGridItemsStyleTypes;
   verticalAlignment: CfVerticalAlignment;
-  listItems: (CfCardProps | CfImageProps | CfRichTextSectionProps)[];
+  listItems: (CfImageProps | CfRichTextSectionProps)[];
 }
 
 export const CfGrid = ({

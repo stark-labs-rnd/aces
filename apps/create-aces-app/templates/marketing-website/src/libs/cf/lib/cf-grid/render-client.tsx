@@ -13,7 +13,6 @@ import { generateId } from "@aces/utils";
 import { componentSpacing, maxTextWidth, palette, shape } from "@aces/theme";
 import { Box, Col, Container, Row } from "@aces/ui";
 
-import { CfCardProps } from "../cf-card/render";
 import { CfRichTextSectionProps } from "../cf-rich-text-section/render";
 import { CfRichTextSectionClient } from "../cf-rich-text-section/client";
 import { CfImageClient } from "../cf-image/client";
@@ -23,7 +22,7 @@ export interface CfGridClientRenderProps extends CfBaseComponent, Nested {
   gridColumnCount: number;
   gridItemsStyle: CfGridItemsStyleTypes;
   verticalAlignment: CfVerticalAlignment;
-  listItems: (CfCardProps | CfImageProps | CfRichTextSectionProps)[];
+  listItems: (CfImageProps | CfRichTextSectionProps)[];
 }
 
 export const CfGridClientRender = ({
@@ -112,9 +111,7 @@ export const CfGridClientRender = ({
             const itemId = item?.sys?.id || "";
             const key = generateId(`${itemId || id}-${index}`);
 
-            const isCfRichText = (
-              i: any,
-            ): i is CfRichTextSectionProps => {
+            const isCfRichText = (i: any): i is CfRichTextSectionProps => {
               return "backgroundColor" in i;
             };
 

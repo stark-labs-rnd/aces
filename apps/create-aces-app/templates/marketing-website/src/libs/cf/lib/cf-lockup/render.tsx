@@ -24,7 +24,6 @@ import { CfButton, CfButtonProps } from "../cf-button/render";
 import { CfImage } from "../cf-image/render";
 import { CfRichTextRenderClient } from "../cf-rich-text-render/client";
 import { CfVideoEmbed, CfVideoEmbedProps } from "../cf-video-embed/render";
-import { CfButtonList, CfButtonListProps } from "../cf-button-list/render";
 
 const isCfImage = (media: any): media is CfImageProps => {
   return "image" in media;
@@ -38,7 +37,7 @@ export interface CfLockupProps extends CfBaseComponent, Nested, WithMock {
   subhead?: string;
   bodyCopy?: CfRichText;
   buttonsCollection?: {
-    items: CfButtonProps[] | CfButtonListProps[];
+    items: CfButtonProps[];
   };
   media: CfImageProps | CfVideoEmbedProps;
   mediaSize: CfMediaSize;
@@ -149,11 +148,6 @@ export const CfLockup = ({
                     ): button is CfButtonProps => {
                       return "title" in button;
                     };
-                    const isCfButtonList = (
-                      button: any,
-                    ): button is CfButtonListProps => {
-                      return "buttonsCollection" in button;
-                    };
 
                     if (isCfButton(button) && button.__typename === "Button") {
                       return (
@@ -176,23 +170,7 @@ export const CfLockup = ({
                       );
                     }
 
-                    if (
-                      isCfButtonList(button) &&
-                      button.__typename === "ButtonList"
-                    ) {
-                      return (
-                        <CfButtonList
-                          key={index}
-                          internalTitle={button.internalTitle}
-                          buttonStyle={button.buttonStyle}
-                          buttonsCollection={button.buttonsCollection}
-                          __typename={button.__typename}
-                          id={button?.sys?.id || ""}
-                          preview={preview}
-                          lang={lang}
-                        />
-                      );
-                    }
+                    return null;
                   })}
                 </FlexBox>
               )}

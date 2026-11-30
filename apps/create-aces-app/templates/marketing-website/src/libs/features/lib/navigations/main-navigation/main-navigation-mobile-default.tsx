@@ -16,8 +16,10 @@ import {
   MobileMenuItem,
 } from "../menus";
 
-export interface MainNavigationMobileDefaultProps
-  extends Pick<CfBaseComponent, "id" | "lang"> {
+export interface MainNavigationMobileDefaultProps extends Pick<
+  CfBaseComponent,
+  "id" | "lang"
+> {
   data: (CfMenuItemType | CfDropDownMenuType | CfButtonProps)[];
 }
 

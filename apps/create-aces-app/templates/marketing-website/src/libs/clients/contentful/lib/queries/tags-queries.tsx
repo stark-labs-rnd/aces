@@ -17,10 +17,10 @@ export const TestimonialFragment = gql`
   }
 `;
 
-export const TeamMemberFragment = gql`
+export const AuthorFragment = gql`
   ${ImageFragment}
 
-  fragment TeamMember on TeamMember {
+  fragment Author on Author {
     name
     role
     description
@@ -36,27 +36,30 @@ export const TeamMemberFragment = gql`
   }
 `;
 
-export const CategoriesFragment = gql`
-  fragment Categories on Categories {
-    title
-    slug
+/** Contentful tags on an entry (used to group and filter articles). */
+export const TagsFragment = gql`
+  fragment Tags on ContentfulMetadata {
+    tags {
+      id
+      name
+    }
   }
 `;
 
-export const AllCategoriesQuery = gql`
-  ${CategoriesFragment}
+/**
+ * Tags in use across articles. GraphQL has no tag collection, so the tag list
+ * is derived from the articles themselves (also gives per-tag counts, and only
+ * lists tags that actually have articles).
+ */
+export const ArticleTagsQuery = gql`
+  ${TagsFragment}
 
   query ($preview: Boolean!, $locale: String!) {
-    categoriesCollection(preview: $preview, locale: $locale) {
+    articleCollection(preview: $preview, locale: $locale, limit: 1000) {
       items {
-        ...Categories
-        linkedFrom {
-          articleCollection {
-            items {
-              slug
-            }
-            total
-          }
+        slug
+        contentfulMetadata {
+          ...Tags
         }
       }
     }

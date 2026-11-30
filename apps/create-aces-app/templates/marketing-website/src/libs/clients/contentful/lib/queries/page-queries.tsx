@@ -34,20 +34,6 @@ export const DefaultPageBodyQuery = gql`
   }
 `;
 
-export const DefaultPageHeroQuery = gql`
-  query ($id: String!, $preview: Boolean!, $locale: String) {
-    page(id: $id, preview: $preview, locale: $locale) {
-      pageHero {
-        ... on Entry {
-          sys {
-            id
-          }
-        }
-      }
-    }
-  }
-`;
-
 export const PageQuery = gql`
   ${MetadataFragment}
 

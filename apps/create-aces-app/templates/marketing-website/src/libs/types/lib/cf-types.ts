@@ -90,33 +90,30 @@ export type CfRichText = {
   json: Document;
 };
 
-export enum CfLinkTypes {
-  PageLink = "Page Link",
-  CustomLink = "Custom Link",
+/** 🔗 Internal Link: a page, article or PDF on this site. */
+export interface CfInternalLink {
+  __typename: "InternalLink";
+  internalTitle?: string;
+  page?: PageLinkProps;
+  anchor?: string;
 }
 
-export interface CfLinkProps extends CfBaseComponent {
-  title: string;
-  linkType: CfLinkTypes;
-  pageLink?: PageLinkProps;
-  customLink?: string;
-  target: CfLinkTarget;
+/** 🔗 External Link: another site, mailto: or tel:. */
+export interface CfExternalLink {
+  __typename: "ExternalLink";
+  internalTitle?: string;
+  url: string;
+  openInNewTab?: boolean;
 }
 
-export type CfCollectionItems = {
-  items: CfCollectionItem[];
-};
+export type CfLinkProps = CfInternalLink | CfExternalLink;
 
-export type CfCollectionItem = {
-  title: string;
-  slug: string;
-  linkedFrom?: {
-    articleCollection: {
-      total: number;
-    };
-  };
-  __typename?: string;
-};
+export const isCfLink = (value: unknown): value is CfLinkProps =>
+  !!value &&
+  typeof value === "object" &&
+  ["InternalLink", "ExternalLink"].includes(
+    (value as { __typename?: string }).__typename ?? "",
+  );
 
 export interface CfImageProps extends CfBaseComponent, Nested {
   image: {
@@ -135,25 +132,4 @@ export interface CfImageProps extends CfBaseComponent, Nested {
   nativeImageSize?: boolean;
   responsive?: boolean;
   style?: CSSProperties;
-}
-
-export interface CfVideoAssetProps extends CfBaseComponent {
-  videoFile: {
-    sys: {
-      id: string;
-    };
-    url: string;
-  };
-}
-
-export interface CfTeamMember {
-  id: string;
-  name: string;
-  role?: string;
-  description?: string;
-  bio?: CfRichText;
-  profileImage?: CfImageProps;
-  sys?: {
-    id: string;
-  };
 }

@@ -7,8 +7,10 @@ import { CfButton, CfButtonProps } from "@aces/cf";
 import { CfMenuItemType, isCfButton, isCfMenuItem, MenuLink } from "../menus";
 import { palette, typography } from "@aces/theme";
 
-interface SecondaryNavigationProps
-  extends Pick<CfBaseComponent, "id" | "lang"> {
+interface SecondaryNavigationProps extends Pick<
+  CfBaseComponent,
+  "id" | "lang"
+> {
   data: (CfMenuItemType | CfButtonProps)[];
   align?: "flex-start" | "center" | "flex-end";
 }

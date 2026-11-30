@@ -4,7 +4,6 @@ import { useUIState } from "@aces/store";
 import { CfBaseComponent } from "@aces/types";
 import { generateId } from "@aces/utils";
 import { H4, Modal, ModalContent, ModalHeader } from "@aces/ui";
-import { PardotForm, PardotFormProps } from "@aces/features";
 
 import {
   CfRichTextSection,
@@ -14,7 +13,7 @@ import {
 export interface CfModalProps extends CfBaseComponent {
   modalHeader?: string;
   modalBodyCollection: {
-    items: (PardotFormProps | CfRichTextSectionProps)[];
+    items: CfRichTextSectionProps[];
   };
 }
 
@@ -59,10 +58,6 @@ export const CfModal = ({
                 return "bodyCopy" in item;
               };
 
-              const isPardotForm = (item: any): item is PardotFormProps => {
-                return "pardotFormUrl" in item;
-              };
-
               switch (typename) {
                 case "RichTextSection":
                   if (isCfRichText(item)) {
@@ -80,17 +75,6 @@ export const CfModal = ({
                         id={id}
                         lang={lang}
                         preview={preview}
-                      />
-                    );
-                  }
-                case "PardotForm":
-                  if (isPardotForm(item)) {
-                    return (
-                      <PardotForm
-                        key={generateId(item.internalTitle)}
-                        internalTitle={item.internalTitle}
-                        pardotFormUrl={item.pardotFormUrl}
-                        height={{ xs: "740px", md: "740px" }}
                       />
                     );
                   }

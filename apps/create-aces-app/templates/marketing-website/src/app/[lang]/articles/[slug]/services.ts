@@ -2,18 +2,18 @@ import { gql } from "@aces/contentful";
 
 import { defaultLocale } from "@aces/i18n";
 import {
-  CategoriesFragment,
+  AuthorFragment,
   cfClient,
   cfPreviewClient,
   ImageFragment,
   MetadataFragment,
-  TeamMemberFragment,
+  TagsFragment,
 } from "@aces/contentful";
 
 export const ArticlePageQuery = gql`
   ${ImageFragment}
-  ${TeamMemberFragment}
-  ${CategoriesFragment}
+  ${AuthorFragment}
+  ${TagsFragment}
   ${MetadataFragment}
 
   query ($slug: String!, $preview: Boolean!, $locale: String!) {
@@ -33,12 +33,10 @@ export const ArticlePageQuery = gql`
           }
         }
         author {
-          ...TeamMember
+          ...Author
         }
-        categoriesCollection {
-          items {
-            ...Categories
-          }
+        contentfulMetadata {
+          ...Tags
         }
         bodyCopy {
           json

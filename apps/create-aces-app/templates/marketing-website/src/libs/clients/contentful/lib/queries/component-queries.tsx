@@ -41,21 +41,29 @@ export const PdfLinkFragment = gql`
   }
 `;
 
+/**
+ * Internal + External Link fragments. A link field can hold either type, so
+ * spread both where a link is queried:  link { ...InternalLink ...ExternalLink }
+ */
 export const LinkFragment = gql`
   ${PageLinkFragment}
   ${ArticleLinkFragment}
   ${PdfLinkFragment}
 
-  fragment Link on Link {
+  fragment InternalLink on InternalLink {
     internalTitle
-    linkType
-    pageLink {
+    anchor
+    page {
       ...PageLink
       ...ArticleLink
       ...PdfLink
     }
-    customLink
-    target
+  }
+
+  fragment ExternalLink on ExternalLink {
+    internalTitle
+    url
+    openInNewTab
   }
 `;
 
@@ -76,7 +84,8 @@ export const ButtonFragment = gql`
     internalTitle
     title
     link {
-      ...Link
+      ...InternalLink
+      ...ExternalLink
       ...Modal
     }
     buttonStyle
@@ -85,16 +94,6 @@ export const ButtonFragment = gql`
       id
     }
     __typename
-  }
-`;
-
-export const PardotFormFragment = gql`
-  fragment PardotForm on PardotForm {
-    internalTitle
-    pardotFormUrl
-    sys {
-      id
-    }
   }
 `;
 
@@ -117,17 +116,5 @@ export const ImageFragment = gql`
       id
     }
     __typename
-  }
-`;
-
-export const VideoAssetFragment = gql`
-  fragment VideoAsset on VideoAsset {
-    internalTitle
-    videoFile {
-      url
-      sys {
-        id
-      }
-    }
   }
 `;

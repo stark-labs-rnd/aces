@@ -1,5 +1,5 @@
 import { generateId, truncate } from "@aces/utils";
-import { CfLinkTypes, PageLinkTypes } from "@aces/types";
+import { PageLinkTypes } from "@aces/types";
 import { fontWeights, palette, typography } from "@aces/theme";
 import { Box, Skeleton, Text } from "@aces/ui";
 import { CfLink } from "@aces/cf";
@@ -15,13 +15,13 @@ export const ResultsItem = ({
   return (
     <Box id={generateId(slug)}>
       <CfLink
-        linkType={CfLinkTypes.PageLink}
-        pageLink={{
-          slug: slug,
-          __typename: __typename as PageLinkTypes,
+        link={{
+          __typename: "InternalLink",
+          page: {
+            slug: slug,
+            __typename: __typename as PageLinkTypes,
+          },
         }}
-        customLink={undefined}
-        target="_self"
         style={{
           display: "flex",
           width: "100%",
@@ -54,13 +54,13 @@ export const ResultsItem = ({
         </Box>
       )}
       <CfLink
-        linkType={CfLinkTypes.PageLink}
-        pageLink={{
-          slug: slug,
-          __typename: __typename as PageLinkTypes,
+        link={{
+          __typename: "InternalLink",
+          page: {
+            slug: slug,
+            __typename: __typename as PageLinkTypes,
+          },
         }}
-        customLink={undefined}
-        target="_self"
         style={{
           display: "flex",
           width: "100%",

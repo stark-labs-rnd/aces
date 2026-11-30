@@ -9,7 +9,8 @@ type FilterTypes = "select" | "toggle" | false;
 interface ArticleFeaturesType {
   ShowFilters: FilterTypes;
   ShowSort: boolean;
-  ShowArticleCategoryTags: boolean;
+  /** Show the article's Contentful tags as chips on the article page. */
+  ShowArticleTags: boolean;
   ShowListingTitle: boolean;
   ShowSocialShare: boolean;
   ShowDisplayTypes: boolean;
@@ -20,7 +21,7 @@ export const ArticleFeatures: ArticleFeaturesType = {
   ShowSort: false,
   ShowDisplayTypes: true,
   ShowListingTitle: true,
-  ShowArticleCategoryTags: false,
+  ShowArticleTags: false,
   ShowSocialShare: true,
 };
 

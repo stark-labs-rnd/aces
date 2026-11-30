@@ -8,11 +8,9 @@ import {
 } from "@aces/contentful";
 import { defaultLocale } from "@aces/i18n";
 import { VideoEmbedFragment } from "../cf-video-embed/services";
-import { ButtonListFragment } from "../cf-button-list/services";
 
 export const LockupFragement = gql`
   ${ButtonFragment}
-  ${ButtonListFragment}
   ${ImageFragment}
   ${VideoEmbedFragment}
 
@@ -26,7 +24,6 @@ export const LockupFragement = gql`
     buttonsCollection(limit: 2) {
       items {
         ...Button
-        ...ButtonList
       }
     }
     media {

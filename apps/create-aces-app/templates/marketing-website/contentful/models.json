@@ -72,8 +72,7 @@
           "type": "Symbol",
           "localized": true,
           "required": true,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         },
@@ -86,7 +85,8 @@
           "validations": [
             {
               "linkContentType": [
-                "link"
+                "internalLink",
+                "externalLink"
               ]
             }
           ],
@@ -100,8 +100,7 @@
           "type": "Boolean",
           "localized": false,
           "required": true,
-          "validations": [
-          ],
+          "validations": [],
           "defaultValue": {
             "en-US": false
           },
@@ -114,8 +113,7 @@
           "type": "Boolean",
           "localized": false,
           "required": true,
-          "validations": [
-          ],
+          "validations": [],
           "defaultValue": {
             "en-US": false
           },
@@ -128,8 +126,7 @@
           "type": "Boolean",
           "localized": false,
           "required": true,
-          "validations": [
-          ],
+          "validations": [],
           "defaultValue": {
             "en-US": false
           },
@@ -229,7 +226,8 @@
           "validations": [
             {
               "linkContentType": [
-                "link",
+                "internalLink",
+                "externalLink",
                 "modal"
               ]
             }
@@ -374,8 +372,7 @@
           "type": "Link",
           "localized": false,
           "required": false,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false,
           "linkType": "Asset"
@@ -386,8 +383,7 @@
           "type": "Symbol",
           "localized": true,
           "required": false,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         },
@@ -397,148 +393,9 @@
           "type": "Boolean",
           "localized": false,
           "required": false,
-          "validations": [
-          ],
+          "validations": [],
           "defaultValue": {
             "en-US": false
-          },
-          "disabled": false,
-          "omitted": false
-        }
-      ]
-    },
-    {
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "mye01lpc35o8"
-          }
-        },
-        "id": "link",
-        "type": "ContentType",
-        "createdAt": "2025-07-24T20:14:19.060Z",
-        "updatedAt": "2025-07-24T22:39:47.676Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "publishedVersion": 11,
-        "publishedAt": "2025-07-24T22:39:47.676Z",
-        "firstPublishedAt": "2025-07-24T20:14:26.142Z",
-        "createdBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "updatedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "publishedCounter": 6,
-        "version": 12,
-        "publishedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/link"
-      },
-      "displayField": "internalTitle",
-      "name": "🌐 Link",
-      "description": "",
-      "fields": [
-        {
-          "id": "internalTitle",
-          "name": "Internal Title",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "unique": true
-            }
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "linkType",
-          "name": "Link Type",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "in": [
-                "Page Link",
-                "Custom Link"
-              ]
-            }
-          ],
-          "defaultValue": {
-            "en-US": "Page Link"
-          },
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "pageLink",
-          "name": "Page Link",
-          "type": "Link",
-          "localized": false,
-          "required": false,
-          "validations": [
-            {
-              "linkContentType": [
-                "page",
-                "article",
-                "pdfDocument"
-              ]
-            }
-          ],
-          "disabled": false,
-          "omitted": false,
-          "linkType": "Entry"
-        },
-        {
-          "id": "customLink",
-          "name": "Custom Link",
-          "type": "Symbol",
-          "localized": false,
-          "required": false,
-          "validations": [
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "target",
-          "name": "Target",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "in": [
-                "_self",
-                "_blank"
-              ]
-            }
-          ],
-          "defaultValue": {
-            "en-US": "_self"
           },
           "disabled": false,
           "omitted": false
@@ -770,7 +627,7 @@
                   {
                     "linkContentType": [
                       "button",
-                      "linkText"
+                      "hyperlink"
                     ],
                     "message": null
                   }
@@ -841,8 +698,7 @@
           "type": "Symbol",
           "localized": false,
           "required": true,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         },
@@ -905,24 +761,6 @@
           "linkType": "Entry"
         },
         {
-          "id": "pageHero",
-          "name": "Page Hero",
-          "type": "Link",
-          "localized": false,
-          "required": false,
-          "validations": [
-            {
-              "linkContentType": [
-                "imageOverlayHero",
-                "default-hero"
-              ]
-            }
-          ],
-          "disabled": false,
-          "omitted": false,
-          "linkType": "Entry"
-        },
-        {
           "id": "pageBody",
           "name": "Page Body",
           "type": "Array",
@@ -942,6 +780,7 @@
             "validations": [
               {
                 "linkContentType": [
+                  "hero",
                   "richTextSection",
                   "header",
                   "lockup",
@@ -950,16 +789,9 @@
                   "image",
                   "videoEmbed",
                   "banner",
-                  "form",
-                  "iconCardGroup",
-                  "logoFarm",
                   "testimonials",
-                  "team-listing",
-                  "feature-highlight",
                   "gridUpdated",
-                  "callout",
-                  "list-item",
-                  "new-component"
+                  "callout"
                 ]
               }
             ],
@@ -972,8 +804,7 @@
           "type": "Array",
           "localized": false,
           "required": false,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false,
           "items": {
@@ -1017,7 +848,7 @@
             "id": "mye01lpc35o8"
           }
         },
-        "id": "imageOverlayHero",
+        "id": "hero",
         "type": "ContentType",
         "createdAt": "2025-07-24T20:14:19.084Z",
         "updatedAt": "2025-07-24T20:14:27.836Z",
@@ -1057,7 +888,7 @@
         "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/imageOverlayHero"
       },
       "displayField": "internalTitle",
-      "name": "💠 Image Overlay Hero",
+      "name": "💠 Hero",
       "description": "",
       "fields": [
         {
@@ -1080,8 +911,7 @@
           "type": "Symbol",
           "localized": true,
           "required": false,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         },
@@ -1091,8 +921,7 @@
           "type": "Text",
           "localized": true,
           "required": false,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         },
@@ -1146,8 +975,7 @@
           "type": "Boolean",
           "localized": false,
           "required": true,
-          "validations": [
-          ],
+          "validations": [],
           "defaultValue": {
             "en-US": false
           },
@@ -1160,8 +988,7 @@
           "type": "Boolean",
           "localized": false,
           "required": true,
-          "validations": [
-          ],
+          "validations": [],
           "defaultValue": {
             "en-US": false
           },
@@ -1242,8 +1069,7 @@
           "type": "Boolean",
           "localized": false,
           "required": true,
-          "validations": [
-          ],
+          "validations": [],
           "defaultValue": {
             "en-US": false
           },
@@ -1256,8 +1082,7 @@
           "type": "Boolean",
           "localized": false,
           "required": true,
-          "validations": [
-          ],
+          "validations": [],
           "defaultValue": {
             "en-US": false
           },
@@ -1270,8 +1095,7 @@
           "type": "Array",
           "localized": false,
           "required": true,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false,
           "items": {
@@ -1360,8 +1184,7 @@
           "type": "Text",
           "localized": false,
           "required": true,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         }
@@ -1439,8 +1262,7 @@
           "type": "Symbol",
           "localized": true,
           "required": false,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         },
@@ -1450,8 +1272,7 @@
           "type": "Symbol",
           "localized": true,
           "required": false,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         },
@@ -1490,7 +1311,7 @@
                   {
                     "linkContentType": [
                       "button",
-                      "linkText"
+                      "hyperlink"
                     ],
                     "message": null
                   }
@@ -1521,8 +1342,7 @@
             "validations": [
               {
                 "linkContentType": [
-                  "button",
-                  "button-list"
+                  "button"
                 ]
               }
             ],
@@ -1594,176 +1414,10 @@
           "type": "Boolean",
           "localized": false,
           "required": true,
-          "validations": [
-          ],
+          "validations": [],
           "defaultValue": {
             "en-US": false
           },
-          "disabled": false,
-          "omitted": false
-        }
-      ]
-    },
-    {
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "mye01lpc35o8"
-          }
-        },
-        "id": "card",
-        "type": "ContentType",
-        "createdAt": "2025-07-24T20:14:20.050Z",
-        "updatedAt": "2025-07-24T20:14:28.348Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "publishedVersion": 1,
-        "publishedAt": "2025-07-24T20:14:28.348Z",
-        "firstPublishedAt": "2025-07-24T20:14:28.348Z",
-        "createdBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "updatedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "publishedCounter": 1,
-        "version": 2,
-        "publishedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/card"
-      },
-      "displayField": "internalTitle",
-      "name": "🔶 Card",
-      "description": "",
-      "fields": [
-        {
-          "id": "internalTitle",
-          "name": "Internal Title",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "unique": true
-            }
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "cardType",
-          "name": "Card Type",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "in": [
-                "Default",
-                "Borderless"
-              ]
-            }
-          ],
-          "defaultValue": {
-            "en-US": "Default"
-          },
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "alignment",
-          "name": "Alignment",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "in": [
-                "Left",
-                "Center",
-                "Right"
-              ]
-            }
-          ],
-          "defaultValue": {
-            "en-US": "Left"
-          },
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "cardBody",
-          "name": "Card Body",
-          "type": "RichText",
-          "localized": true,
-          "required": true,
-          "validations": [
-            {
-              "enabledMarks": [
-                "bold",
-                "italic",
-                "underline",
-                "superscript",
-                "subscript"
-              ],
-              "message": "Only bold, italic, underline, superscript, and subscript marks are allowed"
-            },
-            {
-              "enabledNodeTypes": [
-                "ordered-list",
-                "unordered-list",
-                "heading-3",
-                "heading-4",
-                "heading-5",
-                "heading-6",
-                "embedded-entry-block",
-                "embedded-entry-inline"
-              ],
-              "message": "Only ordered list, unordered list, heading 3, heading 4, heading 5, heading 6, block entry, and inline entry nodes are allowed"
-            },
-            {
-              "nodes": {
-                "embedded-entry-block": [
-                  {
-                    "linkContentType": [
-                      "richTextSection",
-                      "image"
-                    ],
-                    "message": null
-                  }
-                ],
-                "embedded-entry-inline": [
-                  {
-                    "linkContentType": [
-                      "linkText",
-                      "button"
-                    ],
-                    "message": null
-                  }
-                ]
-              }
-            }
-          ],
           "disabled": false,
           "omitted": false
         }
@@ -1841,8 +1495,7 @@
           "type": "Symbol",
           "localized": true,
           "required": true,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         },
@@ -1985,8 +1638,7 @@
           "type": "Text",
           "localized": false,
           "required": true,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         }
@@ -2050,8 +1702,7 @@
           "type": "Symbol",
           "localized": false,
           "required": true,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         },
@@ -2220,8 +1871,7 @@
           "type": "Symbol",
           "localized": true,
           "required": false,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         },
@@ -2231,8 +1881,7 @@
           "type": "Symbol",
           "localized": false,
           "required": false,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         },
@@ -2242,8 +1891,7 @@
           "type": "Symbol",
           "localized": false,
           "required": false,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         },
@@ -2253,8 +1901,7 @@
           "type": "Symbol",
           "localized": false,
           "required": false,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         },
@@ -2264,8 +1911,7 @@
           "type": "Symbol",
           "localized": false,
           "required": false,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         },
@@ -2275,8 +1921,7 @@
           "type": "Symbol",
           "localized": false,
           "required": false,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         }
@@ -2371,8 +2016,7 @@
           "type": "Symbol",
           "localized": true,
           "required": true,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         },
@@ -2404,7 +2048,7 @@
                 "embedded-entry-inline": [
                   {
                     "linkContentType": [
-                      "linkText"
+                      "hyperlink"
                     ],
                     "message": null
                   }
@@ -2426,89 +2070,7 @@
             "id": "mye01lpc35o8"
           }
         },
-        "id": "categories",
-        "type": "ContentType",
-        "createdAt": "2025-07-24T20:14:21.028Z",
-        "updatedAt": "2025-07-24T20:14:29.190Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "publishedVersion": 1,
-        "publishedAt": "2025-07-24T20:14:29.190Z",
-        "firstPublishedAt": "2025-07-24T20:14:29.190Z",
-        "createdBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "updatedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "publishedCounter": 1,
-        "version": 2,
-        "publishedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/categories"
-      },
-      "displayField": "title",
-      "name": "🏷️ Categories",
-      "description": "",
-      "fields": [
-        {
-          "id": "title",
-          "name": "Title",
-          "type": "Symbol",
-          "localized": true,
-          "required": true,
-          "validations": [
-            {
-              "unique": true
-            }
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "slug",
-          "name": "Slug",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "unique": true
-            }
-          ],
-          "disabled": false,
-          "omitted": false
-        }
-      ]
-    },
-    {
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "mye01lpc35o8"
-          }
-        },
-        "id": "linkText",
+        "id": "hyperlink",
         "type": "ContentType",
         "createdAt": "2025-07-24T20:14:21.031Z",
         "updatedAt": "2025-07-24T20:14:29.466Z",
@@ -2548,7 +2110,7 @@
         "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/linkText"
       },
       "displayField": "internalTitle",
-      "name": "🔶 Link Text",
+      "name": "🔶 Hyperlink",
       "description": "",
       "fields": [
         {
@@ -2571,8 +2133,7 @@
           "type": "Symbol",
           "localized": true,
           "required": true,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         },
@@ -2585,7 +2146,8 @@
           "validations": [
             {
               "linkContentType": [
-                "link"
+                "internalLink",
+                "externalLink"
               ]
             }
           ],
@@ -2599,138 +2161,12 @@
           "type": "Boolean",
           "localized": false,
           "required": true,
-          "validations": [
-          ],
+          "validations": [],
           "defaultValue": {
             "en-US": false
           },
           "disabled": false,
           "omitted": false
-        }
-      ]
-    },
-    {
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "mye01lpc35o8"
-          }
-        },
-        "id": "form",
-        "type": "ContentType",
-        "createdAt": "2025-07-24T20:14:21.040Z",
-        "updatedAt": "2025-07-24T20:14:30.791Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "publishedVersion": 1,
-        "publishedAt": "2025-07-24T20:14:30.791Z",
-        "firstPublishedAt": "2025-07-24T20:14:30.791Z",
-        "createdBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "updatedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "publishedCounter": 1,
-        "version": 2,
-        "publishedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/form"
-      },
-      "displayField": "internalTitle",
-      "name": "🔷 Form",
-      "description": "",
-      "fields": [
-        {
-          "id": "internalTitle",
-          "name": "Internal Title",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "unique": true
-            }
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "form",
-          "name": "Form",
-          "type": "Link",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "linkContentType": [
-                "hubSpotForm",
-                "pardotForm"
-              ]
-            }
-          ],
-          "disabled": false,
-          "omitted": false,
-          "linkType": "Entry"
-        },
-        {
-          "id": "headline",
-          "name": "Headline",
-          "type": "Symbol",
-          "localized": true,
-          "required": false,
-          "validations": [
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "subhead",
-          "name": "Subhead",
-          "type": "Symbol",
-          "localized": true,
-          "required": false,
-          "validations": [
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "media",
-          "name": "Media",
-          "type": "Link",
-          "localized": false,
-          "required": false,
-          "validations": [
-            {
-              "linkContentType": [
-                "image"
-              ]
-            }
-          ],
-          "disabled": false,
-          "omitted": false,
-          "linkType": "Entry"
         }
       ]
     },
@@ -2806,8 +2242,7 @@
           "type": "Symbol",
           "localized": true,
           "required": true,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         },
@@ -2849,7 +2284,7 @@
             "id": "mye01lpc35o8"
           }
         },
-        "id": "teamMember",
+        "id": "author",
         "type": "ContentType",
         "createdAt": "2025-07-24T20:14:21.056Z",
         "updatedAt": "2025-07-24T20:14:30.520Z",
@@ -2889,7 +2324,7 @@
         "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/teamMember"
       },
       "displayField": "name",
-      "name": "🏷️ Team Member",
+      "name": "🏷️ Author",
       "description": "",
       "fields": [
         {
@@ -2912,8 +2347,7 @@
           "type": "Symbol",
           "localized": true,
           "required": false,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         },
@@ -2923,8 +2357,7 @@
           "type": "Text",
           "localized": true,
           "required": false,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         },
@@ -2963,7 +2396,7 @@
                 "embedded-entry-inline": [
                   {
                     "linkContentType": [
-                      "linkText"
+                      "hyperlink"
                     ],
                     "message": null
                   }
@@ -3079,8 +2512,7 @@
           "type": "Date",
           "localized": false,
           "required": true,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         },
@@ -3090,8 +2522,7 @@
           "type": "Boolean",
           "localized": false,
           "required": true,
-          "validations": [
-          ],
+          "validations": [],
           "defaultValue": {
             "en-US": false
           },
@@ -3124,7 +2555,7 @@
           "validations": [
             {
               "linkContentType": [
-                "teamMember"
+                "author"
               ]
             }
           ],
@@ -3133,35 +2564,12 @@
           "linkType": "Entry"
         },
         {
-          "id": "categories",
-          "name": "Categories",
-          "type": "Array",
-          "localized": false,
-          "required": false,
-          "validations": [
-          ],
-          "disabled": false,
-          "omitted": false,
-          "items": {
-            "type": "Link",
-            "validations": [
-              {
-                "linkContentType": [
-                  "categories"
-                ]
-              }
-            ],
-            "linkType": "Entry"
-          }
-        },
-        {
           "id": "excerpt",
           "name": "Excerpt",
           "type": "Text",
           "localized": true,
           "required": true,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         },
@@ -3212,7 +2620,6 @@
                       "codeEmbed",
                       "header",
                       "image",
-                      "listing",
                       "lockup",
                       "videoEmbed"
                     ],
@@ -3223,7 +2630,7 @@
                   {
                     "linkContentType": [
                       "button",
-                      "linkText"
+                      "hyperlink"
                     ],
                     "message": null
                   }
@@ -3249,8 +2656,7 @@
           "type": "Array",
           "localized": false,
           "required": false,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false,
           "items": {
@@ -3285,8 +2691,7 @@
         }
       ],
       "metadata": {
-        "taxonomy": [
-        ]
+        "taxonomy": []
       }
     },
     {
@@ -3460,8 +2865,7 @@
           "type": "Symbol",
           "localized": true,
           "required": false,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         },
@@ -3495,7 +2899,7 @@
                 "embedded-entry-inline": [
                   {
                     "linkContentType": [
-                      "linkText"
+                      "hyperlink"
                     ],
                     "message": null
                   }
@@ -3595,299 +2999,8 @@
         }
       ],
       "metadata": {
-        "taxonomy": [
-        ]
+        "taxonomy": []
       }
-    },
-    {
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "mye01lpc35o8"
-          }
-        },
-        "id": "pardotForm",
-        "type": "ContentType",
-        "createdAt": "2025-07-24T20:14:22.054Z",
-        "updatedAt": "2025-07-24T20:14:31.064Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "publishedVersion": 1,
-        "publishedAt": "2025-07-24T20:14:31.064Z",
-        "firstPublishedAt": "2025-07-24T20:14:31.064Z",
-        "createdBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "updatedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "publishedCounter": 1,
-        "version": 2,
-        "publishedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/pardotForm"
-      },
-      "displayField": "internalTitle",
-      "name": "🌐 Pardot Form",
-      "description": "",
-      "fields": [
-        {
-          "id": "internalTitle",
-          "name": "Internal Title",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "unique": true
-            }
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "pardotFormUrl",
-          "name": "Pardot Form Url",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "unique": true
-            }
-          ],
-          "disabled": false,
-          "omitted": false
-        }
-      ]
-    },
-    {
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "mye01lpc35o8"
-          }
-        },
-        "id": "videoAsset",
-        "type": "ContentType",
-        "createdAt": "2025-07-24T20:14:23.022Z",
-        "updatedAt": "2025-07-24T20:14:33.779Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "publishedVersion": 1,
-        "publishedAt": "2025-07-24T20:14:33.779Z",
-        "firstPublishedAt": "2025-07-24T20:14:33.779Z",
-        "createdBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "updatedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "publishedCounter": 1,
-        "version": 2,
-        "publishedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/videoAsset"
-      },
-      "displayField": "internalTitle",
-      "name": "🌐 Video Asset",
-      "description": "",
-      "fields": [
-        {
-          "id": "internalTitle",
-          "name": "Internal Title",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "unique": true
-            }
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "videoFile",
-          "name": "Video File",
-          "type": "Link",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "linkMimetypeGroup": [
-                "video"
-              ],
-              "message": "Please upload a mp4 video file"
-            },
-            {
-              "assetFileSize": {
-                "min": null,
-                "max": 41943040
-              },
-              "message": "Please compress your video file below 40MB"
-            }
-          ],
-          "disabled": false,
-          "omitted": false,
-          "linkType": "Asset"
-        }
-      ]
-    },
-    {
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "mye01lpc35o8"
-          }
-        },
-        "id": "button-list",
-        "type": "ContentType",
-        "createdAt": "2025-07-24T20:14:23.023Z",
-        "updatedAt": "2025-07-24T20:14:34.036Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "publishedVersion": 1,
-        "publishedAt": "2025-07-24T20:14:34.036Z",
-        "firstPublishedAt": "2025-07-24T20:14:34.036Z",
-        "createdBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "updatedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "publishedCounter": 1,
-        "version": 2,
-        "publishedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/button-list"
-      },
-      "displayField": "internalTitle",
-      "name": "🔶 Button List",
-      "description": null,
-      "fields": [
-        {
-          "id": "internalTitle",
-          "name": "Internal Title",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "unique": true
-            }
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "buttonStyle",
-          "name": "Button Style",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "in": [
-                "Primary Outline"
-              ]
-            }
-          ],
-          "defaultValue": {
-            "en-US": "Primary Outline"
-          },
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "buttons",
-          "name": "Buttons",
-          "type": "Array",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "size": {
-                "min": 2,
-                "max": 5
-              }
-            }
-          ],
-          "disabled": false,
-          "omitted": false,
-          "items": {
-            "type": "Link",
-            "validations": [
-              {
-                "linkContentType": [
-                  "button"
-                ]
-              }
-            ],
-            "linkType": "Entry"
-          }
-        }
-      ]
     },
     {
       "sys": {
@@ -3961,8 +3074,7 @@
           "type": "Symbol",
           "localized": true,
           "required": false,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         },
@@ -3972,8 +3084,7 @@
           "type": "Array",
           "localized": false,
           "required": false,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false,
           "items": {
@@ -3982,116 +3093,6 @@
               {
                 "linkContentType": [
                   "testimonial"
-                ]
-              }
-            ],
-            "linkType": "Entry"
-          }
-        }
-      ]
-    },
-    {
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "mye01lpc35o8"
-          }
-        },
-        "id": "logoFarm",
-        "type": "ContentType",
-        "createdAt": "2025-07-24T20:14:23.050Z",
-        "updatedAt": "2025-07-24T20:14:33.021Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "publishedVersion": 1,
-        "publishedAt": "2025-07-24T20:14:33.021Z",
-        "firstPublishedAt": "2025-07-24T20:14:33.021Z",
-        "createdBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "updatedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "publishedCounter": 1,
-        "version": 2,
-        "publishedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/logoFarm"
-      },
-      "displayField": "internalTitle",
-      "name": "🔷 Logo Farm",
-      "description": "",
-      "fields": [
-        {
-          "id": "internalTitle",
-          "name": "Internal Title",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "unique": true
-            }
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "displayType",
-          "name": "Display Type",
-          "type": "Symbol",
-          "localized": false,
-          "required": false,
-          "validations": [
-            {
-              "in": [
-                "Scroller",
-                "Grid"
-              ]
-            }
-          ],
-          "defaultValue": {
-            "en-US": "Scroller"
-          },
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "logos",
-          "name": "Logos",
-          "type": "Array",
-          "localized": false,
-          "required": false,
-          "validations": [
-          ],
-          "disabled": false,
-          "omitted": false,
-          "items": {
-            "type": "Link",
-            "validations": [
-              {
-                "linkContentType": [
-                  "image"
                 ]
               }
             ],
@@ -4158,8 +3159,7 @@
           "type": "Symbol",
           "localized": false,
           "required": true,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         },
@@ -4169,8 +3169,7 @@
           "type": "Symbol",
           "localized": true,
           "required": false,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         },
@@ -4189,13 +3188,11 @@
               "message": "Only italic and bold marks are allowed"
             },
             {
-              "enabledNodeTypes": [
-              ],
+              "enabledNodeTypes": [],
               "message": "Nodes are not allowed"
             },
             {
-              "nodes": {
-              }
+              "nodes": {}
             }
           ],
           "disabled": false,
@@ -4204,319 +3201,6 @@
         {
           "id": "profileImage",
           "name": "Profile Image",
-          "type": "Link",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "linkContentType": [
-                "image"
-              ]
-            }
-          ],
-          "disabled": false,
-          "omitted": false,
-          "linkType": "Entry"
-        }
-      ]
-    },
-    {
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "mye01lpc35o8"
-          }
-        },
-        "id": "list-item",
-        "type": "ContentType",
-        "createdAt": "2025-07-24T20:14:24.025Z",
-        "updatedAt": "2025-07-24T20:14:36.563Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "publishedVersion": 1,
-        "publishedAt": "2025-07-24T20:14:36.563Z",
-        "firstPublishedAt": "2025-07-24T20:14:36.563Z",
-        "createdBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "updatedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "publishedCounter": 1,
-        "version": 2,
-        "publishedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/list-item"
-      },
-      "displayField": "internalTitle",
-      "name": "🔷 List Item",
-      "description": null,
-      "fields": [
-        {
-          "id": "internalTitle",
-          "name": "Internal Title",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "unique": true
-            }
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "headline",
-          "name": "Headline",
-          "type": "Symbol",
-          "localized": true,
-          "required": false,
-          "validations": [
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "bodyCopy",
-          "name": "Body Copy",
-          "type": "RichText",
-          "localized": true,
-          "required": false,
-          "validations": [
-            {
-              "enabledMarks": [
-                "bold",
-                "italic",
-                "underline"
-              ],
-              "message": "Only bold, italic, and underline marks are allowed"
-            },
-            {
-              "enabledNodeTypes": [
-                "embedded-entry-block",
-                "embedded-asset-block",
-                "asset-hyperlink",
-                "embedded-entry-inline",
-                "entry-hyperlink",
-                "hyperlink"
-              ],
-              "message": "Only block entry, asset, link to asset, inline entry, link to entry, and link to Url nodes are allowed"
-            },
-            {
-              "nodes": {
-              }
-            }
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "listCopy",
-          "name": "List Copy",
-          "type": "RichText",
-          "localized": true,
-          "required": false,
-          "validations": [
-            {
-              "enabledMarks": [
-                "bold",
-                "italic",
-                "underline"
-              ],
-              "message": "Only bold, italic, and underline marks are allowed"
-            },
-            {
-              "enabledNodeTypes": [
-                "embedded-entry-block",
-                "embedded-asset-block",
-                "asset-hyperlink",
-                "embedded-entry-inline",
-                "entry-hyperlink",
-                "hyperlink"
-              ],
-              "message": "Only block entry, asset, link to asset, inline entry, link to entry, and link to Url nodes are allowed"
-            },
-            {
-              "nodes": {
-              }
-            }
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "columns",
-          "name": "Columns",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "in": [
-                "1",
-                "2"
-              ]
-            }
-          ],
-          "defaultValue": {
-            "en-US": "1"
-          },
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "media",
-          "name": "Media",
-          "type": "Link",
-          "localized": false,
-          "required": false,
-          "validations": [
-            {
-              "linkContentType": [
-                "image"
-              ]
-            }
-          ],
-          "disabled": false,
-          "omitted": false,
-          "linkType": "Entry"
-        }
-      ]
-    },
-    {
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "mye01lpc35o8"
-          }
-        },
-        "id": "feature-highlight",
-        "type": "ContentType",
-        "createdAt": "2025-07-24T20:14:24.027Z",
-        "updatedAt": "2025-07-24T20:14:35.316Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "publishedVersion": 1,
-        "publishedAt": "2025-07-24T20:14:35.316Z",
-        "firstPublishedAt": "2025-07-24T20:14:35.316Z",
-        "createdBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "updatedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "publishedCounter": 1,
-        "version": 2,
-        "publishedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/feature-highlight"
-      },
-      "displayField": "internalTitle",
-      "name": "🔷 Feature Highlight",
-      "description": "",
-      "fields": [
-        {
-          "id": "internalTitle",
-          "name": "Internal Title",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "unique": true
-            }
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "headline",
-          "name": "Headline",
-          "type": "Symbol",
-          "localized": true,
-          "required": true,
-          "validations": [
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "bodyCopy",
-          "name": "Body Copy",
-          "type": "RichText",
-          "localized": true,
-          "required": true,
-          "validations": [
-            {
-              "enabledMarks": [
-                "bold",
-                "italic",
-                "underline"
-              ],
-              "message": "Only bold, italic, and underline marks are allowed"
-            },
-            {
-              "enabledNodeTypes": [
-                "asset-hyperlink",
-                "entry-hyperlink",
-                "hyperlink",
-                "embedded-entry-inline",
-                "embedded-asset-block"
-              ],
-              "message": "Only link to asset, link to entry, link to Url, inline entry, and asset nodes are allowed"
-            },
-            {
-              "nodes": {
-              }
-            }
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "media",
-          "name": "Media",
           "type": "Link",
           "localized": false,
           "required": true,
@@ -4605,8 +3289,7 @@
           "type": "Symbol",
           "localized": true,
           "required": false,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         },
@@ -4630,7 +3313,6 @@
             "validations": [
               {
                 "linkContentType": [
-                  "pardotForm",
                   "richTextSection"
                 ]
               }
@@ -4712,8 +3394,7 @@
           "type": "Symbol",
           "localized": true,
           "required": false,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         },
@@ -4751,7 +3432,7 @@
                 "embedded-entry-inline": [
                   {
                     "linkContentType": [
-                      "linkText"
+                      "hyperlink"
                     ],
                     "message": null
                   }
@@ -4768,14 +3449,12 @@
           "type": "Array",
           "localized": true,
           "required": false,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false,
           "items": {
             "type": "Symbol",
-            "validations": [
-            ]
+            "validations": []
           }
         },
         {
@@ -4823,218 +3502,6 @@
           "linkType": "Entry"
         }
       ]
-    },
-    {
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "mye01lpc35o8"
-          }
-        },
-        "id": "default-hero",
-        "type": "ContentType",
-        "createdAt": "2025-07-24T20:14:24.035Z",
-        "updatedAt": "2025-07-24T20:14:35.004Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "publishedVersion": 1,
-        "publishedAt": "2025-07-24T20:14:35.004Z",
-        "firstPublishedAt": "2025-07-24T20:14:35.004Z",
-        "createdBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "updatedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "publishedCounter": 1,
-        "version": 2,
-        "publishedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/default-hero"
-      },
-      "displayField": "internalTitle",
-      "name": "💠 Default Hero",
-      "description": "",
-      "fields": [
-        {
-          "id": "internalTitle",
-          "name": "Internal Title",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "unique": true
-            }
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "headline",
-          "name": "Headline",
-          "type": "Symbol",
-          "localized": true,
-          "required": false,
-          "validations": [
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "subhead",
-          "name": "Subhead",
-          "type": "Text",
-          "localized": true,
-          "required": false,
-          "validations": [
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "media",
-          "name": "Media",
-          "type": "Link",
-          "localized": false,
-          "required": false,
-          "validations": [
-            {
-              "linkContentType": [
-                "image"
-              ]
-            }
-          ],
-          "disabled": false,
-          "omitted": false,
-          "linkType": "Entry"
-        }
-      ]
-    },
-    {
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "mye01lpc35o8"
-          }
-        },
-        "id": "team-listing",
-        "type": "ContentType",
-        "createdAt": "2025-07-24T20:14:24.051Z",
-        "updatedAt": "2025-07-24T20:14:34.578Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "publishedVersion": 1,
-        "publishedAt": "2025-07-24T20:14:34.578Z",
-        "firstPublishedAt": "2025-07-24T20:14:34.578Z",
-        "createdBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "updatedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "publishedCounter": 1,
-        "version": 2,
-        "publishedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/team-listing"
-      },
-      "displayField": "internalTitle",
-      "name": "🔷 Team Listing",
-      "description": "",
-      "fields": [
-        {
-          "id": "internalTitle",
-          "name": "Internal Title",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "unique": true
-            }
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "headline",
-          "name": "Headline",
-          "type": "Symbol",
-          "localized": true,
-          "required": false,
-          "validations": [
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "teamMembers",
-          "name": "Team Members",
-          "type": "Array",
-          "localized": false,
-          "required": true,
-          "validations": [
-          ],
-          "disabled": false,
-          "omitted": false,
-          "items": {
-            "type": "Link",
-            "validations": [
-              {
-                "linkContentType": [
-                  "teamMember"
-                ]
-              }
-            ],
-            "linkType": "Entry"
-          }
-        }
-      ],
-      "metadata": {
-        "taxonomy": [
-        ]
-      }
     },
     {
       "sys": {
@@ -5108,8 +3575,7 @@
           "type": "Boolean",
           "localized": false,
           "required": true,
-          "validations": [
-          ],
+          "validations": [],
           "defaultValue": {
             "en-US": false
           },
@@ -5184,8 +3650,7 @@
           "type": "Array",
           "localized": false,
           "required": true,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false,
           "items": {
@@ -5275,8 +3740,7 @@
           "type": "Symbol",
           "localized": true,
           "required": true,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         },
@@ -5286,8 +3750,7 @@
           "type": "Text",
           "localized": true,
           "required": false,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         },
@@ -5297,8 +3760,7 @@
           "type": "Symbol",
           "localized": true,
           "required": false,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         },
@@ -5308,8 +3770,7 @@
           "type": "Text",
           "localized": true,
           "required": false,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false
         },
@@ -5382,14 +3843,12 @@
           "type": "Array",
           "localized": false,
           "required": false,
-          "validations": [
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false,
           "items": {
             "type": "Symbol",
-            "validations": [
-            ]
+            "validations": []
           }
         },
         {
@@ -5398,8 +3857,115 @@
           "type": "Object",
           "localized": false,
           "required": false,
+          "validations": [],
+          "disabled": false,
+          "omitted": false
+        }
+      ]
+    },
+    {
+      "sys": {
+        "id": "internalLink",
+        "type": "ContentType"
+      },
+      "name": "🔗 Internal Link",
+      "description": "Link to a page, article or PDF on this site.",
+      "displayField": "internalTitle",
+      "fields": [
+        {
+          "id": "internalTitle",
+          "name": "Internal Title",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "validations": [],
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "page",
+          "name": "Page",
+          "type": "Link",
+          "linkType": "Entry",
+          "localized": false,
+          "required": true,
           "validations": [
+            {
+              "linkContentType": [
+                "page",
+                "article",
+                "pdfDocument"
+              ]
+            }
           ],
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "anchor",
+          "name": "Anchor",
+          "type": "Symbol",
+          "localized": false,
+          "required": false,
+          "validations": [
+            {
+              "regexp": {
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+              },
+              "message": "Section id without the #, e.g. pricing"
+            }
+          ],
+          "disabled": false,
+          "omitted": false
+        }
+      ]
+    },
+    {
+      "sys": {
+        "id": "externalLink",
+        "type": "ContentType"
+      },
+      "name": "🔗 External Link",
+      "description": "Link to another site, an email address or a phone number.",
+      "displayField": "internalTitle",
+      "fields": [
+        {
+          "id": "internalTitle",
+          "name": "Internal Title",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "validations": [],
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "url",
+          "name": "URL",
+          "type": "Symbol",
+          "localized": true,
+          "required": true,
+          "validations": [
+            {
+              "regexp": {
+                "pattern": "^(https?://|mailto:|tel:)\\S+$"
+              },
+              "message": "Use a full URL (https://…), mailto: or tel:"
+            }
+          ],
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "openInNewTab",
+          "name": "Open in new tab",
+          "type": "Boolean",
+          "localized": false,
+          "required": false,
+          "validations": [],
+          "defaultValue": {
+            "en-US": true
+          },
           "disabled": false,
           "omitted": false
         }
@@ -5493,38 +4059,27 @@
       },
       "sidebar": [
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "publication-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "content-preview-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
-          "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
-          "widgetNamespace": "app"
-        },
-        {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "incoming-links-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "translation-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "versions-widget",
           "widgetNamespace": "sidebar-builtin"
         }
@@ -5622,38 +4177,27 @@
       },
       "sidebar": [
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "publication-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "content-preview-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
-          "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
-          "widgetNamespace": "app"
-        },
-        {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "incoming-links-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "translation-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "versions-widget",
           "widgetNamespace": "sidebar-builtin"
         }
@@ -5731,38 +4275,27 @@
       },
       "sidebar": [
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "publication-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "content-preview-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
-          "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
-          "widgetNamespace": "app"
-        },
-        {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "incoming-links-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "translation-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "versions-widget",
           "widgetNamespace": "sidebar-builtin"
         }
@@ -5816,115 +4349,6 @@
             "linkType": "Space"
           }
         },
-        "version": 12,
-        "createdAt": "2025-07-24T20:14:26.259Z",
-        "createdBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "updatedAt": "2025-07-24T22:39:48.109Z",
-        "updatedBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "contentType": {
-          "sys": {
-            "id": "link",
-            "type": "Link",
-            "linkType": "ContentType"
-          }
-        },
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        }
-      },
-      "sidebar": [
-        {
-          "settings": {
-          },
-          "widgetId": "publication-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "settings": {
-          },
-          "widgetId": "content-preview-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "settings": {
-          },
-          "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
-          "widgetNamespace": "app"
-        },
-        {
-          "settings": {
-          },
-          "widgetId": "incoming-links-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "settings": {
-          },
-          "widgetId": "translation-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "settings": {
-          },
-          "widgetId": "versions-widget",
-          "widgetNamespace": "sidebar-builtin"
-        }
-      ],
-      "controls": [
-        {
-          "fieldId": "internalTitle",
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "linkType",
-          "widgetId": "dropdown",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "pageLink",
-          "widgetId": "entryLinkEditor",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "customLink",
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "target",
-          "widgetId": "dropdown",
-          "widgetNamespace": "builtin"
-        }
-      ]
-    },
-    {
-      "sys": {
-        "id": "default",
-        "type": "EditorInterface",
-        "space": {
-          "sys": {
-            "id": "mye01lpc35o8",
-            "type": "Link",
-            "linkType": "Space"
-          }
-        },
         "version": 2,
         "createdAt": "2025-07-24T20:14:26.517Z",
         "createdBy": {
@@ -5959,38 +4383,27 @@
       },
       "sidebar": [
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "publication-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "content-preview-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
-          "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
-          "widgetNamespace": "app"
-        },
-        {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "incoming-links-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "translation-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "versions-widget",
           "widgetNamespace": "sidebar-builtin"
         }
@@ -6078,38 +4491,27 @@
       },
       "sidebar": [
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "publication-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
-          "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
-          "widgetNamespace": "app"
-        },
-        {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "content-preview-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "incoming-links-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "translation-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "versions-widget",
           "widgetNamespace": "sidebar-builtin"
         }
@@ -6135,11 +4537,6 @@
         },
         {
           "fieldId": "parentPage",
-          "widgetId": "entryLinkEditor",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "pageHero",
           "widgetId": "entryLinkEditor",
           "widgetNamespace": "builtin"
         },
@@ -6200,8 +4597,7 @@
       "groupControls": [
         {
           "groupId": "content",
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "topLevelTab",
           "widgetNamespace": "builtin"
         },
@@ -6246,7 +4642,7 @@
         },
         "contentType": {
           "sys": {
-            "id": "imageOverlayHero",
+            "id": "hero",
             "type": "Link",
             "linkType": "ContentType"
           }
@@ -6261,38 +4657,27 @@
       },
       "sidebar": [
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "publication-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "content-preview-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
-          "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
-          "widgetNamespace": "app"
-        },
-        {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "incoming-links-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "translation-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "versions-widget",
           "widgetNamespace": "sidebar-builtin"
         }
@@ -6380,38 +4765,27 @@
       },
       "sidebar": [
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "publication-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "content-preview-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
-          "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
-          "widgetNamespace": "app"
-        },
-        {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "incoming-links-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "translation-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "versions-widget",
           "widgetNamespace": "sidebar-builtin"
         }
@@ -6494,36 +4868,27 @@
       },
       "sidebar": [
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "publication-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "content-preview-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
-          "widgetNamespace": "app"
-        },
-        {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "incoming-links-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "translation-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "versions-widget",
           "widgetNamespace": "sidebar-builtin"
         }
@@ -6586,38 +4951,27 @@
       },
       "sidebar": [
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "publication-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "content-preview-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
-          "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
-          "widgetNamespace": "app"
-        },
-        {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "incoming-links-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "translation-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "versions-widget",
           "widgetNamespace": "sidebar-builtin"
         }
@@ -6682,110 +5036,6 @@
           }
         },
         "version": 2,
-        "createdAt": "2025-07-24T20:14:28.482Z",
-        "createdBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "updatedAt": "2025-07-24T20:14:45.231Z",
-        "updatedBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "contentType": {
-          "sys": {
-            "id": "card",
-            "type": "Link",
-            "linkType": "ContentType"
-          }
-        },
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        }
-      },
-      "sidebar": [
-        {
-          "settings": {
-          },
-          "widgetId": "publication-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "settings": {
-          },
-          "widgetId": "content-preview-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "settings": {
-          },
-          "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
-          "widgetNamespace": "app"
-        },
-        {
-          "settings": {
-          },
-          "widgetId": "incoming-links-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "settings": {
-          },
-          "widgetId": "translation-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "settings": {
-          },
-          "widgetId": "versions-widget",
-          "widgetNamespace": "sidebar-builtin"
-        }
-      ],
-      "controls": [
-        {
-          "fieldId": "internalTitle",
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "cardType",
-          "widgetId": "dropdown",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "alignment",
-          "widgetId": "dropdown",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "cardBody",
-          "widgetId": "richTextEditor",
-          "widgetNamespace": "builtin"
-        }
-      ]
-    },
-    {
-      "sys": {
-        "id": "default",
-        "type": "EditorInterface",
-        "space": {
-          "sys": {
-            "id": "mye01lpc35o8",
-            "type": "Link",
-            "linkType": "Space"
-          }
-        },
-        "version": 2,
         "createdAt": "2025-07-24T20:14:27.437Z",
         "createdBy": {
           "sys": {
@@ -6819,36 +5069,27 @@
       },
       "sidebar": [
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "publication-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "content-preview-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
-          "widgetNamespace": "app"
-        },
-        {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "incoming-links-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "translation-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "versions-widget",
           "widgetNamespace": "sidebar-builtin"
         }
@@ -6926,36 +5167,27 @@
       },
       "sidebar": [
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "publication-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "content-preview-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
-          "widgetNamespace": "app"
-        },
-        {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "incoming-links-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "translation-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "versions-widget",
           "widgetNamespace": "sidebar-builtin"
         }
@@ -7018,38 +5250,27 @@
       },
       "sidebar": [
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "publication-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "content-preview-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
-          "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
-          "widgetNamespace": "app"
-        },
-        {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "incoming-links-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "translation-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "versions-widget",
           "widgetNamespace": "sidebar-builtin"
         }
@@ -7215,8 +5436,7 @@
       "groupControls": [
         {
           "groupId": "content",
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "topLevelTab",
           "widgetNamespace": "builtin"
         },
@@ -7294,38 +5514,27 @@
       },
       "sidebar": [
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "publication-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "content-preview-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
-          "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
-          "widgetNamespace": "app"
-        },
-        {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "incoming-links-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "translation-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "versions-widget",
           "widgetNamespace": "sidebar-builtin"
         }
@@ -7365,91 +5574,6 @@
           }
         },
         "version": 2,
-        "createdAt": "2025-07-24T20:14:29.346Z",
-        "createdBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "updatedAt": "2025-07-24T20:14:46.222Z",
-        "updatedBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "contentType": {
-          "sys": {
-            "id": "categories",
-            "type": "Link",
-            "linkType": "ContentType"
-          }
-        },
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        }
-      },
-      "sidebar": [
-        {
-          "widgetId": "publication-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "widgetId": "content-preview-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
-          "widgetNamespace": "app"
-        },
-        {
-          "widgetId": "incoming-links-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "widgetId": "translation-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "widgetId": "versions-widget",
-          "widgetNamespace": "sidebar-builtin"
-        }
-      ],
-      "controls": [
-        {
-          "fieldId": "title",
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "slug",
-          "settings": {
-            "trackingFieldId": "title"
-          },
-          "widgetId": "slugEditor",
-          "widgetNamespace": "builtin"
-        }
-      ]
-    },
-    {
-      "sys": {
-        "id": "default",
-        "type": "EditorInterface",
-        "space": {
-          "sys": {
-            "id": "mye01lpc35o8",
-            "type": "Link",
-            "linkType": "Space"
-          }
-        },
-        "version": 2,
         "createdAt": "2025-07-24T20:14:29.590Z",
         "createdBy": {
           "sys": {
@@ -7468,7 +5592,7 @@
         },
         "contentType": {
           "sys": {
-            "id": "linkText",
+            "id": "hyperlink",
             "type": "Link",
             "linkType": "ContentType"
           }
@@ -7483,38 +5607,27 @@
       },
       "sidebar": [
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "publication-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "content-preview-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
-          "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
-          "widgetNamespace": "app"
-        },
-        {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "incoming-links-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "translation-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "versions-widget",
           "widgetNamespace": "sidebar-builtin"
         }
@@ -7543,103 +5656,6 @@
             "falseLabel": "No"
           },
           "widgetId": "boolean",
-          "widgetNamespace": "builtin"
-        }
-      ]
-    },
-    {
-      "sys": {
-        "id": "default",
-        "type": "EditorInterface",
-        "space": {
-          "sys": {
-            "id": "mye01lpc35o8",
-            "type": "Link",
-            "linkType": "Space"
-          }
-        },
-        "version": 2,
-        "createdAt": "2025-07-24T20:14:30.943Z",
-        "createdBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "updatedAt": "2025-07-24T20:14:46.231Z",
-        "updatedBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "contentType": {
-          "sys": {
-            "id": "form",
-            "type": "Link",
-            "linkType": "ContentType"
-          }
-        },
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        }
-      },
-      "sidebar": [
-        {
-          "widgetId": "publication-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "widgetId": "content-preview-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
-          "widgetNamespace": "app"
-        },
-        {
-          "widgetId": "incoming-links-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "widgetId": "translation-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "widgetId": "versions-widget",
-          "widgetNamespace": "sidebar-builtin"
-        }
-      ],
-      "controls": [
-        {
-          "fieldId": "internalTitle",
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "form",
-          "widgetId": "entryLinkEditor",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "headline",
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "subhead",
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "media",
-          "widgetId": "entryLinkEditor",
           "widgetNamespace": "builtin"
         }
       ]
@@ -7695,10 +5711,6 @@
         {
           "widgetId": "content-preview-widget",
           "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
-          "widgetNamespace": "app"
         },
         {
           "widgetId": "incoming-links-widget",
@@ -7761,7 +5773,7 @@
         },
         "contentType": {
           "sys": {
-            "id": "teamMember",
+            "id": "author",
             "type": "Link",
             "linkType": "ContentType"
           }
@@ -7776,38 +5788,27 @@
       },
       "sidebar": [
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "publication-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "content-preview-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
-          "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
-          "widgetNamespace": "app"
-        },
-        {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "incoming-links-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "translation-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "versions-widget",
           "widgetNamespace": "sidebar-builtin"
         }
@@ -7885,38 +5886,27 @@
       },
       "sidebar": [
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "publication-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "content-preview-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
-          "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
-          "widgetNamespace": "app"
-        },
-        {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "incoming-links-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "translation-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "versions-widget",
           "widgetNamespace": "sidebar-builtin"
         }
@@ -7962,11 +5952,6 @@
         {
           "fieldId": "author",
           "widgetId": "entryLinkEditor",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "categories",
-          "widgetId": "entryLinksEditor",
           "widgetNamespace": "builtin"
         },
         {
@@ -8040,8 +6025,7 @@
       "groupControls": [
         {
           "groupId": "content",
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "topLevelTab",
           "widgetNamespace": "builtin"
         },
@@ -8166,38 +6150,27 @@
       },
       "sidebar": [
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "publication-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "content-preview-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
-          "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
-          "widgetNamespace": "app"
-        },
-        {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "incoming-links-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "translation-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "versions-widget",
           "widgetNamespace": "sidebar-builtin"
         }
@@ -8236,220 +6209,6 @@
         {
           "fieldId": "theme",
           "widgetId": "dropdown",
-          "widgetNamespace": "builtin"
-        }
-      ]
-    },
-    {
-      "sys": {
-        "id": "default",
-        "type": "EditorInterface",
-        "space": {
-          "sys": {
-            "id": "mye01lpc35o8",
-            "type": "Link",
-            "linkType": "Space"
-          }
-        },
-        "version": 2,
-        "createdAt": "2025-07-24T20:14:31.175Z",
-        "createdBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "updatedAt": "2025-07-24T20:14:47.233Z",
-        "updatedBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "contentType": {
-          "sys": {
-            "id": "pardotForm",
-            "type": "Link",
-            "linkType": "ContentType"
-          }
-        },
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        }
-      },
-      "sidebar": [
-        {
-          "settings": {
-          },
-          "widgetId": "publication-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "settings": {
-          },
-          "widgetId": "content-preview-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "settings": {
-          },
-          "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
-          "widgetNamespace": "app"
-        },
-        {
-          "settings": {
-          },
-          "widgetId": "incoming-links-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "settings": {
-          },
-          "widgetId": "translation-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "settings": {
-          },
-          "widgetId": "versions-widget",
-          "widgetNamespace": "sidebar-builtin"
-        }
-      ],
-      "controls": [
-        {
-          "fieldId": "internalTitle",
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "pardotFormUrl",
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin"
-        }
-      ]
-    },
-    {
-      "sys": {
-        "id": "default",
-        "type": "EditorInterface",
-        "space": {
-          "sys": {
-            "id": "mye01lpc35o8",
-            "type": "Link",
-            "linkType": "Space"
-          }
-        },
-        "version": 2,
-        "createdAt": "2025-07-24T20:14:33.901Z",
-        "createdBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "updatedAt": "2025-07-24T20:14:47.232Z",
-        "updatedBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "contentType": {
-          "sys": {
-            "id": "videoAsset",
-            "type": "Link",
-            "linkType": "ContentType"
-          }
-        },
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        }
-      },
-      "controls": [
-        {
-          "fieldId": "internalTitle",
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "videoFile",
-          "widgetId": "assetLinkEditor",
-          "widgetNamespace": "builtin"
-        }
-      ]
-    },
-    {
-      "sys": {
-        "id": "default",
-        "type": "EditorInterface",
-        "space": {
-          "sys": {
-            "id": "mye01lpc35o8",
-            "type": "Link",
-            "linkType": "Space"
-          }
-        },
-        "version": 2,
-        "createdAt": "2025-07-24T20:14:34.163Z",
-        "createdBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "updatedAt": "2025-07-24T20:14:48.232Z",
-        "updatedBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "contentType": {
-          "sys": {
-            "id": "button-list",
-            "type": "Link",
-            "linkType": "ContentType"
-          }
-        },
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        }
-      },
-      "controls": [
-        {
-          "fieldId": "internalTitle",
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "buttonStyle",
-          "settings": {
-            "helpText": "This Button Style will override the referenced Buttons"
-          },
-          "widgetId": "dropdown",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "buttons",
-          "widgetId": "entryLinksEditor",
           "widgetNamespace": "builtin"
         }
       ]
@@ -8527,67 +6286,6 @@
           }
         },
         "version": 2,
-        "createdAt": "2025-07-24T20:14:33.151Z",
-        "createdBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "updatedAt": "2025-07-24T20:14:47.238Z",
-        "updatedBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "contentType": {
-          "sys": {
-            "id": "logoFarm",
-            "type": "Link",
-            "linkType": "ContentType"
-          }
-        },
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        }
-      },
-      "controls": [
-        {
-          "fieldId": "internalTitle",
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "displayType",
-          "widgetId": "dropdown",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "logos",
-          "widgetId": "entryLinksEditor",
-          "widgetNamespace": "builtin"
-        }
-      ]
-    },
-    {
-      "sys": {
-        "id": "default",
-        "type": "EditorInterface",
-        "space": {
-          "sys": {
-            "id": "mye01lpc35o8",
-            "type": "Link",
-            "linkType": "Space"
-          }
-        },
-        "version": 2,
         "createdAt": "2025-07-24T20:14:34.439Z",
         "createdBy": {
           "sys": {
@@ -8637,185 +6335,6 @@
         },
         {
           "fieldId": "profileImage",
-          "widgetId": "entryLinkEditor",
-          "widgetNamespace": "builtin"
-        }
-      ]
-    },
-    {
-      "sys": {
-        "id": "default",
-        "type": "EditorInterface",
-        "space": {
-          "sys": {
-            "id": "mye01lpc35o8",
-            "type": "Link",
-            "linkType": "Space"
-          }
-        },
-        "version": 2,
-        "createdAt": "2025-07-24T20:14:36.686Z",
-        "createdBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "updatedAt": "2025-07-24T20:14:49.240Z",
-        "updatedBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "contentType": {
-          "sys": {
-            "id": "list-item",
-            "type": "Link",
-            "linkType": "ContentType"
-          }
-        },
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        }
-      },
-      "controls": [
-        {
-          "fieldId": "internalTitle",
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "headline",
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "bodyCopy",
-          "widgetId": "richTextEditor",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "listCopy",
-          "widgetId": "richTextEditor",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "columns",
-          "widgetId": "dropdown",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "media",
-          "widgetId": "entryLinkEditor",
-          "widgetNamespace": "builtin"
-        }
-      ]
-    },
-    {
-      "sys": {
-        "id": "default",
-        "type": "EditorInterface",
-        "space": {
-          "sys": {
-            "id": "mye01lpc35o8",
-            "type": "Link",
-            "linkType": "Space"
-          }
-        },
-        "version": 2,
-        "createdAt": "2025-07-24T20:14:35.457Z",
-        "createdBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "updatedAt": "2025-07-24T20:14:48.233Z",
-        "updatedBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "contentType": {
-          "sys": {
-            "id": "feature-highlight",
-            "type": "Link",
-            "linkType": "ContentType"
-          }
-        },
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        }
-      },
-      "sidebar": [
-        {
-          "settings": {
-          },
-          "widgetId": "publication-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "settings": {
-          },
-          "widgetId": "content-preview-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "settings": {
-          },
-          "widgetId": "incoming-links-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "settings": {
-          },
-          "widgetId": "translation-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "settings": {
-          },
-          "widgetId": "versions-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "disabled": true,
-          "widgetId": "releases-widget",
-          "widgetNamespace": "sidebar-builtin"
-        }
-      ],
-      "controls": [
-        {
-          "fieldId": "internalTitle",
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "headline",
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "bodyCopy",
-          "widgetId": "richTextEditor",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "media",
           "widgetId": "entryLinkEditor",
           "widgetNamespace": "builtin"
         }
@@ -8969,133 +6488,6 @@
             "linkType": "Space"
           }
         },
-        "version": 2,
-        "createdAt": "2025-07-24T20:14:35.191Z",
-        "createdBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "updatedAt": "2025-07-24T20:14:48.228Z",
-        "updatedBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "contentType": {
-          "sys": {
-            "id": "default-hero",
-            "type": "Link",
-            "linkType": "ContentType"
-          }
-        },
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        }
-      },
-      "controls": [
-        {
-          "fieldId": "internalTitle",
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "headline",
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "subhead",
-          "widgetId": "multipleLine",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "media",
-          "widgetId": "entryLinkEditor",
-          "widgetNamespace": "builtin"
-        }
-      ]
-    },
-    {
-      "sys": {
-        "id": "default",
-        "type": "EditorInterface",
-        "space": {
-          "sys": {
-            "id": "mye01lpc35o8",
-            "type": "Link",
-            "linkType": "Space"
-          }
-        },
-        "version": 2,
-        "createdAt": "2025-07-24T20:14:34.818Z",
-        "createdBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "updatedAt": "2025-07-24T20:14:48.221Z",
-        "updatedBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "contentType": {
-          "sys": {
-            "id": "team-listing",
-            "type": "Link",
-            "linkType": "ContentType"
-          }
-        },
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        }
-      },
-      "controls": [
-        {
-          "fieldId": "internalTitle",
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "headline",
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "teamMembers",
-          "widgetId": "entryLinksEditor",
-          "widgetNamespace": "builtin"
-        }
-      ]
-    },
-    {
-      "sys": {
-        "id": "default",
-        "type": "EditorInterface",
-        "space": {
-          "sys": {
-            "id": "mye01lpc35o8",
-            "type": "Link",
-            "linkType": "Space"
-          }
-        },
         "version": 6,
         "createdAt": "2025-07-24T20:14:35.753Z",
         "createdBy": {
@@ -9130,38 +6522,27 @@
       },
       "sidebar": [
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "publication-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "content-preview-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
-          "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
-          "widgetNamespace": "app"
-        },
-        {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "incoming-links-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "translation-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
-          "settings": {
-          },
+          "settings": {},
           "widgetId": "versions-widget",
           "widgetNamespace": "sidebar-builtin"
         }
@@ -9368,8 +6749,7 @@
       }
     }
   ],
-  "webhooks": [
-  ],
+  "webhooks": [],
   "roles": [
     {
       "name": "Author",
@@ -9488,16 +6868,11 @@
         "ContentModel": [
           "read"
         ],
-        "Settings": [
-        ],
-        "ContentDelivery": [
-        ],
-        "Environments": [
-        ],
-        "EnvironmentAliases": [
-        ],
-        "Tags": [
-        ]
+        "Settings": [],
+        "ContentDelivery": [],
+        "Environments": [],
+        "EnvironmentAliases": [],
+        "Tags": []
       },
       "sys": {
         "type": "Role",
@@ -9569,16 +6944,11 @@
         "ContentModel": [
           "read"
         ],
-        "Settings": [
-        ],
-        "ContentDelivery": [
-        ],
-        "Environments": [
-        ],
-        "EnvironmentAliases": [
-        ],
-        "Tags": [
-        ]
+        "Settings": [],
+        "ContentDelivery": [],
+        "Environments": [],
+        "EnvironmentAliases": [],
+        "Tags": []
       },
       "sys": {
         "type": "Role",
@@ -9824,16 +7194,11 @@
         "ContentModel": [
           "read"
         ],
-        "Settings": [
-        ],
-        "ContentDelivery": [
-        ],
-        "Environments": [
-        ],
-        "EnvironmentAliases": [
-        ],
-        "Tags": [
-        ]
+        "Settings": [],
+        "ContentDelivery": [],
+        "Environments": [],
+        "EnvironmentAliases": [],
+        "Tags": []
       },
       "sys": {
         "type": "Role",
@@ -9959,16 +7324,11 @@
         "ContentModel": [
           "read"
         ],
-        "Settings": [
-        ],
-        "ContentDelivery": [
-        ],
-        "Environments": [
-        ],
-        "EnvironmentAliases": [
-        ],
-        "Tags": [
-        ]
+        "Settings": [],
+        "ContentDelivery": [],
+        "Environments": [],
+        "EnvironmentAliases": [],
+        "Tags": []
       },
       "sys": {
         "type": "Role",

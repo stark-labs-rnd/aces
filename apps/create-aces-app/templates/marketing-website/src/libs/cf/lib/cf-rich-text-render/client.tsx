@@ -19,14 +19,16 @@ import {
 
 import { CfButton } from "../cf-button/render";
 import { fetchButton } from "../cf-button/services";
-import { CfTextLink } from "../cf-link-text/render";
-import { fetchLinkTextData } from "../cf-link-text/services";
+import { CfTextLink } from "../cf-hyperlink/render";
+import { fetchHyperlinkData } from "../cf-hyperlink/services";
 
 import { fetchRichTextEmbedEntry } from "./services";
 import style from "./style.module.css";
 
-export interface CfRichTextRenderClientProps
-  extends Pick<CfBaseComponent, "lang" | "preview"> {
+export interface CfRichTextRenderClientProps extends Pick<
+  CfBaseComponent,
+  "lang" | "preview"
+> {
   richTextDocument: Document;
   color?: string;
   alignment?: CfAlignment;
@@ -46,11 +48,7 @@ const mapAlignment = (
     case "left":
     case "right":
       return lowerCaseAlignment as
-        | "center"
-        | "inherit"
-        | "justify"
-        | "left"
-        | "right";
+        "center" | "inherit" | "justify" | "left" | "right";
     default:
       return undefined;
   }
@@ -67,8 +65,10 @@ const flexMapAlignment = (alignment: CfAlignment) => {
   }
 };
 
-interface RichTextEmbedBlockProps
-  extends Pick<CfBaseComponent, "lang" | "preview"> {
+interface RichTextEmbedBlockProps extends Pick<
+  CfBaseComponent,
+  "lang" | "preview"
+> {
   id: string;
   alignment: CfAlignment;
 }
@@ -127,8 +127,10 @@ const RichTextEmbedBlock = ({
   }
 };
 
-interface RichTextEmbedInlineProps
-  extends Pick<CfBaseComponent, "lang" | "preview"> {
+interface RichTextEmbedInlineProps extends Pick<
+  CfBaseComponent,
+  "lang" | "preview"
+> {
   id: string;
   alignment: CfAlignment;
 }
@@ -150,8 +152,8 @@ const RichTextEmbedInline = ({
         if (entry.__typename === "Button") {
           return fetchButton(id, preview, lang).then(setData);
         }
-        if (entry.__typename === "LinkText") {
-          return fetchLinkTextData(id, preview, lang).then(setData);
+        if (entry.__typename === "Hyperlink") {
+          return fetchHyperlinkData(id, preview, lang).then(setData);
         }
       })
       .catch((err) => console.error("Inline embed lookup failed:", err));
@@ -175,7 +177,7 @@ const RichTextEmbedInline = ({
           preview={preview}
         />
       );
-    case "LinkText":
+    case "Hyperlink":
       return (
         <CfTextLink
           internalTitle={data.internalTitle}

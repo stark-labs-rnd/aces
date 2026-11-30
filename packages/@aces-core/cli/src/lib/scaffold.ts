@@ -170,7 +170,6 @@ const insertBefore = (file: string, marker: string, text: string) => {
 export const scaffoldComponent = (
   project: Project,
   n: ComponentNames,
-  slot: "pageBody" | "pageHero",
 ): string[] => {
   const dir = join(project.paths.cfLib, "lib", n.dir);
   if (existsSync(dir)) throw new CliError(`${n.dir} already exists.`);
@@ -200,7 +199,7 @@ export const scaffoldComponent = (
   insertBefore(
     r.components,
     "// aces:components",
-    `  { typename: "${n.pascal}", contentType: "${n.contentType}", dir: "${n.dir}", slot: "${slot}" },\n`,
+    `  { typename: "${n.pascal}", contentType: "${n.contentType}", dir: "${n.dir}", slot: "pageBody" },\n`,
   );
   insertBefore(r.server, "// aces:server-imports", `  Cf${n.pascal}Server,\n`);
   insertBefore(r.server, "// aces:server-components", `  ${n.pascal}: Cf${n.pascal}Server,\n`);

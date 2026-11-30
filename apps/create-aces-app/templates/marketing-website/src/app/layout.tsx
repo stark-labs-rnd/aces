@@ -32,7 +32,10 @@ export default async function RootLayout({
 }>) {
   // The root layout sits above app/[lang], so it gets no lang param. The
   // middleware passes the resolved locale in a request header instead.
-  const lang = resolveLocale((await headers()).get(LocaleHeader), acesConfig.i18n);
+  const lang = resolveLocale(
+    (await headers()).get(LocaleHeader),
+    acesConfig.i18n,
+  );
   const { isEnabled } = await draftMode();
   const appId = acesConfig.site.appId;
   const gtmId = process.env.NEXT_PUBLIC_CF_GTM_ID || "";

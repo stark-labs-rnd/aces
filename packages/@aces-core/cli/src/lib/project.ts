@@ -10,7 +10,7 @@ export interface CfComponentMeta {
   typename: string;
   contentType: string;
   dir: string;
-  slot: "pageBody" | "pageHero";
+  slot: "pageBody";
 }
 
 export interface Project {

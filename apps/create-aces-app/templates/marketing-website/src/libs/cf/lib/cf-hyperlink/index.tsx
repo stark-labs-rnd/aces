@@ -1,0 +1,43 @@
+import type { CfFetchById } from "@aces/types";
+
+import { CfTextLink } from "./render";
+import { fetchHyperlinkData } from "./services";
+import { HyperlinkSkeleton } from "./skeleton";
+
+export interface CfHyperlinkServerProps extends CfFetchById {
+  alignment?: string;
+}
+
+export const CfHyperlinkServer = async ({
+  id,
+  preview,
+  lang,
+  alignment,
+}: CfHyperlinkServerProps) => {
+  let data;
+
+  try {
+    data = await fetchHyperlinkData(id, preview, lang);
+  } catch (error) {
+    console.error("Failed to fetch data:", error);
+    return <HyperlinkSkeleton />;
+  }
+
+  if (!data) {
+    return <HyperlinkSkeleton />;
+  }
+
+  return (
+    <CfTextLink
+      internalTitle={data.internalTitle}
+      link={data.link}
+      title={data.title}
+      externalLinkIcon={data.externalLinkIcon}
+      __typename={data.__typename}
+      alignment={alignment}
+      id={data.sys.id}
+      lang={lang}
+      preview={preview}
+    />
+  );
+};

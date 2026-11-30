@@ -5,7 +5,6 @@ import { useState, useEffect, useRef } from "react";
 import { useGetLocale, useQueryParam } from "@aces/hooks";
 import { useArticlesState } from "@aces/store";
 import { defaultLocale, Locale } from "@aces/i18n";
-import { CfCollectionItems } from "@aces/types";
 import { toSingleValueArray } from "@aces/utils";
 import { Box, Col, Row, Text } from "@aces/ui";
 
@@ -18,13 +17,19 @@ import {
   ArticleCardProps,
 } from "../article-card";
 import { ArticleListingFilters } from "../article-filters";
-import { ArticleListingConfig, OrderTypes, Query } from "../config";
+import { ArticleTagWithCount } from "../article-types";
+import {
+  ArticleListingConfig,
+  getTagParam,
+  OrderTypes,
+  Query,
+} from "../config";
 import { LoadMore } from "../../pagination";
 
 export interface ArticleListingProps {
   initialArticles: any[];
   initialTotal: number;
-  categoriesCollection: CfCollectionItems;
+  tags: ArticleTagWithCount[];
   allArticlesTotal: number;
   excludedSlugs: string[];
   preview?: boolean;
@@ -34,7 +39,7 @@ export interface ArticleListingProps {
 export const ArticleListing = ({
   initialArticles,
   initialTotal,
-  categoriesCollection,
+  tags,
   allArticlesTotal,
   excludedSlugs,
   preview = false,
@@ -54,21 +59,19 @@ export const ArticleListing = ({
   const loadingRef = useRef(false);
 
   const fetchUpdatedArticles = async () => {
-    const categoriesParam = getQueryParam(Query.categories)
-      ? getQueryParam(Query.categories)
-      : null;
+    const tagsParam = getTagParam(getQueryParam);
     const orderParam = getQueryParam(Query.order)
       ? getQueryParam(Query.order)
       : ArticleListingConfig.DefaultOrder;
 
-    const categories = toSingleValueArray(categoriesParam);
+    const tagIds = toSingleValueArray(tagsParam);
     const order = orderParam as OrderTypes;
 
     setIsLoading(true);
 
     try {
       const { items: newArticles, total: updatedTotal } = await fetchArticles(
-        categories,
+        tagIds,
         ArticleListingConfig.ArticlesLimit,
         0,
         order,
@@ -89,7 +92,7 @@ export const ArticleListing = ({
 
   useEffect(() => {
     fetchUpdatedArticles();
-  }, [getQueryParam(Query.categories), getQueryParam(Query.order)]);
+  }, [getTagParam(getQueryParam), getQueryParam(Query.order)]);
 
   const loadMoreArticles = async () => {
     if (loadingRef.current || articles.length >= total || !hasMore) return;
@@ -99,18 +102,16 @@ export const ArticleListing = ({
 
     try {
       const offset = articles.length;
-      const categoriesParam = getQueryParam(Query.categories)
-        ? getQueryParam(Query.categories)
-        : null;
+      const tagsParam = getTagParam(getQueryParam);
       const orderParam = getQueryParam(Query.order)
         ? getQueryParam(Query.order)
         : ArticleListingConfig.DefaultOrder;
 
-      const categories = toSingleValueArray(categoriesParam);
+      const tagIds = toSingleValueArray(tagsParam);
       const order = orderParam as OrderTypes;
 
       const { items: newArticles, total: updatedTotal } = await fetchArticles(
-        categories,
+        tagIds,
         ArticleListingConfig.ArticlesLimit,
         offset,
         order,
@@ -132,11 +133,7 @@ export const ArticleListing = ({
 
   return (
     <Box marginY={8}>
-      <ArticleListingFilters
-        categoriesCollection={categoriesCollection}
-        total={allArticlesTotal}
-        lang={lang}
-      />
+      <ArticleListingFilters tags={tags} total={allArticlesTotal} lang={lang} />
       <Row columnSpacing={5} rowSpacing={7} marginTop={8}>
         {isLoading ? (
           <ArticleListingSkeleton limit={4} />

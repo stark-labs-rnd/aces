@@ -11,7 +11,7 @@ import {
   CfCodeEmbedServer,
   CfHeaderServer,
   CfImageServer,
-  CfLinkTextServer,
+  CfHyperlinkServer,
   CfGridServer,
   CfLockupServer,
   CfVideoEmbedServer,
@@ -20,8 +20,10 @@ import {
 import { fetchRichTextEmbedEntry } from "./services";
 import style from "./style.module.css";
 
-export interface CfRichTextRenderProps
-  extends Pick<CfBaseComponent, "lang" | "preview"> {
+export interface CfRichTextRenderProps extends Pick<
+  CfBaseComponent,
+  "lang" | "preview"
+> {
   richTextDocument: Document;
   color?: string;
   alignment?: CfAlignment;
@@ -41,11 +43,7 @@ const mapAlignment = (
     case "left":
     case "right":
       return lowerCaseAlignment as
-        | "center"
-        | "inherit"
-        | "justify"
-        | "left"
-        | "right";
+        "center" | "inherit" | "justify" | "left" | "right";
     default:
       return undefined;
   }
@@ -265,9 +263,9 @@ export const CfRichTextRender = ({
         switch (typename) {
           case "Button":
             return <CfButtonServer id={id} preview={preview} lang={lang} />;
-          case "LinkText":
+          case "Hyperlink":
             return (
-              <CfLinkTextServer
+              <CfHyperlinkServer
                 id={id}
                 preview={preview}
                 lang={lang}

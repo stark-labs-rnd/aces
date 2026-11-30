@@ -1,161 +1,30 @@
-import { defaultLocale } from "@aces/i18n";
-import {
-  CfDefaultHeroServer,
-  CfImageOverlayHeroServer,
-  CfAccordionsServer,
-  CfBannerServer,
-  CfCodeEmbedServer,
-  CfFormServer,
-  CfHeaderServer,
-  CfImageServer,
-  CfGridServer,
-  CfLockupServer,
-  CfRichTextSectionServer,
-  CfVideoEmbedServer,
-  CfTestimonialsServer,
-  CfTeamListingServer,
-  CfCalloutServer,
-  CfFeatureHighlightServer,
-  CfButtonServer,
-} from "@aces/cf";
+import type { ComponentType } from "react";
 
+import { defaultLocale } from "@aces/i18n";
+import type { CfFetchById } from "@aces/types";
+import { CfButtonServer } from "@aces/cf";
+import { cfServerComponents } from "@aces/cf/registry/server";
+
+/** Entries that can be previewed on their own but aren't page sections. */
+const standalone: Record<string, ComponentType<CfFetchById>> = {
+  Button: CfButtonServer,
+};
+
+/** Live Preview of a single entry (/draft/entries?id=...), via the registry. */
 export const EntriesPreview = ({
   item,
   preview = true,
   lang = defaultLocale,
-}: any) => {
-  if (item === null) {
-    return null;
-  }
+}: {
+  item: { __typename?: string; sys?: { id?: string } } | null;
+  preview?: boolean;
+  lang?: string;
+}) => {
+  const typename = item?.__typename;
+  const Component = typename
+    ? (cfServerComponents[typename] ?? standalone[typename])
+    : undefined;
+  if (!Component) return null;
 
-  const typename = item.__typename;
-
-  switch (typename) {
-    case "DefaultHero":
-      return (
-        <CfDefaultHeroServer
-          id={item?.sys?.id || ""}
-          preview={preview}
-          lang={lang}
-        />
-      );
-    case "ImageOverlayHero":
-      return (
-        <CfImageOverlayHeroServer
-          id={item?.sys?.id || ""}
-          preview={preview}
-          lang={lang}
-        />
-      );
-    case "Accordions":
-      return (
-        <CfAccordionsServer
-          id={item?.sys?.id || ""}
-          preview={preview}
-          lang={lang}
-        />
-      );
-    case "Banner":
-      return (
-        <CfBannerServer
-          id={item?.sys?.id || ""}
-          preview={preview}
-          lang={lang}
-        />
-      );
-    case "CodeEmbed":
-      return (
-        <CfCodeEmbedServer
-          id={item?.sys?.id || ""}
-          preview={preview}
-          lang={lang}
-        />
-      );
-    case "Form":
-      return (
-        <CfFormServer id={item?.sys?.id || ""} preview={preview} lang={lang} />
-      );
-    case "Header":
-      return (
-        <CfHeaderServer
-          id={item?.sys?.id || ""}
-          preview={preview}
-          lang={lang}
-        />
-      );
-    case "Image":
-      return (
-        <CfImageServer id={item?.sys?.id || ""} preview={preview} lang={lang} />
-      );
-    case "GridUpdated":
-      return (
-        <CfGridServer id={item?.sys?.id || ""} preview={preview} lang={lang} />
-      );
-    case "Lockup":
-      return (
-        <CfLockupServer
-          id={item?.sys?.id || ""}
-          preview={preview}
-          lang={lang}
-        />
-      );
-    case "RichTextSection":
-      return (
-        <CfRichTextSectionServer
-          id={item?.sys?.id || ""}
-          preview={preview}
-          lang={lang}
-        />
-      );
-    case "VideoEmbed":
-      return (
-        <CfVideoEmbedServer
-          id={item?.sys?.id || ""}
-          preview={preview}
-          lang={lang}
-        />
-      );
-    case "Testimonials":
-      return (
-        <CfTestimonialsServer
-          id={item?.sys?.id || ""}
-          preview={preview}
-          lang={lang}
-        />
-      );
-    case "TeamListing":
-      return (
-        <CfTeamListingServer
-          id={item?.sys?.id || ""}
-          preview={preview}
-          lang={lang}
-        />
-      );
-    case "Callout":
-      return (
-        <CfCalloutServer
-          id={item?.sys?.id || ""}
-          preview={preview}
-          lang={lang}
-        />
-      );
-    case "FeatureHighlight":
-      return (
-        <CfFeatureHighlightServer
-          id={item?.sys?.id || ""}
-          preview={preview}
-          lang={lang}
-        />
-      );
-    case "Button":
-      return (
-        <CfButtonServer
-          id={item?.sys?.id || ""}
-          preview={preview}
-          lang={lang}
-        />
-      );
-    default:
-      return null;
-  }
+  return <Component id={item?.sys?.id || ""} preview={preview} lang={lang} />;
 };

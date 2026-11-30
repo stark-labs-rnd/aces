@@ -1,15 +1,10 @@
 import { gql } from "@aces/contentful";
 
 import { defaultLocale } from "@aces/i18n";
-import {
-  cfClient,
-  cfPreviewClient,
-  PardotFormFragment,
-} from "@aces/contentful";
+import { cfClient, cfPreviewClient } from "@aces/contentful";
 import { RichTextSectionFragment } from "../cf-rich-text-section/services";
 
 export const ModalQuery = gql`
-  ${PardotFormFragment}
   ${RichTextSectionFragment}
 
   query ($id: String!, $preview: Boolean!, $locale: String) {
@@ -18,7 +13,6 @@ export const ModalQuery = gql`
       modalHeader
       modalBodyCollection {
         items {
-          ...PardotForm
           ...RichTextSection
         }
       }

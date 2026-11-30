@@ -1,26 +1,26 @@
 "use client";
 
 import { defaultLocale, Locale } from "@aces/i18n";
-import { CfCollectionItems } from "@aces/types";
 import { useGetLocale, useMediaQuery } from "@aces/hooks";
 import { Box, FlexBox, Skeleton, Text } from "@aces/ui";
 
 import { ArticlesSort } from "./sort";
-import { CategorySelect } from "./category-select";
-import { CategoryToggle } from "./category-toggle";
+import { TagSelect } from "./tag-select";
+import { TagToggle } from "./tag-toggle";
+import { ArticleTagWithCount } from "../article-types";
 
 import { ListingDisplay } from "./listing-display";
 
 import { ArticleFeatures } from "../../../config";
 
 interface ArticleListingFiltersProps {
-  categoriesCollection: CfCollectionItems;
+  tags: ArticleTagWithCount[];
   total: number;
   lang: Locale;
 }
 
 export const ArticleListingFilters = ({
-  categoriesCollection,
+  tags,
   total,
   lang = defaultLocale,
 }: ArticleListingFiltersProps) => {
@@ -46,16 +46,9 @@ export const ArticleListingFilters = ({
       >
         <Box width={"100%"}>
           {ArticleFeatures.ShowFilters === "select" ? (
-            <CategorySelect
-              categoriesCollection={categoriesCollection}
-              lang={lang}
-            />
+            <TagSelect tags={tags} lang={lang} />
           ) : ArticleFeatures.ShowFilters === "toggle" ? (
-            <CategoryToggle
-              categoriesCollection={categoriesCollection}
-              total={total}
-              lang={lang}
-            />
+            <TagToggle tags={tags} total={total} lang={lang} />
           ) : null}
         </Box>
         <FlexBox

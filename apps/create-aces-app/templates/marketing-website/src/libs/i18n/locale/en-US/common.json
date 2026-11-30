@@ -12,7 +12,7 @@
   },
   "postType": {
     "order": {
-      "category": "Category",
+      "tag": "Topic",
       "date": "Date",
       "order": "Order",
       "title": "Title"
@@ -21,7 +21,7 @@
       "list": "List",
       "grid": "Grid"
     },
-    "allCategories": "All",
+    "allTags": "All",
     "relatedArticlesTitle": "You may also like",
     "backToArticleListing": "Back to News & PR",
     "listingTitle": "News Posts",

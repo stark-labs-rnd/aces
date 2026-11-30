@@ -8,7 +8,8 @@ import { RelatedArticlesSkeleton } from "./skeleton";
 
 interface RelatedArticlesServerProps {
   title?: string;
-  categories: string[];
+  /** Tag ids of the current article. */
+  tags: string[];
   excludeSlug?: string[];
   limit: number;
   preview: boolean;
@@ -17,7 +18,7 @@ interface RelatedArticlesServerProps {
 
 export const RelatedArticlesServer = async ({
   title,
-  categories,
+  tags,
   excludeSlug,
   limit,
   preview,
@@ -27,7 +28,7 @@ export const RelatedArticlesServer = async ({
 
   try {
     data = await fetchRelatedArticleData(
-      categories,
+      tags,
       excludeSlug,
       limit,
       preview,

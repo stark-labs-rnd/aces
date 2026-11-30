@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { Command, Option } from "commander";
+import { Command } from "commander";
 
 import { componentAddCommand } from "./commands/component.js";
 import { exportCommand, importCommand } from "./commands/data.js";
@@ -47,7 +47,6 @@ const component = program.command("component").description("cf-* components");
 component
   .command("add <name>")
   .description("Scaffold a component, register it, and create its Contentful content type")
-  .addOption(new Option("--slot <slot>", "Where editors can place it").choices(["pageBody", "pageHero"]).default("pageBody"))
   .option("--no-model", "Only scaffold code; don't touch Contentful")
   .action(componentAddCommand);
 

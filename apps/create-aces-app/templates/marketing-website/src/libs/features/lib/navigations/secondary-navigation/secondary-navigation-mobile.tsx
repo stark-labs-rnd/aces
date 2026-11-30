@@ -15,8 +15,10 @@ import {
 } from "../menus";
 import { typography } from "@aces/theme";
 
-interface SecondaryNavigationMobileProps
-  extends Pick<CfBaseComponent, "id" | "lang"> {
+interface SecondaryNavigationMobileProps extends Pick<
+  CfBaseComponent,
+  "id" | "lang"
+> {
   data: (CfMenuItemType | CfButtonProps)[];
 }
 

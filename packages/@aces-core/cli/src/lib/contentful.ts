@@ -226,19 +226,16 @@ export const ensureComponentContentType = async (
   log.ok(`Created and published content type "${id}"`);
 };
 
-/** Allow `contentTypeId` in Page.pageBody (or Page.pageHero). */
-export const allowOnPage = async (
-  creds: CfCredentials,
-  contentTypeId: string,
-  field: "pageBody" | "pageHero",
-) => {
+/** Allow `contentTypeId` in Page.pageBody. */
+export const allowOnPage = async (creds: CfCredentials, contentTypeId: string) => {
+  const field = "pageBody";
   const client = cmaClient(creds);
   const params = { spaceId: creds.spaceId, environmentId: creds.environmentId, contentTypeId: "page" };
   const page = await client.contentType.get(params);
   const target = page.fields.find((f) => f.id === field);
   if (!target) throw new CliError(`Page model has no "${field}" field.`);
 
-  const validations = (field === "pageBody" ? target.items?.validations : target.validations) ?? [];
+  const validations = target.items?.validations ?? [];
   const rule = validations.find((v) => Array.isArray(v.linkContentType));
   const allowed: string[] = rule?.linkContentType ?? [];
   if (allowed.includes(contentTypeId)) {
@@ -246,8 +243,7 @@ export const allowOnPage = async (
     return;
   }
   const next = [...validations.filter((v) => v !== rule), { linkContentType: [...allowed, contentTypeId] }];
-  if (field === "pageBody" && target.items) target.items.validations = next;
-  else target.validations = next;
+  if (target.items) target.items.validations = next;
 
   const updated = await client.contentType.update(params, page);
   await client.contentType.publish(params, updated);

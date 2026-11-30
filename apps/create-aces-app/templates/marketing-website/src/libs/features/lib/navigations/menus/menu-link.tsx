@@ -53,10 +53,7 @@ export const MenuLink = ({
 
   return (
     <CfLink
-      linkType={link.linkType}
-      target={link.target}
-      pageLink={link.pageLink}
-      customLink={link.customLink}
+      link={link}
       lang={lang}
       style={style}
       onMouseEnter={() => handleHover(true)}

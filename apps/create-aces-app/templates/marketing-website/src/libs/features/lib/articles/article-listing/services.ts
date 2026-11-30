@@ -10,21 +10,15 @@ const ArticlesQuery = gql`
   ${ArticleCardFragment}
 
   query (
-    $categories: [String!]
+    $where: ArticleFilter
     $limit: Int!
     $offset: Int!
     $order: [ArticleOrder]!
-    $excludeSlug: [String!] = []
     $preview: Boolean!
     $locale: String!
   ) {
     articleCollection(
-      where: {
-        AND: [
-          { categories: { slug_in: $categories } }
-          { slug_not_in: $excludeSlug }
-        ]
-      }
+      where: $where
       limit: $limit
       skip: $offset
       order: $order
@@ -39,8 +33,19 @@ const ArticlesQuery = gql`
   }
 `;
 
+/** Article filter: optional tag ids (any match) and slugs to leave out. */
+export const articleFilter = (
+  tags: string[] | null,
+  excludeSlug: string[] = [],
+) => ({
+  ...(excludeSlug.length ? { slug_not_in: excludeSlug } : {}),
+  ...(tags?.length
+    ? { contentfulMetadata: { tags: { id_contains_some: tags } } }
+    : {}),
+});
+
 export async function fetchArticles(
-  categories: string[] | null,
+  tags: string[] | null,
   limit: number,
   offset: number,
   order: OrderTypes = ArticleListingConfig.DefaultOrder,
@@ -50,10 +55,6 @@ export async function fetchArticles(
 ) {
   const client = preview ? cfPreviewClient : cfClient;
 
-  if (Array.isArray(categories) && categories.length === 0) {
-    categories = null;
-  }
-
   if (!Object.values(OrderTypes).includes(order)) {
     order = ArticleListingConfig.DefaultOrder;
   }
@@ -62,11 +63,10 @@ export async function fetchArticles(
     const response = await client.query({
       query: ArticlesQuery,
       variables: {
-        categories,
+        where: articleFilter(tags, excludeSlug),
         limit,
         offset,
         order,
-        excludeSlug,
         preview,
         locale,
       },

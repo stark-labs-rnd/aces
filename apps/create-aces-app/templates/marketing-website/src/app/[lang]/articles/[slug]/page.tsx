@@ -154,16 +154,7 @@ export default async function ArticlePage({
               >
                 {pageResponse.title}
               </H3>
-              {pageResponse.categoriesCollection?.items && (
-                <ArticleTags
-                  categoriesCollection={pageResponse.categoriesCollection}
-                  {...ContentfulLivePreview.getProps({
-                    entryId: pageResponse.sys.id,
-                    fieldId: "categories",
-                    locale: lang,
-                  })}
-                />
-              )}
+              <ArticleTags tags={pageResponse.contentfulMetadata?.tags} />
             </Box>
             <Box marginY={8}>
               {pageResponse.bodyCopy && (
@@ -202,9 +193,9 @@ export default async function ArticlePage({
         <Box marginBottom={15}>
           <RelatedArticlesServer
             title={t.postType.relatedArticlesTitle}
-            categories={flattenObjectArray(
-              pageResponse.categoriesCollection?.items || [],
-              "slug",
+            tags={flattenObjectArray(
+              pageResponse.contentfulMetadata?.tags || [],
+              "id",
             )}
             excludeSlug={[slug]}
             limit={4}

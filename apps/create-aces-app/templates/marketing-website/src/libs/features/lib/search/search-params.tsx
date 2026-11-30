@@ -9,8 +9,7 @@ type ChildProps = {
 
 type SearchParamsProps = {
   children:
-    | ReactElement<Partial<ChildProps>>
-    | ReactElement<Partial<ChildProps>>[];
+    ReactElement<Partial<ChildProps>> | ReactElement<Partial<ChildProps>>[];
   queryParam: string;
 };
 

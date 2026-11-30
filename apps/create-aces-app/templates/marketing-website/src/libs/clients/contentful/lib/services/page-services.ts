@@ -3,7 +3,6 @@ import { defaultLocale, Locale } from "@aces/i18n";
 import { cfClient, cfPreviewClient } from "../client";
 import {
   DefaultPageBodyQuery,
-  DefaultPageHeroQuery,
   PageQuery,
   SpecialtyPageQuery,
 } from "../queries/page-queries";
@@ -43,7 +42,6 @@ export const fetchPageData = async (
     if (!pageResponse.data.pageCollection.items.length) {
       return {
         pageResponse: { data: { pageCollection: { items: [] } } },
-        pageHeroResponse: { data: null },
         pageBodyResponse: {
           data: { page: { pageBodyCollection: { items: [] } } },
         },
@@ -52,17 +50,12 @@ export const fetchPageData = async (
 
     const id = pageResponse.data.pageCollection.items[0].sys.id;
 
-    const pageHeroResponse = await client.query({
-      query: DefaultPageHeroQuery,
-      variables: { id, preview, locale },
-    });
-
     const pageBodyResponse = await client.query({
       query: DefaultPageBodyQuery,
       variables: { id, preview, locale },
     });
 
-    return { pageResponse, pageHeroResponse, pageBodyResponse };
+    return { pageResponse, pageBodyResponse };
   } catch (error) {
     console.error("Error fetching page data:", error);
     throw error;
@@ -83,7 +76,6 @@ export const fetchPageDataPreview = async (
     if (!items.length) {
       return {
         pageEntry: null,
-        pageHeroResponse: null,
         pageBodyResponse: null,
       };
     }
@@ -91,26 +83,18 @@ export const fetchPageDataPreview = async (
     const pageEntry = items[0];
     const id = pageEntry.sys.id;
 
-    const [pageHeroResponse, pageBodyResponse] = await Promise.all([
-      cfPreviewClient.query({
-        query: DefaultPageHeroQuery,
-        variables: { id, preview: true, locale },
-      }),
-      cfPreviewClient.query({
-        query: DefaultPageBodyQuery,
-        variables: { id, preview: true, locale },
-      }),
-    ]);
+    const pageBodyResponse = await cfPreviewClient.query({
+      query: DefaultPageBodyQuery,
+      variables: { id, preview: true, locale },
+    });
 
     const mergedPageEntry = {
       ...pageEntry,
       pageBodyCollection: pageBodyResponse.data.page.pageBodyCollection,
-      pageHero: pageHeroResponse.data.page.pageHero,
     };
 
     return {
       pageEntry: mergedPageEntry,
-      pageHeroResponse,
       pageBodyResponse,
     };
   } catch (error) {
@@ -134,7 +118,6 @@ export const fetchSpecialtyPageData = async (
     if (!pageResponse.data.pageCollection.items.length) {
       return {
         pageResponse: { data: { pageCollection: { items: [] } } },
-        pageHeroResponse: { data: null },
         pageBodyResponse: {
           data: { page: { pageBodyCollection: { items: [] } } },
         },
@@ -143,17 +126,12 @@ export const fetchSpecialtyPageData = async (
 
     const id = pageResponse.data.pageCollection.items[0].sys.id;
 
-    const pageHeroResponse = await client.query({
-      query: DefaultPageHeroQuery,
-      variables: { id, preview, locale },
-    });
-
     const pageBodyResponse = await client.query({
       query: DefaultPageBodyQuery,
       variables: { id, preview, locale },
     });
 
-    return { pageResponse, pageHeroResponse, pageBodyResponse };
+    return { pageResponse, pageBodyResponse };
   } catch (error) {
     console.error("Error fetching page data:", error);
     throw error;

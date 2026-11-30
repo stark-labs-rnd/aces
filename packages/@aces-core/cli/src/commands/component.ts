@@ -7,13 +7,13 @@ import { componentNames, scaffoldComponent } from "../lib/scaffold.js";
 
 export async function componentAddCommand(
   name: string,
-  opts: { slot: "pageBody" | "pageHero"; model: boolean },
+  opts: { model: boolean },
 ) {
   const project = await loadProject();
   const n = componentNames(name);
 
   log.step(`Scaffolding ${n.display} (${n.dir})`);
-  for (const f of scaffoldComponent(project, n, opts.slot)) log.ok(relative(project.root, f));
+  for (const f of scaffoldComponent(project, n)) log.ok(relative(project.root, f));
   log.ok("Registered in src/libs/cf/registry and src/libs/cf/index.ts");
 
   if (!opts.model) {
@@ -26,8 +26,8 @@ export async function componentAddCommand(
   await ensureComponentContentType(creds, {
     id: n.contentType,
     name: n.display,
-    kind: opts.slot === "pageHero" ? "Hero" : "Block",
+    kind: "Block",
   });
-  await allowOnPage(creds, n.contentType, opts.slot);
+  await allowOnPage(creds, n.contentType);
   log.info("Run `aces previews` to add its Live Preview URL.");
 }

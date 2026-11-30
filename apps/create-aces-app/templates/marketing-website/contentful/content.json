@@ -273,15 +273,6 @@
         "specialtyPage": {
           "en-US": "Homepage"
         },
-        "pageHero": {
-          "en-US": {
-            "sys": {
-              "type": "Link",
-              "linkType": "Entry",
-              "id": "6MV2yud59zPZTDgAGRhJhx"
-            }
-          }
-        },
         "seo": {
           "en-US": {
             "sys": {
@@ -290,6 +281,17 @@
               "id": "53ELhX0jcDCruozrRIUwut"
             }
           }
+        },
+        "pageBody": {
+          "en-US": [
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Entry",
+                "id": "6MV2yud59zPZTDgAGRhJhx"
+              }
+            }
+          ]
         }
       }
     },
@@ -525,7 +527,7 @@
           "sys": {
             "type": "Link",
             "linkType": "ContentType",
-            "id": "link"
+            "id": "externalLink"
           }
         },
         "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/entries/6DKtSsxkH4cYgFh8cdPZGz"
@@ -534,14 +536,11 @@
         "internalTitle": {
           "en-US": "ACES Repo Link"
         },
-        "linkType": {
-          "en-US": "Custom Link"
-        },
-        "customLink": {
+        "url": {
           "en-US": "https://github.com/aces-core/aces"
         },
-        "target": {
-          "en-US": "_blank"
+        "openInNewTab": {
+          "en-US": true
         }
       }
     },
@@ -697,7 +696,7 @@
           "sys": {
             "type": "Link",
             "linkType": "ContentType",
-            "id": "link"
+            "id": "externalLink"
           }
         },
         "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/entries/4VPVX0oAX6KsFR9OCgf4Aj"
@@ -706,14 +705,11 @@
         "internalTitle": {
           "en-US": "Contentful Login Link"
         },
-        "linkType": {
-          "en-US": "Custom Link"
-        },
-        "customLink": {
+        "url": {
           "en-US": "https://be.contentful.com/login/"
         },
-        "target": {
-          "en-US": "_blank"
+        "openInNewTab": {
+          "en-US": true
         }
       }
     },
@@ -968,7 +964,7 @@
           "sys": {
             "type": "Link",
             "linkType": "ContentType",
-            "id": "link"
+            "id": "externalLink"
           }
         },
         "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/entries/UTHpurowp7LWq0ClayOWx"
@@ -977,14 +973,11 @@
         "internalTitle": {
           "en-US": "Contentful API Link"
         },
-        "linkType": {
-          "en-US": "Custom Link"
-        },
-        "customLink": {
+        "url": {
           "en-US": "https://www.contentful.com/developers/docs/references/"
         },
-        "target": {
-          "en-US": "_blank"
+        "openInNewTab": {
+          "en-US": true
         }
       }
     },
@@ -1140,7 +1133,7 @@
           "sys": {
             "type": "Link",
             "linkType": "ContentType",
-            "id": "link"
+            "id": "externalLink"
           }
         },
         "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/entries/znSCzOYE1bYrlueIudbAn"
@@ -1149,14 +1142,11 @@
         "internalTitle": {
           "en-US": "Next.js Docs Link"
         },
-        "linkType": {
-          "en-US": "Custom Link"
-        },
-        "customLink": {
+        "url": {
           "en-US": "https://nextjs.org/docs"
         },
-        "target": {
-          "en-US": "_blank"
+        "openInNewTab": {
+          "en-US": true
         }
       }
     },
@@ -1312,7 +1302,7 @@
           "sys": {
             "type": "Link",
             "linkType": "ContentType",
-            "id": "link"
+            "id": "externalLink"
           }
         },
         "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/entries/5Y7cHMKZSUZfh0Re2kPyqR"
@@ -1321,14 +1311,11 @@
         "internalTitle": {
           "en-US": "Vercel Docs Link"
         },
-        "linkType": {
-          "en-US": "Custom Link"
-        },
-        "customLink": {
+        "url": {
           "en-US": "https://vercel.com/docs"
         },
-        "target": {
-          "en-US": "_blank"
+        "openInNewTab": {
+          "en-US": true
         }
       }
     },
@@ -1392,7 +1379,7 @@
           "sys": {
             "type": "Link",
             "linkType": "ContentType",
-            "id": "imageOverlayHero"
+            "id": "hero"
           }
         },
         "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/entries/6MV2yud59zPZTDgAGRhJhx"

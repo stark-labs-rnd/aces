@@ -16,9 +16,7 @@ import { Box, Container, FlexBox } from "@aces/ui";
 import { CfRichTextRender } from "@aces/cf";
 
 export interface CfRichTextSectionProps
-  extends CfBaseComponent,
-    Nested,
-    SmallPadding {
+  extends CfBaseComponent, Nested, SmallPadding {
   alignment: CfAlignment;
   containerWidth: CfContainerWidth;
   cfComponentSpacing?: CfComponentSpacing;
