@@ -1,0 +1,45 @@
+# ACES
+
+Framework for Contentful + Next.js sites.
+
+| Path | Package | Purpose |
+|---|---|---|
+| `apps/create-aces-app` | `create-aces-app` | Scaffolds a project from a template |
+| `apps/create-aces-app/templates/marketing-website` | — | The marketing website template (UI, components, features) |
+| `packages/@aces-core/core` | `@aces-core/core` | `defineAcesConfig`, locale proxy, metadata, utils |
+| `packages/@aces-core/contentful` | `@aces-core/contentful` | GraphQL client, draft/preview route handlers, Live Preview hooks |
+| `packages/@aces-core/cli` | `@aces-core/cli` | The `aces` command: setup, models, content, previews, component add, doctor |
+
+The packages hold the engine (versioned, identical in every project). The
+template holds the skin (components and UI that each project owns and edits).
+
+## Create a project
+
+```bash
+npx create-aces-app my-site                     # or: pnpm create aces-app my-site
+npx create-aces-app my-site --yes --space <id> --delivery-token <cda> \
+  --preview-token <cpa> --management-token <cma>   # unattended
+```
+
+It uses the package manager you ran it with (`--pm` to override), installs,
+then runs `aces setup`.
+
+## Develop the framework
+
+```bash
+pnpm install
+pnpm build                       # packages, CLI and template
+pnpm dev                         # template dev server (packages from workspace)
+pnpm typecheck && pnpm lint
+
+# Test a scaffold against local, unpublished packages:
+node apps/create-aces-app/dist/index.js /tmp/test-site --local . --skip-setup
+```
+
+Requires Node 22+ and pnpm 12 (`packageManager` pins it; pnpm 10+ switches automatically).
+
+## Release
+
+Bump versions in `packages/@aces-core/*` and `apps/create-aces-app`, `pnpm build`,
+publish the packages before `create-aces-app` (it embeds their versions), and tag
+`vX.Y.Z`. Projects pin `@aces-core/*` versions in their package.json.

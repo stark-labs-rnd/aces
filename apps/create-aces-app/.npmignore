@@ -1,0 +1,13 @@
+src
+scripts
+tsconfig.json
+templates/**/node_modules
+templates/**/.next
+templates/**/.turbo
+templates/**/.env
+templates/**/.env.*
+!templates/**/.env.example
+templates/**/*.tsbuildinfo
+templates/**/next-env.d.ts
+templates/**/pnpm-lock.yaml
+templates/**/.DS_Store
