@@ -9,3 +9,10 @@ allowBuilds:
   unrs-resolver: true
   core-js-pure: false
   spawn-sync: false
+
+overrides:
+  uuid: ^11.1.1
+
+peerDependencyRules:
+  allowedVersions:
+    eslint: "10"

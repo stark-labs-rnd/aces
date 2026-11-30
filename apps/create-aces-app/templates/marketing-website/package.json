@@ -40,7 +40,7 @@
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "eslint": "^9.39.5",
+    "eslint": "^10.16.0",
     "eslint-config-next": "16.4.6",
     "prettier": "^3.10.1",
     "prettier-plugin-organize-imports": "^4.1.0",
@@ -51,5 +51,20 @@
   "description": "Marketing website: Next.js App Router + Contentful (Live Preview, page builder, articles, search).",
   "aces": {
     "title": "Marketing Site"
+  },
+  "overrides": {
+    "uuid": "^11.1.1",
+    "eslint-plugin-react": {
+      "eslint": "$eslint"
+    },
+    "eslint-plugin-import": {
+      "eslint": "$eslint"
+    },
+    "eslint-plugin-jsx-a11y": {
+      "eslint": "$eslint"
+    }
+  },
+  "resolutions": {
+    "uuid": "^11.1.1"
   }
 }

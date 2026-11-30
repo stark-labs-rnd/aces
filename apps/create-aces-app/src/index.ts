@@ -178,9 +178,16 @@ const writePnpmWorkspace = (target: string, local?: Record<string, string>) => {
   writeFileSync(
     join(target, "pnpm-workspace.yaml"),
     [
-      ...(local
-        ? ["overrides:", ...Object.entries(local).map(([k, v]) => `  "${k}": "${v}"`), ""]
-        : []),
+      // uuid: contentful-import pins a vulnerable uuid@9 (GHSA-w5hq-g745-h8pq).
+      "overrides:",
+      '  "uuid": "^11.1.1"',
+      ...(local ? Object.entries(local).map(([k, v]) => `  "${k}": "${v}"`) : []),
+      "",
+      // eslint-config-next's bundled plugins declare eslint <=9 but work with 10.
+      "peerDependencyRules:",
+      "  allowedVersions:",
+      '    eslint: "10"',
+      "",
       "allowBuilds:",
       "  esbuild: true",
       "  sharp: true",
