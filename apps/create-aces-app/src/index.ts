@@ -269,6 +269,7 @@ async function main(dirArg: string | undefined, opts: Options) {
   log.step(`Installing dependencies with ${pm}`);
   if (!run(pm, ["install"], target)) throw new UserError(`${pm} install failed`);
 
+  let setupOk = true;
   if (opts.skipSetup) {
     log.warn(`Skipped Contentful setup. Run \`${pm} run aces:setup\` when ready.`);
   } else {
@@ -284,7 +285,7 @@ async function main(dirArg: string | undefined, opts: Options) {
     if (!interactive) pass.push("--yes");
     const [cmd, args] = execArgs(pm, "aces", ["setup", ...pass]);
     if (!run(cmd, args, target)) {
-      log.warn(`Setup did not finish. Fix the issue above, then run \`${pm} run aces:setup\` inside the project.`);
+      setupOk = false;
       process.exitCode = 1;
     }
   }
@@ -295,9 +296,15 @@ async function main(dirArg: string | undefined, opts: Options) {
   }
 
   const cd = relative(process.cwd(), target);
-  console.log(`\n${pc.green(pc.bold("Done."))} Next:\n`);
-  if (cd) console.log(`  cd ${cd}`);
-  console.log(`  ${pm} run dev`);
+  if (setupOk) {
+    console.log(`\n${pc.green(pc.bold("Done."))} Next:\n`);
+    if (cd) console.log(`  cd ${cd}`);
+    console.log(`  ${pm} run dev`);
+  } else {
+    console.log(`\n${pc.yellow(pc.bold("Project created, but Contentful setup did not finish."))} Fix the error above, then:\n`);
+    if (cd) console.log(`  cd ${cd}`);
+    console.log(`  ${pm} run aces:setup`);
+  }
   console.log(pc.dim(`\n  ${pm} run aces:doctor      check Contentful config`));
   console.log(pc.dim(`  ${pm} exec aces --help   all framework commands\n`));
 }

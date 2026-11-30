@@ -1,22 +1,29 @@
 import { mkdirSync } from "node:fs";
 import { basename, dirname } from "node:path";
-import * as exportModule from "contentful-export";
-import * as importModule from "contentful-import";
+import { createRequire } from "node:module";
 import { createClient } from "contentful-management";
 
-import type { CfCredentials } from "./project.js";
 import { CliError, log } from "./log.js";
+import type { CfCredentials } from "./project.js";
 
-
-// contentful-import/export are CommonJS; resolve the callable under ESM.
-type Fn<A> = (opts: A) => Promise<unknown>;
-const callable = <A>(mod: unknown): Fn<A> => {
-  const m = mod as { default?: unknown };
-  const inner = (m.default as { default?: unknown } | undefined)?.default ?? m.default ?? mod;
-  return inner as Fn<A>;
+// contentful-import/export are loaded through their CommonJS builds: the ESM
+// build of contentful-import does `import PQueue from "p-queue"` against the
+// CommonJS p-queue@6 and crashes ("PQueue is not a constructor").
+// TODO: switch back to `import` once contentful-import ships its ESM-only
+// major (it warns about this on require; silenced below as user noise).
+const require = createRequire(import.meta.url);
+type Run = (opts: Record<string, unknown>) => Promise<unknown>;
+const quietRequire = (id: string): Run => {
+  const warn = console.warn;
+  console.warn = () => {};
+  try {
+    return require(id) as Run;
+  } finally {
+    console.warn = warn;
+  }
 };
-const contentfulImport = callable<Record<string, unknown>>(importModule);
-const contentfulExport = callable<Record<string, unknown>>(exportModule);
+const contentfulImport = quietRequire("contentful-import");
+const contentfulExport = quietRequire("contentful-export");
 
 export const cmaClient = (creds: CfCredentials) =>
   createClient({ accessToken: creds.managementToken }, { type: "plain" });
