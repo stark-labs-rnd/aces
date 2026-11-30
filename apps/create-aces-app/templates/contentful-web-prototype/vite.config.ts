@@ -26,9 +26,15 @@ export default defineConfig(({ mode }) => {
     }
   });
 
+  // Only expose public vars. These scripts are served from /public, so
+  // inlining the whole env would leak tokens and machine paths.
+  const publicEnv = Object.fromEntries(
+    Object.entries(env).filter(([key]) => key.startsWith("NEXT_PUBLIC_")),
+  );
+
   return {
     define: {
-      "process.env": env,
+      "process.env": JSON.stringify(publicEnv),
     },
     publicDir: false,
     build: {
