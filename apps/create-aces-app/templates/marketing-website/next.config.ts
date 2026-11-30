@@ -1,10 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  eslint: {
-    ignoreDuringBuilds: true,
-    dirs: ["src/stories"],
-  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "images.ctfassets.net" },

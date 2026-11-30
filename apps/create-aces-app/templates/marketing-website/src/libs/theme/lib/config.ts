@@ -1,4 +1,4 @@
-import localFont from "next/font/local";
+import { Inter, Montserrat } from "next/font/google";
 import { createTheme, lighten } from "@mui/material/styles";
 
 import { PaletteMode, Shape, Size } from "@aces/types";
@@ -113,56 +113,19 @@ declare module "@mui/material/Typography" {
 
 const defaultTheme = createTheme();
 
-const headerFontLoader = localFont({
-  src: [
-    {
-      path: "../../../../public/fonts/BeausiteFit-Regular.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../../../public/fonts/BeausiteFit-Regular.woff",
-      weight: "400",
-      style: "normal",
-    },
-  ],
+// Google fonts: swap these per brand. Any next/font/google family works.
+const headerFontLoader = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-header",
+  display: "swap",
 });
 
-const primaryFontLoader = localFont({
-  src: [
-    {
-      path: "../../../../public/fonts/Gotham-Book.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../../../public/fonts/Gotham-Book.woff",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../../../public/fonts/Gotham-Light.woff2",
-      weight: "300",
-      style: "normal",
-    },
-    {
-      path: "../../../../public/fonts/Gotham-Light.woff",
-      weight: "300",
-      style: "normal",
-    },
-    {
-      path: "../../../../public/fonts/Gotham-Bold.woff2",
-      weight: "700",
-      style: "normal",
-    },
-    {
-      path: "../../../../public/fonts/Gotham-Bold.woff",
-      weight: "700",
-      style: "normal",
-    },
-  ],
+const primaryFontLoader = Inter({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-primary",
+  display: "swap",
 });
 
 // Reference fonts through their CSS variables (the .variable classes are set

@@ -16,7 +16,7 @@ const ONE_YEAR = 60 * 60 * 24 * 365;
  * locale also goes to the root layout in a request header, so the header and
  * footer render in that locale too.
  */
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   if (
