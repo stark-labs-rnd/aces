@@ -88,7 +88,7 @@ export const checkModelFile = (contentFile: string): string[] => {
  * - models mode: mark every content type published (see below).
  * - content mode: set the Apps entry's appId to the project's.
  */
-const prepareImportFile = async (
+export const prepareImportFile = async (
   creds: CfCredentials,
   contentFile: string,
   mode: "models" | "content",
@@ -96,7 +96,8 @@ const prepareImportFile = async (
 ) => {
   const data = JSON.parse(readFileSync(contentFile, "utf8")) as {
     tags?: { sys: { id: string } }[];
-    contentTypes?: { sys: { publishedVersion?: number } }[];
+    contentTypes?: { sys: { id: string; publishedVersion?: number }; fields: { id: string }[] }[];
+    editorInterfaces?: { sys: { contentType: { sys: { id: string } } }; controls?: { fieldId: string }[] }[];
     entries?: { sys: { contentType: { sys: { id: string } } }; fields: Record<string, Record<string, unknown>> }[];
   };
   let changed = false;
@@ -123,6 +124,42 @@ const prepareImportFile = async (
         ct.sys.publishedVersion = 1;
         changed = true;
       }
+    }
+  }
+
+  // Never delete fields through an import. A field the space has but the file
+  // doesn't (e.g. nt_experiences added by `add-optimization`, or a field an
+  // editor added) would make contentful-import try to delete it, which
+  // Contentful refuses ("omit a field before deleting it"). Keep those fields
+  // and their editor settings (e.g. the Personalization app appearance).
+  if (mode === "models" && data.contentTypes?.length) {
+    const client = cmaClient(creds);
+    const params = { spaceId: creds.spaceId, environmentId: creds.environmentId };
+    const existing = await client.contentType.getMany({ ...params, query: { limit: 1000 } });
+    const byId = new Map(existing.items.map((ct) => [ct.sys.id, ct]));
+    const kept: string[] = [];
+    for (const ct of data.contentTypes) {
+      const current = byId.get(ct.sys.id);
+      if (!current) continue;
+      const ids = new Set(ct.fields.map((field) => field.id));
+      const extra = current.fields.filter((field) => !ids.has(field.id));
+      if (!extra.length) continue;
+      ct.fields.push(...(extra as unknown as { id: string }[]));
+      kept.push(...extra.map((field) => `${ct.sys.id}.${field.id}`));
+      const ei = data.editorInterfaces?.find((e) => e.sys.contentType.sys.id === ct.sys.id);
+      if (ei) {
+        try {
+          const live = await client.editorInterface.get({ ...params, contentTypeId: ct.sys.id });
+          const extraIds = new Set(extra.map((field) => field.id));
+          ei.controls = [...(ei.controls ?? []), ...(live.controls ?? []).filter((c) => extraIds.has(c.fieldId))];
+        } catch {
+          // No editor interface yet: defaults apply.
+        }
+      }
+    }
+    if (kept.length) {
+      log.info(`Keeping ${kept.length} field(s) the space has but ${basename(contentFile)} doesn't: ${kept.join(", ")}. Run \`aces models export\` to save them.`);
+      changed = true;
     }
   }
 
