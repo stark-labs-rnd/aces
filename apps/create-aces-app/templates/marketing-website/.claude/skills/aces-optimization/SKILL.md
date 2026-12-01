@@ -150,6 +150,12 @@ as a new visitor (ACES hooks it to reset the SDK profile, not only the panel's
 overrides, and drops `utm_*` from the URL first). Outside Draft Mode, use a
 private window.
 
+Troubleshooting: a newly published experience (or a fresh Personalization app
+install) takes about a minute to reach the Experience API. Until then the
+audience shows as active in Contentful but visitors get the baseline; the
+Experience API returns `experiences: []`. Wait and reload; nothing in the site
+needs to change.
+
 Troubleshooting: "Experience API request … may not be retried" with a 404
 means the browser sent a visitor id from another space (the `ctfl-opt-aid`
 cookie is shared by every site on the host, e.g. two dev servers on
