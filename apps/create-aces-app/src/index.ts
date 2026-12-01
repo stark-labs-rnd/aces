@@ -99,9 +99,22 @@ const SKIP = new Set([
 const skipFile = (name: string) =>
   SKIP.has(name) || (name.startsWith(".env") && name !== ".env.example");
 
+/**
+ * Environment for child commands. When we were started by `npm exec` / `npx`
+ * with --package, npm passes that on as npm_config_package; a nested
+ * `npm exec aces` would then try to install those packages again (and stop
+ * without --yes). Children run in the new project, so drop it.
+ */
+const childEnv = () => {
+  const env = { ...process.env };
+  for (const key of Object.keys(env)) if (/^npm_config_(package|call)$/i.test(key)) delete env[key];
+  return env;
+};
+
 const run = (cmd: string, args: string[], cwd: string, opts: { quiet?: boolean } = {}) => {
   const res = spawnSync(cmd, args, {
     cwd,
+    env: childEnv(),
     stdio: opts.quiet ? "ignore" : "inherit",
     shell: process.platform === "win32",
   });

@@ -1,6 +1,6 @@
 {
   "name": "create-aces-app",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "Create an ACES (Contentful + Next.js) project.",
   "license": "UNLICENSED",
   "type": "module",

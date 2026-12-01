@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.0.0] - 2026-12-01
 
 ### Fixed
 - A visitor cookie from another space (another Optimization site on the same host, or a stale profile) made the Experience API return 404 and failed the page ("may not be retried"). The proxy now checks unknown visitor ids once and drops foreign ones.

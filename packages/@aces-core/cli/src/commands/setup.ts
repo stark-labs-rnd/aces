@@ -10,7 +10,7 @@ import { printChecks, runChecks } from "./doctor.js";
 import { buildPreviewConfigurations } from "./previews.js";
 import { setAllowedValues, setBodyAllowedTypes, upsertPreviewEnvironment } from "../lib/contentful.js";
 import { internalLinkRule, pageBodyRules, specialtyPageRule } from "../lib/sync.js";
-import { addExperiencesFields } from "../lib/optimization.js";
+import { addExperiencesFields, detectPackageManager } from "../lib/optimization.js";
 
 export interface SetupOptions {
   space?: string;
@@ -132,6 +132,7 @@ export async function setupCommand(opts: SetupOptions) {
     process.exitCode = 1;
     log.error("Setup finished with problems (see above).");
   } else {
-    log.ok("Ready: run `pnpm dev`");
+    const pm = detectPackageManager(project.root);
+    log.ok(`Ready: run \`${pm === "npm" ? "npm run" : pm} dev\``);
   }
 }
