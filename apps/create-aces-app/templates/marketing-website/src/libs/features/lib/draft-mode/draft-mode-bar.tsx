@@ -1,5 +1,4 @@
 import { Box, Button, Container, Text } from "@aces/ui";
-import { CfLink } from "@aces/cf";
 
 export const DraftModeBar = () => {
   return (
@@ -32,11 +31,13 @@ export const DraftModeBar = () => {
           >
             <strong>Draft Mode</strong>
           </Text.Small>
-          <CfLink href="/api/disable-draft">
+          {/* A full page load, not a client-side link: the route clears the
+              Draft Mode cookie and the whole page must re-render without it. */}
+          <a href="/api/disable-draft">
             <Button>
               <Text.Small>Exit Draft Mode</Text.Small>
             </Button>
-          </CfLink>
+          </a>
         </Box>
       </Container>
     </Box>

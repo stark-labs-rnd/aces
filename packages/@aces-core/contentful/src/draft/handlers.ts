@@ -75,6 +75,16 @@ export function createDraftHandler({ required = [], resolve }: DraftHandlerOptio
 export function createDisableDraftHandler(to = "/") {
   return async function GET() {
     (await draftMode()).disable();
+    // Clear the cookie with the attributes createDraftHandler set it with
+    // (Secure, SameSite=None, for the Live Preview iframe), so the browser
+    // matches and drops it.
+    (await cookies()).set("__prerender_bypass", "", {
+      path: "/",
+      expires: new Date(0),
+      httpOnly: true,
+      secure: true,
+      sameSite: "none",
+    });
     redirect(to);
   };
 }
