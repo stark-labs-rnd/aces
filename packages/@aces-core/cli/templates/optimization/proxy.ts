@@ -9,8 +9,13 @@ const forwardContext = createNextjsOptimizationContextHandler();
 
 /** The SDK's anonymous visitor cookie (its name can't be configured). */
 const VISITOR_COOKIE = "ctfl-opt-aid";
-/** The visitor id this site last confirmed exists in its space/environment. */
+/**
+ * The visitor id this site last confirmed exists, as "<space>/<environment>:<id>":
+ * scoped, so switching the project to another space re-checks the id.
+ */
 const VERIFIED_COOKIE = "aces-opt-verified";
+const verifiedValue = (id: string) =>
+  `${optimizationSettings.spaceId}/${optimizationSettings.environment}:${id}`;
 
 /**
  * Does this visitor id exist in this site's space/environment? A foreign id
@@ -44,7 +49,7 @@ export const withOptimization = (proxy: Proxy): Proxy =>
     ? async (request) => {
         const visitor = request.cookies.get(VISITOR_COOKIE)?.value;
         let verdict: "ok" | "dropped" | undefined;
-        if (visitor && request.cookies.get(VERIFIED_COOKIE)?.value !== visitor) {
+        if (visitor && request.cookies.get(VERIFIED_COOKIE)?.value !== verifiedValue(visitor)) {
           verdict = (await visitorExists(visitor)) ? "ok" : "dropped";
           // Removing it from the request also removes it from the forwarded headers.
           if (verdict === "dropped") request.cookies.delete(VISITOR_COOKIE);
@@ -52,7 +57,7 @@ export const withOptimization = (proxy: Proxy): Proxy =>
 
         const response =
           (await proxy(request)) ?? NextResponse.next({ request: { headers: request.headers } });
-        if (verdict === "ok") response.cookies.set(VERIFIED_COOKIE, visitor!, { path: "/", sameSite: "lax" });
+        if (verdict === "ok") response.cookies.set(VERIFIED_COOKIE, verifiedValue(visitor!), { path: "/", sameSite: "lax" });
         if (verdict === "dropped") {
           response.cookies.delete(VISITOR_COOKIE);
           response.cookies.delete(VERIFIED_COOKIE);

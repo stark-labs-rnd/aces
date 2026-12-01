@@ -129,7 +129,11 @@ experiences**; editors (or a harness) do that in Contentful.
   same host (two dev servers on localhost:3000 / :3001) share it. The proxy
   checks an unknown visitor id once against this space (Experience API 404 =
   foreign or stale) and drops it, so the page starts a fresh visitor instead
-  of failing; a known id is remembered in `aces-opt-verified`.
+  of failing; a known id is remembered in `aces-opt-verified` together with
+  the space/environment it was checked against. The SDK also keeps the id in
+  localStorage: the Optimization root clears that stored state before the SDK
+  starts when it was saved for another space/environment (e.g. the project was
+  pointed at a new space on the same localhost port).
 - **Consent:** `"granted"` personalizes and tracks immediately; `"required"`
   waits until the site sets the `aces-optimization-consent=granted` cookie
   (server) or calls `setConsent(true)` (client).
