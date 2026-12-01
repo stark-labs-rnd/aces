@@ -12,13 +12,32 @@ import { previewClient } from "./contentful";
 export const OptimizationPreviewContext = createContext(false);
 export const useOptimizationPreview = () => useContext(OptimizationPreviewContext);
 
+const APP_MISSING =
+  "[Optimization] Preview panel off: the Contentful Personalization app isn't installed in this space/environment " +
+  "(no nt_audience content type). Install it, then run `pnpm aces component add-optimization <components>` " +
+  "to add the Experiences fields; `pnpm aces doctor` checks it.";
+
 /** Loads the preview panel (audience / variant switcher) once, in Draft Mode only. */
 const PreviewPanel = () => {
   useEffect(() => {
     let cancelled = false;
-    void import("@contentful/optimization-web-preview-panel").then(({ default: attach }) => {
-      if (!cancelled) void attach({ contentful: previewClient });
-    });
+    void (async () => {
+      // The panel lists nt_audience / nt_experience entries; without the
+      // Contentful Personalization app in this environment those types don't
+      // exist and the panel would throw. Skip it with a hint instead.
+      try {
+        await previewClient.getContentType("nt_audience");
+      } catch {
+        console.warn(APP_MISSING);
+        return;
+      }
+      try {
+        const { default: attach } = await import("@contentful/optimization-web-preview-panel");
+        if (!cancelled) await attach({ contentful: previewClient });
+      } catch (error) {
+        console.warn("[Optimization] Preview panel failed to load:", error);
+      }
+    })();
     return () => {
       cancelled = true;
     };
