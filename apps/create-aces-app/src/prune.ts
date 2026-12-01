@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { loadFile, writeFile } from "magicast";
 import { getDefaultExportOptions } from "magicast/helpers";
 
-import { removeContentTypes } from "./model-tools.js";
+import { removeContentTypes } from "@aces-core/core/model";
 
 /** A cf component, from the template's aces.config.ts `components`. */
 export interface TemplateComponent {

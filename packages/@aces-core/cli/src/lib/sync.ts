@@ -105,3 +105,10 @@ export const pageBodyRules = (project: Project) => {
         .filter((c): c is string => Boolean(c)),
     }));
 };
+
+/** Internal Link can point at every page type (plus PDF documents). */
+export const internalLinkRule = (project: Project) => ({
+  contentType: "internalLink",
+  field: "page",
+  allowed: [...new Set([...Object.values(project.config.pageTypes).map((pt) => pt.contentType), "pdfDocument"])],
+});

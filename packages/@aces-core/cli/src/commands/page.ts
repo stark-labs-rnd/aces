@@ -77,6 +77,7 @@ export async function pageAddCommand(name: string, opts: PageAddOptions) {
 
   if (!opts.model) {
     log.info(`Skipped Contentful. Create content type "${n.contentType}" (title, slug, ${bodyField}, seo), then run \`aces sync --contentful\`.`);
+    log.warn(`Until "${n.contentType}" exists in Contentful, queries that fetch Internal Links fail (they reference its GraphQL type).`);
     return;
   }
   const creds = requireCma(project.env);

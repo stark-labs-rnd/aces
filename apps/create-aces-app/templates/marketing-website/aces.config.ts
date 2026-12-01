@@ -75,7 +75,20 @@ export default defineAcesConfig({
   pageBodies: {
     default: {
       title: "Page Body",
-      components: ["Hero", "RichTextSection", "Header", "Lockup", "Accordions", "CodeEmbed", "Image", "VideoEmbed", "Banner", "Testimonials", "GridUpdated", "Callout"],
+      components: [
+        "Hero",
+        "RichTextSection",
+        "Header",
+        "Lockup",
+        "Accordions",
+        "CodeEmbed",
+        "Image",
+        "VideoEmbed",
+        "Banner",
+        "Testimonials",
+        "GridUpdated",
+        "Callout",
+      ],
     },
   },
 

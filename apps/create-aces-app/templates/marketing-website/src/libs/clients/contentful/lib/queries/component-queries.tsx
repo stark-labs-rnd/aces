@@ -1,3 +1,4 @@
+import acesConfig from "@aces/config";
 import { gql } from "../client";
 
 export const EntryQuery = gql`
@@ -41,6 +42,17 @@ export const PdfLinkFragment = gql`
   }
 `;
 
+// Page types added with `aces page add` (aces.config.ts pageTypes) are
+// linkable too: fetch their slug through one fragment on Entry.
+const BUILT_IN_PAGE_TYPES = new Set(["page", "article"]);
+const customPageTypeNames = Object.values(acesConfig.pageTypes)
+  .map((pt) => pt.contentType)
+  .filter((id) => !BUILT_IN_PAGE_TYPES.has(id))
+  .map((id) => id.charAt(0).toUpperCase() + id.slice(1));
+const PageTypeLinkFragment = customPageTypeNames.length
+  ? `fragment PageTypeLink on Entry { ${customPageTypeNames.map((t) => `... on ${t} { slug }`).join(" ")} }`
+  : "";
+
 /**
  * Internal + External Link fragments. A link field can hold either type, so
  * spread both where a link is queried:  link { ...InternalLink ...ExternalLink }
@@ -49,6 +61,7 @@ export const LinkFragment = gql`
   ${PageLinkFragment}
   ${ArticleLinkFragment}
   ${PdfLinkFragment}
+  ${PageTypeLinkFragment}
 
   fragment InternalLink on InternalLink {
     internalTitle
@@ -57,6 +70,7 @@ export const LinkFragment = gql`
       ...PageLink
       ...ArticleLink
       ...PdfLink
+      ${customPageTypeNames.length ? "...PageTypeLink" : ""}
     }
   }
 

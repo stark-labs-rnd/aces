@@ -252,14 +252,32 @@ export const upsertPreviewEnvironment = async (
   if (!listRes.ok) {
     throw new CliError(`Could not list preview environments (${listRes.status}): ${await listRes.text()}`);
   }
+  type RawConfiguration = Partial<PreviewConfiguration> & {
+    content_type?: string;
+    entityId?: string;
+    entity_id?: string;
+  };
   const list = (await listRes.json()) as {
-    items: { sys: { id: string; version: number }; name: string; configurations: PreviewConfiguration[] }[];
+    items: { sys: { id: string; version: number }; name: string; configurations: RawConfiguration[] }[];
   };
   const existing = list.items.find((e) => e.name === PREVIEW_ENV_NAME);
 
-  // Keep configurations for content types we don't manage.
+  // Keep configurations for content types we don't manage. Send them in the
+  // request shape: the API returns contentType together with
+  // entityType/entityId, then rejects that combination on write.
+  // (Preview environments are space-wide, so don't prune by one
+  // environment's content types.)
   const merged = new Map<string, PreviewConfiguration>();
-  existing?.configurations.forEach((c) => merged.set(c.contentType, c));
+  for (const raw of existing?.configurations ?? []) {
+    const contentType = raw.contentType ?? raw.content_type ?? raw.entityId ?? raw.entity_id;
+    if (!contentType || !raw.url) continue;
+    merged.set(contentType, {
+      contentType,
+      url: raw.url,
+      enabled: raw.enabled ?? true,
+      example: raw.example ?? false,
+    });
+  }
   configurations.forEach((c) => merged.set(c.contentType, c));
 
   const body = JSON.stringify({
@@ -321,8 +339,8 @@ export const ensureComponentContentType = async (
 };
 
 /**
- * Set the content types allowed in a page type's body field (Array of
- * entry links). Returns false when nothing changed.
+ * Set the content types allowed in an entry link field (a single link or a
+ * list, e.g. a page type's body). Returns false when nothing changed.
  */
 export const setBodyAllowedTypes = async (
   creds: CfCredentials,
@@ -337,14 +355,16 @@ export const setBodyAllowedTypes = async (
     throw new CliError(`Content type "${contentType}" not found in the space (run \`aces models import\` or create it).`);
   }
   const target = ct.fields.find((f) => f.id === field);
-  if (!target?.items) throw new CliError(`${contentType}.${field} is not a list of entry links.`);
+  // A list of links keeps its rule on items; a single link on the field.
+  const holder = target?.type === "Array" ? target.items : target?.type === "Link" ? target : undefined;
+  if (!holder) throw new CliError(`${contentType}.${field} is not an entry link field.`);
 
-  const validations = target.items.validations ?? [];
+  const validations = holder.validations ?? [];
   const rule = validations.find((v) => Array.isArray(v.linkContentType));
   const current: string[] = rule?.linkContentType ?? [];
   if (current.length === allowed.length && current.every((c, i) => c === allowed[i])) return false;
 
-  target.items.validations = [...validations.filter((v) => v !== rule), { linkContentType: allowed }];
+  holder.validations = [...validations.filter((v) => v !== rule), { linkContentType: allowed }];
   const updated = await client.contentType.update(params, ct);
   await client.contentType.publish(params, updated);
   return true;

@@ -10,7 +10,7 @@ import {
   removeSidebarWidget,
   renameContentType,
   replaceLinkTarget,
-} from "../../dist/model-tools.js";
+} from "@aces-core/core/model";
 
 const dir = join(process.argv[2], "contentful");
 const read = (f) => JSON.parse(readFileSync(join(dir, f), "utf8"));

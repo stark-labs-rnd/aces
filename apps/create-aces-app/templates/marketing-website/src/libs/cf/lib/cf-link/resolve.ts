@@ -1,3 +1,4 @@
+import acesConfig from "@aces/config";
 import {
   type CfLinkProps,
   type PageLinkProps,
@@ -12,8 +13,18 @@ export interface ResolvedLink {
   external: boolean;
 }
 
-/** Path for a Page / Article / PDF Document entry. */
+/** __typename -> route for page types added with `aces page add`. */
+const pageTypeRoutes = new Map(
+  Object.values(acesConfig.pageTypes)
+    .filter((pt) => pt.contentType !== "page" && pt.contentType !== "article")
+    .map((pt) => [pt.contentType.charAt(0).toUpperCase() + pt.contentType.slice(1), pt.route]),
+);
+
+/** Path for a Page / Article / PDF Document / configured page type entry. */
 export const pagePath = (page: PageLinkProps): string => {
+  const route = page.__typename ? pageTypeRoutes.get(page.__typename) : undefined;
+  if (route && page.slug) return route.replace(/\[\.{0,3}slug\]/, page.slug);
+
   switch (page.__typename) {
     case "Article":
       return `${RouteDirectory.Articles}/${page.slug}`;

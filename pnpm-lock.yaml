@@ -200,6 +200,9 @@ importers:
 
   apps/create-aces-app:
     dependencies:
+      '@aces-core/core':
+        specifier: workspace:*
+        version: link:../../packages/@aces-core/core
       '@inquirer/prompts':
         specifier: ^8.8.1
         version: 8.8.1(@types/node@22.20.7)
@@ -219,9 +222,6 @@ importers:
       '@aces-core/contentful':
         specifier: workspace:*
         version: link:../../packages/@aces-core/contentful
-      '@aces-core/core':
-        specifier: workspace:*
-        version: link:../../packages/@aces-core/core
       '@types/node':
         specifier: ^22.20.7
         version: 22.20.7

@@ -80,7 +80,8 @@ pnpm exec aces component add "Promo" --body caseStudy --no-model   # code only, 
 pnpm exec aces page-body add "Case Study"            # pick the components for a new page body
 pnpm exec aces page add "Case Study" --listing       # /case-studies/[slug] + /case-studies, content type, Live Preview
 pnpm exec aces page add "Press Release" --body richText
-pnpm exec aces sync --contentful                     # push page body rules + Live Preview URLs
+pnpm exec aces component remove "Stat Strip"         # cleanly undo any of the above (also: page remove, page-body remove)
+pnpm exec aces sync --contentful                     # push page body rules, link targets, Live Preview URLs
 pnpm exec aces models export                         # save the space's model to contentful/models.json
 pnpm exec aces content export                        # save entries/assets to contentful/content.json
 ```

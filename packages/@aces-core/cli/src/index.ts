@@ -5,6 +5,7 @@ import { componentAddCommand } from "./commands/component.js";
 import { exportCommand, importCommand } from "./commands/data.js";
 import { doctorCommand } from "./commands/doctor.js";
 import { previewsCommand } from "./commands/previews.js";
+import { componentRemoveCommand, pageBodyRemoveCommand, pageRemoveCommand } from "./commands/remove.js";
 import { pageBodyAddCommand } from "./commands/page-body.js";
 import { pageAddCommand } from "./commands/page.js";
 import { setupCommand } from "./commands/setup.js";
@@ -67,6 +68,16 @@ component
   .option("--description <text>", "one-line description")
   .option("--no-model", "Only scaffold code; don't touch Contentful")
   .action(componentAddCommand);
+component
+  .command("remove <name>")
+  .alias("rm")
+  .description("Delete a cf component: folder, exports, config and page body entries, model files")
+  .option("--keep-model", "Keep the content type in contentful/*.json")
+  .option("--contentful", "Also push page body rules, links and Live Preview URLs to Contentful")
+  .option("--delete-content-type", "Also delete the content type in the space (only if it has no entries)")
+  .option("--force", "Remove even if other code still uses it")
+  .option("-y, --yes", "Don't ask for confirmation")
+  .action(componentRemoveCommand);
 
 const pageBody = program.command("page-body").description("Page bodies (aces.config.ts pageBodies)");
 pageBody
@@ -76,6 +87,12 @@ pageBody
   .option("--title <title>", "title (default: from the name)")
   .option("-y, --yes", "Never prompt")
   .action(pageBodyAddCommand);
+pageBody
+  .command("remove <key>")
+  .alias("rm")
+  .description("Remove a page body from aces.config.ts (must not be used by a page type)")
+  .option("-y, --yes", "Don't ask for confirmation")
+  .action(pageBodyRemoveCommand);
 
 const page = program.command("page").description("Page types (aces.config.ts pageTypes)");
 page
@@ -87,6 +104,16 @@ page
   .option("--no-model", "Only scaffold code; don't touch Contentful")
   .option("-y, --yes", "Never prompt")
   .action(pageAddCommand);
+page
+  .command("remove <key>")
+  .alias("rm")
+  .description("Delete a page type: routes, config entry, model files")
+  .option("--keep-model", "Keep the content type in contentful/*.json")
+  .option("--contentful", "Also push page body rules, links and Live Preview URLs to Contentful")
+  .option("--delete-content-type", "Also delete the content type in the space (only if it has no entries)")
+  .option("--force", "Allow removing the built-in Article page type")
+  .option("-y, --yes", "Don't ask for confirmation")
+  .action(pageRemoveCommand);
 
 program
   .command("doctor")

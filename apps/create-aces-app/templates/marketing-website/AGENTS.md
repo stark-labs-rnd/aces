@@ -126,6 +126,9 @@ message.
 | `component add <name>` | Scaffolds `src/libs/cf/lib/cf-<name>/`, adds it to `components` and a page body (`--body`, default `default`), creates the content type (`--no-model` to skip) |
 | `page-body add <name>` | Adds a named page body; asks which components (or `--components a,b`) |
 | `page add <name>` | Scaffolds `src/app/[lang]/<plural>/[slug]/` (+ `--listing`), adds it to `pageTypes`, creates the content type. `--body <pageBody|richText>`, `--path <segment>` |
+| `component remove <name>` | Deletes the folder and exports, removes it from `components` and every page body and from `contentful/*.json`. Refuses if other code uses it (`--force`). `--contentful` pushes the change; `--delete-content-type` deletes the type in the space if it has no entries |
+| `page-body remove <key>` | Removes a page body that no page type uses |
+| `page remove <key>` | Deletes the page type's routes and config entry and its content type from `contentful/*.json` (same Contentful flags). Page can't be removed; Article needs `--force` (prefer `features.articles: false`) |
 | `models import\|export` | Content model ⇄ `contentful/models.json` |
 | `content import\|export` | Entries/assets ⇄ `contentful/content.json` |
 | `previews` | Recreates the Live Preview URLs (e.g. after deploying) |
@@ -166,9 +169,24 @@ pnpm exec aces page add "Case Study" --body caseStudy --listing
 
 This creates `src/app/[lang]/case-studies/[slug]/{page,preview,services}`,
 `src/app/[lang]/case-studies/{page,services}`, the `caseStudy` content type
-(title, slug, pageBody, seo) and its Live Preview URL. To let another page
+(title, slug, pageBody, seo) and its Live Preview URL, and lets Internal
+Links point at it (links resolve to its `route` automatically). To let another page
 type reuse a body, set its `body` to the same key and run
 `aces sync --contentful`.
+
+### Remove something
+
+Use the CLI, not `rm -rf`: a component or page type is wired into the
+barrel, the config, page bodies, the generated registry and the model files.
+
+```bash
+pnpm exec aces component remove "Stat Strip"   # --contentful / --delete-content-type for the space
+pnpm exec aces page remove caseStudy
+pnpm exec aces page-body remove caseStudy
+```
+
+All CLI removals are plain file edits, so `git diff` shows exactly what
+changed and `git checkout` undoes them.
 
 ### Change which components a page type allows
 

@@ -2,7 +2,7 @@ import { setBodyAllowedTypes, upsertPreviewEnvironment } from "../lib/contentful
 import { CliError, log } from "../lib/log.js";
 import { loadProject, requireCma, type Project } from "../lib/project.js";
 import { previewSecret } from "../lib/secret.js";
-import { pageBodyRules, syncLocal } from "../lib/sync.js";
+import { internalLinkRule, pageBodyRules, syncLocal } from "../lib/sync.js";
 import { buildPreviewConfigurations } from "./previews.js";
 
 export interface SyncOptions {
@@ -12,7 +12,7 @@ export interface SyncOptions {
   quiet?: boolean;
 }
 
-/** Push page body rules (and Live Preview URLs when possible) to Contentful. */
+/** Push page body rules, Internal Link targets and (when possible) Live Preview URLs to Contentful. */
 export const syncContentful = async (project: Project, { siteUrl }: { siteUrl?: string } = {}) => {
   const creds = requireCma(project.env);
   log.step(`Contentful ${creds.spaceId}/${creds.environmentId}`);
@@ -21,6 +21,13 @@ export const syncContentful = async (project: Project, { siteUrl }: { siteUrl?: 
     const label = `${rule.contentType}.${rule.field}`;
     if (changed) log.ok(`${label}: ${rule.allowed.length} component types allowed`);
     else log.info(`${label}: up to date`);
+  }
+  const link = internalLinkRule(project);
+  try {
+    if (await setBodyAllowedTypes(creds, link)) log.ok(`internalLink.page: links to ${link.allowed.join(", ")}`);
+    else log.info("internalLink.page: up to date");
+  } catch (error) {
+    log.warn(`internalLink.page not updated: ${(error as Error).message}`);
   }
 
   const url = siteUrl || project.config.site.url || project.env.NEXT_PUBLIC_SITE_URL;
