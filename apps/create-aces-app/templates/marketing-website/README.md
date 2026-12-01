@@ -18,6 +18,9 @@ config file and a CLI that scaffolds components and page types.
 - **Live Preview and Draft Mode** for every page type and component.
 - **Localization:** locale-prefixed routes, detection and a remembered choice.
 - **SEO:** metadata and social images from a Metadata entry per page.
+- **Optimization (optional):** Contentful Personalization through the
+  Optimization SDK, flicker-free (variants resolved on the server), with the
+  preview panel in Live Preview.
 - **UI:** Tailwind 4 tokens + Base UI primitives in `@aces/ui`.
 
 Working on this codebase (or pointing an AI agent at it)? Read
@@ -100,11 +103,19 @@ Preview URLs to Contentful.
 | `models delete <id...>` | Deletes content types from the space and `contentful/*.json` (and links to them); e.g. one left behind by a removal | `--delete-entries` `--keep-model` `--force` `--yes` |
 | `content import` / `content export` | Entries and assets ⇄ `contentful/content.json` + `contentful/assets/` | |
 
+**Optimization**
+
+| Command | What it does | Options |
+|---|---|---|
+| `optimization add` | Installs Contentful Optimization (SDK, preview panel, env, config) and optimizes the components you pick | `--client-id` `--environment` `--components <list\|all\|none>` `--consent granted\|required` `--no-model` `--yes` |
+
 **Components, page bodies, page types**
 
 | Command | What it does | Options |
 |---|---|---|
-| `component add <name>` | Scaffolds `src/libs/cf/lib/cf-<name>/`, adds it to `components` and a page body, creates the content type | `--body <key>` (repeatable; default `default`) `--title` `--description` `--no-model` |
+| `component add <name>` | Scaffolds `src/libs/cf/lib/cf-<name>/`, adds it to `components` and a page body, creates the content type; asks about Optimization when it is installed | `--body <key>` (repeatable; default `default`) `--title` `--description` `--optimization` / `--no-optimization` `--no-model` |
+| `component add-optimization <names...>` | Optimizes existing components | `--no-model` |
+| `component remove-optimization <names...>` | Stops optimizing them | |
 | `component remove <name>` (`rm`) | Deletes the folder and exports, removes it from the config, page bodies and `contentful/*.json` | `--force` `--keep-model` `--contentful` `--delete-content-type` `--delete-entries` `--yes` |
 | `page-body add <name>` | Adds a named list of components to `pageBodies` (asks which) | `--components <list\|all>` `--title` `--yes` |
 | `page-body remove <key>` (`rm`) | Removes a page body no page type uses | `--yes` |
@@ -148,6 +159,22 @@ header, pagination param) are under `features` and `ui` in `aces.config.ts`.
 
 **Rebrand:** edit the `@theme` block in `src/app/styles.css` and the fonts in
 `src/libs/theme/lib/config.ts`.
+
+## Optimization
+
+Contentful Optimization (the Personalization product) is optional:
+
+1. Install the **Contentful Personalization** app on the space (Marketplace).
+2. `pnpm aces optimization add` (or `create-aces-app --optimization`): it asks
+   for the Client ID and environment from Apps → Installed apps → Contentful
+   Personalization → SDK keys, and which components to optimize.
+3. Create audiences and experiences in Contentful and attach them to entries of
+   optimized components. Preview them with the Optimization panel in Live
+   Preview.
+
+Variants are resolved on the server, so visitors get their variant in the
+first HTML, with no flash of the baseline. An agent can add Optimization later with
+the bundled `aces-optimization` skill. Details: `AGENTS.md` → Optimization.
 
 ## App ID
 

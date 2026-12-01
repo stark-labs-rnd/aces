@@ -1,0 +1,97 @@
+---
+name: aces-optimization
+description: Add Contentful Optimization (personalization) to this ACES site, or optimize more components. Installs the Optimization SDK and preview panel, writes the Client ID / environment, wires the layout and proxy, and turns optimization on for the components the user picks. Use when the user says "add Optimization", "add personalization", "personalize <component>", or "set up Contentful Personalization". Frontend only: never creates audiences or experiences.
+---
+
+# Add Contentful Optimization to an ACES site
+
+Contentful Optimization = the Contentful Personalization product, used through the
+Optimization SDK (`@contentful/optimization-nextjs`). Call it **Optimization** in
+code, docs and messages.
+
+## Hard rules
+
+- **Frontend only.** Never create audiences, experiences or demo content (that is
+  harness work). The only Contentful write is the `nt_experiences` field on
+  optimized content types, and only when the user's space is the target.
+- **Ask before acting** (step 1). Don't guess components or credentials.
+- **Flicker-free.** Live-site variants are resolved on the server
+  (`RequestOptimizedEntry`, `hydration: "preserve-server"`). Never wrap optimized
+  content in a `Suspense` fallback, never resolve variants in a client effect on
+  the live site, never render baseline-then-swap.
+- Use the CLI first; edit files by hand only where this project differs from
+  the template (step 3).
+
+## 1. Ask (one message)
+
+1. "Is the **Contentful Personalization** app installed on the space? Install it
+   from the Marketplace if not. Its **Client ID** and **environment** are under
+   Apps → Installed apps → Contentful Personalization → SDK keys. Paste them, or
+   say *later*."
+2. "Which components should be optimized?" List the components from
+   `aces.config.ts` that are in a page body, and mark the ones that already have
+   `optimization: true`.
+3. If the user's Contentful space should get the `nt_experiences` fields now
+   (default yes when `.env.local` has a management token).
+
+## 2. Install (or extend)
+
+Not installed yet (`features.optimization` is false or
+`src/libs/features/lib/optimization/server.ts` is missing):
+
+```bash
+pnpm aces optimization add --client-id <id> --environment <env> --components "Hero,Lockup" --yes
+# add --no-model to skip the Contentful field; --consent required to wait for a consent banner
+```
+
+Already installed, more components:
+
+```bash
+pnpm aces component add-optimization Hero Lockup        # --no-model to skip Contentful
+pnpm aces component remove-optimization Lockup
+```
+
+New components: `pnpm aces component add "<Name>" --optimization`.
+
+## 3. Check the integration points (modified builds)
+
+The installer replaces the files in `src/libs/features/lib/optimization/`. They
+are used from three places; if this project changed them, re-add the hooks:
+
+- `src/app/layout.tsx`: page content (not header/footer) wrapped in
+  `<OptimizationRoot preview={isEnabled} lang={lang}>…</OptimizationRoot>`
+  imported from `@aces/optimization/root`.
+- `src/proxy.ts`: `export const proxy = withOptimization(<existing proxy>)` from
+  `@aces/optimization/proxy`.
+- `tsconfig.json` paths: `"@aces/optimization/*": ["./src/libs/features/lib/optimization/*"]`.
+- The registry is generated: `pnpm aces sync --check` must pass. Optimized
+  components appear as `optimizedServer(...)` / `optimizedClient(...)` in
+  `src/libs/cf/registry/{server,client}.ts`.
+
+Components rendered **outside** the registry (directly in a custom page or
+inside another component) are not optimized automatically. Wrap them where
+they render:
+
+```tsx
+import { optimizedServer } from "@aces/optimization/wrap-server";
+import { cfServerComponents } from "@aces/cf/registry/server";
+const OptimizedHero = optimizedServer(CfHeroServer, cfServerComponents);
+// <OptimizedHero id={heroId} lang={lang} preview={isEnabled} />
+```
+
+`"use client"` files must import cf components by path
+(`@aces/cf/lib/cf-image/render`), not from the `@aces/cf` barrel, or server-only
+Optimization code ends up in the browser bundle (build error about
+`next/headers` or `server-only`).
+
+## 4. Verify
+
+```bash
+pnpm typecheck && pnpm lint && pnpm build
+pnpm aces doctor     # Optimization, Personalization app, nt_experiences fields
+```
+
+Then tell the user how to test: create one audience + experience in
+Contentful Personalization on an optimized entry, open the page in Live Preview,
+and switch variants in the Optimization preview panel. On the live site the
+variant is in the first HTML (view source), with no flash of the baseline.

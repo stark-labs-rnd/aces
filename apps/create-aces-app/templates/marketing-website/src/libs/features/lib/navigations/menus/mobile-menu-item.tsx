@@ -5,7 +5,7 @@ import { useUIState } from "@aces/store";
 import { defaultLocale, Locale } from "@aces/i18n";
 import { CustomCssProps } from "@aces/types";
 import { Text, List, ListItem, ListItemButton, Icon, FlexBox } from "@aces/ui";
-import { CfLink } from "@aces/cf";
+import { CfLink } from "@aces/cf/lib/cf-link/render";
 
 import { CfDropDownMenuType, CfMenuItemType } from ".";
 

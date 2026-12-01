@@ -4,7 +4,7 @@ import { ContentfulLivePreview } from "@contentful/live-preview";
 
 import { CfBaseComponent } from "@aces/types";
 import { Box } from "@aces/ui";
-import { CfButton, CfButtonProps } from "@aces/cf";
+import { CfButton, CfButtonProps } from "@aces/cf/lib/cf-button/render";
 
 import {
   CfDropDownMenuType,

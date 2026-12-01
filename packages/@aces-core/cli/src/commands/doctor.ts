@@ -4,6 +4,7 @@ import { cmaClient } from "../lib/contentful.js";
 import { loadProject, type Project } from "../lib/project.js";
 import { previewSecret } from "../lib/secret.js";
 import { layerWarnings, syncLocal } from "../lib/sync.js";
+import { EXPERIENCE_TYPE, EXPERIENCES_FIELD, isOptimizationInstalled } from "../lib/optimization.js";
 
 type Status = "ok" | "warn" | "fail";
 interface Check {
@@ -66,6 +67,16 @@ export const runChecks = async (project: Project): Promise<Check[]> => {
       ? { name: "Preview secret", status: env.CF_PREVIEW_SECRET ? "ok" : "warn", detail: env.CF_PREVIEW_SECRET ? undefined : "using NEXT_PUBLIC_CF_PREVIEW_SECRET; rename to CF_PREVIEW_SECRET (server-only)" }
       : { name: "Preview secret", status: "fail", detail: "CF_PREVIEW_SECRET not set" },
   );
+  const optimized = Object.entries(config.components).filter(([, c]) => c.optimization);
+  if (config.features.optimization.enabled) {
+    checks.push(
+      !isOptimizationInstalled(project)
+        ? { name: "Optimization", status: "fail", detail: "enabled in aces.config.ts but not installed (run `aces optimization add`)" }
+        : !env.NEXT_PUBLIC_CF_OPTIMIZATION_CLIENT_ID
+          ? { name: "Optimization", status: "warn", detail: "NEXT_PUBLIC_CF_OPTIMIZATION_CLIENT_ID not set (Personalization → SDK keys); baselines render" }
+          : { name: "Optimization", status: "ok", detail: `${optimized.length} optimized component(s), consent ${config.features.optimization.consent}` },
+    );
+  }
   if (!env.NEXT_PUBLIC_CF_SPACE) return checks;
 
   const appQuery = `query ($appId: String!, $preview: Boolean!) {
@@ -119,6 +130,21 @@ export const runChecks = async (project: Project): Promise<Check[]> => {
         ? { name: "Config content types", status: "fail", detail: `missing in space: ${absent.map((c) => c.contentType).join(", ")}` }
         : { name: "Config content types", status: "ok" },
     );
+    if (config.features.optimization.enabled) {
+      if (!ids.has(EXPERIENCE_TYPE)) {
+        checks.push({ name: "Personalization app", status: "warn", detail: `no "${EXPERIENCE_TYPE}" content type: install Contentful Personalization from the Marketplace` });
+      } else {
+        const withoutField = optimized
+          .map(([, c]) => types.items.find((t) => t.sys.id === c.contentType))
+          .filter((t) => t && !t.fields.some((f) => f.id === EXPERIENCES_FIELD))
+          .map((t) => t!.sys.id);
+        checks.push(
+          withoutField.length
+            ? { name: "Optimized content types", status: "warn", detail: `no ${EXPERIENCES_FIELD} field on ${withoutField.join(", ")} (aces component add-optimization)` }
+            : { name: "Optimized content types", status: "ok" },
+        );
+      }
+    }
   } catch (error) {
     checks.push({ name: "Management token (CMA)", status: "fail", detail: (error as Error).message.split("\n")[0] });
   }

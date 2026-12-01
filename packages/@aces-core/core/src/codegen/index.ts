@@ -8,6 +8,8 @@ export interface RegistryComponent {
   key: string;
   /** Export stem: Cf<name>Server / Cf<name>Client. */
   name?: string;
+  /** Wrap with the Optimization entry resolver. */
+  optimization?: boolean;
 }
 
 export const GENERATED_HEADER = (what: string) =>
@@ -18,11 +20,13 @@ const registryFile = (components: RegistryComponent[], kind: "Server" | "Client"
   const exportName = (c: RegistryComponent) => `Cf${c.name ?? c.key}${kind}`;
   const imports = [...new Set(sorted.map(exportName))].sort();
   const fn = kind === "Server" ? "cfServerComponents" : "cfClientComponents";
+  const wrap = kind === "Server" ? "optimizedServer" : "optimizedClient";
+  const optimized = sorted.some((c) => c.optimization);
   const purpose = kind === "Server" ? "server components (live site)" : "client components (Draft Mode / Live Preview)";
   return `${GENERATED_HEADER("components")}
 import type { ComponentType } from "react";
 
-${imports.length ? `import {\n${imports.map((i) => `  ${i},`).join("\n")}\n} from "../index";\n` : ""}import type { CfRegistryProps } from "./types";
+${imports.length ? `import {\n${imports.map((i) => `  ${i},`).join("\n")}\n} from "../index";\n` : ""}${optimized ? `import { ${wrap} } from "../../features/lib/optimization/wrap-${kind.toLowerCase()}";\n` : ""}import type { CfRegistryProps } from "./types";
 
 type Registry = Record<string, ComponentType<CfRegistryProps>>;
 let registry: Registry | undefined;
@@ -34,7 +38,7 @@ let registry: Registry | undefined;
  */
 export const ${fn} = (): Registry =>
   (registry ??= {
-${sorted.map((c) => `    ${c.key}: ${exportName(c)},`).join("\n")}
+${sorted.map((c) => c.optimization ? `    ${c.key}: ${wrap}(${exportName(c)}, ${fn}),` : `    ${c.key}: ${exportName(c)},`).join("\n")}
   });
 `;
 };

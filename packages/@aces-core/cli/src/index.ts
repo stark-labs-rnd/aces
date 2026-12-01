@@ -7,6 +7,11 @@ import { doctorCommand } from "./commands/doctor.js";
 import { previewsCommand } from "./commands/previews.js";
 import { componentRemoveCommand, modelsDeleteCommand, pageBodyRemoveCommand, pageRemoveCommand } from "./commands/remove.js";
 import { pageBodyAddCommand } from "./commands/page-body.js";
+import {
+  componentAddOptimizationCommand,
+  componentRemoveOptimizationCommand,
+  optimizationAddCommand,
+} from "./commands/optimization.js";
 import { pageAddCommand } from "./commands/page.js";
 import { setupCommand } from "./commands/setup.js";
 import { syncCommand } from "./commands/sync.js";
@@ -74,8 +79,19 @@ component
   .option("--body <name>", "page body to allow it in; repeat or comma-separate (default: default)", collect)
   .option("--title <title>", "title shown in selectors")
   .option("--description <text>", "one-line description")
+  .option("--optimization", "Bootstrap it with Contentful Optimization (default: ask, when installed)")
+  .option("--no-optimization", "Don't add Optimization")
   .option("--no-model", "Only scaffold code; don't touch Contentful")
   .action(componentAddCommand);
+component
+  .command("add-optimization <names...>")
+  .description("Optimize existing components (config flag + registry wrapper + nt_experiences field)")
+  .option("--no-model", "Don't add the nt_experiences field in Contentful")
+  .action(componentAddOptimizationCommand);
+component
+  .command("remove-optimization <names...>")
+  .description("Stop optimizing components (keeps the nt_experiences field in Contentful)")
+  .action(componentRemoveOptimizationCommand);
 component
   .command("remove <name>")
   .alias("rm")
@@ -87,6 +103,18 @@ component
   .option("--force", "Remove even if other code still uses it")
   .option("-y, --yes", "Don't ask for confirmation")
   .action(componentRemoveCommand);
+
+const optimization = program.command("optimization").description("Contentful Optimization (Personalization)");
+optimization
+  .command("add")
+  .description("Install Contentful Optimization: SDK, preview panel, env, config, optimized components")
+  .option("--client-id <id>", "Client ID from Contentful Personalization → SDK keys")
+  .option("--environment <id>", "Environment from Contentful Personalization → SDK keys")
+  .option("--components <list>", "components to optimize: keys or titles, comma-separated, \"all\" or \"none\" (default: ask)")
+  .option("--consent <mode>", "granted (default) or required (wait for setConsent(true))")
+  .option("--no-model", "Don't add nt_experiences fields in Contentful")
+  .option("-y, --yes", "Never prompt")
+  .action(optimizationAddCommand);
 
 const pageBody = program.command("page-body").description("Page bodies (aces.config.ts pageBodies)");
 pageBody

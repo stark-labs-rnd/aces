@@ -12,13 +12,10 @@ import {
 import { generateId } from "@aces/utils";
 import { palette } from "@aces/theme";
 import { Button, ButtonColor, ButtonVariant, Icon, IconEnum } from "@aces/ui";
-import {
-  buttonStyles,
-  ButtonStyleType,
-  CfLink,
-  CfModalClient,
-  CfModalProps,
-} from "@aces/cf";
+import { buttonStyles, ButtonStyleType } from "@aces/cf/lib/cf-button/index";
+import { CfLink } from "@aces/cf/lib/cf-link/render";
+import { CfModalClient } from "@aces/cf/lib/cf-modal/index";
+import { CfModalProps } from "@aces/cf/lib/cf-modal/render";
 
 export interface CfButtonProps extends CfBaseComponent {
   title: string;

@@ -29,6 +29,8 @@
 - `aces sync` writes page body components, Internal Link targets and Specialty Pages into `contentful/models.json`.
 
 ### Added
+- Contentful Optimization (Optimization SDK v2): `aces optimization add`, `create-aces-app --optimization`, `aces component add --optimization`, `component add-optimization` / `remove-optimization`, the `aces-optimization` skill. Server-side variant resolution (flicker-free), preview panel in Draft Mode, consent modes, doctor checks. Replaces `features.personalization`.
+- Client components import cf components by path (no `@aces/cf` barrel in `"use client"` files).
 - `--delete-entries` on `component remove` / `page remove` (deletes the content type and its entries, after a confirmation with the count), and `aces models delete <id...>` for content types left behind. Both first remove the type from other types' link rules in the space.
 - Layered Content Modeling: content type names use 🌐 (global/semantic), 🔷 (component) or 📄 (page type); rules in AGENTS.md, warnings from `aces sync`/`doctor`, applied by `component add`/`page add`.
 - Specialty Pages come from `aces.config.ts`: Homepage plus one per page type listing (`pageTypes[].specialtyPage`). "News & PR" is now "Articles Listing" (the code expected "Articles", so it never matched). `aces page add --listing` / `page remove` add and remove the value; redirects, links and Live Preview resolve them from the config.

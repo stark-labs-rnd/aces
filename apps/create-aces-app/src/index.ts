@@ -33,6 +33,10 @@ interface Options {
   components?: string;
   demoContent?: boolean;
   appId?: string;
+  optimization?: boolean;
+  optimizationClientId?: string;
+  optimizationEnvironment?: string;
+  optimizationComponents?: string;
   space?: string;
   environment?: string;
   deliveryToken?: string;
@@ -309,6 +313,37 @@ async function main(dirArg: string | undefined, opts: Options) {
       ? await confirm({ message: "Include demo content (sample pages and navigation)?", default: true })
       : undefined);
 
+  // Contentful Optimization: --optimization, otherwise ask (default no).
+  const optimization =
+    opts.optimization ??
+    (interactive && opts.install
+      ? await confirm({ message: "Add Contentful Optimization (personalization)?", default: false })
+      : false);
+  let optimizationComponents = opts.optimizationComponents;
+  let optimizationClientId = opts.optimizationClientId;
+  let optimizationEnvironment = opts.optimizationEnvironment;
+  if (optimization && interactive) {
+    console.log(
+      pc.dim(
+        "  Install the Contentful Personalization app on the space you are installing into\n" +
+          "  (Apps → Marketplace → Contentful Personalization). Its Client ID and environment are under\n" +
+          "  Apps → Installed apps → Contentful Personalization → SDK keys. Leave them blank to add later.",
+      ),
+    );
+    optimizationClientId ??= await input({ message: "Optimization Client ID" });
+    optimizationEnvironment ??= await input({ message: "Optimization environment", default: opts.environment || "master" });
+    if (!optimizationComponents) {
+      const kept = components.filter((c) => withDeps.includes(c.id) || c.core);
+      optimizationComponents =
+        (
+          await checkbox({
+            message: "Which components should be optimized?",
+            choices: kept.map((c) => ({ value: c.id, name: c.title })),
+          })
+        ).join(",") || "none";
+    }
+  }
+
   log.step(`Creating ${pc.cyan(relative(process.cwd(), target) || ".")} from ${template}`);
   copyTemplate(template, target);
   const removed = await pruneComponents(target, components, withDeps);
@@ -375,6 +410,19 @@ async function main(dirArg: string | undefined, opts: Options) {
     }
   }
 
+  if (optimization) {
+    log.step("Contentful Optimization (aces optimization add)");
+    const args = ["optimization", "add", "--yes", "--components", optimizationComponents || "none"];
+    if (optimizationClientId) args.push("--client-id", optimizationClientId);
+    if (optimizationEnvironment) args.push("--environment", optimizationEnvironment);
+    if (opts.skipSetup || !setupOk) args.push("--no-model");
+    const [cmd, cmdArgs] = execArgs(pm, "aces", args);
+    if (!run(cmd, cmdArgs, target)) {
+      log.warn(`Optimization didn't finish. Run \`${pm} exec aces optimization add\` in the project.`);
+      process.exitCode = 1;
+    }
+  }
+
   if (opts.git) {
     run("git", ["add", "-A"], target, { quiet: true });
     run("git", ["commit", "-q", "-m", "Initial commit from create-aces-app"], target, { quiet: true });
@@ -408,6 +456,11 @@ const program = new Command()
   .option("--components <list>", 'components to include, comma-separated titles or ids, or "all" (default: ask / all)')
   .option("--demo-content", "import demo content (default)")
   .option("--no-demo-content", "import only a minimal starter (Apps entry + empty Home page)")
+  .option("--optimization", "add Contentful Optimization (default: ask)")
+  .option("--no-optimization", "don't add Contentful Optimization")
+  .option("--optimization-client-id <id>", "Client ID from Contentful Personalization → SDK keys")
+  .option("--optimization-environment <id>", "environment from Contentful Personalization → SDK keys")
+  .option("--optimization-components <list>", "components to optimize (keys or titles, \"all\" or \"none\")")
   .option("--app-id <id>", "App ID for the Apps entry (default: ask / the folder name)")
   .option("--local <path>", "install @aces-core packages packed from a local ACES repo (testing)")
   .option("--space <id>", "Contentful space ID (passed to aces setup)")

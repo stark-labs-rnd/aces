@@ -78,6 +78,10 @@ export const validateProject = (project: Project): Pick<SyncResult, "errors" | "
   }
 
   warnings.push(...layerWarnings(project));
+  if (!config.features.optimization.enabled) {
+    const flagged = Object.entries(config.components).filter(([, c]) => c.optimization).map(([k]) => k);
+    if (flagged.length) warnings.push(`components ${flagged.join(", ")} have optimization: true but Optimization is not installed (aces optimization add)`);
+  }
 
   for (const [key, pt] of Object.entries(config.pageTypes)) {
     if (!existsSync(routeFile(project, pt.route))) {
@@ -147,7 +151,11 @@ const modelsFromConfig = (project: Project): string | undefined => {
 /** Generated files, from the config. */
 export const generatedFiles = (project: Project): Record<string, string> => {
   const registry = generateRegistry(
-    Object.entries(project.config.components).map(([key, c]) => ({ key, name: c.name })),
+    Object.entries(project.config.components).map(([key, c]) => ({
+      key,
+      name: c.name,
+      optimization: c.optimization && project.config.features.optimization.enabled,
+    })),
   );
   const models = modelsFromConfig(project);
   return {

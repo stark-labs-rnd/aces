@@ -6,6 +6,8 @@ import { CliError, log } from "../lib/log.js";
 import { loadProject } from "../lib/project.js";
 import { componentNames, scaffoldComponent } from "../lib/scaffold.js";
 import { runSync, syncContentful } from "./sync.js";
+import { confirm } from "@inquirer/prompts";
+import { addExperiencesFields, isOptimizationInstalled } from "../lib/optimization.js";
 import { requireCma } from "../lib/project.js";
 
 export interface ComponentAddOptions {
@@ -14,6 +16,8 @@ export interface ComponentAddOptions {
   body?: string[];
   title?: string;
   description?: string;
+  /** Bootstrap with Optimization (default: ask when Optimization is installed). */
+  optimization?: boolean;
 }
 
 export async function componentAddCommand(name: string, opts: ComponentAddOptions) {
@@ -25,6 +29,15 @@ export async function componentAddCommand(name: string, opts: ComponentAddOption
     throw new CliError(`Unknown page body: ${unknown.join(", ")}. Defined: ${Object.keys(project.config.pageBodies).join(", ") || "none"}.`);
   }
 
+  let optimization = false;
+  if (isOptimizationInstalled(project)) {
+    optimization =
+      opts.optimization ??
+      (process.stdin.isTTY ? await confirm({ message: `Add Optimization to ${n.display}?`, default: false }) : false);
+  } else if (opts.optimization) {
+    throw new CliError("Optimization isn't installed. Run `aces optimization add` first (or drop --optimization).");
+  }
+
   log.step(`Scaffolding ${n.display} (src/libs/cf/lib/${n.dir})`);
   for (const f of scaffoldComponent(project, n)) log.ok(relative(project.root, f));
 
@@ -34,6 +47,7 @@ export async function componentAddCommand(name: string, opts: ComponentAddOption
       ...(opts.description ? { description: opts.description } : {}),
       contentType: n.contentType,
       dir: n.dir,
+      ...(optimization ? { optimization: true } : {}),
     };
     for (const b of bodies) config.pageBodies[b].components.push(n.pascal);
   });
@@ -50,5 +64,6 @@ export async function componentAddCommand(name: string, opts: ComponentAddOption
   log.step(`Contentful model in ${creds.spaceId}/${creds.environmentId}`);
   await ensureComponentContentType(creds, { id: n.contentType, name: n.display });
   await syncContentful(project);
+  if (optimization) await addExperiencesFields(project, creds, [n.pascal]);
   log.info("Run `aces models export` to save the model to contentful/models.json.");
 }

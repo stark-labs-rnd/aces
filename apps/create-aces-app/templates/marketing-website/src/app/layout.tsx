@@ -7,6 +7,8 @@ import { headerFont, primaryFont } from "@aces/theme";
 import { FlexBox } from "@aces/ui";
 import { DraftModeBar, HeaderServer, FooterServer } from "@aces/features";
 
+import { OptimizationRoot } from "@aces/optimization/root";
+
 import "swiper/css";
 import "swiper/css/autoplay";
 import "swiper/css/effect-creative";
@@ -51,7 +53,10 @@ export default async function RootLayout({
           lang={lang}
         />
         <FlexBox component="main" flexDirection={"column"} flex={1}>
-          {children}
+          {/* Contentful Optimization (a pass-through until installed). */}
+          <OptimizationRoot preview={isEnabled} lang={lang}>
+            {children}
+          </OptimizationRoot>
         </FlexBox>
         <FooterServer appId={appId} preview={isEnabled} lang={lang} />
         {isEnabled && <DraftModeBar />}

@@ -29,6 +29,12 @@ export const ComponentSchema = z.object({
   requires: z.array(z.string()).default([]),
   /** Always installed (not offered in the selector). */
   core: z.boolean().default(false),
+  /**
+   * Contentful Optimization: resolve this component's entry to the visitor's
+   * variant (its content type needs the nt_experiences field). Needs
+   * features.optimization.enabled.
+   */
+  optimization: z.boolean().default(false),
 });
 
 /** A named list of components editors can place in a page type's body field. */
@@ -146,7 +152,19 @@ export const AcesConfigSchema = z
       .object({
         articles: flag(articles, true),
         search: flag(toggle, true),
-        personalization: flag(toggle, false),
+        /**
+         * Contentful Optimization (`aces optimization add` installs it).
+         * consent "granted": personalize and track right away; "required": wait
+         * for the site to call setConsent(true) (e.g. from a consent banner).
+         */
+        optimization: flag(
+          z.object({
+            enabled: z.boolean(),
+            consent: z.enum(["granted", "required"]).default("granted"),
+            previewPanel: z.boolean().default(true),
+          }),
+          false,
+        ),
       })
       .prefault({}),
     ui: z

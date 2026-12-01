@@ -15,7 +15,7 @@ import {
   Icon,
   Collapse,
 } from "@aces/ui";
-import { CfLink } from "@aces/cf";
+import { CfLink } from "@aces/cf/lib/cf-link/render";
 
 import {
   CfDropDownMenuType,

@@ -6,7 +6,7 @@ import { generateId, truncate } from "@aces/utils";
 import { PageLinkTypes } from "@aces/types";
 import { fontWeights, palette, shape, typography } from "@aces/theme";
 import { Box, Card, Chip, FlexBox, Skeleton, Text } from "@aces/ui";
-import { CfLink } from "@aces/cf";
+import { CfLink } from "@aces/cf/lib/cf-link/render";
 
 import { SearchResultsProps } from "./types";
 

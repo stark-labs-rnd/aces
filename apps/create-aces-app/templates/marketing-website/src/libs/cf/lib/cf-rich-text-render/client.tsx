@@ -7,7 +7,7 @@ import { BLOCKS, Document, INLINES, Node } from "@contentful/rich-text-types";
 import { CfAlignment, CfBaseComponent } from "@aces/types";
 import { maxTextWidth, palette, typography } from "@aces/theme";
 import { Box, FlexBox, H1, H2, H3, H4, H5, H6, Text } from "@aces/ui";
-import { CfImageClient } from "@aces/cf";
+import { CfImageClient } from "@aces/cf/lib/cf-image/client";
 import { cfClientComponents } from "@aces/cf/registry/client";
 
 import { CfButton } from "../cf-button/render";

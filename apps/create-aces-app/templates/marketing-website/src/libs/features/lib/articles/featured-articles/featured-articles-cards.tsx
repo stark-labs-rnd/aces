@@ -19,7 +19,7 @@ import {
   Skeleton,
   Text,
 } from "@aces/ui";
-import { CfImageCover, CfImageFill } from "@aces/cf";
+import { CfImageCover, CfImageFill } from "@aces/cf/lib/cf-image/render";
 
 export interface FeaturedArticlesCardProps {
   featuredImage: CfImageProps;

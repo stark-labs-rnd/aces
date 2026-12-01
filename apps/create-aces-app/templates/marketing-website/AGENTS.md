@@ -29,7 +29,10 @@ The human-facing overview is `README.md`.
    version-matched docs in `node_modules/next/dist/docs/`.
 8. **Model in layers.** Follow Layered Content Modeling (below) for every
    content type you add or change.
-9. **Verify** with `pnpm typecheck && pnpm lint && pnpm build` before
+9. **`"use client"` files import cf components by path** (`@aces/cf/lib/cf-image/render`),
+   never from the `@aces/cf` barrel: the barrel includes server components and
+   the server registry, which must not reach the browser bundle.
+10. **Verify** with `pnpm typecheck && pnpm lint && pnpm build` before
    calling work done.
 
 ## Layered Content Modeling
@@ -67,6 +70,46 @@ Rules:
    `internalTitle` display field on every 🔷 (editors need to find entries
    by purpose). The CLI applies the icons: `component add` creates 🔷,
    `page add` creates 📄.
+
+## Optimization (Contentful Personalization)
+
+Optional. Installed at scaffold time (`create-aces-app --optimization`), later
+with `pnpm aces optimization add`, or by an agent with the bundled skill
+`.claude/skills/aces-optimization` (handles modified builds). It uses the
+Contentful Optimization SDK (`@contentful/optimization-nextjs`) and the
+Optimization preview panel. **The framework never creates audiences or
+experiences**; editors (or a harness) do that in Contentful.
+
+- **Setup:** install the *Contentful Personalization* app on the space; its
+  Client ID and environment (Apps → Installed apps → Contentful
+  Personalization → SDK keys) go to `NEXT_PUBLIC_CF_OPTIMIZATION_CLIENT_ID` /
+  `NEXT_PUBLIC_CF_OPTIMIZATION_ENVIRONMENT`.
+- **Config:** `features.optimization: { enabled, consent: "granted" | "required",
+  previewPanel }`, and `optimization: true` on each optimized component.
+  `aces sync` wraps those components in the generated registry, so page
+  bodies, rich-text embeds and entry previews resolve them; component files are
+  not edited.
+- **How a block resolves:** the wrapper reads the entry and its
+  `nt_experiences` through the CDA (contentful.js), picks the visitor's variant
+  and renders the variant's component by entry ID (variants may be another
+  content type). The site's own data still comes from GraphQL.
+- **Flicker-free by design:** the live site resolves variants on the server
+  inside the first HTML (`RequestOptimizedEntry`, `preserve-server` hydration,
+  no Suspense fallback around content), and the proxy forwards Optimization
+  request context so the first visit is already personalized. Keep it that way:
+  no client-side variant swaps on the live site.
+- **Draft Mode:** a client root (Preview API, live updates, no tracking) plus
+  the preview panel to switch audiences and variants; Live Preview keeps
+  working on the rendered variant.
+- **Consent:** `"granted"` personalizes and tracks immediately; `"required"`
+  waits until the site sets the `aces-optimization-consent=granted` cookie
+  (server) or calls `setConsent(true)` (client).
+- **Files:** `src/libs/features/lib/optimization/` (stubs until installed; see
+  its README). Hooks: `src/app/layout.tsx` (`OptimizationRoot`),
+  `src/proxy.ts` (`withOptimization`), the generated registry.
+- **Scope:** only blocks rendered through the registry are optimized.
+  Components nested inside other components follow their parent; wrap others
+  explicitly with `optimizedServer` (see the skill).
 
 ## How the site is built
 
@@ -169,9 +212,12 @@ message.
 |---|---|
 | `setup` | Writes `.env.local`, sets the App ID, imports the model and demo/starter content, creates Live Preview URLs, runs doctor. `--yes` + flags for unattended runs |
 | `sync` | Validates config vs code, regenerates the registry and the config-derived rules in `contentful/models.json` (page body components, Internal Link targets, Specialty Pages). `--check` (CI), `--contentful` (push page body rules + Live Preview URLs) |
-| `component add <name>` | Scaffolds `src/libs/cf/lib/cf-<name>/`, adds it to `components` and a page body (`--body`, default `default`), creates the content type (`--no-model` to skip) |
+| `component add <name>` | Scaffolds `src/libs/cf/lib/cf-<name>/`, adds it to `components` and a page body (`--body`, default `default`), creates the content type (`--no-model` to skip). With Optimization installed it asks whether to optimize it (`--optimization` / `--no-optimization`) |
 | `page-body add <name>` | Adds a named page body; asks which components (or `--components a,b`) |
 | `page add <name>` | Scaffolds `src/app/[lang]/<plural>/[slug]/` (+ `--listing`), adds it to `pageTypes`, creates the content type. `--body <pageBody|richText>`, `--path <segment>`, `--specialty-page <value>` (listing only; default `<Plural> Listing`) |
+| `optimization add` | Installs Optimization: SDK + preview panel packages, implementation files, env (Client ID, environment), config, optimized components, `nt_experiences` fields. `--client-id` `--environment` `--components` `--consent` `--no-model` `--yes` |
+| `component add-optimization <names...>` | Optimizes existing components (config flag, registry wrapper, `nt_experiences` field; `--no-model`) |
+| `component remove-optimization <names...>` | Stops optimizing them (keeps the field in Contentful) |
 | `component remove <name>` | Deletes the folder and exports, removes it from `components`, every page body and `contentful/*.json`. Refuses if other code uses it (`--force`). `--contentful` pushes the change; `--delete-content-type` also deletes the content type in the space (kept if it has entries); `--delete-entries` deletes its entries too |
 | `page-body remove <key>` | Removes a page body that no page type uses |
 | `page remove <key>` | Deletes the page type's routes and config entry and its content type from `contentful/*.json` (same Contentful flags: `--contentful`, `--delete-content-type`, `--delete-entries`). Page can't be removed; Article needs `--force` (prefer `features.articles: false`) |

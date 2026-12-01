@@ -26,7 +26,8 @@ import {
   Link,
   Text,
 } from "@aces/ui";
-import { CfImageCoverClient, CfRichTextRenderClient } from "@aces/cf";
+import { CfImageCoverClient } from "@aces/cf/lib/cf-image/client";
+import { CfRichTextRenderClient } from "@aces/cf/lib/cf-rich-text-render/client";
 import {
   ArticleFeatures,
   ArticleTags,

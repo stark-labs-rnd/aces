@@ -41,7 +41,8 @@ export default defineAcesConfig({
       order: "publishDate_DESC",
     },
     search: true,
-    personalization: false,
+    // Contentful Optimization: `pnpm aces optimization add` installs it and sets this.
+    optimization: false,
   },
 
   ui: {
