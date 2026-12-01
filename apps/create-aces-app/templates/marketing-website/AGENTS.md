@@ -108,9 +108,11 @@ experiences**; editors (or a harness) do that in Contentful.
   no Suspense fallback around content), and the proxy forwards Optimization
   request context so the first visit is already personalized. Keep it that way:
   no client-side variant swaps on the live site.
-- **Draft Mode:** a client root (Preview API, live updates, no tracking) plus
-  the preview panel to switch audiences and variants; Live Preview keeps
-  working on the rendered variant.
+- **Draft Mode:** a client root (Preview API, live updates) plus the preview
+  panel to switch audiences and variants; Live Preview keeps working on the
+  rendered variant. **Reset visitor** (bottom left) starts a new profile; the
+  panel's Reset only clears its overrides, so profile-based audiences (UTM
+  campaign, page views) stay on until the visitor is reset.
 - **Consent:** `"granted"` personalizes and tracks immediately; `"required"`
   waits until the site sets the `aces-optimization-consent=granted` cookie
   (server) or calls `setConsent(true)` (client).

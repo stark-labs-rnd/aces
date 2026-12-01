@@ -102,6 +102,11 @@ experience: publish both the experience and the entry it is attached to
 browser from the Preview API, so variants appear after the SDK starts there;
 that is preview-only.
 
+Profile-based audiences (e.g. "a page view with UTM campaign X") stay on for
+that visitor. In Draft Mode use **Reset visitor** (bottom left) to start over;
+the preview panel's own Reset only clears its overrides. Outside Draft Mode,
+use a private window.
+
 Then tell the user how to test: create one audience + experience in
 Contentful Personalization on an optimized entry, open the page in Live Preview,
 and switch variants in the Optimization preview panel. On the live site the
