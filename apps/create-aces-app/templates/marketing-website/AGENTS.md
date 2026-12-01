@@ -107,6 +107,11 @@ experiences**; editors (or a harness) do that in Contentful.
 - **Files:** `src/libs/features/lib/optimization/` (stubs until installed; see
   its README). Hooks: `src/app/layout.tsx` (`OptimizationRoot`),
   `src/proxy.ts` (`withOptimization`), the generated registry.
+- **Contentful field:** optimizing a component adds an `nt_experiences`
+  field (Experiences, references to `nt_experience`) to its content type and
+  sets its appearance to the Contentful Personalization app's editor, so
+  editors attach experiences through the app. The CLI finds the app in the
+  environment's installations.
 - **Scope:** only blocks rendered through the registry are optimized.
   Components nested inside other components follow their parent; wrap others
   explicitly with `optimizedServer` (see the skill).

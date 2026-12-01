@@ -12,8 +12,9 @@ code, docs and messages.
 ## Hard rules
 
 - **Frontend only.** Never create audiences, experiences or demo content (that is
-  harness work). The only Contentful write is the `nt_experiences` field on
-  optimized content types, and only when the user's space is the target.
+  harness work). The only Contentful writes are the `nt_experiences` field on
+  optimized content types and its appearance (the Contentful Personalization
+  app editor), and only when the user's space is the target.
 - **Ask before acting** (step 1). Don't guess components or credentials.
 - **Flicker-free.** Live-site variants are resolved on the server
   (`RequestOptimizedEntry`, `hydration: "preserve-server"`). Never wrap optimized

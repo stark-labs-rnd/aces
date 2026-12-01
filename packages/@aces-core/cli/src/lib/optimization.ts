@@ -20,6 +20,28 @@ export const OPTIMIZATION_PACKAGES = {
 /** Content types the Contentful Personalization app creates in the space. */
 export const EXPERIENCE_TYPE = "nt_experience";
 export const EXPERIENCES_FIELD = "nt_experiences";
+/** Contentful Personalization's app definition (fallback when the space doesn't list it). */
+export const PERSONALIZATION_APP_ID = "4QYnIIKna8TpXegJp3oSBi";
+
+/**
+ * The installed Contentful Personalization app's definition id, found by
+ * name in the environment's app installations. Undefined if not installed.
+ */
+export const findPersonalizationApp = async (creds: CfCredentials): Promise<string | undefined> => {
+  const res = await fetch(
+    `https://api.contentful.com/spaces/${creds.spaceId}/environments/${creds.environmentId}/app_installations`,
+    { headers: { Authorization: `Bearer ${creds.managementToken}` } },
+  );
+  if (!res.ok) return undefined;
+  const data = (await res.json()) as {
+    items?: { sys: { appDefinition: { sys: { id: string } } } }[];
+    includes?: { AppDefinition?: { sys: { id: string }; name?: string }[] };
+  };
+  const installed = new Set((data.items ?? []).map((i) => i.sys.appDefinition.sys.id));
+  const named = data.includes?.AppDefinition?.find((d) => /contentful personalization|ninetailed/i.test(d.name ?? ""));
+  if (named && installed.has(named.sys.id)) return named.sys.id;
+  return installed.has(PERSONALIZATION_APP_ID) ? PERSONALIZATION_APP_ID : undefined;
+};
 
 const TEMPLATES = join(dirname(fileURLToPath(import.meta.url)), "../../templates/optimization");
 
@@ -102,6 +124,7 @@ export const setComponentOptimization = async (project: Project, keys: string[],
 export const ensureExperiencesField = async (
   creds: CfCredentials,
   contentTypeId: string,
+  appId?: string,
 ): Promise<"added" | "exists" | "no-app"> => {
   const client = cmaClient(creds);
   const params = { spaceId: creds.spaceId, environmentId: creds.environmentId };
@@ -111,7 +134,10 @@ export const ensureExperiencesField = async (
     return "no-app";
   }
   const ct = await client.contentType.get({ ...params, contentTypeId });
-  if (ct.fields.some((f) => f.id === EXPERIENCES_FIELD)) return "exists";
+  if (ct.fields.some((f) => f.id === EXPERIENCES_FIELD)) {
+    await useAppAppearance(creds, contentTypeId, appId);
+    return "exists";
+  }
   ct.fields.push({
     id: EXPERIENCES_FIELD,
     name: "Experiences",
@@ -125,19 +151,46 @@ export const ensureExperiencesField = async (
   } as any);
   const updated = await client.contentType.update({ ...params, contentTypeId }, ct);
   await client.contentType.publish({ ...params, contentTypeId }, updated);
+  await useAppAppearance(creds, contentTypeId, appId);
   return "added";
+};
+
+/**
+ * Set the nt_experiences field's appearance to the Contentful
+ * Personalization app (its entry-field editor), so editors attach
+ * experiences through the app. Returns true when the control changed.
+ */
+export const useAppAppearance = async (creds: CfCredentials, contentTypeId: string, appId?: string): Promise<boolean> => {
+  if (!appId) return false;
+  const client = cmaClient(creds);
+  const params = { spaceId: creds.spaceId, environmentId: creds.environmentId, contentTypeId };
+  const ei = await client.editorInterface.get(params);
+  const controls = ei.controls ?? [];
+  const current = controls.find((c) => c.fieldId === EXPERIENCES_FIELD);
+  if (current?.widgetNamespace === "app" && current.widgetId === appId) return false;
+  ei.controls = [
+    ...controls.filter((c) => c.fieldId !== EXPERIENCES_FIELD),
+    { fieldId: EXPERIENCES_FIELD, widgetId: appId, widgetNamespace: "app" },
+  ];
+  await client.editorInterface.update(params, ei);
+  return true;
 };
 
 /** Report ensureExperiencesField results for a set of components. */
 export const addExperiencesFields = async (project: Project, creds: CfCredentials, keys: string[]) => {
   let missingApp = false;
+  const appId = await findPersonalizationApp(creds);
+  const appearance = appId ? ", with the Contentful Personalization appearance" : "";
   for (const key of keys) {
     const contentType = project.config.components[key]?.contentType;
     if (!contentType) continue;
-    const result = await ensureExperiencesField(creds, contentType);
-    if (result === "added") log.ok(`${contentType}: added the ${EXPERIENCES_FIELD} field`);
-    else if (result === "exists") log.info(`${contentType}: already has ${EXPERIENCES_FIELD}`);
+    const result = await ensureExperiencesField(creds, contentType, appId);
+    if (result === "added") log.ok(`${contentType}: added the ${EXPERIENCES_FIELD} field${appearance}`);
+    else if (result === "exists") log.info(`${contentType}: has ${EXPERIENCES_FIELD}${appearance}`);
     else missingApp = true;
+  }
+  if (!appId && !missingApp && keys.length) {
+    log.warn("Couldn't find the Contentful Personalization app installation; set the Experiences field's appearance to it in the content type's Field settings.");
   }
   if (missingApp) {
     log.warn(

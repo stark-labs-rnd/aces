@@ -32,6 +32,7 @@
 
 ### Added
 - Optimization environment defaults to `main`.
+- Optimized components' Experiences (`nt_experiences`) field uses the Contentful Personalization app as its appearance.
 - Contentful Optimization (Optimization SDK v2): `aces optimization add`, `create-aces-app --optimization`, `aces component add --optimization`, `component add-optimization` / `remove-optimization`, the `aces-optimization` skill. Server-side variant resolution (flicker-free), preview panel in Draft Mode, consent modes, doctor checks. Replaces `features.personalization`.
 - Client components import cf components by path (no `@aces/cf` barrel in `"use client"` files).
 - `--delete-entries` on `component remove` / `page remove` (deletes the content type and its entries, after a confirmation with the count), and `aces models delete <id...>` for content types left behind. Both first remove the type from other types' link rules in the space.
