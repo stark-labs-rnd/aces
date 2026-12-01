@@ -9,8 +9,18 @@
   },
   "files": [
     "dist",
+    "templates.json",
     "templates",
-    "templates.json"
+    "!templates/*/node_modules",
+    "!templates/*/.next",
+    "!templates/*/.turbo",
+    "!templates/*/.env",
+    "!templates/*/.env.local",
+    "!templates/*/.env.*.local",
+    "!templates/*/*.tsbuildinfo",
+    "!templates/*/storybook-static",
+    "!templates/*/contentful-*-error-log-*.json",
+    "!templates/*/next-env.d.ts"
   ],
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.json && node scripts/write-versions.mjs && chmod +x dist/index.js",
