@@ -119,13 +119,7 @@ export const ImageFragment = gql`
       width
       height
     }
-    mobileImage {
-      url
-      width
-      height
-    }
     altText
-    nativeImageSize
     sys {
       id
     }

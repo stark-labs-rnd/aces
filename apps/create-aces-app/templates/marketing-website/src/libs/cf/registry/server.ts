@@ -15,7 +15,7 @@ import {
   CfLockupServer,
   CfRichTextSectionServer,
   CfTestimonialsServer,
-  CfVideoEmbedServer,
+  CfVideoServer,
 } from "../index";
 import type { CfRegistryProps } from "./types";
 
@@ -33,12 +33,12 @@ export const cfServerComponents = (): Registry =>
     Banner: CfBannerServer,
     Callout: CfCalloutServer,
     CodeEmbed: CfCodeEmbedServer,
-    GridUpdated: CfGridServer,
+    Grid: CfGridServer,
     Header: CfHeaderServer,
     Hero: CfHeroServer,
     Image: CfImageServer,
     Lockup: CfLockupServer,
     RichTextSection: CfRichTextSectionServer,
     Testimonials: CfTestimonialsServer,
-    VideoEmbed: CfVideoEmbedServer,
+    Video: CfVideoServer,
   });

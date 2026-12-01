@@ -45,7 +45,7 @@ export const MainNavigationMobileDefault = ({
         }
 
         switch (typename) {
-          case "MenuItem":
+          case "Hyperlink":
             if (isCfMenuItem(item)) {
               return <MobileMenuItem key={index} item={item} lang={lang} />;
             }

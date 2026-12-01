@@ -45,7 +45,7 @@ export const SecondaryNavigationMobile = ({
         }
 
         switch (typename) {
-          case "MenuItem":
+          case "Hyperlink":
             if (isCfMenuItem(item)) {
               return (
                 <MobileMenuItem

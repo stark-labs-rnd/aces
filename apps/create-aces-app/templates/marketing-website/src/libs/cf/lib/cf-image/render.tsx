@@ -2,7 +2,6 @@
 
 import { ContentfulLivePreview } from "@contentful/live-preview";
 
-import { useMediaQuery } from "@aces/hooks";
 import { CfImageProps, ResponsiveSpacing } from "@aces/types";
 import { generateId } from "@aces/utils";
 import { componentSpacing } from "@aces/theme";
@@ -13,7 +12,6 @@ import { ImageSkeleton } from "./skeleton";
 export const CfImage = ({
   internalTitle,
   image,
-  mobileImage,
   altText = "",
   nativeImageSize,
   nested = false,
@@ -25,8 +23,7 @@ export const CfImage = ({
   id,
   lang,
 }: CfImageProps) => {
-  const { isSmallerThanMd } = useMediaQuery();
-  const source = isSmallerThanMd && mobileImage ? mobileImage : image;
+  const source = image;
 
   return (
     <Box
@@ -86,7 +83,6 @@ interface CfImageCoverProps extends CfImageProps {
 export const CfImageCover = ({
   internalTitle,
   image,
-  mobileImage,
   altText = "",
   nested = false,
   coverWidth = "100%",
@@ -98,8 +94,7 @@ export const CfImageCover = ({
   id,
   lang,
 }: CfImageCoverProps) => {
-  const { isSmallerThanMd } = useMediaQuery();
-  const source = isSmallerThanMd && mobileImage ? mobileImage : image;
+  const source = image;
 
   return (
     <Box
@@ -154,7 +149,6 @@ interface CfImageFillProps extends CfImageProps {
 export const CfImageFill = ({
   internalTitle,
   image,
-  mobileImage,
   altText = "",
   containerMaxWidth = "100%",
   containerHeight = "100%",
@@ -166,8 +160,7 @@ export const CfImageFill = ({
   id,
   lang,
 }: CfImageFillProps) => {
-  const { isSmallerThanMd } = useMediaQuery();
-  const source = isSmallerThanMd && mobileImage ? mobileImage : image;
+  const source = image;
 
   return (
     <Box

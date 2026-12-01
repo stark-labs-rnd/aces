@@ -40,9 +40,7 @@ export const CfImageClient = ({
     <CfImage
       internalTitle={updatedData.internalTitle}
       image={updatedData.image}
-      mobileImage={updatedData.mobileImage}
       altText={updatedData.altText}
-      nativeImageSize={updatedData.nativeImageSize}
       __typename={updatedData.__typename}
       nested={nested}
       responsive={responsive}
@@ -89,7 +87,6 @@ export const CfImageCoverClient = ({
     <CfImageCover
       internalTitle={updatedData.internalTitle}
       image={updatedData.image}
-      mobileImage={updatedData.mobileImage}
       borderRadius={borderRadius}
       coverWidth={coverWidth}
       coverHeight={coverHeight}

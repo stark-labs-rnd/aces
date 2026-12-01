@@ -9,7 +9,6 @@ export const PageSearchResultFragment = gql`
     seo: seo {
       ...Metadata
     }
-    keywords: searchKeywords
     slug: slug
     parentPage {
       slug
@@ -26,7 +25,9 @@ export const ArticleSearchResultFragment = gql`
   fragment ArticleSearchResult on Article {
     title: title
     excerpt: excerpt
-    keywords: searchKeywords
+    seo {
+      keywords
+    }
     slug: slug
     sys {
       id
@@ -43,7 +44,7 @@ export const TopSearchResultsQuery = gql`
       where: {
         OR: [
           { title_contains: $query }
-          { searchKeywords_contains_some: [$query] }
+          { seo: { keywords_contains_some: [$query] } }
         ]
       }
       limit: $limit
@@ -59,7 +60,7 @@ export const TopSearchResultsQuery = gql`
         OR: [
           { title_contains: $query }
           { excerpt_contains: $query }
-          { searchKeywords_contains_some: [$query] }
+          { seo: { keywords_contains_some: [$query] } }
         ]
       }
       limit: $limit
@@ -87,7 +88,7 @@ export const SearchPagesQuery = gql`
       where: {
         OR: [
           { title_contains: $query }
-          { searchKeywords_contains_some: [$query] }
+          { seo: { keywords_contains_some: [$query] } }
         ]
       }
       limit: $limit
@@ -118,7 +119,7 @@ export const SearchArticlesQuery = gql`
         OR: [
           { title_contains: $query }
           { excerpt_contains: $query }
-          { searchKeywords_contains_some: [$query] }
+          { seo: { keywords_contains_some: [$query] } }
         ]
       }
       limit: $limit

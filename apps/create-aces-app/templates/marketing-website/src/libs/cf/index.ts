@@ -63,11 +63,11 @@ export * from "./lib/cf-rich-text-section/render";
 export * from "./lib/cf-rich-text-section/services";
 export * from "./lib/cf-rich-text-section/skeleton";
 
-export * from "./lib/cf-video-embed";
-export * from "./lib/cf-video-embed/client";
-export * from "./lib/cf-video-embed/render";
-export * from "./lib/cf-video-embed/services";
-export * from "./lib/cf-video-embed/skeleton";
+export * from "./lib/cf-video";
+export * from "./lib/cf-video/client";
+export * from "./lib/cf-video/render";
+export * from "./lib/cf-video/services";
+export * from "./lib/cf-video/skeleton";
 
 export * from "./lib/cf-grid";
 export * from "./lib/cf-grid/client";

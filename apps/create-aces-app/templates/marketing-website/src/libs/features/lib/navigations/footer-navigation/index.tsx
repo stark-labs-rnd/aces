@@ -31,7 +31,7 @@ export const FooterNavigation = ({ data, id, lang }: FooterNavigationProps) => {
         }
 
         switch (typename) {
-          case "MenuItem":
+          case "Hyperlink":
             if (isCfMenuItem(item)) {
               return (
                 <Box
@@ -44,8 +44,6 @@ export const FooterNavigation = ({ data, id, lang }: FooterNavigationProps) => {
                   <MenuLink
                     link={item.link}
                     title={item.title}
-                    hideOnDesktop={item.hideOnDesktop}
-                    hideOnMobile={item.hideOnMobile}
                     externalLinkIcon={item.externalLinkIcon}
                     lang={lang}
                     fontSize={typography.caption2.fontSize}

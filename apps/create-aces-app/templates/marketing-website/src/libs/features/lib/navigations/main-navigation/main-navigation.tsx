@@ -37,15 +37,13 @@ export const MainNavigation = ({ data, id, lang }: MainNavigationProps) => {
         if (!item.__typename) return null;
 
         switch (item.__typename) {
-          case "MenuItem":
+          case "Hyperlink":
             if (isCfMenuItem(item)) {
               return (
                 <MenuItem key={index} noPadding>
                   <MenuLink
                     link={item.link}
                     title={item.title}
-                    hideOnDesktop={item.hideOnDesktop}
-                    hideOnMobile={item.hideOnMobile}
                     externalLinkIcon={item.externalLinkIcon}
                     lang={lang}
                     fontSize={typography.subtitle2.fontSize}

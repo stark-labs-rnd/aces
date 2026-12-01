@@ -20,7 +20,7 @@ export const TestimonialFragment = gql`
 export const AuthorFragment = gql`
   ${ImageFragment}
 
-  fragment Author on Author {
+  fragment Author on Person {
     name
     role
     description

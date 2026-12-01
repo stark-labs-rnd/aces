@@ -39,8 +39,8 @@ that layer's icon. `aces sync` and `aces doctor` warn when a name doesn't.
 
 | Layer | Icon | What it holds | Examples | Feeds |
 |---|---|---|---|---|
-| Content (global / semantic) | 🌐 | What something **is**: content with no presentation fields, reusable anywhere | Internal Link, External Link, Modal, Apps, Metadata, Author, Testimonial | Search, LLMs/data lakes, any component |
-| Component | 🔷 | How content is **shown**: maps 1:1 to a UI component (`cf-*`), holds layout/style options | Hero, Banner, Lockup, Button, Menu Item, Accordion | Page bodies, other components, a UI library |
+| Content (global / semantic) | 🌐 | What something **is**: content with no presentation fields, reusable anywhere | Internal Link, External Link, Apps, Metadata, Person, Testimonial, Image, Video | Search, LLMs/data lakes, any component |
+| Component | 🔷 | How content is **shown**: maps 1:1 to a UI component (`cf-*`), holds layout/style options | Hero, Banner, Lockup, Button, Hyperlink, Accordion, Modal | Page bodies, other components, a UI library |
 | Template (page type) | 📄 | A **routable page**: route, SEO, and the body that composes components | Page, Article, PDF Document, page types from `aces page add` | The website / apps |
 
 Rules:
@@ -52,7 +52,9 @@ Rules:
 2. **References point down the layers:** 📄 → 🔷 → 🌐. A page type composes
    components; components present semantic content. Semantic types should
    not reference components (Internal Link → page types is the exception: a
-   link's destination is content).
+   link's destination is content). A page body may place a 🌐 type directly
+   when it renders as-is (Image, Video); register it in `components` like any
+   other block.
 3. **One semantic type, many presentations.** Before adding fields to a
    component, check whether they describe content that another component
    would also show; if so, model it as 🌐 and reference it.

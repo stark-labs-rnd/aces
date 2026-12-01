@@ -10,15 +10,14 @@ import {
 export const MenuItemFragment = gql`
   ${LinkFragment}
 
-  fragment MenuItem on MenuItem {
+  # Navigation links are 🔷 Hyperlink entries.
+  fragment MenuItem on Hyperlink {
     internalTitle
     title
     link {
       ...InternalLink
       ...ExternalLink
     }
-    hideOnDesktop
-    hideOnMobile
     externalLinkIcon
     sys {
       id

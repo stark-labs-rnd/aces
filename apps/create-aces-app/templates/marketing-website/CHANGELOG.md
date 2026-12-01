@@ -16,6 +16,16 @@
 ### Removed
 - Google Tag Manager and `@next/third-parties` (`--gtm-id`); add tags per project.
 
+### Changed (content model, Layered Content Modeling)
+- Menu Item merged into 🔷 Hyperlink (hide on desktop/mobile removed).
+- 🌐 Image: no Mobile Image or Native Image Size fields.
+- Video Embed (embed code) → 🌐 Video: title, URL (YouTube/Vimeo/file) or uploaded file, poster image, transcript. Component `Video` in `cf-video`.
+- Modal is 🔷 (it holds components).
+- Page/Article `searchKeywords` removed; search uses Metadata `keywords`.
+- Banner theme: Primary / Secondary / Neutral; Rich Text Section background: None / Neutral / Primary.
+- `gridUpdated` → `grid`; Lockup subhead is long text; Author → 🌐 Person.
+- UI label "News & PR" → "Articles".
+
 ### Added
 - Layered Content Modeling: content type names use 🌐 (global/semantic), 🔷 (component) or 📄 (page type); rules in AGENTS.md, warnings from `aces sync`/`doctor`, applied by `component add`/`page add`.
 - Specialty Pages come from `aces.config.ts`: Homepage plus one per page type listing (`pageTypes[].specialtyPage`). "News & PR" is now "Articles Listing" (the code expected "Articles", so it never matched). `aces page add --listing` / `page remove` add and remove the value; redirects, links and Live Preview resolve them from the config.

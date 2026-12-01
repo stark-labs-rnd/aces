@@ -79,7 +79,7 @@ export const TopSearchResults = ({
                   title={item.title}
                   slug={item.slug}
                   excerpt={item.excerpt}
-                  keywords={item.keywords}
+                  keywords={item.seo?.keywords ?? undefined}
                   __typename={item.__typename}
                 />
               </Col>

@@ -44,7 +44,7 @@ export const MainNavigationMobileSlideTopLevel = ({
         }
 
         switch (typename) {
-          case "MenuItem":
+          case "Hyperlink":
             if (isCfMenuItem(item)) {
               return <MobileMenuItem key={index} item={item} lang={lang} />;
             }
@@ -103,7 +103,7 @@ export const MainNavigationMobileSlideSubLevel = ({
         }
 
         switch (typename) {
-          case "MenuItem":
+          case "Hyperlink":
             if (isCfMenuItem(item)) {
               return <MobileMenuItem key={index} item={item} lang={lang} />;
             }

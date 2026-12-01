@@ -7,12 +7,12 @@ import {
   ImageFragment,
 } from "@aces/contentful";
 import { defaultLocale } from "@aces/i18n";
-import { VideoEmbedFragment } from "../cf-video-embed/services";
+import { VideoFragment } from "../cf-video/services";
 
 export const LockupFragement = gql`
   ${ButtonFragment}
   ${ImageFragment}
-  ${VideoEmbedFragment}
+  ${VideoFragment}
 
   fragment Lockup on Lockup {
     internalTitle
@@ -29,7 +29,7 @@ export const LockupFragement = gql`
     media {
       __typename
       ...Image
-      ...VideoEmbed
+      ...Video
     }
     mediaSize
     mediaAlignment

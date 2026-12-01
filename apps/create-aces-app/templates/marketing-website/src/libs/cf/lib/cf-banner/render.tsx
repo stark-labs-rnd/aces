@@ -42,7 +42,7 @@ export const CfBanner = ({
   lang,
   preview,
 }: CfBannerProps) => {
-  const color = theme === "Primary Gradient" ? "common.white" : "text.primary";
+  const color = theme === "Primary" ? "common.white" : "text.primary";
   const isMobile = useMediaQuery().isSmallerThanMd;
   const align = mediaAlignment === "Center" ? "center" : "left";
   const textAlign = mediaAlignment === "Center" ? "Center" : "Left";
@@ -54,9 +54,9 @@ export const CfBanner = ({
       paddingY={{ xs: componentSpacing.lg, md: componentSpacing.xl }}
       style={{
         background:
-          theme === "White"
+          theme === "Neutral"
             ? palette.common.white
-            : theme === "Blue Gray"
+            : theme === "Secondary"
               ? palette.tertiary.grayblue
               : mediaAlignment === "Right"
                 ? palette.gradient.primaryMainLight270

@@ -5,7 +5,7 @@ import { cfClient, cfPreviewClient } from "@aces/contentful";
 
 export const GridQuery = gql`
   query ($id: String!, $preview: Boolean!, $locale: String) {
-    gridUpdated(id: $id, preview: $preview, locale: $locale) {
+    grid(id: $id, preview: $preview, locale: $locale) {
       internalTitle
       gridColumnCount
       gridItemsStyle
@@ -44,7 +44,7 @@ export const fetchGridData = async (
       variables: { id, preview, locale },
     });
 
-    return response.data.gridUpdated;
+    return response.data.grid;
   } catch (error) {
     console.error("Error fetching data:", error);
     throw error;

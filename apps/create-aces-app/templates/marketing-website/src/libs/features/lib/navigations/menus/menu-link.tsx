@@ -3,7 +3,6 @@
 import { CSSProperties, useState } from "react";
 
 import { defaultLocale } from "@aces/i18n";
-import { useMediaQuery } from "@aces/hooks";
 import { CfLinkProps } from "@aces/types";
 import { typography } from "@aces/theme";
 import { FlexBox, Icon, Text } from "@aces/ui";
@@ -12,8 +11,6 @@ import { CfLink } from "@aces/cf";
 interface MenuLinkProps {
   link: CfLinkProps;
   title: string;
-  hideOnDesktop: boolean;
-  hideOnMobile: boolean;
   externalLinkIcon?: boolean;
   lang: string;
   fontSize?: string;
@@ -25,8 +22,6 @@ interface MenuLinkProps {
 export const MenuLink = ({
   link,
   title,
-  hideOnDesktop,
-  hideOnMobile,
   externalLinkIcon,
   lang = defaultLocale,
   fontSize,
@@ -35,21 +30,12 @@ export const MenuLink = ({
   hoverEffect = false,
 }: MenuLinkProps) => {
   const [hover, setHover] = useState(false);
-  const { isSmallerThanMd, isLargerThanMd } = useMediaQuery();
 
   const handleHover = (hover: boolean) => {
     if (hoverEffect) {
       setHover(hover);
     }
   };
-
-  if (isSmallerThanMd && hideOnMobile) {
-    return null;
-  }
-
-  if (isLargerThanMd && hideOnDesktop) {
-    return null;
-  }
 
   return (
     <CfLink

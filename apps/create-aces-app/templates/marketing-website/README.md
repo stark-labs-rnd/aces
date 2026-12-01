@@ -157,10 +157,12 @@ that holds a listing's title and SEO (`Articles Listing`, plus one per page
 type listing). The options come from `aces.config.ts`.
 
 Pages are a single **Page Body**: Hero, Rich Text Section, Image and the other
-components are blocks editors add and reorder. Links are **Internal Link**
+components are blocks editors add and reorder. Navigation links are
+**Hyperlink** entries; **Video** is a URL (YouTube, Vimeo, file) or an
+uploaded file with a poster and transcript. Links are **Internal Link**
 (page, article or PDF, optional #anchor) or **External Link** (URL, mailto:,
 tel:). Buttons point at either kind of link or a **Modal**. Articles are
-filtered by Contentful **tags**, and their author is an **Author** entry.
+filtered by Contentful **tags**, and their author is a **Person** entry.
 
 ## Environment
 

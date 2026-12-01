@@ -121,14 +121,10 @@ export interface CfImageProps extends CfBaseComponent, Nested {
     width: number;
     height: number;
   };
-  mobileImage?: {
-    url: string;
-    width: number;
-    height: number;
-  };
   maxWidth?: number;
   maxHeight?: number;
   altText?: string;
+  /** Display option: show at the asset's own size (not a CMS field). */
   nativeImageSize?: boolean;
   responsive?: boolean;
   style?: CSSProperties;

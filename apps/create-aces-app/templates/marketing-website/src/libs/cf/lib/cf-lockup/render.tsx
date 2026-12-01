@@ -23,14 +23,14 @@ import { Box, Col, Container, FlexBox, H3, Row, Text } from "@aces/ui";
 import { CfButton, CfButtonProps } from "../cf-button/render";
 import { CfImage } from "../cf-image/render";
 import { CfRichTextRenderClient } from "../cf-rich-text-render/client";
-import { CfVideoEmbed, CfVideoEmbedProps } from "../cf-video-embed/render";
+import { CfVideo, CfVideoProps } from "../cf-video/render";
 
 const isCfImage = (media: any): media is CfImageProps => {
   return "image" in media;
 };
 
-const isCfVideoEmbed = (media: any): media is CfVideoEmbedProps => {
-  return "embedCode" in media;
+const isCfVideo = (media: any): media is CfVideoProps => {
+  return "url" in media || "file" in media;
 };
 export interface CfLockupProps extends CfBaseComponent, Nested, WithMock {
   headline?: string;
@@ -39,7 +39,7 @@ export interface CfLockupProps extends CfBaseComponent, Nested, WithMock {
   buttonsCollection?: {
     items: CfButtonProps[];
   };
-  media: CfImageProps | CfVideoEmbedProps;
+  media: CfImageProps | CfVideoProps;
   mediaSize: CfMediaSize;
   mediaAlignment: CfMediaAlignment;
   mediaBleed?: boolean;
@@ -219,11 +219,10 @@ export const CfLockup = ({
                     preview={preview}
                   />
                 )}
-                {media?.__typename === "VideoEmbed" &&
-                  isCfVideoEmbed(media) && (
-                    <CfVideoEmbed
-                      internalTitle={media.internalTitle}
-                      embedCode={media.embedCode}
+                {media?.__typename === "Video" &&
+                  isCfVideo(media) && (
+                    <CfVideo
+                      {...media}
                       nested={nested}
                       __typename={media.__typename}
                       id={media?.sys?.id || ""}

@@ -7,7 +7,7 @@
   "back": "Back",
   "breadcrumbs": {
     "home": "Home",
-    "articles": "News & PR",
+    "articles": "Articles",
     "search": "Search"
   },
   "postType": {
@@ -23,7 +23,7 @@
     },
     "allTags": "All",
     "relatedArticlesTitle": "You may also like",
-    "backToArticleListing": "Back to News & PR",
+    "backToArticleListing": "Back to Articles",
     "listingTitle": "News Posts",
     "read": "read",
     "min": "min",

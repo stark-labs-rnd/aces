@@ -15,7 +15,7 @@ import {
   CfLockupClient,
   CfRichTextSectionClient,
   CfTestimonialsClient,
-  CfVideoEmbedClient,
+  CfVideoClient,
 } from "../index";
 import type { CfRegistryProps } from "./types";
 
@@ -33,12 +33,12 @@ export const cfClientComponents = (): Registry =>
     Banner: CfBannerClient,
     Callout: CfCalloutClient,
     CodeEmbed: CfCodeEmbedClient,
-    GridUpdated: CfGridClient,
+    Grid: CfGridClient,
     Header: CfHeaderClient,
     Hero: CfHeroClient,
     Image: CfImageClient,
     Lockup: CfLockupClient,
     RichTextSection: CfRichTextSectionClient,
     Testimonials: CfTestimonialsClient,
-    VideoEmbed: CfVideoEmbedClient,
+    Video: CfVideoClient,
   });

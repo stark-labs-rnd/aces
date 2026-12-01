@@ -22,8 +22,8 @@ const exportsName = (file: string, name: string) =>
 
 /**
  * Layered Content Modeling: content type names in contentful/models.json
- * start with their layer's icon. Page types must be 📄, page body
- * components 🔷; anything else may be 🌐 or 🔷.
+ * start with their layer's icon. Page types must be 📄; components are 🔷,
+ * or 🌐 when a semantic type renders directly (Image, Video).
  */
 export const layerWarnings = (project: Project): string[] => {
   if (!existsSync(project.paths.models)) return [];
@@ -36,10 +36,11 @@ export const layerWarnings = (project: Project): string[] => {
   const out: string[] = [];
   for (const ct of models.contentTypes ?? []) {
     const id = ct.sys.id;
-    const expected = pageTypes.has(id) ? LAYER_ICONS.page : components.has(id) ? LAYER_ICONS.component : undefined;
-    if (expected && !ct.name.startsWith(expected)) {
-      out.push(`content type "${ct.name}" (${id}) should be named "${expected} …" (${expected === LAYER_ICONS.page ? "page type" : "component"})`);
-    } else if (!expected && !icons.some((i) => ct.name.startsWith(i))) {
+    if (pageTypes.has(id) && !ct.name.startsWith(LAYER_ICONS.page)) {
+      out.push(`content type "${ct.name}" (${id}) is a page type: name it "${LAYER_ICONS.page} …"`);
+    } else if (components.has(id) && ![LAYER_ICONS.component, LAYER_ICONS.global].some((i) => ct.name.startsWith(i))) {
+      out.push(`content type "${ct.name}" (${id}) is a component: name it "${LAYER_ICONS.component} …" (or "${LAYER_ICONS.global} …" if it is semantic content rendered directly)`);
+    } else if (!icons.some((i) => ct.name.startsWith(i))) {
       out.push(`content type "${ct.name}" (${id}) has no layer icon (🌐 global, 🔷 component, 📄 page type)`);
     }
   }

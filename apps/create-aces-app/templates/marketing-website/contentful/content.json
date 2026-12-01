@@ -192,9 +192,6 @@
         },
         "altText": {
           "en-US": "Contentful Logo"
-        },
-        "nativeImageSize": {
-          "en-US": false
         }
       }
     },
@@ -435,7 +432,7 @@
           "sys": {
             "type": "Link",
             "linkType": "ContentType",
-            "id": "menuItem"
+            "id": "hyperlink"
           }
         },
         "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/entries/2sdbEiK45VYe9FUm64h388"
@@ -458,12 +455,6 @@
         },
         "externalLinkIcon": {
           "en-US": true
-        },
-        "hideOnDesktop": {
-          "en-US": false
-        },
-        "hideOnMobile": {
-          "en-US": false
         }
       }
     },
@@ -604,7 +595,7 @@
           "sys": {
             "type": "Link",
             "linkType": "ContentType",
-            "id": "menuItem"
+            "id": "hyperlink"
           }
         },
         "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/entries/QR6VxqoknJmZh5GMaFcEk"
@@ -627,12 +618,6 @@
         },
         "externalLinkIcon": {
           "en-US": true
-        },
-        "hideOnDesktop": {
-          "en-US": false
-        },
-        "hideOnMobile": {
-          "en-US": false
         }
       }
     },
@@ -872,7 +857,7 @@
           "sys": {
             "type": "Link",
             "linkType": "ContentType",
-            "id": "menuItem"
+            "id": "hyperlink"
           }
         },
         "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/entries/3iIDMFael9Ax28oAd8o47V"
@@ -895,12 +880,6 @@
         },
         "externalLinkIcon": {
           "en-US": true
-        },
-        "hideOnDesktop": {
-          "en-US": false
-        },
-        "hideOnMobile": {
-          "en-US": false
         }
       }
     },
@@ -1041,7 +1020,7 @@
           "sys": {
             "type": "Link",
             "linkType": "ContentType",
-            "id": "menuItem"
+            "id": "hyperlink"
           }
         },
         "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/entries/6ZNsrRg2Pi2J4SFjXDhQh5"
@@ -1064,12 +1043,6 @@
         },
         "externalLinkIcon": {
           "en-US": true
-        },
-        "hideOnDesktop": {
-          "en-US": false
-        },
-        "hideOnMobile": {
-          "en-US": false
         }
       }
     },
@@ -1210,7 +1183,7 @@
           "sys": {
             "type": "Link",
             "linkType": "ContentType",
-            "id": "menuItem"
+            "id": "hyperlink"
           }
         },
         "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/entries/33pn74TYOPDNg8U8OCil37"
@@ -1233,12 +1206,6 @@
         },
         "externalLinkIcon": {
           "en-US": true
-        },
-        "hideOnDesktop": {
-          "en-US": false
-        },
-        "hideOnMobile": {
-          "en-US": false
         }
       }
     },
@@ -1488,9 +1455,6 @@
               "id": "6Bsgn9hklPZCCBKGTFvenc"
             }
           }
-        },
-        "nativeImageSize": {
-          "en-US": false
         }
       }
     }

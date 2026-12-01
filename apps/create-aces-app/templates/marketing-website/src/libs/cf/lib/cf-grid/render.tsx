@@ -127,10 +127,10 @@ export const CfGrid = ({
                             ? {
                                 ...cardStyle,
                                 background:
-                                  item.backgroundColor === "Gray"
+                                  item.backgroundColor === "Neutral"
                                     ? palette.tertiary.grayblue
                                     : item.backgroundColor ===
-                                        "Primary Gradient"
+                                        "Primary"
                                       ? palette.gradient.primaryMainLight270
                                       : palette.common.white,
                               }

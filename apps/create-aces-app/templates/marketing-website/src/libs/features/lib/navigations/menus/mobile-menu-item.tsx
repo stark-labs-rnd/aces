@@ -30,10 +30,6 @@ export const MobileMenuItem = ({
     setMobileMenuOpen(false);
   };
 
-  if (item.hideOnMobile) {
-    return null;
-  }
-
   return (
     <CfLink
       link={item.link}

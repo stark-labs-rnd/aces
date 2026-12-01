@@ -9,141 +9,6 @@
             "id": "mye01lpc35o8"
           }
         },
-        "id": "menuItem",
-        "type": "ContentType",
-        "createdAt": "2025-07-24T20:14:18.582Z",
-        "updatedAt": "2025-07-24T20:14:25.865Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "publishedVersion": 1,
-        "publishedAt": "2025-07-24T20:14:25.865Z",
-        "firstPublishedAt": "2025-07-24T20:14:25.865Z",
-        "createdBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "updatedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "publishedCounter": 1,
-        "version": 2,
-        "publishedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/menuItem"
-      },
-      "displayField": "internalTitle",
-      "name": "🔷 Menu Item",
-      "description": "",
-      "fields": [
-        {
-          "id": "internalTitle",
-          "name": "Internal Title",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "unique": true
-            }
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "title",
-          "name": "Title",
-          "type": "Symbol",
-          "localized": true,
-          "required": true,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "link",
-          "name": "Link",
-          "type": "Link",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "linkContentType": [
-                "internalLink",
-                "externalLink"
-              ]
-            }
-          ],
-          "disabled": false,
-          "omitted": false,
-          "linkType": "Entry"
-        },
-        {
-          "id": "externalLinkIcon",
-          "name": "External Link Icon",
-          "type": "Boolean",
-          "localized": false,
-          "required": true,
-          "validations": [],
-          "defaultValue": {
-            "en-US": false
-          },
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "hideOnDesktop",
-          "name": "Hide On Desktop",
-          "type": "Boolean",
-          "localized": false,
-          "required": true,
-          "validations": [],
-          "defaultValue": {
-            "en-US": false
-          },
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "hideOnMobile",
-          "name": "Hide On Mobile",
-          "type": "Boolean",
-          "localized": false,
-          "required": true,
-          "validations": [],
-          "defaultValue": {
-            "en-US": false
-          },
-          "disabled": false,
-          "omitted": false
-        }
-      ]
-    },
-    {
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "mye01lpc35o8"
-          }
-        },
         "id": "button",
         "type": "ContentType",
         "createdAt": "2025-07-24T20:14:18.588Z",
@@ -325,7 +190,7 @@
         "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/image"
       },
       "displayField": "internalTitle",
-      "name": "🔷 Image",
+      "name": "🌐 Image",
       "description": "",
       "fields": [
         {
@@ -367,36 +232,12 @@
           "linkType": "Asset"
         },
         {
-          "id": "mobileImage",
-          "name": "Mobile Image",
-          "type": "Link",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false,
-          "linkType": "Asset"
-        },
-        {
           "id": "altText",
           "name": "Alt Text",
           "type": "Symbol",
           "localized": true,
           "required": false,
           "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "nativeImageSize",
-          "name": "Native Image Size",
-          "type": "Boolean",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "defaultValue": {
-            "en-US": false
-          },
           "disabled": false,
           "omitted": false
         }
@@ -542,8 +383,8 @@
             {
               "in": [
                 "None",
-                "Gray",
-                "Primary Gradient"
+                "Neutral",
+                "Primary"
               ]
             }
           ],
@@ -615,10 +456,10 @@
                   {
                     "linkContentType": [
                       "image",
-                      "videoEmbed",
+                      "video",
                       "codeEmbed",
                       "header",
-                      "gridUpdated"
+                      "grid"
                     ],
                     "message": null
                   }
@@ -787,37 +628,15 @@
                   "accordions",
                   "codeEmbed",
                   "image",
-                  "videoEmbed",
+                  "video",
                   "banner",
                   "testimonials",
-                  "gridUpdated",
+                  "grid",
                   "callout"
                 ]
               }
             ],
             "linkType": "Entry"
-          }
-        },
-        {
-          "id": "searchKeywords",
-          "name": "Search Keywords",
-          "type": "Array",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false,
-          "items": {
-            "type": "Symbol",
-            "validations": [
-              {
-                "regexp": {
-                  "pattern": "^[^A-Z]+$",
-                  "flags": null
-                },
-                "message": "Must be lowercase"
-              }
-            ]
           }
         },
         {
@@ -1121,7 +940,7 @@
             "id": "mye01lpc35o8"
           }
         },
-        "id": "videoEmbed",
+        "id": "video",
         "type": "ContentType",
         "createdAt": "2025-07-24T20:14:20.031Z",
         "updatedAt": "2025-07-24T20:14:28.095Z",
@@ -1160,33 +979,81 @@
         },
         "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/videoEmbed"
       },
-      "displayField": "internalTitle",
-      "name": "🔷 Video Embed",
-      "description": "",
+      "displayField": "title",
+      "name": "🌐 Video",
+      "description": "A video by URL (YouTube, Vimeo, or a direct file URL) or an uploaded file.",
       "fields": [
         {
-          "id": "internalTitle",
-          "name": "Internal Title",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "unique": true
-            }
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "embedCode",
-          "name": "Embed Code",
-          "type": "Text",
-          "localized": false,
+          "localized": true,
           "required": true,
           "validations": [],
           "disabled": false,
-          "omitted": false
+          "omitted": false,
+          "id": "title",
+          "name": "Title",
+          "type": "Symbol"
+        },
+        {
+          "localized": false,
+          "required": false,
+          "validations": [
+            {
+              "regexp": {
+                "pattern": "^https://\\S+$",
+                "flags": ""
+              },
+              "message": "A https:// URL (YouTube, Vimeo or a video file)"
+            }
+          ],
+          "disabled": false,
+          "omitted": false,
+          "id": "url",
+          "name": "Video URL",
+          "type": "Symbol"
+        },
+        {
+          "localized": false,
+          "required": false,
+          "validations": [
+            {
+              "linkMimetypeGroup": [
+                "video"
+              ]
+            }
+          ],
+          "disabled": false,
+          "omitted": false,
+          "id": "file",
+          "name": "Video File",
+          "type": "Link",
+          "linkType": "Asset"
+        },
+        {
+          "localized": false,
+          "required": false,
+          "validations": [
+            {
+              "linkContentType": [
+                "image"
+              ]
+            }
+          ],
+          "disabled": false,
+          "omitted": false,
+          "id": "posterImage",
+          "name": "Poster Image",
+          "type": "Link",
+          "linkType": "Entry"
+        },
+        {
+          "localized": true,
+          "required": false,
+          "validations": [],
+          "disabled": false,
+          "omitted": false,
+          "id": "transcript",
+          "name": "Transcript",
+          "type": "Text"
         }
       ]
     },
@@ -1269,7 +1136,7 @@
         {
           "id": "subhead",
           "name": "Subhead",
-          "type": "Symbol",
+          "type": "Text",
           "localized": true,
           "required": false,
           "validations": [],
@@ -1359,7 +1226,7 @@
             {
               "linkContentType": [
                 "image",
-                "videoEmbed"
+                "video"
               ]
             }
           ],
@@ -1774,7 +1641,7 @@
             "validations": [
               {
                 "linkContentType": [
-                  "menuItem",
+                  "hyperlink",
                   "dropdownMenu",
                   "button"
                 ]
@@ -1803,7 +1670,7 @@
             "validations": [
               {
                 "linkContentType": [
-                  "menuItem",
+                  "hyperlink",
                   "button"
                 ]
               }
@@ -1831,7 +1698,7 @@
             "validations": [
               {
                 "linkContentType": [
-                  "menuItem"
+                  "hyperlink"
                 ]
               }
             ],
@@ -1858,7 +1725,7 @@
             "validations": [
               {
                 "linkContentType": [
-                  "menuItem"
+                  "hyperlink"
                 ]
               }
             ],
@@ -2266,7 +2133,7 @@
             "validations": [
               {
                 "linkContentType": [
-                  "menuItem"
+                  "hyperlink"
                 ]
               }
             ],
@@ -2284,7 +2151,7 @@
             "id": "mye01lpc35o8"
           }
         },
-        "id": "author",
+        "id": "person",
         "type": "ContentType",
         "createdAt": "2025-07-24T20:14:21.056Z",
         "updatedAt": "2025-07-24T20:14:30.520Z",
@@ -2324,8 +2191,8 @@
         "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/teamMember"
       },
       "displayField": "name",
-      "name": "🌐 Author",
-      "description": "",
+      "name": "🌐 Person",
+      "description": "A person: article author, speaker, team member...",
       "fields": [
         {
           "id": "name",
@@ -2555,7 +2422,7 @@
           "validations": [
             {
               "linkContentType": [
-                "author"
+                "person"
               ]
             }
           ],
@@ -2621,7 +2488,7 @@
                       "header",
                       "image",
                       "lockup",
-                      "videoEmbed"
+                      "video"
                     ],
                     "message": null
                   }
@@ -2649,28 +2516,6 @@
           ],
           "disabled": false,
           "omitted": false
-        },
-        {
-          "id": "searchKeywords",
-          "name": "Search Keywords",
-          "type": "Array",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false,
-          "items": {
-            "type": "Symbol",
-            "validations": [
-              {
-                "regexp": {
-                  "pattern": "^[^A-Z]+$",
-                  "flags": null
-                },
-                "message": "Must be lowercase"
-              }
-            ]
-          }
         },
         {
           "id": "seo",
@@ -2985,9 +2830,9 @@
           "validations": [
             {
               "in": [
-                "Primary Gradient",
-                "Blue Gray",
-                "White"
+                "Primary",
+                "Secondary",
+                "Neutral"
               ]
             }
           ],
@@ -3266,7 +3111,7 @@
         "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/modal"
       },
       "displayField": "internalTitle",
-      "name": "🌐 Modal",
+      "name": "🔷 Modal",
       "description": "",
       "fields": [
         {
@@ -3512,7 +3357,7 @@
             "id": "mye01lpc35o8"
           }
         },
-        "id": "gridUpdated",
+        "id": "grid",
         "type": "ContentType",
         "createdAt": "2025-07-24T20:14:24.068Z",
         "updatedAt": "2025-07-24T22:10:12.911Z",
@@ -4030,124 +3875,6 @@
           }
         },
         "version": 2,
-        "createdAt": "2025-07-24T20:14:26.023Z",
-        "createdBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "updatedAt": "2025-07-24T20:14:44.231Z",
-        "updatedBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "contentType": {
-          "sys": {
-            "id": "menuItem",
-            "type": "Link",
-            "linkType": "ContentType"
-          }
-        },
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        }
-      },
-      "sidebar": [
-        {
-          "settings": {},
-          "widgetId": "publication-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "settings": {},
-          "widgetId": "content-preview-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "settings": {},
-          "widgetId": "incoming-links-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "settings": {},
-          "widgetId": "translation-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "settings": {},
-          "widgetId": "versions-widget",
-          "widgetNamespace": "sidebar-builtin"
-        }
-      ],
-      "controls": [
-        {
-          "fieldId": "internalTitle",
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "title",
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "link",
-          "widgetId": "entryLinkEditor",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "externalLinkIcon",
-          "settings": {
-            "helpText": "Show an external link icon on the menu item?",
-            "trueLabel": "Yes",
-            "falseLabel": "No"
-          },
-          "widgetId": "boolean",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "hideOnDesktop",
-          "settings": {
-            "helpText": "Hide this Menu Item on Desktop?",
-            "trueLabel": "Yes",
-            "falseLabel": "No"
-          },
-          "widgetId": "boolean",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "hideOnMobile",
-          "settings": {
-            "helpText": "Hide this Menu Item on Mobile?",
-            "trueLabel": "Yes",
-            "falseLabel": "No"
-          },
-          "widgetId": "boolean",
-          "widgetNamespace": "builtin"
-        }
-      ]
-    },
-    {
-      "sys": {
-        "id": "default",
-        "type": "EditorInterface",
-        "space": {
-          "sys": {
-            "id": "mye01lpc35o8",
-            "type": "Link",
-            "linkType": "Space"
-          }
-        },
-        "version": 2,
         "createdAt": "2025-07-24T20:14:25.339Z",
         "createdBy": {
           "sys": {
@@ -4316,28 +4043,8 @@
           "widgetNamespace": "builtin"
         },
         {
-          "fieldId": "mobileImage",
-          "settings": {
-            "helpText": "Only add if an adaptive image on mobile is needed",
-            "showLinkEntityAction": true,
-            "showCreateEntityAction": true
-          },
-          "widgetId": "assetLinkEditor",
-          "widgetNamespace": "builtin"
-        },
-        {
           "fieldId": "altText",
           "widgetId": "singleLine",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "nativeImageSize",
-          "settings": {
-            "helpText": "Use the native image's size",
-            "trueLabel": "Yes",
-            "falseLabel": "No"
-          },
-          "widgetId": "boolean",
           "widgetNamespace": "builtin"
         }
       ]
@@ -4550,11 +4257,6 @@
           "widgetNamespace": "builtin"
         },
         {
-          "fieldId": "searchKeywords",
-          "widgetId": "tagEditor",
-          "widgetNamespace": "builtin"
-        },
-        {
           "fieldId": "seo",
           "widgetId": "entryLinkEditor",
           "widgetNamespace": "builtin"
@@ -4581,9 +4283,6 @@
                 },
                 {
                   "fieldId": "parentPage"
-                },
-                {
-                  "fieldId": "searchKeywords"
                 },
                 {
                   "fieldId": "seo"
@@ -4854,7 +4553,7 @@
         },
         "contentType": {
           "sys": {
-            "id": "videoEmbed",
+            "id": "video",
             "type": "Link",
             "linkType": "ContentType"
           }
@@ -4896,12 +4595,27 @@
       ],
       "controls": [
         {
-          "fieldId": "internalTitle",
+          "fieldId": "title",
           "widgetId": "singleLine",
           "widgetNamespace": "builtin"
         },
         {
-          "fieldId": "embedCode",
+          "fieldId": "url",
+          "widgetId": "urlEditor",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "file",
+          "widgetId": "assetLinkEditor",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "posterImage",
+          "widgetId": "entryLinkEditor",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "transcript",
           "widgetId": "multipleLine",
           "widgetNamespace": "builtin"
         }
@@ -4990,7 +4704,7 @@
         },
         {
           "fieldId": "subhead",
-          "widgetId": "singleLine",
+          "widgetId": "multipleLine",
           "widgetNamespace": "builtin"
         },
         {
@@ -5774,7 +5488,7 @@
         },
         "contentType": {
           "sys": {
-            "id": "author",
+            "id": "person",
             "type": "Link",
             "linkType": "ContentType"
           }
@@ -5966,11 +5680,6 @@
           "widgetNamespace": "builtin"
         },
         {
-          "fieldId": "searchKeywords",
-          "widgetId": "tagEditor",
-          "widgetNamespace": "builtin"
-        },
-        {
           "fieldId": "seo",
           "widgetId": "entryLinkEditor",
           "widgetNamespace": "builtin"
@@ -6006,9 +5715,6 @@
                 },
                 {
                   "fieldId": "author"
-                },
-                {
-                  "fieldId": "searchKeywords"
                 },
                 {
                   "fieldId": "seo"
@@ -6505,7 +6211,7 @@
         },
         "contentType": {
           "sys": {
-            "id": "gridUpdated",
+            "id": "grid",
             "type": "Link",
             "linkType": "ContentType"
           }

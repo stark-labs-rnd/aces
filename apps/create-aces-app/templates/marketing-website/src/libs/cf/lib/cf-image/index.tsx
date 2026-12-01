@@ -36,9 +36,7 @@ export const CfImageServer = async ({
     <CfImage
       internalTitle={data.internalTitle}
       image={data.image}
-      mobileImage={data.mobileImage}
       altText={data.altText}
-      nativeImageSize={data.nativeImageSize}
       __typename={data.__typename}
       nested={nested}
       responsive={responsive}
@@ -84,7 +82,6 @@ export const CfImageCoverServer = async ({
     <CfImageCover
       internalTitle={data.internalTitle}
       image={data.image}
-      mobileImage={data.mobileImage}
       borderRadius={borderRadius}
       coverWidth={coverWidth}
       coverHeight={coverHeight}

@@ -6,8 +6,6 @@ export type CfMenuItemType = {
   title: string;
   link: CfLinkProps;
   externalLinkIcon?: boolean;
-  hideOnDesktop: boolean;
-  hideOnMobile: boolean;
   __typename: string;
 };
 

@@ -20,7 +20,7 @@ export interface CfRichTextSectionProps
   alignment: CfAlignment;
   containerWidth: CfContainerWidth;
   cfComponentSpacing?: CfComponentSpacing;
-  backgroundColor: "None" | "Gray" | "Primary Gradient" | null;
+  backgroundColor: "None" | "Neutral" | "Primary" | null;
   bodyCopy: CfRichText;
   border: CfBorderSelector;
 }
@@ -49,12 +49,12 @@ export const CfRichTextSection = ({
   const hasBackgroundColor =
     backgroundColor !== "None" && backgroundColor !== null;
   const backgroundColors = {
-    Gray: palette.tertiary.grayblue,
-    "Primary Gradient": palette.gradient.primaryMainLight270,
+    Neutral: palette.tertiary.grayblue,
+    "Primary": palette.gradient.primaryMainLight270,
   };
   const forgroundColors = {
-    Gray: palette.text.primary,
-    "Primary Gradient": palette.common.white,
+    Neutral: palette.text.primary,
+    "Primary": palette.common.white,
   };
 
   return (
