@@ -33,6 +33,24 @@ installs with the package manager you ran it with (`--pm` to override) and runs
 `aces setup`. Image and Rich Text are always included; components that others
 depend on are added automatically.
 
+### `create-aces-app` options
+
+| Option | |
+|---|---|
+| `--template <name>` | Template (default: ask; today only `marketing-website`) |
+| `--components <list\|all>` | Page components to include (default: ask, all checked) |
+| `--app-id <id>` | App ID for the Apps entry (default: ask / the folder name) |
+| `--demo-content` / `--no-demo-content` | Demo pages and navigation, or a minimal starter |
+| `--pm <npm\|pnpm\|yarn\|bun>` | Package manager (default: the one that ran it) |
+| `--no-install` / `--no-git` / `--skip-setup` | Skip install, git init, or `aces setup` |
+| `--space` `--environment` `--delivery-token` `--preview-token` `--management-token` `--site-url` | Passed to `aces setup` |
+| `-y, --yes` | Never prompt (CI / harness) |
+| `--local <path>` | Use packages packed from a local ACES repo (framework testing) |
+
+Inside a project, the `aces` CLI does the rest (setup, sync, add/remove
+components, page bodies and page types, models, content, previews, doctor);
+see the template README's **Tooling** section.
+
 ## Develop the framework
 
 ```bash

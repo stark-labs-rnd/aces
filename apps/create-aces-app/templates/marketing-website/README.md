@@ -72,19 +72,62 @@ nothing and fails when anything is out of date (for CI). `aces sync
 --contentful` also pushes each page type's allowed components and the Live
 Preview URLs to Contentful.
 
-## Common tasks
+## Tooling
+
+### Project scripts (`pnpm <script>`)
+
+| Script | What it does |
+|---|---|
+| `dev` | `aces sync`, then the Next.js dev server on http://localhost:3000 |
+| `build` | `aces sync`, then a production build |
+| `start` | Serve the production build |
+| `lint` | ESLint (includes the "UI only from `@aces/ui`" rule) |
+| `typecheck` | `next typegen` + `tsc --noEmit` |
+| `aces <command>` | Run any ACES CLI command (below) |
+| `aces:setup` / `aces:sync` / `aces:doctor` | Shortcuts for the most used ones |
+
+### ACES CLI (`pnpm aces <command>`, or `pnpm exec aces`)
+
+**Project and Contentful**
+
+| Command | What it does | Options |
+|---|---|---|
+| `setup` | Sets the App ID, writes `.env.local`, imports the content model and demo or starter content, creates Live Preview URLs, runs `doctor` | `--space` `--environment` `--delivery-token` `--preview-token` `--management-token` `--site-url` `--app-id` `--yes` (no prompts) `--no-models` `--demo-content` / `--no-demo-content` `--no-content` `--no-previews` |
+| `doctor` | Checks env vars, tokens, the Apps entry, config vs code, and that every configured content type exists | `--json` |
+| `sync` | Validates `aces.config.ts` against the code and regenerates the component registry | `--check` (change nothing, fail if out of date; for CI) `--contentful` (also push page body rules, Internal Link targets, Live Preview URLs) `--site-url` |
+| `previews` | Creates or updates the Live Preview URLs for every page type and component | `--site-url` |
+| `models import` / `models export` | Content model ⇄ `contentful/models.json` | |
+| `content import` / `content export` | Entries and assets ⇄ `contentful/content.json` + `contentful/assets/` | |
+
+**Components, page bodies, page types**
+
+| Command | What it does | Options |
+|---|---|---|
+| `component add <name>` | Scaffolds `src/libs/cf/lib/cf-<name>/`, adds it to `components` and a page body, creates the content type | `--body <key>` (repeatable; default `default`) `--title` `--description` `--no-model` |
+| `component remove <name>` (`rm`) | Deletes the folder and exports, removes it from the config, page bodies and `contentful/*.json` | `--force` `--keep-model` `--contentful` `--delete-content-type` `--yes` |
+| `page-body add <name>` | Adds a named list of components to `pageBodies` (asks which) | `--components <list\|all>` `--title` `--yes` |
+| `page-body remove <key>` (`rm`) | Removes a page body no page type uses | `--yes` |
+| `page add <name>` | Scaffolds `/<plural>/[slug]` (+ listing), adds it to `pageTypes`, creates the content type and Live Preview URL, makes it linkable | `--body <key\|richText>` `--listing` `--path <segment>` `--no-model` `--yes` |
+| `page remove <key>` (`rm`) | Deletes the routes, config entry and model entry | `--force` (Article only) `--keep-model` `--contentful` `--delete-content-type` `--yes` |
+
+`pnpm aces <command> --help` shows the details. With npm use `npx aces <command>`. After a command creates or
+changes content types in Contentful, run `pnpm aces models export` so
+`contentful/models.json` matches the space.
+
+### Common tasks
 
 ```bash
-pnpm exec aces component add "Stat Strip"            # scaffold, add to config + default page body, create the content type
-pnpm exec aces component add "Promo" --body caseStudy --no-model   # code only, into another page body
-pnpm exec aces page-body add "Case Study"            # pick the components for a new page body
-pnpm exec aces page add "Case Study" --listing       # /case-studies/[slug] + /case-studies, content type, Live Preview
-pnpm exec aces page add "Press Release" --body richText
-pnpm exec aces component remove "Stat Strip"         # cleanly undo any of the above (also: page remove, page-body remove)
-pnpm exec aces sync --contentful                     # push page body rules, link targets, Live Preview URLs
-pnpm exec aces models export                         # save the space's model to contentful/models.json
-pnpm exec aces content export                        # save entries/assets to contentful/content.json
+pnpm aces component add "Stat Strip"                       # new component in the default page body
+pnpm aces component add "Promo" --body caseStudy --no-model # code only, into another page body
+pnpm aces page-body add "Case Study"                       # pick its components
+pnpm aces page add "Case Study" --body caseStudy --listing # /case-studies/[slug] + /case-studies
+pnpm aces page add "Press Release" --body richText
+pnpm aces component remove "Stat Strip"                    # cleanly undo (also: page remove, page-body remove)
+pnpm aces sync --contentful                                # push config changes to Contentful
+pnpm aces models export                                    # save the space's model locally
 ```
+
+To start a new project, use `npx create-aces-app <folder>` (see the ACES repo README).
 
 **Feature options** (article filters, sort, page size, search on/off, sticky
 header, pagination param) are under `features` and `ui` in `aces.config.ts`.
@@ -116,13 +159,5 @@ filtered by Contentful **tags**, and their author is an **Author** entry.
 See `.env.example`. `CF_PREVIEW_SECRET` is server-only and is generated by
 `aces setup`. `NEXT_CF_MANAGEMENT_TOKEN` is only used by the CLI; keep it out of
 deployed environments.
-
-## Scripts
-
-| Script | |
-|---|---|
-| `dev` / `build` / `start` | Next.js |
-| `lint` / `typecheck` | ESLint / `next typegen && tsc` |
-| `aces:setup` / `aces:sync` / `aces:doctor` | ACES CLI shortcuts (`pnpm exec aces --help` for all commands) |
 
 Analytics and tag managers are not included; add them in `src/app/layout.tsx` if a project needs them.
