@@ -48,7 +48,8 @@ export const Header = ({
 
   const [isScrolled, setIsScrolled] = useState(false);
 
-  const { isSmallerThanLg, isLargerThanLg } = useMediaQuery();
+  // Only for the mobile drawer (outside the page flow); the header layout uses CSS breakpoints.
+  const { isSmallerThanLg } = useMediaQuery();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -120,11 +121,12 @@ export const Header = ({
                   />
                 </Link>
               </Col>
-              {isSmallerThanLg ? (
-                <Col
+              {/* Mobile and desktop navigation are both rendered; CSS breakpoints
+                  pick one, so the server HTML is already right (no layout jump). */}
+              <Col
                   size={{ xs: 4 }}
                   style={{
-                    display: "flex",
+                    display: { xs: "flex", lg: "none" },
                     alignItems: "center",
                     justifyContent: "flex-end",
                   }}
@@ -142,8 +144,7 @@ export const Header = ({
                     <MobileNavigationsButton noToggle />
                   )}
                 </Col>
-              ) : isLargerThanLg ? (
-                <Col size={{ xs: 10 }}>
+                <Col size={{ xs: 10 }} style={{ display: { xs: "none", lg: "flex" } }}>
                   <FlexBox
                     alignItems="flex-end"
                     justifyContent="flex-end"
@@ -177,7 +178,6 @@ export const Header = ({
                     </FlexBox>
                   </FlexBox>
                 </Col>
-              ) : null}
             </Row>
           </Container>
         </FlexBox>

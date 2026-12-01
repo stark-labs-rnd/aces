@@ -16,7 +16,6 @@ import {
 } from "@aces/ui";
 
 import { CfRichTextRenderClient } from "../cf-rich-text-render/client";
-import { useMediaQuery } from "@aces/hooks";
 import { CfImage } from "../cf-image/render";
 
 export interface CfAccordionsProps extends CfBaseComponent, Nested {
@@ -44,14 +43,12 @@ export const CfAccordions = ({
   preview,
   lang,
 }: CfAccordionsProps) => {
-  const { isLargerThanMd } = useMediaQuery();
-
-  if (isLargerThanMd && hideOnDesktop) return null;
-
   return (
     <Box
       id={generateId(internalTitle)}
       data-component={__typename}
+      // "Hide on desktop" via CSS, so the server HTML already matches.
+      display={hideOnDesktop ? { xs: "block", md: "none" } : undefined}
       marginY={{ xs: componentSpacing.md, md: componentSpacing.lg }}
     >
       <Container nested={nested}>

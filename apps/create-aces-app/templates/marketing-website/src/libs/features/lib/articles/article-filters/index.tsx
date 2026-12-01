@@ -1,7 +1,7 @@
 "use client";
 
 import { defaultLocale, Locale } from "@aces/i18n";
-import { useGetLocale, useMediaQuery } from "@aces/hooks";
+import { useGetLocale } from "@aces/hooks";
 import { Box, FlexBox, Skeleton, Text } from "@aces/ui";
 
 import { ArticlesSort } from "./sort";
@@ -25,7 +25,6 @@ export const ArticleListingFilters = ({
   lang = defaultLocale,
 }: ArticleListingFiltersProps) => {
   const { t, loading } = useGetLocale(lang, "common");
-  const { isLargerThanMd } = useMediaQuery();
 
   return (
     <Box>
@@ -62,8 +61,10 @@ export const ArticleListingFilters = ({
               <ArticlesSort lang={lang} />
             </Box>
           )}
-          {ArticleFeatures.ShowDisplayTypes && isLargerThanMd && (
-            <ListingDisplay lang={lang} />
+          {ArticleFeatures.ShowDisplayTypes && (
+            <Box display={{ xs: "none", md: "block" }}>
+              <ListingDisplay lang={lang} />
+            </Box>
           )}
         </FlexBox>
       </FlexBox>

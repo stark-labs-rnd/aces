@@ -4,9 +4,9 @@ import { useState } from "react";
 
 import { RouteDirectory } from "@aces/types";
 import { estimateReadTime, formatDate, truncate } from "@aces/utils";
-import { useGetLocale, useMediaQuery } from "@aces/hooks";
+import { useGetLocale } from "@aces/hooks";
 import { palette, shape } from "@aces/theme";
-import { Col, FlexBox, H6, LinkWrapper, Row, Skeleton, Text } from "@aces/ui";
+import { Box, Col, FlexBox, H6, LinkWrapper, Row, Skeleton, Text } from "@aces/ui";
 import { CfImageCover } from "@aces/cf/lib/cf-image/render";
 
 import { ArticleCardProps } from "./types";
@@ -23,7 +23,6 @@ export const ArticleListCard = ({
 }: ArticleCardProps) => {
   const [hover, setHover] = useState(false);
   const { t, loading } = useGetLocale(lang, "common");
-  const { isSmallerThanMd } = useMediaQuery();
 
   const readTime = estimateReadTime(bodyCopy.json);
 
@@ -75,9 +74,13 @@ export const ArticleListCard = ({
               >
                 {title}
               </Text>
-              <H6 component="p">
-                {truncate(excerpt, isSmallerThanMd ? 14 : 40)}
-              </H6>
+              {/* Shorter excerpt on mobile, picked by CSS (no reflow after load). */}
+              <Box display={{ xs: "block", md: "none" }}>
+                <H6 component="p">{truncate(excerpt, 14)}</H6>
+              </Box>
+              <Box display={{ xs: "none", md: "block" }}>
+                <H6 component="p">{truncate(excerpt, 40)}</H6>
+              </Box>
               {!loading ? (
                 <Text.Small
                   color={palette.primary.main}

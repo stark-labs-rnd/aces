@@ -32,7 +32,12 @@ The human-facing overview is `README.md`.
 9. **`"use client"` files import cf components by path** (`@aces/cf/lib/cf-image/render`),
    never from the `@aces/cf` barrel: the barrel includes server components and
    the server registry, which must not reach the browser bundle.
-10. **Verify** with `pnpm typecheck && pnpm lint && pnpm build` before
+10. **Responsive layout uses CSS breakpoints**, not `useMediaQuery`: the hook is
+   `false` on the server, so anything it hides or swaps renders wrong in the
+   first HTML and jumps after load. Render both and toggle with responsive
+   props (`display={{ xs: "none", lg: "flex" }}`); keep the hook for things
+   outside the layout (drawers, effects).
+11. **Verify** with `pnpm typecheck && pnpm lint && pnpm build` before
    calling work done.
 
 ## Layered Content Modeling

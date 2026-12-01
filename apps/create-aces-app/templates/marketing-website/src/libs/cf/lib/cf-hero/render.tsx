@@ -3,7 +3,6 @@
 import { ContentfulLivePreview } from "@contentful/live-preview";
 
 import { CfBaseComponent, CfImageProps } from "@aces/types";
-import { useMediaQuery } from "@aces/hooks";
 import { generateId } from "@aces/utils";
 import {
   alpha,
@@ -40,7 +39,6 @@ export const CfHero = ({
   lang,
   preview,
 }: CfHeroProps) => {
-  const { isSmallerThanMd } = useMediaQuery();
 
   return (
     <FlexBox
@@ -64,8 +62,10 @@ export const CfHero = ({
           locale: lang,
         })}
       >
-        {image?.image?.url &&
-          (isSmallerThanMd && !fullOverlay ? (
+        {/* Mobile (no overlay): image above the text; otherwise it fills the
+            hero. Both render and CSS picks one, so the server HTML matches. */}
+        {image?.image?.url && !fullOverlay && (
+          <Box display={{ xs: "block", md: "none" }}>
             <Image
               url={image.image.url}
               alt={image.altText}
@@ -73,7 +73,10 @@ export const CfHero = ({
               height={image.image.height}
               responsive
             />
-          ) : (
+          </Box>
+        )}
+        {image?.image?.url && (
+          <Box display={fullOverlay ? "block" : { xs: "none", md: "block" }}>
             <ImageFill
               url={image.image.url}
               alt={image.altText}
@@ -81,7 +84,8 @@ export const CfHero = ({
               height={image.image.height}
               containerMaxWidth={breakpoints.values.xxl}
             />
-          ))}
+          </Box>
+        )}
 
         {fullOverlay &&
           (headline ||
@@ -101,7 +105,17 @@ export const CfHero = ({
         {(headline ||
           subhead ||
           (buttonsCollection && buttonsCollection?.items.length > 0)) && (
-          <Container nested={isSmallerThanMd && !fullOverlay}>
+          <Container
+            style={
+              fullOverlay
+                ? undefined
+                : // Full-bleed text on mobile (was nested on small screens).
+                  {
+                    paddingLeft: { ...containerPadding, xs: 0, sm: 0 },
+                    paddingRight: { ...containerPadding, xs: 0, sm: 0 },
+                  }
+            }
+          >
             <FlexBox justifyContent={fullOverlay ? "center" : "flex-start"}>
               <FlexBox
                 alignItems={fullOverlay ? "center" : "start"}

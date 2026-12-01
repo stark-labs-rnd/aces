@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Fixed
+- Layout jump on load: the header (desktop/mobile navigation), Hero (mobile layout), Accordions (hide on desktop), article filters and list cards chose their layout with a JS media query that is false on the server, so the first HTML had the wrong layout. They render both and use CSS breakpoints now (desktop CLS 0.0275 → 0).
 - Root layout reads the locale from a middleware header (no sync `params` on the root layout).
 - Middleware remembers the locale in a cookie, forwards it as `x-aces-locale`, keeps the query string on `/en-US` redirects, and skips static files.
 - Fonts are referenced through CSS variables to avoid Emotion hydration mismatches.
