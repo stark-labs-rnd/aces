@@ -29,6 +29,7 @@
 - `aces sync` writes page body components, Internal Link targets and Specialty Pages into `contentful/models.json`.
 
 ### Added
+- `--delete-entries` on `component remove` / `page remove` (deletes the content type and its entries, after a confirmation with the count), and `aces models delete <id...>` for content types left behind. Both first remove the type from other types' link rules in the space.
 - Layered Content Modeling: content type names use 🌐 (global/semantic), 🔷 (component) or 📄 (page type); rules in AGENTS.md, warnings from `aces sync`/`doctor`, applied by `component add`/`page add`.
 - Specialty Pages come from `aces.config.ts`: Homepage plus one per page type listing (`pageTypes[].specialtyPage`). "News & PR" is now "Articles Listing" (the code expected "Articles", so it never matched). `aces page add --listing` / `page remove` add and remove the value; redirects, links and Live Preview resolve them from the config.
 - App ID is asked for by create-aces-app / `aces setup --app-id`, written to `aces.config.ts`, and stamped into the Apps entry on content import (no more `NEXT_PUBLIC_CF_APP_ID`).

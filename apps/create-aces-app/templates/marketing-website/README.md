@@ -97,6 +97,7 @@ Preview URLs to Contentful.
 | `sync` | Validates `aces.config.ts` against the code and regenerates the component registry | `--check` (change nothing, fail if out of date; for CI) `--contentful` (also push page body rules, Internal Link targets, Live Preview URLs) `--site-url` |
 | `previews` | Creates or updates the Live Preview URLs for every page type and component | `--site-url` |
 | `models import` / `models export` | Content model ⇄ `contentful/models.json` | |
+| `models delete <id...>` | Deletes content types from the space and `contentful/*.json` (and links to them); e.g. one left behind by a removal | `--delete-entries` `--keep-model` `--force` `--yes` |
 | `content import` / `content export` | Entries and assets ⇄ `contentful/content.json` + `contentful/assets/` | |
 
 **Components, page bodies, page types**
@@ -104,11 +105,21 @@ Preview URLs to Contentful.
 | Command | What it does | Options |
 |---|---|---|
 | `component add <name>` | Scaffolds `src/libs/cf/lib/cf-<name>/`, adds it to `components` and a page body, creates the content type | `--body <key>` (repeatable; default `default`) `--title` `--description` `--no-model` |
-| `component remove <name>` (`rm`) | Deletes the folder and exports, removes it from the config, page bodies and `contentful/*.json` | `--force` `--keep-model` `--contentful` `--delete-content-type` `--yes` |
+| `component remove <name>` (`rm`) | Deletes the folder and exports, removes it from the config, page bodies and `contentful/*.json` | `--force` `--keep-model` `--contentful` `--delete-content-type` `--delete-entries` `--yes` |
 | `page-body add <name>` | Adds a named list of components to `pageBodies` (asks which) | `--components <list\|all>` `--title` `--yes` |
 | `page-body remove <key>` (`rm`) | Removes a page body no page type uses | `--yes` |
 | `page add <name>` | Scaffolds `/<plural>/[slug]` (+ listing with its own Specialty Page, e.g. "Case Studies Listing"), adds it to `pageTypes`, creates the content type and Live Preview URL, makes it linkable | `--body <key\|richText>` `--listing` `--specialty-page <value>` `--path <segment>` `--no-model` `--yes` |
-| `page remove <key>` (`rm`) | Deletes the routes, config entry, model entry and its Specialty Page value | `--force` (Article only) `--keep-model` `--contentful` `--delete-content-type` `--yes` |
+| `page remove <key>` (`rm`) | Deletes the routes, config entry, model entry and its Specialty Page value | `--force` (Article only) `--keep-model` `--contentful` `--delete-content-type` `--delete-entries` `--yes` |
+
+By default a remove only changes code, config and `contentful/*.json`. To
+also delete the content type in Contentful, add `--delete-content-type`, or
+`--delete-entries` to delete its entries as well (permanent; it asks first):
+
+```bash
+pnpm aces component remove "Stat Strip" --delete-entries
+pnpm aces page remove caseStudy --delete-entries
+pnpm aces models delete caseStudy --delete-entries   # a type left over from an earlier remove
+```
 
 `pnpm aces <command> --help` shows the details. With npm use `npx aces <command>`. After a command creates or
 changes content types in Contentful, run `pnpm aces models export` so

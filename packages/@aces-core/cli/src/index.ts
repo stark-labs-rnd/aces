@@ -5,7 +5,7 @@ import { componentAddCommand } from "./commands/component.js";
 import { exportCommand, importCommand } from "./commands/data.js";
 import { doctorCommand } from "./commands/doctor.js";
 import { previewsCommand } from "./commands/previews.js";
-import { componentRemoveCommand, pageBodyRemoveCommand, pageRemoveCommand } from "./commands/remove.js";
+import { componentRemoveCommand, modelsDeleteCommand, pageBodyRemoveCommand, pageRemoveCommand } from "./commands/remove.js";
 import { pageBodyAddCommand } from "./commands/page-body.js";
 import { pageAddCommand } from "./commands/page.js";
 import { setupCommand } from "./commands/setup.js";
@@ -37,6 +37,14 @@ program
 
 const models = program.command("models").description("Content model (contentful/models.json)");
 models.command("import").description("Import the content model into the space").action(() => importCommand("models"));
+models
+  .command("delete <contentTypes...>")
+  .description("Delete content types from the space and contentful/*.json (and strip links to them)")
+  .option("--delete-entries", "Permanently delete their entries first (asks to confirm)")
+  .option("--keep-model", "Keep them in contentful/*.json")
+  .option("--force", "Allow types still in aces.config.ts")
+  .option("-y, --yes", "Don't ask for confirmation")
+  .action(modelsDeleteCommand);
 models.command("export").description("Export the space's content model to contentful/models.json").action(() => exportCommand("models"));
 
 const content = program.command("content").description("Seed content (contentful/content.json)");
@@ -74,7 +82,8 @@ component
   .description("Delete a cf component: folder, exports, config and page body entries, model files")
   .option("--keep-model", "Keep the content type in contentful/*.json")
   .option("--contentful", "Also push page body rules, links and Live Preview URLs to Contentful")
-  .option("--delete-content-type", "Also delete the content type in the space (only if it has no entries)")
+  .option("--delete-content-type", "Also delete the content type in the space (kept if it has entries)")
+  .option("--delete-entries", "Also delete the content type and permanently delete its entries (asks to confirm)")
   .option("--force", "Remove even if other code still uses it")
   .option("-y, --yes", "Don't ask for confirmation")
   .action(componentRemoveCommand);
@@ -111,7 +120,8 @@ page
   .description("Delete a page type: routes, config entry, model files")
   .option("--keep-model", "Keep the content type in contentful/*.json")
   .option("--contentful", "Also push page body rules, links and Live Preview URLs to Contentful")
-  .option("--delete-content-type", "Also delete the content type in the space (only if it has no entries)")
+  .option("--delete-content-type", "Also delete the content type in the space (kept if it has entries)")
+  .option("--delete-entries", "Also delete the content type and permanently delete its entries (asks to confirm)")
   .option("--force", "Allow removing the built-in Article page type")
   .option("-y, --yes", "Don't ask for confirmation")
   .action(pageRemoveCommand);

@@ -172,10 +172,11 @@ message.
 | `component add <name>` | Scaffolds `src/libs/cf/lib/cf-<name>/`, adds it to `components` and a page body (`--body`, default `default`), creates the content type (`--no-model` to skip) |
 | `page-body add <name>` | Adds a named page body; asks which components (or `--components a,b`) |
 | `page add <name>` | Scaffolds `src/app/[lang]/<plural>/[slug]/` (+ `--listing`), adds it to `pageTypes`, creates the content type. `--body <pageBody|richText>`, `--path <segment>`, `--specialty-page <value>` (listing only; default `<Plural> Listing`) |
-| `component remove <name>` | Deletes the folder and exports, removes it from `components` and every page body and from `contentful/*.json`. Refuses if other code uses it (`--force`). `--contentful` pushes the change; `--delete-content-type` deletes the type in the space if it has no entries |
+| `component remove <name>` | Deletes the folder and exports, removes it from `components`, every page body and `contentful/*.json`. Refuses if other code uses it (`--force`). `--contentful` pushes the change; `--delete-content-type` also deletes the content type in the space (kept if it has entries); `--delete-entries` deletes its entries too |
 | `page-body remove <key>` | Removes a page body that no page type uses |
-| `page remove <key>` | Deletes the page type's routes and config entry and its content type from `contentful/*.json` (same Contentful flags). Page can't be removed; Article needs `--force` (prefer `features.articles: false`) |
+| `page remove <key>` | Deletes the page type's routes and config entry and its content type from `contentful/*.json` (same Contentful flags: `--contentful`, `--delete-content-type`, `--delete-entries`). Page can't be removed; Article needs `--force` (prefer `features.articles: false`) |
 | `models import\|export` | Content model ⇄ `contentful/models.json` |
+| `models delete <id...>` | Deletes content types from the space and `contentful/*.json`, first removing them from other types' link rules. Keeps a type that has entries unless `--delete-entries`. Refuses types still in `aces.config.ts` (`--force`) |
 | `content import\|export` | Entries/assets ⇄ `contentful/content.json` |
 | `previews` | Recreates the Live Preview URLs (e.g. after deploying) |
 | `doctor` | Checks env, tokens, the Apps entry, config vs code, and that every configured content type exists |
@@ -231,8 +232,24 @@ pnpm exec aces page remove caseStudy
 pnpm exec aces page-body remove caseStudy
 ```
 
-All CLI removals are plain file edits, so `git diff` shows exactly what
-changed and `git checkout` undoes them.
+What each level removes:
+
+| Command | Code + config | `contentful/*.json` | Space: rules + previews | Space: content type | Space: entries |
+|---|---|---|---|---|---|
+| `component\|page remove` | ✓ | ✓ (`--keep-model` to keep) | with `--contentful` | with `--delete-content-type` (only if it has no entries) | with `--delete-entries` |
+| `models delete <id>` | – | ✓ | link rules | ✓ (only if it has no entries) | with `--delete-entries` |
+
+File changes show in `git diff` and `git checkout` undoes them. **Deleting
+content types and entries in Contentful is permanent.** As an agent, use
+`--delete-content-type`, `--delete-entries` or `models delete` only when the
+user explicitly asked for that space to be changed, and never add `--yes` to
+`--delete-entries` on your own; let the confirmation show the entry count.
+
+To clean up a content type left behind by an earlier removal:
+
+```bash
+pnpm aces models delete caseStudy --delete-entries
+```
 
 ### Change which components a page type allows
 
