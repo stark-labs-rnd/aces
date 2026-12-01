@@ -1,33 +1,54 @@
 import { relative } from "node:path";
 
-import { allowOnPage, ensureComponentContentType } from "../lib/contentful.js";
-import { log } from "../lib/log.js";
-import { loadProject, requireCma } from "../lib/project.js";
+import { editConfig, section } from "../lib/config-edit.js";
+import { ensureComponentContentType } from "../lib/contentful.js";
+import { CliError, log } from "../lib/log.js";
+import { loadProject } from "../lib/project.js";
 import { componentNames, scaffoldComponent } from "../lib/scaffold.js";
+import { runSync, syncContentful } from "./sync.js";
+import { requireCma } from "../lib/project.js";
 
-export async function componentAddCommand(
-  name: string,
-  opts: { model: boolean },
-) {
-  const project = await loadProject();
+export interface ComponentAddOptions {
+  model: boolean;
+  /** Page bodies to add it to (default: "default" when it exists). */
+  body?: string[];
+  title?: string;
+  description?: string;
+}
+
+export async function componentAddCommand(name: string, opts: ComponentAddOptions) {
+  let project = await loadProject();
   const n = componentNames(name);
-
-  log.step(`Scaffolding ${n.display} (${n.dir})`);
-  for (const f of scaffoldComponent(project, n)) log.ok(relative(project.root, f));
-  log.ok("Registered in src/libs/cf/registry and src/libs/cf/index.ts");
-
-  if (!opts.model) {
-    log.info(`Skipped Contentful. Create content type "${n.contentType}" yourself, or rerun without --no-model.`);
-    return;
+  const bodies = opts.body ?? (project.config.pageBodies.default ? ["default"] : []);
+  const unknown = bodies.filter((b) => !project.config.pageBodies[b]);
+  if (unknown.length) {
+    throw new CliError(`Unknown page body: ${unknown.join(", ")}. Defined: ${Object.keys(project.config.pageBodies).join(", ") || "none"}.`);
   }
 
+  log.step(`Scaffolding ${n.display} (src/libs/cf/lib/${n.dir})`);
+  for (const f of scaffoldComponent(project, n)) log.ok(relative(project.root, f));
+
+  await editConfig(project.root, (config) => {
+    section(config, "components")[n.pascal] = {
+      title: opts.title ?? n.display,
+      ...(opts.description ? { description: opts.description } : {}),
+      contentType: n.contentType,
+      dir: n.dir,
+    };
+    for (const b of bodies) config.pageBodies[b].components.push(n.pascal);
+  });
+  log.ok(`aces.config.ts: components.${n.pascal}${bodies.length ? `, added to ${bodies.map((b) => `pageBodies.${b}`).join(", ")}` : ""}`);
+
+  project = await loadProject();
+  await runSync(project, { quiet: true });
+
+  if (!opts.model) {
+    log.info(`Skipped Contentful. Create content type "${n.contentType}", then run \`aces sync --contentful\`.`);
+    return;
+  }
   const creds = requireCma(project.env);
   log.step(`Contentful model in ${creds.spaceId}/${creds.environmentId}`);
-  await ensureComponentContentType(creds, {
-    id: n.contentType,
-    name: n.display,
-    kind: "Block",
-  });
-  await allowOnPage(creds, n.contentType);
-  log.info("Run `aces previews` to add its Live Preview URL.");
+  await ensureComponentContentType(creds, { id: n.contentType, name: n.display, kind: "Block" });
+  await syncContentful(project);
+  log.info("Run `aces models export` to save the model to contentful/models.json.");
 }

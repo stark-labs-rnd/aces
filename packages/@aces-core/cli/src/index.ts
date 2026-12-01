@@ -5,7 +5,10 @@ import { componentAddCommand } from "./commands/component.js";
 import { exportCommand, importCommand } from "./commands/data.js";
 import { doctorCommand } from "./commands/doctor.js";
 import { previewsCommand } from "./commands/previews.js";
+import { pageBodyAddCommand } from "./commands/page-body.js";
+import { pageAddCommand } from "./commands/page.js";
 import { setupCommand } from "./commands/setup.js";
+import { syncCommand } from "./commands/sync.js";
 import { CliError, log } from "./lib/log.js";
 
 const program = new Command()
@@ -45,12 +48,45 @@ program
   .option("--site-url <url>", "Override the site URL")
   .action(previewsCommand);
 
-const component = program.command("component").description("cf-* components");
+program
+  .command("sync")
+  .description("Validate aces.config.ts against the code and regenerate the component registry")
+  .option("--check", "Change nothing; fail if anything is out of date (for CI)")
+  .option("--contentful", "Also push page body rules and Live Preview URLs to Contentful")
+  .option("--site-url <url>", "Site URL for Live Preview URLs (with --contentful)")
+  .action(syncCommand);
+
+const collect = (value: string, prev: string[] = []) => [...prev, ...value.split(",").map((s) => s.trim()).filter(Boolean)];
+
+const component = program.command("component").description("cf components (aces.config.ts components)");
 component
   .command("add <name>")
-  .description("Scaffold a component, register it, and create its Contentful content type")
+  .description("Scaffold a cf component, add it to aces.config.ts and create its Contentful content type")
+  .option("--body <name>", "page body to allow it in; repeat or comma-separate (default: default)", collect)
+  .option("--title <title>", "title shown in selectors")
+  .option("--description <text>", "one-line description")
   .option("--no-model", "Only scaffold code; don't touch Contentful")
   .action(componentAddCommand);
+
+const pageBody = program.command("page-body").description("Page bodies (aces.config.ts pageBodies)");
+pageBody
+  .command("add <name>")
+  .description("Define a named list of components a page type can use as its body")
+  .option("--components <list>", "component keys or titles, comma-separated, or \"all\" (default: ask)")
+  .option("--title <title>", "title (default: from the name)")
+  .option("-y, --yes", "Never prompt")
+  .action(pageBodyAddCommand);
+
+const page = program.command("page").description("Page types (aces.config.ts pageTypes)");
+page
+  .command("add <name>")
+  .description("Scaffold a routable page type (route, services, Live Preview) and its Contentful content type")
+  .option("--body <name>", "a page body key, or \"richText\" (default: ask)")
+  .option("--listing", "also scaffold a paginated listing page")
+  .option("--path <segment>", "URL segment (default: kebab-case plural of the name)")
+  .option("--no-model", "Only scaffold code; don't touch Contentful")
+  .option("-y, --yes", "Never prompt")
+  .action(pageAddCommand);
 
 program
   .command("doctor")

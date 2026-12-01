@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 
+import acesConfig from "@aces/config";
 import { defaultLocale } from "@aces/i18n";
 import { CatchAllPageProps } from "@aces/types";
 import { sliceSlug, specialtyPageRedirect } from "@aces/utils";
@@ -66,6 +67,7 @@ export default async function Page({
         items={pageBodyResponse}
         preview={isEnabled}
         lang={lang}
+        body={acesConfig.pageTypes.page?.body}
       />
     </>
   );

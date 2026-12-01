@@ -8,7 +8,7 @@ Framework for Contentful + Next.js sites.
 | `apps/create-aces-app/templates/marketing-website` | — | The marketing website template (UI, components, features) |
 | `packages/@aces-core/core` | `@aces-core/core` | `defineAcesConfig`, locale proxy, metadata, utils |
 | `packages/@aces-core/contentful` | `@aces-core/contentful` | GraphQL client, draft/preview route handlers, Live Preview hooks |
-| `packages/@aces-core/cli` | `@aces-core/cli` | The `aces` command: setup, models, content, previews, component add, doctor |
+| `packages/@aces-core/cli` | `@aces-core/cli` | The `aces` command: setup, sync, models, content, previews, component/page-body/page add, doctor |
 
 The packages hold the engine (versioned, identical in every project). The
 template holds the skin (components and UI that each project owns and edits).

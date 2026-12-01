@@ -6,13 +6,6 @@ import type { AcesConfig } from "@aces-core/core/config";
 
 import { CliError } from "./log.js";
 
-export interface CfComponentMeta {
-  typename: string;
-  contentType: string;
-  dir: string;
-  slot: "pageBody";
-}
-
 export interface Project {
   root: string;
   config: AcesConfig;
@@ -26,7 +19,7 @@ export interface Project {
     assets: string;
     cfLib: string;
     cfIndex: string;
-    registry: { components: string; server: string; client: string };
+    registry: { server: string; client: string };
   };
 }
 
@@ -66,7 +59,7 @@ export const loadProject = async (start?: string): Promise<Project> => {
   // aces.config.ts may read process.env (e.g. NEXT_PUBLIC_CF_APP_ID).
   for (const [k, v] of Object.entries(env)) process.env[k] ??= v;
 
-  const jiti = createJiti(import.meta.url, { interopDefault: true });
+  const jiti = createJiti(import.meta.url, { interopDefault: true, moduleCache: false, fsCache: false });
   let config: AcesConfig;
   try {
     config = await jiti.import<AcesConfig>(join(root, "aces.config.ts"), { default: true });
@@ -88,20 +81,11 @@ export const loadProject = async (start?: string): Promise<Project> => {
       cfLib,
       cfIndex: join(cfLib, "index.ts"),
       registry: {
-        components: join(cfLib, "registry/components.ts"),
         server: join(cfLib, "registry/server.ts"),
         client: join(cfLib, "registry/client.ts"),
       },
     },
   };
-};
-
-export const loadRegistry = async (project: Project): Promise<CfComponentMeta[]> => {
-  const jiti = createJiti(import.meta.url, { interopDefault: true });
-  const mod = await jiti.import<{ cfComponents: CfComponentMeta[] }>(
-    project.paths.registry.components,
-  );
-  return mod.cfComponents;
 };
 
 /** Merge values into .env.local, keeping existing lines and comments. */

@@ -23,24 +23,48 @@ pnpm exec aces setup --yes --space <id> --delivery-token <cda> \
 
 | Path | What |
 |---|---|
-| `aces.config.ts` | Site name, app ID, locales, feature flags, SEO defaults, Live Preview URL patterns |
+| `aces.config.ts` | **The one config:** site, locales, features (articles, search…), UI options, and the registries for components, page bodies and page types |
 | `src/app/styles.css` | Brand tokens (`@theme`): colors, fonts, spacing, type scale |
 | `src/libs/theme/lib/config.ts` | The two Google fonts |
 | `src/libs/cf/lib/cf-*` | Contentful components (`index` server, `client` preview, `render`, `services`, `skeleton`) |
-| `src/libs/cf/registry` | Which content types render as Page Body sections (and rich-text embeds) |
+| `src/libs/cf/registry` | `server.ts` / `client.ts` are generated from `aces.config.ts` by `aces sync`; don't edit them |
 | `src/libs/ui` | UI primitives (`@aces/ui`, Tailwind + Base UI). Import UI from here only |
 | `src/libs/features` | App shell, navigation, articles, search, draft mode |
 | `contentful/` | Content model (`models.json`), demo content (`content.json`), minimal starter (`starter.json`) and seed assets |
 
+## The config and `aces sync`
+
+`aces.config.ts` has three registries:
+
+- **`components`**: the cf component library, keyed by GraphQL `__typename`.
+- **`pageBodies`**: named lists of components. A page type's body field
+  allows exactly the components in its page body; several page types can
+  share one.
+- **`pageTypes`**: routable content types (route, optional listing, body:
+  a page body or `"richText"`, Live Preview path).
+
+After editing any of them, run `pnpm aces sync`. It checks the config
+against the code (folders, exports, routes) and regenerates the component
+registry. `dev` and `build` run it first. `aces sync --check` changes
+nothing and fails when anything is out of date (for CI). `aces sync
+--contentful` also pushes each page type's allowed components and the Live
+Preview URLs to Contentful.
+
 ## Common tasks
 
 ```bash
-pnpm exec aces component add "Hero Banner"      # scaffold, register, create the content type
-pnpm exec aces component add "Promo" --no-model # code only
-pnpm exec aces previews                         # refresh Live Preview URLs (e.g. after deploying)
-pnpm exec aces models export                    # save the space's model to contentful/models.json
-pnpm exec aces content export                   # save entries/assets to contentful/content.json
+pnpm exec aces component add "Stat Strip"            # scaffold, add to config + default page body, create the content type
+pnpm exec aces component add "Promo" --body caseStudy --no-model   # code only, into another page body
+pnpm exec aces page-body add "Case Study"            # pick the components for a new page body
+pnpm exec aces page add "Case Study" --listing       # /case-studies/[slug] + /case-studies, content type, Live Preview
+pnpm exec aces page add "Press Release" --body richText
+pnpm exec aces sync --contentful                     # push page body rules + Live Preview URLs
+pnpm exec aces models export                         # save the space's model to contentful/models.json
+pnpm exec aces content export                        # save entries/assets to contentful/content.json
 ```
+
+**Feature options** (article filters, sort, page size, search on/off, sticky
+header, pagination param) are under `features` and `ui` in `aces.config.ts`.
 
 **Add a language:** add the locale to the Contentful space, add it to
 `i18n.locales` in `aces.config.ts`, and add `src/libs/i18n/locale/<code>/*.json`.

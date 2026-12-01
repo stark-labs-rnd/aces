@@ -26,6 +26,9 @@
       "@aces/cf": [
         "./src/libs/cf/index.ts"
       ],
+      "@aces/config": [
+        "./aces.config.ts"
+      ],
       "@aces/contentful": [
         "./src/libs/clients/contentful/index.ts"
       ],

@@ -1,8 +1,10 @@
-import acesConfig from "../../../aces.config";
+import acesConfig from "@aces/config";
 
-// Feature switches come from aces.config.ts; UI options below are per template.
+// Values come from aces.config.ts (features, ui); edit them there.
 
-export const EnableArticles = acesConfig.features.articles;
+const { articles, search } = acesConfig.features;
+
+export const EnableArticles = articles.enabled;
 
 type FilterTypes = "select" | "toggle" | false;
 
@@ -17,14 +19,14 @@ interface ArticleFeaturesType {
 }
 
 export const ArticleFeatures: ArticleFeaturesType = {
-  ShowFilters: "toggle",
-  ShowSort: false,
-  ShowDisplayTypes: true,
-  ShowListingTitle: true,
-  ShowArticleTags: false,
-  ShowSocialShare: true,
+  ShowFilters: articles.filters,
+  ShowSort: articles.sort,
+  ShowDisplayTypes: articles.displayTypes,
+  ShowListingTitle: articles.listingTitle,
+  ShowArticleTags: articles.tags,
+  ShowSocialShare: articles.socialShare,
 };
 
-export const EnableSearch = acesConfig.features.search;
+export const EnableSearch = search.enabled;
 
-export const PaginationUrlParam = "page";
+export const PaginationUrlParam = acesConfig.ui.paginationParam;

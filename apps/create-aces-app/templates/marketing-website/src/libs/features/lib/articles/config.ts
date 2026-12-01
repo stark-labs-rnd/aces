@@ -1,3 +1,5 @@
+import acesConfig from "@aces/config";
+
 export type OrderByTypes = "ASC" | "DESC";
 
 export type OrderSelectValueTypes = "date" | "title";
@@ -21,7 +23,8 @@ export const LegacyTagsQuery = "categories";
 export const getTagParam = (getQueryParam: (key: string) => string | null) =>
   getQueryParam(Query.tags) ?? getQueryParam(LegacyTagsQuery);
 
+/** From aces.config.ts (features.articles). */
 export const ArticleListingConfig = {
-  ArticlesLimit: 16,
-  DefaultOrder: OrderTypes.DateDESC,
+  ArticlesLimit: acesConfig.features.articles.pageSize,
+  DefaultOrder: acesConfig.features.articles.order as OrderTypes,
 };

@@ -1,16 +1,19 @@
 import { cfServerComponents } from "@aces/cf/registry/server";
+import { pageBodyTypenames } from "@aces/cf/registry";
 
 import { PageBodyProps } from "./page-body-types";
 
-/** Renders Page Body sections via the component registry (src/libs/cf/registry). */
-export const DefaultPageBody = ({ items, preview, lang }: PageBodyProps) => {
+/** Renders a page body via the component registry (aces.config.ts). */
+export const DefaultPageBody = ({ items, preview, lang, body }: PageBodyProps) => {
   if (!items) return null;
+  const allowed = pageBodyTypenames(body);
 
   return (
     <>
       {items.map((item, index) => {
-        const Component = item?.__typename
-          ? cfServerComponents()[item.__typename]
+        const Component =
+          item?.__typename && allowed.has(item.__typename)
+            ? cfServerComponents()[item.__typename]
           : undefined;
         if (!Component) return null;
         return (

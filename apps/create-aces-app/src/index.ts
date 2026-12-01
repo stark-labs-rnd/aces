@@ -60,17 +60,19 @@ const detectPM = (): PM => {
   return "npm";
 };
 
+const TEMPLATE_META = JSON.parse(readFileSync(join(here, "../templates.json"), "utf8")) as Record<
+  string,
+  { title?: string; description?: string }
+>;
+
 const listTemplates = () =>
   readdirSync(TEMPLATES_DIR, { withFileTypes: true })
     .filter((d) => d.isDirectory() && existsSync(join(TEMPLATES_DIR, d.name, "aces.config.ts")))
-    .map((d) => {
-      const pkg = JSON.parse(readFileSync(join(TEMPLATES_DIR, d.name, "package.json"), "utf8"));
-      return {
-        name: d.name,
-        title: (pkg.aces?.title as string) ?? d.name,
-        description: (pkg.description as string) ?? "",
-      };
-    });
+    .map((d) => ({
+      name: d.name,
+      title: TEMPLATE_META[d.name]?.title ?? d.name,
+      description: TEMPLATE_META[d.name]?.description ?? "",
+    }));
 
 const toPackageName = (dir: string) =>
   basename(dir)
@@ -254,7 +256,9 @@ async function main(dirArg: string | undefined, opts: Options) {
   const pm = opts.pm ?? detectPM();
 
   // Components: --components a,b | all, otherwise ask (all selected by default).
-  const available = readTemplateComponents(join(TEMPLATES_DIR, template));
+  const components = await readTemplateComponents(join(TEMPLATES_DIR, template));
+  // Core components (Image, Rich Text Section) are always installed.
+  const available = components.filter((c) => !c.core);
   let selected = available.map((c) => c.id);
   if (opts.components && opts.components !== "all") {
     const wanted = opts.components.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
@@ -281,7 +285,7 @@ async function main(dirArg: string | undefined, opts: Options) {
       pageSize: Math.min(available.length, 12),
     });
   }
-  const withDeps = withRequirements(available, selected);
+  const withDeps = withRequirements(components, selected);
   const added = withDeps.filter((id) => !selected.includes(id));
 
   // Demo content: --demo-content / --no-demo-content, otherwise ask (default yes).
@@ -293,7 +297,7 @@ async function main(dirArg: string | undefined, opts: Options) {
 
   log.step(`Creating ${pc.cyan(relative(process.cwd(), target) || ".")} from ${template}`);
   copyTemplate(template, target);
-  const removed = pruneComponents(target, available, withDeps);
+  const removed = await pruneComponents(target, components, withDeps);
   if (added.length) {
     log.ok(`Added required: ${added.map((id) => available.find((c) => c.id === id)?.title).join(", ")}`);
   }
@@ -320,6 +324,11 @@ async function main(dirArg: string | undefined, opts: Options) {
   const installArgs = pm === "npm" ? ["install", "--no-fund", "--no-audit", "--loglevel=error"] : ["install"];
   if (!run(pm, installArgs, target)) throw new UserError(`${pm} install failed`);
   log.ok("Dependencies installed");
+  {
+    // Regenerate the component registry from the (pruned) aces.config.ts.
+    const [cmd, args] = execArgs(pm, "aces", ["sync"]);
+    if (!run(cmd, args, target, { quiet: true })) log.warn(`\`aces sync\` failed; run \`${pm} run aces:sync\` in the project.`);
+  }
   if (pm === "npm") {
     if (run("npm", ["audit", "--audit-level=moderate"], target, { quiet: true })) {
       log.ok("npm audit: no vulnerabilities");

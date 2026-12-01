@@ -1,0 +1,107 @@
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { join, relative } from "node:path";
+import { generateRegistry } from "@aces-core/core/codegen";
+import { RICH_TEXT_BODY } from "@aces-core/core/config";
+
+import type { Project } from "./project.js";
+
+export interface SyncResult {
+  /** Files written (or, with check, files that are out of date). */
+  changed: string[];
+  /** Problems that make the config and the code disagree. */
+  errors: string[];
+  warnings: string[];
+}
+
+/** src/app/[lang]<route>/page.tsx */
+export const routeFile = (project: Project, route: string) =>
+  join(project.root, "src/app/[lang]", route, "page.tsx");
+
+const exportsName = (file: string, name: string) =>
+  existsSync(file) && new RegExp(`export\\s+(const|function|async function)\\s+${name}\\b`).test(readFileSync(file, "utf8"));
+
+/** Check config against the code on disk. */
+export const validateProject = (project: Project): Pick<SyncResult, "errors" | "warnings"> => {
+  const { config } = project;
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  const barrel = existsSync(project.paths.cfIndex) ? readFileSync(project.paths.cfIndex, "utf8") : "";
+
+  for (const [key, c] of Object.entries(config.components)) {
+    const dir = join(project.paths.cfLib, "lib", c.dir);
+    const stem = c.name ?? key;
+    if (!existsSync(dir)) {
+      errors.push(`components.${key}: folder src/libs/cf/lib/${c.dir} does not exist`);
+      continue;
+    }
+    if (!exportsName(join(dir, "index.tsx"), `Cf${stem}Server`)) {
+      errors.push(`components.${key}: ${c.dir}/index.tsx does not export Cf${stem}Server`);
+    }
+    if (!exportsName(join(dir, "client.tsx"), `Cf${stem}Client`)) {
+      errors.push(`components.${key}: ${c.dir}/client.tsx does not export Cf${stem}Client`);
+    }
+    if (!barrel.includes(`"./lib/${c.dir}"`) || !barrel.includes(`"./lib/${c.dir}/client"`)) {
+      errors.push(`components.${key}: not exported from src/libs/cf/index.ts`);
+    }
+  }
+
+  const used = new Set(Object.values(config.pageBodies).flatMap((b) => b.components));
+  for (const key of Object.keys(config.components)) {
+    if (!used.has(key)) warnings.push(`components.${key} is not in any page body (only usable inside other components or rich text)`);
+  }
+
+  for (const [key, pt] of Object.entries(config.pageTypes)) {
+    if (!existsSync(routeFile(project, pt.route))) {
+      errors.push(`pageTypes.${key}: route ${pt.route} has no src/app/[lang]${pt.route}/page.tsx`);
+    }
+    if (pt.listing && !existsSync(routeFile(project, pt.listing))) {
+      errors.push(`pageTypes.${key}: listing ${pt.listing} has no src/app/[lang]${pt.listing}/page.tsx`);
+    }
+    if (pt.body !== RICH_TEXT_BODY && !config.pageBodies[pt.body]) {
+      errors.push(`pageTypes.${key}: unknown page body "${pt.body}"`);
+    }
+  }
+  return { errors, warnings };
+};
+
+/** Generated files, from the config. */
+export const generatedFiles = (project: Project): Record<string, string> => {
+  const registry = generateRegistry(
+    Object.entries(project.config.components).map(([key, c]) => ({ key, name: c.name })),
+  );
+  return {
+    [project.paths.registry.server]: registry.server,
+    [project.paths.registry.client]: registry.client,
+  };
+};
+
+/**
+ * Regenerate code from aces.config.ts. With `check`, write nothing and
+ * report what is out of date instead.
+ */
+export const syncLocal = (project: Project, { check = false } = {}): SyncResult => {
+  const { errors, warnings } = validateProject(project);
+  const changed: string[] = [];
+  for (const [file, content] of Object.entries(generatedFiles(project))) {
+    const current = existsSync(file) ? readFileSync(file, "utf8") : "";
+    if (current === content) continue;
+    changed.push(relative(project.root, file));
+    if (!check) writeFileSync(file, content);
+  }
+  return { changed, errors, warnings };
+};
+
+/** Content types allowed in each page type's body field (page-body types only). */
+export const pageBodyRules = (project: Project) => {
+  const { config } = project;
+  return Object.entries(config.pageTypes)
+    .filter(([, pt]) => pt.body !== RICH_TEXT_BODY && config.pageBodies[pt.body])
+    .map(([key, pt]) => ({
+      pageType: key,
+      contentType: pt.contentType,
+      field: pt.bodyField,
+      allowed: config.pageBodies[pt.body]!.components
+        .map((c) => config.components[c]?.contentType)
+        .filter((c): c is string => Boolean(c)),
+    }));
+};

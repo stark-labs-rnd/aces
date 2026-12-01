@@ -7,7 +7,8 @@ import { loadProject, requireCma, writeEnv } from "../lib/project.js";
 import { generateSecret, previewSecret } from "../lib/secret.js";
 import { printChecks, runChecks } from "./doctor.js";
 import { buildPreviewConfigurations } from "./previews.js";
-import { upsertPreviewEnvironment } from "../lib/contentful.js";
+import { setBodyAllowedTypes, upsertPreviewEnvironment } from "../lib/contentful.js";
+import { pageBodyRules } from "../lib/sync.js";
 
 export interface SetupOptions {
   space?: string;
@@ -71,6 +72,10 @@ export async function setupCommand(opts: SetupOptions) {
   if (opts.models) {
     log.step("Importing content model");
     await importFile(creds, project.paths.models, "models");
+    // aces.config.ts pageBodies win over what models.json says.
+    for (const rule of pageBodyRules(project)) {
+      if (await setBodyAllowedTypes(creds, rule)) log.ok(`${rule.contentType}.${rule.field} matches pageBodies.${project.config.pageTypes[rule.pageType]?.body}`);
+    }
   }
   if (opts.content) {
     const demo =

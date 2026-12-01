@@ -14,4 +14,8 @@
 - Added missing `@mui/system` and `@types/react-transition-group`.
 
 ### Added
+- `aces.config.ts` is the one config: `components`, `pageBodies` and `pageTypes` registries, plus article/search/UI options (moved from `package.json` `aces` and `src/libs/features/config.ts`).
+- `aces sync` validates the config against the code and regenerates the component registry (`--check` for CI, `--contentful` to push page body rules and Live Preview URLs). `dev` and `build` run it.
+- `aces page add` scaffolds a routable page type (detail route, optional `--listing`, Live Preview, content type); `aces page-body add` defines a reusable page body.
+- Generic `/api/draft/page-type` Live Preview handler for scaffolded page types.
 - CSP `frame-ancestors` for Contentful Live Preview.

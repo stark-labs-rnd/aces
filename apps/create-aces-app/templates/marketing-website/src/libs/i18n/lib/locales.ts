@@ -1,4 +1,4 @@
-import acesConfig from "../../../../aces.config";
+import acesConfig from "@aces/config";
 
 export { LocaleCookie, LocaleHeader } from "@aces-core/core/i18n";
 

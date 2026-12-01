@@ -9,4 +9,6 @@ export interface PageBodyProps extends Pick<
   "preview" | "lang"
 > {
   items: PageBodyItems;
+  /** aces.config.ts `pageBodies` key; limits which components render. */
+  body?: string;
 }

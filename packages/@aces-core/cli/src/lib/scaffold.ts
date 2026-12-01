@@ -9,9 +9,8 @@ export interface ComponentNames {
   display: string;
   /** "HeroBanner": GraphQL __typename and React name stem */
   pascal: string;
-  /** "heroBanner": GraphQL single-entry query field */
+  /** "heroBanner": Contentful content type id and GraphQL query field */
   camel: string;
-  /** "hero-banner": Contentful content type id */
   contentType: string;
   /** "cf-hero-banner": folder under src/libs/cf/lib */
   dir: string;
@@ -30,7 +29,7 @@ export const componentNames = (input: string): ComponentNames => {
     display: words.map(cap).join(" "),
     pascal,
     camel: pascal.charAt(0).toLowerCase() + pascal.slice(1),
-    contentType: kebab,
+    contentType: pascal.charAt(0).toLowerCase() + pascal.slice(1),
     dir: `cf-${kebab}`,
   };
 };
@@ -158,34 +157,25 @@ export const ${n.pascal}Skeleton = () => <Skeleton width="100%" height={280} />;
 `,
 });
 
-const insertBefore = (file: string, marker: string, text: string) => {
-  const src = readFileSync(file, "utf8");
-  const idx = src.indexOf(marker);
-  if (idx === -1) throw new CliError(`Marker "${marker}" not found in ${file}.`);
-  const lineStart = src.lastIndexOf("\n", idx) + 1;
-  writeFileSync(file, src.slice(0, lineStart) + text + src.slice(lineStart));
+
+const writeAll = (dir: string, contents: Record<string, string>): string[] => {
+  mkdirSync(dir, { recursive: true });
+  return Object.entries(contents).map(([name, content]) => {
+    const file = join(dir, name);
+    writeFileSync(file, content);
+    return file;
+  });
 };
 
-/** Create the component folder and register it. Returns created file paths. */
-export const scaffoldComponent = (
-  project: Project,
-  n: ComponentNames,
-): string[] => {
+/** Create the component folder and export it from src/libs/cf/index.ts. */
+export const scaffoldComponent = (project: Project, n: ComponentNames): string[] => {
   const dir = join(project.paths.cfLib, "lib", n.dir);
   if (existsSync(dir)) throw new CliError(`${n.dir} already exists.`);
-
-  const registry = readFileSync(project.paths.registry.components, "utf8");
-  if (registry.includes(`typename: "${n.pascal}"`)) {
-    throw new CliError(`${n.pascal} is already in the registry.`);
+  if (project.config.components[n.pascal]) {
+    throw new CliError(`${n.pascal} is already in aces.config.ts components.`);
   }
 
-  mkdirSync(dir, { recursive: true });
-  const created: string[] = [];
-  for (const [name, content] of Object.entries(files(n))) {
-    writeFileSync(join(dir, name), content);
-    created.push(join(dir, name));
-  }
-
+  const created = writeAll(dir, files(n));
   const base = `./lib/${n.dir}`;
   const exports = ["", "/client", "/render", "/services", "/skeleton"]
     .map((s) => `export * from "${base}${s}";`)
@@ -194,16 +184,292 @@ export const scaffoldComponent = (
     project.paths.cfIndex,
     `${readFileSync(project.paths.cfIndex, "utf8").trimEnd()}\n\n${exports}\n`,
   );
+  return created;
+};
 
-  const r = project.paths.registry;
-  insertBefore(
-    r.components,
-    "// aces:components",
-    `  { typename: "${n.pascal}", contentType: "${n.contentType}", dir: "${n.dir}", slot: "pageBody" },\n`,
+// ---------------------------------------------------------------------------
+// Page types
+// ---------------------------------------------------------------------------
+
+export interface PageTypeNames extends ComponentNames {
+  /** "case-studies": URL segment */
+  segment: string;
+  /** "Case Studies" */
+  plural: string;
+}
+
+const pluralize = (word: string) =>
+  /[^aeiou]y$/i.test(word)
+    ? `${word.slice(0, -1)}ies`
+    : /(s|x|z|ch|sh)$/i.test(word)
+      ? `${word}es`
+      : `${word}s`;
+
+export const pageTypeNames = (input: string): PageTypeNames => {
+  const n = componentNames(input);
+  const words = n.display.split(" ");
+  const plural = [...words.slice(0, -1), pluralize(words[words.length - 1]!)].join(" ");
+  return { ...n, plural, segment: plural.toLowerCase().replace(/ /g, "-") };
+};
+
+export interface PageTypeOptions {
+  /** pageTypes key */
+  key: string;
+  route: string;
+  listing?: string;
+  richText: boolean;
+  bodyField: string;
+  pageSize: number;
+}
+
+const detailFiles = (n: PageTypeNames, o: PageTypeOptions): Record<string, string> => ({
+  "services.ts": `import { cfClient, cfPreviewClient, gql, MetadataFragment } from "@aces/contentful";
+import { defaultLocale } from "@aces/i18n";
+
+export const ${n.pascal}PageQuery = gql\`
+  \${MetadataFragment}
+
+  query ($slug: String!, $preview: Boolean!, $locale: String!) {
+    ${n.camel}Collection(
+      where: { slug: $slug }
+      limit: 1
+      preview: $preview
+      locale: $locale
+    ) {
+      items {
+        title
+        slug
+${o.richText ? `        ${o.bodyField} {
+          json
+        }` : `        ${o.bodyField}Collection(limit: 40) {
+          items {
+            # Any entry: __typename picks the component from the registry.
+            ... on Entry {
+              sys {
+                id
+              }
+            }
+          }
+        }`}
+        seo {
+          ...Metadata
+        }
+        sys {
+          id
+        }
+      }
+    }
+  }
+\`;
+
+export const fetch${n.pascal}Page = async (
+  slug: string,
+  preview = false,
+  locale: string = defaultLocale,
+) => {
+  const client = preview ? cfPreviewClient : cfClient;
+  const { data } = await client.query({
+    query: ${n.pascal}PageQuery,
+    variables: { slug, preview, locale },
+  });
+  return data?.${n.camel}Collection?.items?.[0] ?? null;
+};
+`,
+  "preview.tsx": `"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import { useRefetchOnSave } from "@aces-core/contentful/preview";
+import {
+  ContentfulLivePreviewProvider,
+  useContentfulLiveUpdates,
+} from "@contentful/live-preview/react";
+
+${o.richText ? `import { CfRichTextRenderClient } from "@aces/cf";
+import { Container, H1 } from "@aces/ui";` : `import acesConfig from "@aces/config";
+import { PreviewPageBody } from "@aces/features";`}
+
+import { fetch${n.pascal}Page } from "./services";
+
+/** Draft Mode / Live Preview rendering of a ${n.display}. */
+export const ${n.pascal}Preview = ({ slug, lang }: { slug: string; lang: string }) => {
+  const [entry, setEntry] = useState<Awaited<ReturnType<typeof fetch${n.pascal}Page>>>(null);
+
+  const load = useCallback(() => {
+    fetch${n.pascal}Page(slug, true, lang).then(setEntry).catch(console.error);
+  }, [slug, lang]);
+
+  useEffect(load, [load]);
+  // Blocks newly added in the editor arrive as bare links: re-fetch on save.
+  useRefetchOnSave(load);
+
+  const live = useContentfulLiveUpdates(entry);
+  if (!live) return null;
+
+  return (
+    <ContentfulLivePreviewProvider locale={lang}>
+${o.richText ? `      <Container paddingY={8}>
+        <H1 marginBottom={6}>{live.title}</H1>
+        {live.${o.bodyField} && (
+          <CfRichTextRenderClient richTextDocument={live.${o.bodyField}.json} preview lang={lang} />
+        )}
+      </Container>` : `      <PreviewPageBody
+        items={live.${o.bodyField}Collection?.items ?? []}
+        preview
+        lang={lang}
+        body={acesConfig.pageTypes.${o.key}?.body}
+      />`}
+    </ContentfulLivePreviewProvider>
   );
-  insertBefore(r.server, "// aces:server-imports", `  Cf${n.pascal}Server,\n`);
-  insertBefore(r.server, "// aces:server-components", `  ${n.pascal}: Cf${n.pascal}Server,\n`);
-  insertBefore(r.client, "// aces:client-imports", `  Cf${n.pascal}Client,\n`);
-  insertBefore(r.client, "// aces:client-components", `  ${n.pascal}: Cf${n.pascal}Client,\n`);
+};
+`,
+  "page.tsx": `import type { Metadata } from "next";
+import { draftMode } from "next/headers";
+import { notFound } from "next/navigation";
+
+${o.richText ? `import { CfRichTextRender } from "@aces/cf";
+import { buildMetadata } from "@aces/features";
+import { defaultLocale } from "@aces/i18n";
+import { Container, H1 } from "@aces/ui";` : `import acesConfig from "@aces/config";
+import { buildMetadata, DefaultPageBody } from "@aces/features";
+import { defaultLocale } from "@aces/i18n";`}
+
+import { ${n.pascal}Preview } from "./preview";
+import { fetch${n.pascal}Page } from "./services";
+
+type Params = Promise<{ lang?: string; slug: string }>;
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { lang = defaultLocale, slug } = await params;
+  const { isEnabled } = await draftMode();
+  const entry = await fetch${n.pascal}Page(slug, isEnabled, lang);
+  if (!entry) notFound();
+  return entry.seo ? buildMetadata(entry.seo, {}) : { title: entry.title };
+}
+
+/** ${n.display} pages (aces.config.ts pageTypes.${o.key}). */
+export default async function ${n.pascal}Page({ params }: { params: Params }) {
+  const { lang = defaultLocale, slug } = await params;
+  const { isEnabled } = await draftMode();
+
+  if (isEnabled) return <${n.pascal}Preview slug={slug} lang={lang} />;
+
+  const entry = await fetch${n.pascal}Page(slug, false, lang);
+  if (!entry) notFound();
+
+  return (
+${o.richText ? `    <Container paddingY={8}>
+      <H1 marginBottom={6}>{entry.title}</H1>
+      {entry.${o.bodyField} && (
+        <CfRichTextRender richTextDocument={entry.${o.bodyField}.json} preview={false} lang={lang} />
+      )}
+    </Container>` : `    <DefaultPageBody
+      items={entry.${o.bodyField}Collection?.items ?? []}
+      preview={false}
+      lang={lang}
+      body={acesConfig.pageTypes.${o.key}?.body}
+    />`}
+  );
+}
+`,
+});
+
+const listingFiles = (n: PageTypeNames, o: PageTypeOptions): Record<string, string> => ({
+  "services.ts": `import { cfClient, cfPreviewClient, gql } from "@aces/contentful";
+import { defaultLocale } from "@aces/i18n";
+
+export const ${n.pascal}ListingQuery = gql\`
+  query ($limit: Int!, $skip: Int!, $preview: Boolean!, $locale: String!) {
+    ${n.camel}Collection(
+      limit: $limit
+      skip: $skip
+      order: sys_firstPublishedAt_DESC
+      preview: $preview
+      locale: $locale
+    ) {
+      total
+      items {
+        title
+        slug
+        sys {
+          id
+        }
+      }
+    }
+  }
+\`;
+
+export const PAGE_SIZE = ${o.pageSize};
+
+export const fetch${n.pascal}Listing = async (
+  page = 1,
+  preview = false,
+  locale: string = defaultLocale,
+) => {
+  const client = preview ? cfPreviewClient : cfClient;
+  const { data } = await client.query({
+    query: ${n.pascal}ListingQuery,
+    variables: { limit: PAGE_SIZE, skip: (page - 1) * PAGE_SIZE, preview, locale },
+  });
+  const collection = data?.${n.camel}Collection;
+  return {
+    total: (collection?.total ?? 0) as number,
+    items: (collection?.items ?? []) as { title: string; slug: string; sys: { id: string } }[],
+  };
+};
+`,
+  "page.tsx": `import type { Metadata } from "next";
+import { draftMode } from "next/headers";
+
+import { PaginationUrlParam, Pagination } from "@aces/features";
+import { defaultLocale } from "@aces/i18n";
+import { Box, Container, H1, Link } from "@aces/ui";
+
+import { fetch${n.pascal}Listing, PAGE_SIZE } from "./services";
+
+type Params = Promise<{ lang?: string }>;
+type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+
+export const metadata: Metadata = { title: "${n.plural}" };
+
+/** ${n.plural} listing (aces.config.ts pageTypes.${o.key}.listing). */
+export default async function ${n.pascal}ListingPage({
+  params,
+  searchParams,
+}: {
+  params: Params;
+  searchParams: SearchParams;
+}) {
+  const { lang = defaultLocale } = await params;
+  const page = Math.max(1, Number((await searchParams)[PaginationUrlParam]) || 1);
+  const { isEnabled } = await draftMode();
+  const { total, items } = await fetch${n.pascal}Listing(page, isEnabled, lang);
+
+  return (
+    <Container paddingY={8}>
+      <H1 marginBottom={6}>${n.plural}</H1>
+      <Box component="ul">
+        {items.map((item) => (
+          <Box component="li" key={item.sys.id} marginBottom={3}>
+            <Link href={\`${o.route.replace(/\[\.{0,3}slug\]/, "${item.slug}")}\`}>{item.title}</Link>
+          </Box>
+        ))}
+      </Box>
+      {total > PAGE_SIZE && <Pagination count={Math.ceil(total / PAGE_SIZE)} />}
+    </Container>
+  );
+}
+`,
+});
+
+/** Write the route (and listing) files for a page type. Returns created paths. */
+export const scaffoldPageType = (project: Project, n: PageTypeNames, o: PageTypeOptions): string[] => {
+  const appDir = join(project.root, "src/app/[lang]");
+  const detailDir = join(appDir, o.route);
+  if (existsSync(join(detailDir, "page.tsx"))) throw new CliError(`src/app/[lang]${o.route}/page.tsx already exists.`);
+  if (o.listing && existsSync(join(appDir, o.listing, "page.tsx"))) {
+    throw new CliError(`src/app/[lang]${o.listing}/page.tsx already exists.`);
+  }
+  const created = writeAll(detailDir, detailFiles(n, o));
+  if (o.listing) created.push(...writeAll(join(appDir, o.listing), listingFiles(n, o)));
   return created;
 };

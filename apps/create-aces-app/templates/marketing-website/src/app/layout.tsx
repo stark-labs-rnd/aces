@@ -15,7 +15,7 @@ import "swiper/css/effect-fade";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 
-import acesConfig from "../../aces.config";
+import acesConfig from "@aces/config";
 
 import "./styles.css";
 

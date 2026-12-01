@@ -1,8 +1,9 @@
 import pc from "picocolors";
 
 import { cmaClient } from "../lib/contentful.js";
-import { loadProject, loadRegistry, type Project } from "../lib/project.js";
+import { loadProject, type Project } from "../lib/project.js";
 import { previewSecret } from "../lib/secret.js";
+import { syncLocal } from "../lib/sync.js";
 
 type Status = "ok" | "warn" | "fail";
 interface Check {
@@ -33,6 +34,14 @@ const graphql = async (
 export const runChecks = async (project: Project): Promise<Check[]> => {
   const { env, config } = project;
   const checks: Check[] = [{ name: "aces.config.ts", status: "ok", detail: config.site.name }];
+  const sync = syncLocal(project, { check: true });
+  checks.push(
+    sync.errors.length
+      ? { name: "Config vs code", status: "fail", detail: sync.errors.join("; ") }
+      : sync.changed.length
+        ? { name: "Config vs code", status: "warn", detail: `out of date: ${sync.changed.join(", ")} (run \`aces sync\`)` }
+        : { name: "Config vs code", status: "ok" },
+  );
 
   const required = [
     "NEXT_PUBLIC_CF_SPACE",
@@ -96,11 +105,13 @@ export const runChecks = async (project: Project): Promise<Check[]> => {
     });
     checks.push({ name: "Management token (CMA)", status: "ok" });
     const ids = new Set(types.items.map((t) => t.sys.id));
-    const absent = (await loadRegistry(project)).filter((c) => !ids.has(c.contentType));
+    const absent = [...Object.values(config.components), ...Object.values(config.pageTypes)].filter(
+      (c) => !ids.has(c.contentType),
+    );
     checks.push(
       absent.length
-        ? { name: "Registry content types", status: "fail", detail: `missing in space: ${absent.map((c) => c.contentType).join(", ")}` }
-        : { name: "Registry content types", status: "ok" },
+        ? { name: "Config content types", status: "fail", detail: `missing in space: ${absent.map((c) => c.contentType).join(", ")}` }
+        : { name: "Config content types", status: "ok" },
     );
   } catch (error) {
     checks.push({ name: "Management token (CMA)", status: "fail", detail: (error as Error).message.split("\n")[0] });

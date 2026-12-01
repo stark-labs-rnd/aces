@@ -4,7 +4,7 @@ import {
   type CfSeoData,
 } from "@aces-core/core/metadata";
 
-import acesConfig from "../../../../../aces.config";
+import acesConfig from "@aces/config";
 
 export type { CfSeoData };
 

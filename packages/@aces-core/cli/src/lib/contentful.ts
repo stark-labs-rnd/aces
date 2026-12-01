@@ -301,26 +301,111 @@ export const ensureComponentContentType = async (
   log.ok(`Created and published content type "${id}"`);
 };
 
-/** Allow `contentTypeId` in Page.pageBody. */
-export const allowOnPage = async (creds: CfCredentials, contentTypeId: string) => {
-  const field = "pageBody";
+/**
+ * Set the content types allowed in a page type's body field (Array of
+ * entry links). Returns false when nothing changed.
+ */
+export const setBodyAllowedTypes = async (
+  creds: CfCredentials,
+  { contentType, field, allowed }: { contentType: string; field: string; allowed: string[] },
+): Promise<boolean> => {
   const client = cmaClient(creds);
-  const params = { spaceId: creds.spaceId, environmentId: creds.environmentId, contentTypeId: "page" };
-  const page = await client.contentType.get(params);
-  const target = page.fields.find((f) => f.id === field);
-  if (!target) throw new CliError(`Page model has no "${field}" field.`);
-
-  const validations = target.items?.validations ?? [];
-  const rule = validations.find((v) => Array.isArray(v.linkContentType));
-  const allowed: string[] = rule?.linkContentType ?? [];
-  if (allowed.includes(contentTypeId)) {
-    log.info(`"${contentTypeId}" is already allowed in Page.${field}`);
-    return;
+  const params = { spaceId: creds.spaceId, environmentId: creds.environmentId, contentTypeId: contentType };
+  let ct;
+  try {
+    ct = await client.contentType.get(params);
+  } catch {
+    throw new CliError(`Content type "${contentType}" not found in the space (run \`aces models import\` or create it).`);
   }
-  const next = [...validations.filter((v) => v !== rule), { linkContentType: [...allowed, contentTypeId] }];
-  if (target.items) target.items.validations = next;
+  const target = ct.fields.find((f) => f.id === field);
+  if (!target?.items) throw new CliError(`${contentType}.${field} is not a list of entry links.`);
 
-  const updated = await client.contentType.update(params, page);
+  const validations = target.items.validations ?? [];
+  const rule = validations.find((v) => Array.isArray(v.linkContentType));
+  const current: string[] = rule?.linkContentType ?? [];
+  if (current.length === allowed.length && current.every((c, i) => c === allowed[i])) return false;
+
+  target.items.validations = [...validations.filter((v) => v !== rule), { linkContentType: allowed }];
+  const updated = await client.contentType.update(params, ct);
   await client.contentType.publish(params, updated);
-  log.ok(`Allowed "${contentTypeId}" in Page.${field}`);
+  return true;
+};
+
+type CmaField = Parameters<ReturnType<typeof cmaClient>["contentType"]["createWithId"]>[1]["fields"][number];
+
+/** Create a routable page type content type (title, slug, SEO, body). */
+export const ensurePageTypeContentType = async (
+  creds: CfCredentials,
+  { id, name, bodyField, richText, allowed }: {
+    id: string;
+    name: string;
+    bodyField: string;
+    richText: boolean;
+    allowed: string[];
+  },
+): Promise<boolean> => {
+  const client = cmaClient(creds);
+  const params = { spaceId: creds.spaceId, environmentId: creds.environmentId };
+  try {
+    await client.contentType.get({ ...params, contentTypeId: id });
+    log.info(`Content type "${id}" already exists`);
+    return false;
+  } catch {
+    // Not found: create it below.
+  }
+
+  const body: CmaField = richText
+    ? { id: bodyField, name: "Body", type: "RichText", localized: true, required: false, validations: [] }
+    : {
+        id: bodyField,
+        name: "Page Body",
+        type: "Array",
+        localized: false,
+        required: false,
+        validations: [],
+        items: { type: "Link", linkType: "Entry", validations: [{ linkContentType: allowed }] },
+      };
+  const fields: CmaField[] = [
+    { id: "title", name: "Title", type: "Symbol", localized: true, required: true, validations: [] },
+    {
+      id: "slug",
+      name: "Slug",
+      type: "Symbol",
+      localized: false,
+      required: true,
+      validations: [
+        { unique: true },
+        { regexp: { pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$", flags: "" }, message: "Lowercase letters, numbers and dashes" },
+      ],
+    },
+    body,
+    {
+      id: "seo",
+      name: "SEO",
+      type: "Link",
+      linkType: "Entry",
+      localized: false,
+      required: false,
+      validations: [{ linkContentType: ["metadata"] }],
+    },
+  ];
+
+  const created = await client.contentType.createWithId(
+    { ...params, contentTypeId: id },
+    { name: `📄 ${name}`, displayField: "title", fields },
+  );
+  await client.contentType.publish({ ...params, contentTypeId: id }, created);
+
+  // Slug field gets the slug editor (generated from the title).
+  try {
+    const ei = await client.editorInterface.get({ ...params, contentTypeId: id });
+    ei.controls = (ei.controls ?? []).map((c) =>
+      c.fieldId === "slug" ? { ...c, widgetId: "slugEditor", widgetNamespace: "builtin" } : c,
+    );
+    await client.editorInterface.update({ ...params, contentTypeId: id }, ei);
+  } catch {
+    // Cosmetic; ignore.
+  }
+  log.ok(`Created and published content type "${id}"`);
+  return true;
 };

@@ -1,9 +1,11 @@
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { loadFile, writeFile } from "magicast";
+import { getDefaultExportOptions } from "magicast/helpers";
 
 import { removeContentTypes } from "./model-tools.js";
 
-/** A selectable cf component, declared in the template's package.json (aces.components). */
+/** A cf component, from the template's aces.config.ts `components`. */
 export interface TemplateComponent {
   /** GraphQL __typename, used as the registry key */
   id: string;
@@ -17,11 +19,31 @@ export interface TemplateComponent {
   contentTypes: string[];
   /** Other component ids this one imports */
   requires?: string[];
+  /** Always installed; not offered in the selector. */
+  core?: boolean;
 }
 
-export const readTemplateComponents = (templateDir: string): TemplateComponent[] => {
-  const pkg = JSON.parse(readFileSync(join(templateDir, "package.json"), "utf8"));
-  return (pkg.aces?.components ?? []) as TemplateComponent[];
+/* eslint-disable @typescript-eslint/no-explicit-any */
+const loadConfig = async (dir: string) => {
+  const file = join(dir, "aces.config.ts");
+  const mod = await loadFile(file);
+  return { file, mod, config: getDefaultExportOptions(mod) as any };
+};
+
+/** Read `components` from aces.config.ts without executing it (no install needed). */
+export const readTemplateComponents = async (templateDir: string): Promise<TemplateComponent[]> => {
+  const { config } = await loadConfig(templateDir);
+  const components = JSON.parse(JSON.stringify(config.components ?? {})) as Record<string, any>;
+  return Object.entries(components).map(([id, c]) => ({
+    id,
+    title: c.title ?? id,
+    description: c.description,
+    name: c.name ?? id,
+    dir: c.dir,
+    contentTypes: [c.contentType, ...(c.owns ?? [])],
+    requires: c.requires ?? [],
+    core: Boolean(c.core),
+  }));
 };
 
 /** Add everything the selection depends on (transitively). */
@@ -48,12 +70,12 @@ const dropLines = (src: string, test: (line: string) => boolean) =>
     .join("\n");
 
 /** Remove the components not in `keep` from a freshly copied project. */
-export const pruneComponents = (
+export const pruneComponents = async (
   target: string,
   all: TemplateComponent[],
   keep: string[],
-): TemplateComponent[] => {
-  const removed = all.filter((c) => !keep.includes(c.id));
+): Promise<TemplateComponent[]> => {
+  const removed = all.filter((c) => !c.core && !keep.includes(c.id));
   if (!removed.length) return removed;
 
   const cf = join(target, "src/libs/cf");
@@ -64,9 +86,6 @@ export const pruneComponents = (
         /\n{3,}/g,
         "\n\n",
       ),
-    );
-    rewrite(join(cf, "registry/components.ts"), (s) =>
-      dropLines(s, (l) => l.includes(`typename: "${c.id}"`)),
     );
     for (const kind of ["Server", "Client"]) {
       rewrite(join(cf, `registry/${kind.toLowerCase()}.ts`), (s) =>
@@ -97,14 +116,17 @@ export const pruneComponents = (
     writeFileSync(join(dir, f), `${JSON.stringify(content, null, 2)}\n`);
   }
 
-  // Keep the project's manifest in sync with what's installed.
-  rewrite(join(target, "package.json"), (s) => {
-    const pkg = JSON.parse(s);
-    if (pkg.aces?.components) {
-      pkg.aces.components = pkg.aces.components.filter((c: TemplateComponent) => keep.includes(c.id));
-    }
-    return `${JSON.stringify(pkg, null, 2)}\n`;
-  });
+  // aces.config.ts: drop the components and their page body entries.
+  const gone = new Set(removed.map((c) => c.id));
+  const { file, mod, config } = await loadConfig(target);
+  for (const id of gone) delete config.components[id];
+  for (const body of Object.values<any>(config.pageBodies ?? {})) {
+    const list = body.components as string[];
+    for (let i = list.length - 1; i >= 0; i--) if (gone.has(list[i]!)) list.splice(i, 1);
+  }
+  await writeFile(mod, file, { quote: "double", trailingComma: true, tabWidth: 2 });
+  const src = readFileSync(file, "utf8");
+  if (!src.endsWith("\n")) writeFileSync(file, `${src}\n`);
 
   return removed;
 };

@@ -8,6 +8,7 @@ import {
   useContentfulLiveUpdates,
 } from "@contentful/live-preview/react";
 
+import acesConfig from "@aces/config";
 import { fetchPageDataPreview } from "@aces/contentful";
 
 import { PreviewPageBody } from "../page-body";
@@ -50,6 +51,7 @@ export default function PagePreviewClient({ slug }: { slug: string }) {
         items={content.pageEntry.pageBodyCollection.items}
         preview
         lang={lang}
+        body={acesConfig.pageTypes.page?.body}
       />
     </ContentfulLivePreviewProvider>
   );
