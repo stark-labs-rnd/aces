@@ -16,7 +16,8 @@ import { CfButton, CfButtonProps } from "../cf-button/render";
 import { CfImage } from "../cf-image/render";
 import { CfRichTextRenderClient } from "../cf-rich-text-render/client";
 
-export interface CfBannerProps extends CfBaseComponent {
+/** Hero Banner, Band layout: coloured band with media left, right or center (was Banner). */
+export interface CfHeroBandProps extends CfBaseComponent {
   headline?: string;
   bodyCopy?: CfRichText;
   button?: CfButtonProps;
@@ -28,7 +29,7 @@ export interface CfBannerProps extends CfBaseComponent {
   theme: string;
 }
 
-export const CfBanner = ({
+export const CfHeroBand = ({
   internalTitle,
   headline,
   bodyCopy,
@@ -41,7 +42,7 @@ export const CfBanner = ({
   id,
   lang,
   preview,
-}: CfBannerProps) => {
+}: CfHeroBandProps) => {
   const color = theme === "Primary" ? "common.white" : "text.primary";
   const isMobile = useMediaQuery().isSmallerThanMd;
   const align = mediaAlignment === "Center" ? "center" : "left";

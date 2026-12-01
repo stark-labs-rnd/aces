@@ -8,6 +8,7 @@ import { Text, List, ListItem, ListItemButton, Icon, FlexBox } from "@aces/ui";
 import { CfLink } from "@aces/cf/lib/cf-link/render";
 
 import { CfDropDownMenuType, CfMenuItemType } from ".";
+import { showsExternalIcon } from "@aces/cf/lib/cf-link/resolve";
 
 export const mobileMenuPaddingStyle = "1rem 1.5rem";
 
@@ -51,7 +52,7 @@ export const MobileMenuItem = ({
             >
               {item.title}
             </Text>
-            {item.externalLinkIcon && (
+            {showsExternalIcon(item.link) && (
               <Icon
                 icon="OpenInNew"
                 size={16}

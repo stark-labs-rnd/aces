@@ -25,6 +25,7 @@
 - Banner theme: Primary / Secondary / Neutral; Rich Text Section background: None / Neutral / Primary.
 - `gridUpdated` → `grid`; Lockup subhead is long text; Author → 🌐 Person.
 - UI label "News & PR" → "Articles".
+- 🔷 Hero + 🔷 Banner → 🔷 Hero Banner (`heroBanner`, layout Overlay / Band; component `HeroBanner`, `cf-hero-banner`). 🔷 Callout → 🔷 Lockup `style: Card` + `tags`. Hyperlink `externalLinkIcon` removed: the icon shows for External Links that open in a new tab. 24 content types.
 - 🌐 Testimonial → 🌐 Quote (quote text, → Person, source). 🔷 Testimonials lists `quotes` with a `layout` (Carousel / Grid / Single). New `Quote` component (`cf-quote`) for page body blocks and pull quotes in Article / Rich Text Section body copy.
 - `aces sync` writes page body components, Internal Link targets and Specialty Pages into `contentful/models.json`.
 

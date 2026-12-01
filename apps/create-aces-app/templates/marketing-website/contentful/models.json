@@ -622,7 +622,7 @@
             "validations": [
               {
                 "linkContentType": [
-                  "hero",
+                  "heroBanner",
                   "richTextSection",
                   "header",
                   "lockup",
@@ -630,11 +630,9 @@
                   "codeEmbed",
                   "image",
                   "video",
-                  "banner",
                   "testimonials",
                   "quote",
-                  "grid",
-                  "callout"
+                  "grid"
                 ]
               }
             ],
@@ -669,7 +667,7 @@
             "id": "mye01lpc35o8"
           }
         },
-        "id": "hero",
+        "id": "heroBanner",
         "type": "ContentType",
         "createdAt": "2025-07-24T20:14:19.084Z",
         "updatedAt": "2025-07-24T20:14:27.836Z",
@@ -709,13 +707,11 @@
         "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/imageOverlayHero"
       },
       "displayField": "internalTitle",
-      "name": "🔷 Hero",
-      "description": "",
+      "name": "🔷 Hero Banner",
+      "description": "Full-width lead section: an image Overlay (headline over the image) or a coloured Band (media beside or below the text).",
       "fields": [
         {
           "id": "internalTitle",
-          "name": "Internal Title",
-          "type": "Symbol",
           "localized": false,
           "required": true,
           "validations": [
@@ -724,25 +720,88 @@
             }
           ],
           "disabled": false,
-          "omitted": false
+          "omitted": false,
+          "name": "Internal Title",
+          "type": "Symbol"
+        },
+        {
+          "id": "layout",
+          "localized": false,
+          "required": true,
+          "validations": [
+            {
+              "in": [
+                "Overlay",
+                "Band"
+              ]
+            }
+          ],
+          "disabled": false,
+          "omitted": false,
+          "name": "Layout",
+          "type": "Symbol",
+          "defaultValue": {
+            "en-US": "Overlay"
+          }
         },
         {
           "id": "headline",
-          "name": "Headline",
-          "type": "Symbol",
           "localized": true,
           "required": false,
           "validations": [],
           "disabled": false,
-          "omitted": false
+          "omitted": false,
+          "name": "Headline",
+          "type": "Symbol"
         },
         {
           "id": "subhead",
-          "name": "Subhead",
-          "type": "Text",
           "localized": true,
           "required": false,
           "validations": [],
+          "disabled": false,
+          "omitted": false,
+          "name": "Subhead (Overlay)",
+          "type": "Text"
+        },
+        {
+          "id": "bodyCopy",
+          "name": "Body Copy (Band)",
+          "type": "RichText",
+          "localized": true,
+          "required": false,
+          "validations": [
+            {
+              "enabledMarks": [
+                "italic",
+                "underline",
+                "subscript",
+                "strikethrough",
+                "bold",
+                "superscript"
+              ],
+              "message": "Only italic, underline, subscript, strikethrough, bold, and superscript marks are allowed"
+            },
+            {
+              "enabledNodeTypes": [
+                "embedded-entry-inline",
+                "hyperlink"
+              ],
+              "message": "Only inline entry and link to Url nodes are allowed"
+            },
+            {
+              "nodes": {
+                "embedded-entry-inline": [
+                  {
+                    "linkContentType": [
+                      "hyperlink"
+                    ],
+                    "message": null
+                  }
+                ]
+              }
+            }
+          ],
           "disabled": false,
           "omitted": false
         },
@@ -755,7 +814,7 @@
           "validations": [
             {
               "size": {
-                "max": 2
+                "max": 3
               }
             }
           ],
@@ -774,9 +833,7 @@
           }
         },
         {
-          "id": "image",
-          "name": "Image",
-          "type": "Link",
+          "id": "media",
           "localized": false,
           "required": true,
           "validations": [
@@ -788,33 +845,77 @@
           ],
           "disabled": false,
           "omitted": false,
+          "name": "Media",
+          "type": "Link",
           "linkType": "Entry"
         },
         {
           "id": "fullOverlay",
-          "name": "Full Overlay",
-          "type": "Boolean",
           "localized": false,
-          "required": true,
+          "required": false,
           "validations": [],
+          "disabled": false,
+          "omitted": false,
+          "name": "Full Overlay (Overlay)",
+          "type": "Boolean",
           "defaultValue": {
             "en-US": false
-          },
-          "disabled": false,
-          "omitted": false
+          }
         },
         {
           "id": "slim",
-          "name": "Slim",
-          "type": "Boolean",
           "localized": false,
-          "required": true,
+          "required": false,
           "validations": [],
+          "disabled": false,
+          "omitted": false,
+          "name": "Slim (Overlay)",
+          "type": "Boolean",
           "defaultValue": {
             "en-US": false
-          },
+          }
+        },
+        {
+          "id": "mediaAlignment",
+          "localized": false,
+          "required": false,
+          "validations": [
+            {
+              "in": [
+                "Right",
+                "Center",
+                "Left"
+              ]
+            }
+          ],
           "disabled": false,
-          "omitted": false
+          "omitted": false,
+          "name": "Media Alignment (Band)",
+          "type": "Symbol",
+          "defaultValue": {
+            "en-US": "Right"
+          }
+        },
+        {
+          "id": "theme",
+          "localized": false,
+          "required": false,
+          "validations": [
+            {
+              "in": [
+                "Primary",
+                "Secondary",
+                "Neutral"
+              ]
+            }
+          ],
+          "disabled": false,
+          "omitted": false,
+          "name": "Theme (Band)",
+          "type": "Symbol",
+          "defaultValue": {
+            "en-US": "Primary"
+          }
         }
       ]
     },
@@ -1289,6 +1390,40 @@
           },
           "disabled": false,
           "omitted": false
+        },
+        {
+          "id": "style",
+          "localized": false,
+          "required": false,
+          "validations": [
+            {
+              "in": [
+                "Plain",
+                "Card"
+              ]
+            }
+          ],
+          "disabled": false,
+          "omitted": false,
+          "name": "Style",
+          "type": "Symbol",
+          "defaultValue": {
+            "en-US": "Plain"
+          }
+        },
+        {
+          "id": "tags",
+          "name": "Tags",
+          "type": "Array",
+          "localized": true,
+          "required": false,
+          "validations": [],
+          "disabled": false,
+          "omitted": false,
+          "items": {
+            "type": "Symbol",
+            "validations": []
+          }
         }
       ]
     },
@@ -2023,19 +2158,6 @@
           "disabled": false,
           "omitted": false,
           "linkType": "Entry"
-        },
-        {
-          "id": "externalLinkIcon",
-          "name": "External Link Icon",
-          "type": "Boolean",
-          "localized": false,
-          "required": true,
-          "validations": [],
-          "defaultValue": {
-            "en-US": false
-          },
-          "disabled": false,
-          "omitted": false
         }
       ]
     },
@@ -2650,215 +2772,6 @@
             "id": "mye01lpc35o8"
           }
         },
-        "id": "banner",
-        "type": "ContentType",
-        "createdAt": "2025-07-24T20:14:22.041Z",
-        "updatedAt": "2025-07-24T20:14:31.295Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "publishedVersion": 1,
-        "publishedAt": "2025-07-24T20:14:31.295Z",
-        "firstPublishedAt": "2025-07-24T20:14:31.295Z",
-        "createdBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "updatedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "publishedCounter": 1,
-        "version": 2,
-        "publishedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/banner"
-      },
-      "displayField": "internalTitle",
-      "name": "🔷 Banner",
-      "description": "",
-      "fields": [
-        {
-          "id": "internalTitle",
-          "name": "Internal Title",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "unique": true
-            }
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "headline",
-          "name": "Headline",
-          "type": "Symbol",
-          "localized": true,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "bodyCopy",
-          "name": "Body Copy",
-          "type": "RichText",
-          "localized": true,
-          "required": false,
-          "validations": [
-            {
-              "enabledMarks": [
-                "italic",
-                "underline",
-                "subscript",
-                "strikethrough",
-                "bold",
-                "superscript"
-              ],
-              "message": "Only italic, underline, subscript, strikethrough, bold, and superscript marks are allowed"
-            },
-            {
-              "enabledNodeTypes": [
-                "embedded-entry-inline",
-                "hyperlink"
-              ],
-              "message": "Only inline entry and link to Url nodes are allowed"
-            },
-            {
-              "nodes": {
-                "embedded-entry-inline": [
-                  {
-                    "linkContentType": [
-                      "hyperlink"
-                    ],
-                    "message": null
-                  }
-                ]
-              }
-            }
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "buttons",
-          "name": "Buttons",
-          "type": "Array",
-          "localized": false,
-          "required": false,
-          "validations": [
-            {
-              "size": {
-                "max": 3
-              }
-            }
-          ],
-          "disabled": false,
-          "omitted": false,
-          "items": {
-            "type": "Link",
-            "validations": [
-              {
-                "linkContentType": [
-                  "button"
-                ]
-              }
-            ],
-            "linkType": "Entry"
-          }
-        },
-        {
-          "id": "media",
-          "name": "Media",
-          "type": "Link",
-          "localized": false,
-          "required": false,
-          "validations": [
-            {
-              "linkContentType": [
-                "image"
-              ],
-              "message": "Please select an Image entry."
-            }
-          ],
-          "disabled": false,
-          "omitted": false,
-          "linkType": "Entry"
-        },
-        {
-          "id": "mediaAlignment",
-          "name": "Media Alignment",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "in": [
-                "Right",
-                "Center",
-                "Left"
-              ]
-            }
-          ],
-          "defaultValue": {
-            "en-US": "Right"
-          },
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "theme",
-          "name": "Theme",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "in": [
-                "Primary",
-                "Secondary",
-                "Neutral"
-              ]
-            }
-          ],
-          "defaultValue": {
-            "en-US": "Primary Gradient"
-          },
-          "disabled": false,
-          "omitted": false
-        }
-      ],
-      "metadata": {
-        "taxonomy": []
-      }
-    },
-    {
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "mye01lpc35o8"
-          }
-        },
         "id": "testimonials",
         "type": "ContentType",
         "createdAt": "2025-07-24T20:14:23.041Z",
@@ -3173,187 +3086,6 @@
             ],
             "linkType": "Entry"
           }
-        }
-      ]
-    },
-    {
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "mye01lpc35o8"
-          }
-        },
-        "id": "callout",
-        "type": "ContentType",
-        "createdAt": "2025-07-24T20:14:24.030Z",
-        "updatedAt": "2025-07-24T20:14:36.274Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "publishedVersion": 1,
-        "publishedAt": "2025-07-24T20:14:36.274Z",
-        "firstPublishedAt": "2025-07-24T20:14:36.274Z",
-        "createdBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "updatedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "publishedCounter": 1,
-        "version": 2,
-        "publishedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/callout"
-      },
-      "displayField": "internalTitle",
-      "name": "🔷 Callout",
-      "description": null,
-      "fields": [
-        {
-          "id": "internalTitle",
-          "name": "Internal Title",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "unique": true
-            }
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "headline",
-          "name": "Headline",
-          "type": "Symbol",
-          "localized": true,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "bodyCopy",
-          "name": "Body Copy",
-          "type": "RichText",
-          "localized": true,
-          "required": false,
-          "validations": [
-            {
-              "enabledMarks": [
-                "bold",
-                "italic",
-                "underline",
-                "code",
-                "superscript",
-                "subscript",
-                "strikethrough"
-              ],
-              "message": "Only bold, italic, underline, code, superscript, subscript, and strikethrough marks are allowed"
-            },
-            {
-              "enabledNodeTypes": [
-                "heading-5",
-                "heading-6",
-                "hyperlink",
-                "unordered-list",
-                "embedded-entry-inline"
-              ],
-              "message": "Only heading 5, heading 6, link to Url, unordered list, and inline entry nodes are allowed"
-            },
-            {
-              "nodes": {
-                "embedded-entry-inline": [
-                  {
-                    "linkContentType": [
-                      "hyperlink"
-                    ],
-                    "message": null
-                  }
-                ]
-              }
-            }
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "tags",
-          "name": "Tags",
-          "type": "Array",
-          "localized": true,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false,
-          "items": {
-            "type": "Symbol",
-            "validations": []
-          }
-        },
-        {
-          "id": "buttons",
-          "name": "Buttons",
-          "type": "Array",
-          "localized": false,
-          "required": false,
-          "validations": [
-            {
-              "size": {
-                "max": 2
-              }
-            }
-          ],
-          "disabled": false,
-          "omitted": false,
-          "items": {
-            "type": "Link",
-            "validations": [
-              {
-                "linkContentType": [
-                  "button"
-                ]
-              }
-            ],
-            "linkType": "Entry"
-          }
-        },
-        {
-          "id": "media",
-          "name": "Media",
-          "type": "Link",
-          "localized": false,
-          "required": false,
-          "validations": [
-            {
-              "linkContentType": [
-                "image"
-              ]
-            }
-          ],
-          "disabled": false,
-          "omitted": false,
-          "linkType": "Entry"
         }
       ]
     },
@@ -4351,7 +4083,7 @@
         },
         "contentType": {
           "sys": {
-            "id": "hero",
+            "id": "heroBanner",
             "type": "Link",
             "linkType": "ContentType"
           }
@@ -4398,6 +4130,14 @@
           "widgetNamespace": "builtin"
         },
         {
+          "fieldId": "layout",
+          "widgetId": "radio",
+          "widgetNamespace": "builtin",
+          "settings": {
+            "helpText": "Overlay: text over the image. Band: coloured band with media beside the text."
+          }
+        },
+        {
           "fieldId": "headline",
           "widgetId": "singleLine",
           "widgetNamespace": "builtin"
@@ -4408,12 +4148,17 @@
           "widgetNamespace": "builtin"
         },
         {
+          "fieldId": "bodyCopy",
+          "widgetId": "richTextEditor",
+          "widgetNamespace": "builtin"
+        },
+        {
           "fieldId": "buttons",
           "widgetId": "entryLinksEditor",
           "widgetNamespace": "builtin"
         },
         {
-          "fieldId": "image",
+          "fieldId": "media",
           "widgetId": "entryLinkEditor",
           "widgetNamespace": "builtin"
         },
@@ -4425,6 +4170,16 @@
         {
           "fieldId": "slim",
           "widgetId": "boolean",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "mediaAlignment",
+          "widgetId": "dropdown",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "theme",
+          "widgetId": "dropdown",
           "widgetNamespace": "builtin"
         }
       ]
@@ -4744,6 +4499,19 @@
         {
           "fieldId": "mediaBleed",
           "widgetId": "boolean",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "style",
+          "widgetId": "radio",
+          "widgetNamespace": "builtin",
+          "settings": {
+            "helpText": "Card: text and media in a rounded, tinted card."
+          }
+        },
+        {
+          "fieldId": "tags",
+          "widgetId": "tagEditor",
           "widgetNamespace": "builtin"
         }
       ]
@@ -5371,16 +5139,6 @@
           "fieldId": "link",
           "widgetId": "entryLinkEditor",
           "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "externalLinkIcon",
-          "settings": {
-            "helpText": "Show an external link icon on the link text?",
-            "trueLabel": "Yes",
-            "falseLabel": "No"
-          },
-          "widgetId": "boolean",
-          "widgetNamespace": "builtin"
         }
       ]
     },
@@ -5830,114 +5588,6 @@
           }
         },
         "version": 2,
-        "createdAt": "2025-07-24T20:14:31.407Z",
-        "createdBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "updatedAt": "2025-07-24T20:14:46.229Z",
-        "updatedBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "contentType": {
-          "sys": {
-            "id": "banner",
-            "type": "Link",
-            "linkType": "ContentType"
-          }
-        },
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        }
-      },
-      "sidebar": [
-        {
-          "settings": {},
-          "widgetId": "publication-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "settings": {},
-          "widgetId": "content-preview-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "settings": {},
-          "widgetId": "incoming-links-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "settings": {},
-          "widgetId": "translation-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "settings": {},
-          "widgetId": "versions-widget",
-          "widgetNamespace": "sidebar-builtin"
-        }
-      ],
-      "controls": [
-        {
-          "fieldId": "internalTitle",
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "headline",
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "bodyCopy",
-          "widgetId": "richTextEditor",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "buttons",
-          "widgetId": "entryLinksEditor",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "media",
-          "widgetId": "entryLinkEditor",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "mediaAlignment",
-          "widgetId": "dropdown",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "theme",
-          "widgetId": "dropdown",
-          "widgetNamespace": "builtin"
-        }
-      ]
-    },
-    {
-      "sys": {
-        "id": "default",
-        "type": "EditorInterface",
-        "space": {
-          "sys": {
-            "id": "mye01lpc35o8",
-            "type": "Link",
-            "linkType": "Space"
-          }
-        },
-        "version": 2,
         "createdAt": "2025-07-24T20:14:33.666Z",
         "createdBy": {
           "sys": {
@@ -6115,82 +5765,6 @@
         {
           "fieldId": "modalBody",
           "widgetId": "entryLinksEditor",
-          "widgetNamespace": "builtin"
-        }
-      ]
-    },
-    {
-      "sys": {
-        "id": "default",
-        "type": "EditorInterface",
-        "space": {
-          "sys": {
-            "id": "mye01lpc35o8",
-            "type": "Link",
-            "linkType": "Space"
-          }
-        },
-        "version": 2,
-        "createdAt": "2025-07-24T20:14:36.429Z",
-        "createdBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "updatedAt": "2025-07-24T20:14:49.236Z",
-        "updatedBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "contentType": {
-          "sys": {
-            "id": "callout",
-            "type": "Link",
-            "linkType": "ContentType"
-          }
-        },
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        }
-      },
-      "controls": [
-        {
-          "fieldId": "internalTitle",
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "headline",
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "bodyCopy",
-          "widgetId": "richTextEditor",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "tags",
-          "widgetId": "tagEditor",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "buttons",
-          "widgetId": "entryLinksEditor",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "media",
-          "widgetId": "entryLinkEditor",
           "widgetNamespace": "builtin"
         }
       ]

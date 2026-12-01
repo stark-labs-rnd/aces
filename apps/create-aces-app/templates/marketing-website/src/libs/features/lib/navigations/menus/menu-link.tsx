@@ -6,12 +6,12 @@ import { defaultLocale } from "@aces/i18n";
 import { CfLinkProps } from "@aces/types";
 import { typography } from "@aces/theme";
 import { FlexBox, Icon, Text } from "@aces/ui";
+import { showsExternalIcon } from "@aces/cf/lib/cf-link/resolve";
 import { CfLink } from "@aces/cf/lib/cf-link/render";
 
 interface MenuLinkProps {
   link: CfLinkProps;
   title: string;
-  externalLinkIcon?: boolean;
   lang: string;
   fontSize?: string;
   fontFamily?: string;
@@ -22,7 +22,6 @@ interface MenuLinkProps {
 export const MenuLink = ({
   link,
   title,
-  externalLinkIcon,
   lang = defaultLocale,
   fontSize,
   fontFamily,
@@ -56,7 +55,7 @@ export const MenuLink = ({
         >
           {title}
         </Text>
-        {externalLinkIcon && (
+        {showsExternalIcon(link) && (
           <Icon
             icon="OpenInNew"
             size={16}

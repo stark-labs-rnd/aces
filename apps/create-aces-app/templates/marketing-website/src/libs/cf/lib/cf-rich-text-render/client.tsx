@@ -161,7 +161,6 @@ const RichTextEmbedInline = ({
           internalTitle={data.internalTitle}
           link={data.link}
           title={data.title}
-          externalLinkIcon={data.externalLinkIcon}
           alignment={mapAlignment(alignment)}
           __typename={data.__typename}
           id={data?.sys?.id || id}

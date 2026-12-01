@@ -44,7 +44,6 @@ export const MainNavigation = ({ data, id, lang }: MainNavigationProps) => {
                   <MenuLink
                     link={item.link}
                     title={item.title}
-                    externalLinkIcon={item.externalLinkIcon}
                     lang={lang}
                     fontSize={typography.subtitle2.fontSize}
                     fontFamily={headerFont.style.fontFamily}

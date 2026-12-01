@@ -54,7 +54,6 @@ export const SecondaryNavigation = ({
                     <MenuLink
                       link={item.link}
                       title={item.title}
-                      externalLinkIcon={item.externalLinkIcon}
                       lang={lang}
                       fontSize={typography.caption.fontSize}
                       style={{

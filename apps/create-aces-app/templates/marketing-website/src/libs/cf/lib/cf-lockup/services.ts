@@ -34,6 +34,8 @@ export const LockupFragement = gql`
     mediaSize
     mediaAlignment
     mediaBleed
+    style
+    tags
     sys {
       id
     }

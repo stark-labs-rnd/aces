@@ -14,7 +14,6 @@ export const HyperlinkQuery = gql`
         ...InternalLink
         ...ExternalLink
       }
-      externalLinkIcon
       sys {
         id
       }

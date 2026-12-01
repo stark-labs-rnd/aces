@@ -5,12 +5,10 @@ import type { ComponentType } from "react";
 
 import {
   CfAccordionsServer,
-  CfBannerServer,
-  CfCalloutServer,
   CfCodeEmbedServer,
   CfGridServer,
   CfHeaderServer,
-  CfHeroServer,
+  CfHeroBannerServer,
   CfImageServer,
   CfLockupServer,
   CfQuoteServer,
@@ -31,12 +29,10 @@ let registry: Registry | undefined;
 export const cfServerComponents = (): Registry =>
   (registry ??= {
     Accordions: CfAccordionsServer,
-    Banner: CfBannerServer,
-    Callout: CfCalloutServer,
     CodeEmbed: CfCodeEmbedServer,
     Grid: CfGridServer,
     Header: CfHeaderServer,
-    Hero: CfHeroServer,
+    HeroBanner: CfHeroBannerServer,
     Image: CfImageServer,
     Lockup: CfLockupServer,
     Quote: CfQuoteServer,

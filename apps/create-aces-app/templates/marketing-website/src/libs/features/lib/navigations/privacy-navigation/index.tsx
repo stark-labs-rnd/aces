@@ -48,7 +48,6 @@ export const PrivacyNavigation = ({
                   <MenuLink
                     link={item.link}
                     title={item.title}
-                    externalLinkIcon={item.externalLinkIcon}
                     lang={lang}
                     fontSize={typography.caption2.fontSize}
                     hoverEffect

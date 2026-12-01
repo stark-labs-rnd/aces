@@ -18,7 +18,6 @@ export const MenuItemFragment = gql`
       ...InternalLink
       ...ExternalLink
     }
-    externalLinkIcon
     sys {
       id
     }

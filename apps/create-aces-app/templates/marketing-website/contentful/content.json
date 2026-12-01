@@ -452,9 +452,6 @@
               "id": "6DKtSsxkH4cYgFh8cdPZGz"
             }
           }
-        },
-        "externalLinkIcon": {
-          "en-US": true
         }
       }
     },
@@ -615,9 +612,6 @@
               "id": "4VPVX0oAX6KsFR9OCgf4Aj"
             }
           }
-        },
-        "externalLinkIcon": {
-          "en-US": true
         }
       }
     },
@@ -877,9 +871,6 @@
               "id": "UTHpurowp7LWq0ClayOWx"
             }
           }
-        },
-        "externalLinkIcon": {
-          "en-US": true
         }
       }
     },
@@ -1040,9 +1031,6 @@
               "id": "znSCzOYE1bYrlueIudbAn"
             }
           }
-        },
-        "externalLinkIcon": {
-          "en-US": true
         }
       }
     },
@@ -1203,9 +1191,6 @@
               "id": "5Y7cHMKZSUZfh0Re2kPyqR"
             }
           }
-        },
-        "externalLinkIcon": {
-          "en-US": true
         }
       }
     },
@@ -1346,7 +1331,7 @@
           "sys": {
             "type": "Link",
             "linkType": "ContentType",
-            "id": "hero"
+            "id": "heroBanner"
           }
         },
         "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/entries/6MV2yud59zPZTDgAGRhJhx"
@@ -1361,7 +1346,16 @@
         "subhead": {
           "en-US": "A production frontend framework for composable services"
         },
-        "image": {
+        "fullOverlay": {
+          "en-US": true
+        },
+        "slim": {
+          "en-US": false
+        },
+        "layout": {
+          "en-US": "Overlay"
+        },
+        "media": {
           "en-US": {
             "sys": {
               "type": "Link",
@@ -1369,12 +1363,6 @@
               "id": "4QJdDq7Iu5rNfTYZYUULr9"
             }
           }
-        },
-        "fullOverlay": {
-          "en-US": true
-        },
-        "slim": {
-          "en-US": false
         }
       }
     },

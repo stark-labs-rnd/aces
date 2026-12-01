@@ -8,18 +8,17 @@ import { palette, typography } from "@aces/theme";
 import { FlexBox, Icon, InlineBox } from "@aces/ui";
 
 import { CfLink } from "../cf-link/render";
+import { showsExternalIcon } from "../cf-link/resolve";
 
 export interface CfHyperlinkProps extends CfBaseComponent {
   link: CfLinkProps;
   title: string;
-  externalLinkIcon: boolean;
   alignment?: string;
 }
 
 export const CfTextLink = ({
   link,
   title,
-  externalLinkIcon,
   alignment,
   id,
   lang,
@@ -56,7 +55,7 @@ export const CfTextLink = ({
       >
         {title}
       </InlineBox>
-      {externalLinkIcon && (
+      {showsExternalIcon(link) && (
         <Icon
           icon="OpenInNew"
           size={16}

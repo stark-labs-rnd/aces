@@ -55,3 +55,9 @@ export const resolveLink = (link?: CfLinkProps | null): ResolvedLink => {
   }
   return { href: "#", external: false };
 };
+
+/** Show the "opens in a new window" icon: an External Link to a web URL that opens in a new tab. */
+export const showsExternalIcon = (link?: CfLinkProps | null): boolean => {
+  const resolved = resolveLink(link);
+  return resolved.external && resolved.target === "_blank";
+};

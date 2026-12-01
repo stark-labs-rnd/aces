@@ -32,7 +32,6 @@ export const CfHyperlinkServer = async ({
       internalTitle={data.internalTitle}
       link={data.link}
       title={data.title}
-      externalLinkIcon={data.externalLinkIcon}
       __typename={data.__typename}
       alignment={alignment}
       id={data.sys.id}

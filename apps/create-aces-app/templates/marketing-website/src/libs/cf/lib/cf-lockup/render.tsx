@@ -1,5 +1,7 @@
 "use client";
 
+import type React from "react";
+
 import { ContentfulLivePreview } from "@contentful/live-preview";
 
 import {
@@ -11,14 +13,15 @@ import {
   Nested,
   WithMock,
 } from "@aces/types";
-import { generateId } from "@aces/utils";
+import { generateId, isLast } from "@aces/utils";
 import {
   componentSpacing,
   containerPadding,
+  palette,
   shape,
   spacing,
 } from "@aces/theme";
-import { Box, Col, Container, FlexBox, H3, Row, Text } from "@aces/ui";
+import { Box, Col, Container, FlexBox, H3, Icon, Row, Text } from "@aces/ui";
 
 import { CfButton, CfButtonProps } from "../cf-button/render";
 import { CfImage } from "../cf-image/render";
@@ -32,6 +35,20 @@ const isCfImage = (media: any): media is CfImageProps => {
 const isCfVideo = (media: any): media is CfVideoProps => {
   return "url" in media || "file" in media;
 };
+/** Card style: the lockup inside a rounded, tinted panel (was Callout). */
+const CardFrame = ({ card, children }: { card: boolean; children: React.ReactNode }) =>
+  card ? (
+    <Box
+      paddingY={{ xs: 16, md: 20 }}
+      paddingX={{ xs: 8, md: 20 }}
+      style={{ background: palette.tertiary.grayblue, borderRadius: "10px" }}
+    >
+      {children}
+    </Box>
+  ) : (
+    <>{children}</>
+  );
+
 export interface CfLockupProps extends CfBaseComponent, Nested, WithMock {
   headline?: string;
   subhead?: string;
@@ -43,6 +60,10 @@ export interface CfLockupProps extends CfBaseComponent, Nested, WithMock {
   mediaSize: CfMediaSize;
   mediaAlignment: CfMediaAlignment;
   mediaBleed?: boolean;
+  /** "Card": text and media in a rounded, tinted card (was Callout). */
+  style?: "Plain" | "Card" | null;
+  /** Short highlights shown under the body copy, separated by stars. */
+  tags?: string[] | null;
 }
 
 export const CfLockup = ({
@@ -55,6 +76,8 @@ export const CfLockup = ({
   mediaSize,
   mediaAlignment,
   mediaBleed,
+  style,
+  tags,
   __typename,
   id,
   lang,
@@ -68,7 +91,9 @@ export const CfLockup = ({
     media: mediaSize === "Wide" ? 7 : mediaSize === "Narrow" ? 4 : 6,
   };
 
-  if (nested) mediaBleed = false;
+  const card = style === "Card";
+  if (nested || card) mediaBleed = false;
+
 
   return (
     <Box
@@ -82,6 +107,7 @@ export const CfLockup = ({
       })}
     >
       <Container nested={nested}>
+        <CardFrame card={card}>
         <Row
           alignItems="center"
           columnSpacing={12}
@@ -134,6 +160,22 @@ export const CfLockup = ({
                     locale: lang,
                   })}
                 />
+              )}
+              {tags && tags.length > 0 && (
+                <FlexBox
+                  flexWrap={"wrap"}
+                  marginTop={6}
+                  {...ContentfulLivePreview.getProps({ entryId: id, fieldId: "tags", locale: lang })}
+                >
+                  {tags.map((tag, index) => (
+                    <FlexBox key={generateId(`${tag}-${index}`)} alignItems={"center"}>
+                      <Text.SubtitleSmall>{tag}</Text.SubtitleSmall>
+                      {!isLast(tags, index) && (
+                        <Icon icon="Star" color={palette.success.main} size={16} marginX={2} />
+                      )}
+                    </FlexBox>
+                  ))}
+                </FlexBox>
               )}
               {buttonsCollection && (
                 <FlexBox
@@ -236,6 +278,7 @@ export const CfLockup = ({
             )}
           </Col>
         </Row>
+        </CardFrame>
       </Container>
     </Box>
   );
