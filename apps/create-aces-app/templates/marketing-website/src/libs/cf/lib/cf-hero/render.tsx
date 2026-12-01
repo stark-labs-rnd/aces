@@ -16,8 +16,7 @@ import { Box, Container, ImageFill, FlexBox, Text, Image, H2 } from "@aces/ui";
 
 import { CfButton, CfButtonProps } from "../cf-button/render";
 
-/** Hero Banner, Overlay layout: full-width image with text over it (was Hero). */
-export interface CfHeroOverlayProps extends CfBaseComponent {
+export interface CfHeroProps extends CfBaseComponent {
   headline?: string;
   subhead?: string;
   buttonsCollection?: {
@@ -28,7 +27,7 @@ export interface CfHeroOverlayProps extends CfBaseComponent {
   slim: boolean;
 }
 
-export const CfHeroOverlay = ({
+export const CfHero = ({
   internalTitle,
   headline,
   subhead,
@@ -40,7 +39,7 @@ export const CfHeroOverlay = ({
   id,
   lang,
   preview,
-}: CfHeroOverlayProps) => {
+}: CfHeroProps) => {
   const { isSmallerThanMd } = useMediaQuery();
 
   return (
@@ -61,7 +60,7 @@ export const CfHeroOverlay = ({
         }}
         {...ContentfulLivePreview.getProps({
           entryId: id,
-          fieldId: "media",
+          fieldId: "image",
           locale: lang,
         })}
       >

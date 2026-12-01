@@ -7,7 +7,7 @@ config file and a CLI that scaffolds components and page types.
 
 **What you get**
 
-- **Page builder:** pages are a Page Body of components (Hero Banner,
+- **Page builder:** pages are a Page Body of components (Hero, Banner,
   Lockup, Grid, Accordions, Testimonials, Video, Code Embed, Rich
   Text, Image). Different page types can allow different component sets.
 - **Page types:** Page (`/[...slug]`) and Article (`/articles/[slug]` + a
@@ -194,7 +194,7 @@ A Page's **Specialty Page** field marks the home page (`Homepage`) or the Page
 that holds a listing's title and SEO (`Articles Listing`, plus one per page
 type listing). The options come from `aces.config.ts`.
 
-Pages are a single **Page Body**: Hero Banner, Rich Text Section, Image and the other
+Pages are a single **Page Body**: Hero, Rich Text Section, Image and the other
 components are blocks editors add and reorder. Navigation links are
 **Hyperlink** entries; **Video** is a URL (YouTube, Vimeo, file) or an
 uploaded file with a poster and transcript. Links are **Internal Link**

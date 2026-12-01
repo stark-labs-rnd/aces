@@ -1,18 +1,21 @@
 import { gql } from "@aces/contentful";
 
-import { ButtonFragment, cfClient, cfPreviewClient, ImageFragment } from "@aces/contentful";
+import {
+  ButtonFragment,
+  ImageFragment,
+  cfClient,
+  cfPreviewClient,
+} from "@aces/contentful";
 import { defaultLocale } from "@aces/i18n";
 
-export const HeroBannerQuery = gql`
-  ${ImageFragment}
+export const BannerQuery = gql`
   ${ButtonFragment}
+  ${ImageFragment}
 
   query ($id: String!, $preview: Boolean!, $locale: String) {
-    heroBanner(id: $id, preview: $preview, locale: $locale) {
+    banner(id: $id, preview: $preview, locale: $locale) {
       internalTitle
-      layout
       headline
-      subhead
       bodyCopy {
         json
       }
@@ -24,8 +27,6 @@ export const HeroBannerQuery = gql`
       media {
         ...Image
       }
-      fullOverlay
-      slim
       mediaAlignment
       theme
       sys {
@@ -35,7 +36,7 @@ export const HeroBannerQuery = gql`
   }
 `;
 
-export const fetchHeroBannerData = async (
+export const fetchBannerData = async (
   id: string,
   preview = false,
   locale: string = defaultLocale,
@@ -43,10 +44,11 @@ export const fetchHeroBannerData = async (
   const client = preview ? cfPreviewClient : cfClient;
   try {
     const response = await client.query({
-      query: HeroBannerQuery,
+      query: BannerQuery,
       variables: { id, preview, locale },
     });
-    return response.data.heroBanner;
+
+    return response.data.banner;
   } catch (error) {
     console.error("Error fetching data:", error);
     throw error;

@@ -1,6 +1,6 @@
 import { Box, Skeleton } from "@aces/ui";
 
-export const HeroBannerSkeleton = () => {
+export const HeroSkeleton = () => {
   return (
     <Box style={{ position: "relative" }}>
       <Skeleton width={"100%"} height={400} />

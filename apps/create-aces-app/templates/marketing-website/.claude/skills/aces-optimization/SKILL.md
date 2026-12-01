@@ -41,14 +41,14 @@ Not installed yet (`features.optimization` is false or
 `src/libs/features/lib/optimization/server.ts` is missing):
 
 ```bash
-pnpm aces optimization add --client-id <id> --environment <env> --components "Hero Banner,Lockup" --yes
+pnpm aces optimization add --client-id <id> --environment <env> --components "Hero,Lockup" --yes
 # add --no-model to skip the Contentful field; --consent required to wait for a consent banner
 ```
 
 Already installed, more components:
 
 ```bash
-pnpm aces component add-optimization HeroBanner Lockup        # --no-model to skip Contentful
+pnpm aces component add-optimization Hero Lockup        # --no-model to skip Contentful
 pnpm aces component remove-optimization Lockup
 ```
 
@@ -76,7 +76,7 @@ they render:
 ```tsx
 import { optimizedServer } from "@aces/optimization/wrap-server";
 import { cfServerComponents } from "@aces/cf/registry/server";
-const OptimizedHero = optimizedServer(CfHeroBannerServer, cfServerComponents);
+const OptimizedHero = optimizedServer(CfHeroServer, cfServerComponents);
 // <OptimizedHero id={heroId} lang={lang} preview={isEnabled} />
 ```
 

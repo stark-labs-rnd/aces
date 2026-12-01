@@ -1331,7 +1331,7 @@
           "sys": {
             "type": "Link",
             "linkType": "ContentType",
-            "id": "heroBanner"
+            "id": "hero"
           }
         },
         "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/entries/6MV2yud59zPZTDgAGRhJhx"
@@ -1346,16 +1346,7 @@
         "subhead": {
           "en-US": "A production frontend framework for composable services"
         },
-        "fullOverlay": {
-          "en-US": true
-        },
-        "slim": {
-          "en-US": false
-        },
-        "layout": {
-          "en-US": "Overlay"
-        },
-        "media": {
+        "image": {
           "en-US": {
             "sys": {
               "type": "Link",
@@ -1363,6 +1354,12 @@
               "id": "4QJdDq7Iu5rNfTYZYUULr9"
             }
           }
+        },
+        "fullOverlay": {
+          "en-US": true
+        },
+        "slim": {
+          "en-US": false
         }
       }
     },

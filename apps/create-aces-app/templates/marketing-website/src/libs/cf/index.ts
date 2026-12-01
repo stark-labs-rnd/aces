@@ -79,8 +79,14 @@ export * from "./lib/cf-quote/render";
 export * from "./lib/cf-quote/services";
 export * from "./lib/cf-quote/skeleton";
 
-export * from "./lib/cf-hero-banner";
-export * from "./lib/cf-hero-banner/client";
-export * from "./lib/cf-hero-banner/render";
-export * from "./lib/cf-hero-banner/services";
-export * from "./lib/cf-hero-banner/skeleton";
+export * from "./lib/cf-hero";
+export * from "./lib/cf-hero/client";
+export * from "./lib/cf-hero/render";
+export * from "./lib/cf-hero/services";
+export * from "./lib/cf-hero/skeleton";
+
+export * from "./lib/cf-banner";
+export * from "./lib/cf-banner/client";
+export * from "./lib/cf-banner/render";
+export * from "./lib/cf-banner/services";
+export * from "./lib/cf-banner/skeleton";

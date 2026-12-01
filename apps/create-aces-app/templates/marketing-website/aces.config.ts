@@ -59,13 +59,14 @@ export default defineAcesConfig({
    * `aces component add <name>` scaffolds a folder and adds it here.
    */
   components: {
-    HeroBanner: { title: "Hero Banner", description: "Full-width lead section: image overlay or coloured band", contentType: "heroBanner", dir: "cf-hero-banner" },
+    Hero: { title: "Hero", description: "Full-width image with headline, subhead and buttons", contentType: "hero", dir: "cf-hero" },
+    Banner: { title: "Banner", description: "Headline, copy, buttons and media in a coloured band", contentType: "banner", dir: "cf-banner" },
     Accordions: { title: "Accordions", description: "Expandable FAQ-style sections", contentType: "accordions", dir: "cf-accordions", owns: ["accordion"] },
     CodeEmbed: { title: "Code Embed", description: "Raw HTML/script embed", contentType: "codeEmbed", dir: "cf-code-embed" },
     Grid: { title: "Grid", description: "Grid of images and rich text items", contentType: "grid", dir: "cf-grid" },
     Header: { title: "Header", description: "Section heading", contentType: "header", dir: "cf-header" },
     Image: { title: "Image", contentType: "image", dir: "cf-image", core: true },
-    Lockup: { title: "Lockup", description: "Text and media side by side, plain or as a card", contentType: "lockup", dir: "cf-lockup", requires: ["Video"] },
+    Lockup: { title: "Lockup", description: "Text and media side by side", contentType: "lockup", dir: "cf-lockup", requires: ["Video"] },
     RichTextSection: { title: "Rich Text Section", contentType: "richTextSection", dir: "cf-rich-text-section", core: true },
     Quote: { title: "Quote", description: "A quote with the person who said it (block or pull quote)", contentType: "quote", dir: "cf-quote" },
     Testimonials: { title: "Testimonials", description: "Quotes as a carousel, grid or single feature", contentType: "testimonials", dir: "cf-testimonials", requires: ["Quote"] },
@@ -80,7 +81,7 @@ export default defineAcesConfig({
     default: {
       title: "Page Body",
       components: [
-        "HeroBanner",
+        "Hero",
         "RichTextSection",
         "Header",
         "Lockup",
@@ -88,6 +89,7 @@ export default defineAcesConfig({
         "CodeEmbed",
         "Image",
         "Video",
+        "Banner",
         "Testimonials",
         "Quote",
         "Grid",

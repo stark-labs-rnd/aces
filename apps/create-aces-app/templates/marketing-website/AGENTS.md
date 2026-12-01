@@ -43,7 +43,7 @@ that layer's icon. `aces sync` and `aces doctor` warn when a name doesn't.
 | Layer | Icon | What it holds | Examples | Feeds |
 |---|---|---|---|---|
 | Content (global / semantic) | 🌐 | What something **is**: content with no presentation fields, reusable anywhere | Internal Link, External Link, Apps, Metadata, Person, Quote, Image, Video | Search, LLMs/data lakes, any component |
-| Component | 🔷 | How content is **shown**: maps 1:1 to a UI component (`cf-*`), holds layout/style options | Hero Banner, Lockup, Button, Hyperlink, Accordion, Modal | Page bodies, other components, a UI library |
+| Component | 🔷 | How content is **shown**: maps 1:1 to a UI component (`cf-*`), holds layout/style options | Hero, Banner, Lockup, Button, Hyperlink, Accordion, Modal | Page bodies, other components, a UI library |
 | Template (page type) | 📄 | A **routable page**: route, SEO, and the body that composes components | Page, Article, PDF Document, page types from `aces page add` | The website / apps |
 
 Rules:
@@ -261,7 +261,7 @@ rendered inside other components (like Button, Link) don't need to be in
 ### Create a page body and a page type
 
 ```bash
-pnpm exec aces page-body add "Case Study" --components herobanner,richtextsection,"stat strip"
+pnpm exec aces page-body add "Case Study" --components hero,richtextsection,"stat strip"
 pnpm exec aces page add "Case Study" --body caseStudy --listing
 ```
 

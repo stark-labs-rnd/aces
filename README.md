@@ -26,7 +26,7 @@ npx create-aces-app my-site --yes --space <id> --delivery-token <cda> \
 ```
 
 It asks for the template, which page components to include (`--components
-"Hero Banner,Lockup"` or `all`), the App ID (`--app-id`, default: the folder name),
+"Hero,Lockup"` or `all`), the App ID (`--app-id`, default: the folder name),
 and whether to import demo content
 (`--no-demo-content` imports only an Apps entry and an empty Home page). Then it
 installs with the package manager you ran it with (`--pm` to override) and runs
