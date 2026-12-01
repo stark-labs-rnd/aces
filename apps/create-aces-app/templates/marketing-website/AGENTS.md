@@ -110,9 +110,10 @@ experiences**; editors (or a harness) do that in Contentful.
   no client-side variant swaps on the live site.
 - **Draft Mode:** a client root (Preview API, live updates) plus the preview
   panel to switch audiences and variants; Live Preview keeps working on the
-  rendered variant. **Reset visitor** (bottom left) starts a new profile; the
-  panel's Reset only clears its overrides, so profile-based audiences (UTM
-  campaign, page views) stay on until the visitor is reset.
+  rendered variant. The panel's **Reset Profile** starts a new visitor (profile,
+  stored state and cookies cleared, `utm_*` dropped from the URL first), so
+  profile-based audiences (UTM campaign, page views) start over. With the panel
+  off (`previewPanel: false`) a **Reset visitor** button does the same.
 - **Visitor cookie:** the SDK's `ctfl-opt-aid` can't be renamed, so sites on the
   same host (two dev servers on localhost:3000 / :3001) share it. The proxy
   checks an unknown visitor id once against this space (Experience API 404 =

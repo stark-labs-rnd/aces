@@ -103,9 +103,10 @@ browser from the Preview API, so variants appear after the SDK starts there;
 that is preview-only.
 
 Profile-based audiences (e.g. "a page view with UTM campaign X") stay on for
-that visitor. In Draft Mode use **Reset visitor** (bottom left) to start over;
-the preview panel's own Reset only clears its overrides. Outside Draft Mode,
-use a private window.
+that visitor. In Draft Mode the preview panel's **Reset Profile** starts over
+as a new visitor (ACES hooks it to reset the SDK profile, not only the panel's
+overrides, and drops `utm_*` from the URL first). Outside Draft Mode, use a
+private window.
 
 Then tell the user how to test: create one audience + experience in
 Contentful Personalization on an optimized entry, open the page in Live Preview,

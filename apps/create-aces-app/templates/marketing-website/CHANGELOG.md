@@ -36,7 +36,7 @@
 - Optimization used the Personalization app's Client ID / environment, which the v2 SDK's Experience API rejects (404), failing the server render (and causing a client re-render flash). It now uses the site's Contentful space and environment; the Client ID prompts and env vars are gone.
 
 ### Added
-- Draft Mode "Reset visitor" button: resets the Optimization profile (SDK reset, stored state, `ctfl-opt-aid`) and reloads without `utm_*` parameters. The preview panel's Reset only clears overrides.
+- Draft Mode visitor reset: the preview panel's **Reset Profile** now resets the Optimization profile like the legacy Ninetailed plugin did (by itself it only cleared overrides). It drops `utm_*` from the URL *before* the SDK reset (the reset re-sends the page event at once, which made the new profile requalify for UTM audiences), clears stored state and the `ctfl-opt-aid` / legacy `ntaid` cookies, and reloads. A "Reset visitor" button does the same when the panel is off.
 - Nested Optimization: Button and Hyperlink (`nested: true` components) can be optimized inside blocks and in the header / footer navigation; variants are resolved during SSR (no flicker) and in Draft Mode with the preview panel. The Optimization root now wraps header and footer.
 - Optimized components' Experiences (`nt_experiences`) field uses the Contentful Personalization app as its appearance.
 - Contentful Optimization (Optimization SDK v2): `aces optimization add`, `create-aces-app --optimization`, `aces component add --optimization`, `component add-optimization` / `remove-optimization`, the `aces-optimization` skill. Server-side variant resolution (flicker-free), preview panel in Draft Mode, consent modes, doctor checks. Replaces `features.personalization`.
