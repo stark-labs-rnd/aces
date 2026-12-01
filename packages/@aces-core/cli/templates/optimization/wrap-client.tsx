@@ -2,6 +2,8 @@
 
 import { useEffect, useState, type ComponentType, type ReactNode } from "react";
 
+import { useCanOptimizeState } from "@contentful/optimization-nextjs/client";
+
 import acesConfig from "@aces/config";
 
 import type { CfRegistryProps } from "../../../cf/registry/types";
@@ -55,6 +57,30 @@ const usePreviewBaseline = (id: string, lang: string, enabled: boolean) => {
   return entry;
 };
 
+/** Longest a block stays hidden waiting for selections (then it shows anyway). */
+const READY_TIMEOUT_MS = 3000;
+
+/**
+ * Flicker-free preview: keep the block invisible (its space reserved) until
+ * the baseline with experiences has loaded and the SDK has selections, so the
+ * baseline never flashes before the variant.
+ */
+const useReady = (baseline: unknown) => {
+  const canOptimize = useCanOptimizeState();
+  const [timedOut, setTimedOut] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setTimedOut(true), READY_TIMEOUT_MS);
+    return () => clearTimeout(t);
+  }, []);
+  return timedOut || (Boolean(baseline) && Boolean(canOptimize));
+};
+
+const Hidden = ({ children }: { children: ReactNode }) => (
+  <div style={{ visibility: "hidden" }} aria-hidden>
+    {children}
+  </div>
+);
+
 /**
  * Draft Mode: resolve the block (and nested entries) against the preview
  * panel's selection; Live Preview keeps working on what is rendered.
@@ -64,10 +90,9 @@ export const optimizedClient = (
   registry: () => Registry,
   block = true,
 ) => {
-  const Optimized = (props: CfRegistryProps) => {
-    const inPreviewRoot = useOptimizationPreview();
-    const baseline = usePreviewBaseline(props.id, props.lang, inPreviewRoot && block);
-    if (!inPreviewRoot) return <Component {...props} />;
+  const PreviewBlock = (props: CfRegistryProps) => {
+    const baseline = usePreviewBaseline(props.id, props.lang, block);
+    const ready = useReady(block ? baseline : true);
     if (!block) {
       return (
         <WithNested id={props.id} lang={props.lang}>
@@ -75,9 +100,10 @@ export const optimizedClient = (
         </WithNested>
       );
     }
-
-    // Until the baseline (with experiences) has loaded, show the block as is.
-    if (!baseline) return <Component {...props} />;
+    if (!ready || !baseline) {
+      // Timed out without a baseline: show the block as is.
+      return ready ? <Component {...props} /> : <Hidden><Component {...props} /></Hidden>;
+    }
 
     return (
       <previewOptimization.OptimizedEntry baselineEntry={baseline}>
@@ -95,5 +121,8 @@ export const optimizedClient = (
       </previewOptimization.OptimizedEntry>
     );
   };
+
+  const Optimized = (props: CfRegistryProps) =>
+    useOptimizationPreview() ? <PreviewBlock {...props} /> : <Component {...props} />;
   return Object.assign(Optimized, { raw: Component }) as ComponentType<CfRegistryProps>;
 };
