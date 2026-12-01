@@ -65,7 +65,7 @@ export const CfHero = ({
         {/* Mobile (no overlay): image above the text; otherwise it fills the
             hero. Both render and CSS picks one, so the server HTML matches. */}
         {image?.image?.url && !fullOverlay && (
-          <Box display={{ xs: "block", md: "none" }}>
+          <Box display={{ xs: "block", md: "none" }} width="100%">
             <Image
               url={image.image.url}
               alt={image.altText}
@@ -76,7 +76,16 @@ export const CfHero = ({
           </Box>
         )}
         {image?.image?.url && (
-          <Box display={fullOverlay ? "block" : { xs: "none", md: "block" }}>
+          <Box
+            // Centered like before (ImageFill is absolute, capped at the xxl width).
+            display={fullOverlay ? "flex" : { xs: "none", md: "flex" }}
+            justifyContent="center"
+            position="absolute"
+            top={0}
+            left={0}
+            width="100%"
+            height="100%"
+          >
             <ImageFill
               url={image.image.url}
               alt={image.altText}
