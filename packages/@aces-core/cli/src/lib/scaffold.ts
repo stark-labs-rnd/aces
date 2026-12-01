@@ -198,15 +198,31 @@ export interface PageTypeNames extends ComponentNames {
   plural: string;
 }
 
+const UNCOUNTABLE = /(ics|news|series|species|media|data|info|information)$/i;
+
 const pluralize = (word: string) =>
-  /[^aeiou]y$/i.test(word)
+  UNCOUNTABLE.test(word)
+    ? word
+    : /[^aeiou]y$/i.test(word)
     ? `${word.slice(0, -1)}ies`
     : /(s|x|z|ch|sh)$/i.test(word)
       ? `${word}es`
       : `${word}s`;
 
+/** "Studies" -> "Study", "Releases" -> "Release"; singular words unchanged. */
+export const singularize = (word: string) => {
+  if (/[^aeiou]ies$/i.test(word)) return `${word.slice(0, -3)}y`;
+  if (/(ss|x|z|ch|sh)es$/i.test(word)) return word.slice(0, -2);
+  if (UNCOUNTABLE.test(word)) return word;
+  if (/[^su]s$/i.test(word) && !/(ss|is|us)$/i.test(word)) return word.slice(0, -1);
+  return word;
+};
+
+/** Names for a page type; accepts singular or plural ("Case Study" / "Case Studies"). */
 export const pageTypeNames = (input: string): PageTypeNames => {
-  const n = componentNames(input);
+  const words0 = componentNames(input).display.split(" ");
+  words0[words0.length - 1] = singularize(words0[words0.length - 1]!);
+  const n = componentNames(words0.join(" "));
   const words = n.display.split(" ");
   const plural = [...words.slice(0, -1), pluralize(words[words.length - 1]!)].join(" ");
   return { ...n, plural, segment: plural.toLowerCase().replace(/ /g, "-") };
@@ -290,8 +306,20 @@ import { PreviewPageBody } from "@aces/features";`}
 
 import { fetch${n.pascal}Page } from "./services";
 
+interface PreviewProps {
+  slug: string;
+  lang: string;
+}
+
 /** Draft Mode / Live Preview rendering of a ${n.display}. */
-export const ${n.pascal}Preview = ({ slug, lang }: { slug: string; lang: string }) => {
+export const ${n.pascal}Preview = ({ slug, lang }: PreviewProps) => (
+  // Live Preview hooks only work inside the provider.
+  <ContentfulLivePreviewProvider locale={lang}>
+    <${n.pascal}PreviewBody slug={slug} lang={lang} />
+  </ContentfulLivePreviewProvider>
+);
+
+const ${n.pascal}PreviewBody = ({ slug, lang }: PreviewProps) => {
   const [entry, setEntry] = useState<Awaited<ReturnType<typeof fetch${n.pascal}Page>>>(null);
 
   const load = useCallback(() => {
@@ -305,21 +333,21 @@ export const ${n.pascal}Preview = ({ slug, lang }: { slug: string; lang: string 
   const live = useContentfulLiveUpdates(entry);
   if (!live) return null;
 
-  return (
-    <ContentfulLivePreviewProvider locale={lang}>
-${o.richText ? `      <Container paddingY={8}>
-        <H1 marginBottom={6}>{live.title}</H1>
-        {live.${o.bodyField} && (
-          <CfRichTextRenderClient richTextDocument={live.${o.bodyField}.json} preview lang={lang} />
-        )}
-      </Container>` : `      <PreviewPageBody
-        items={live.${o.bodyField}Collection?.items ?? []}
-        preview
-        lang={lang}
-        body={acesConfig.pageTypes.${o.key}?.body}
-      />`}
-    </ContentfulLivePreviewProvider>
-  );
+  return ${o.richText ? `(
+    <Container paddingY={8}>
+      <H1 marginBottom={6}>{live.title}</H1>
+      {live.${o.bodyField} && (
+        <CfRichTextRenderClient richTextDocument={live.${o.bodyField}.json} preview lang={lang} />
+      )}
+    </Container>
+  )` : `(
+    <PreviewPageBody
+      items={live.${o.bodyField}Collection?.items ?? []}
+      preview
+      lang={lang}
+      body={acesConfig.pageTypes.${o.key}?.body}
+    />
+  )`};
 };
 `,
   "page.tsx": `import type { Metadata } from "next";

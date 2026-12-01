@@ -20,10 +20,13 @@ export interface PageAddOptions {
   yes?: boolean;
 }
 
+const input = (s: string) => s.replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/[^a-zA-Z0-9]+/g, " ").trim().toLowerCase();
+
 export async function pageAddCommand(name: string, opts: PageAddOptions) {
   let project = await loadProject();
   const n = pageTypeNames(name);
   const key = n.camel;
+  if (n.display.toLowerCase() !== input(name)) log.info(`Page type "${n.display}" (content type ${n.contentType}, URLs /${n.segment})`);
   if (project.config.pageTypes[key]) throw new CliError(`pageTypes.${key} already exists.`);
 
   const bodies = Object.entries(project.config.pageBodies);

@@ -13,12 +13,8 @@ import { fetchPageDataPreview } from "@aces/contentful";
 
 import { PreviewPageBody } from "../page-body";
 
-export default function PagePreviewClient({ slug }: { slug: string }) {
+const PagePreviewBody = ({ slug, lang }: { slug: string; lang: string }) => {
   const [pageData, setPageData] = useState<any>(null);
-  const params = useParams();
-  let lang = params.lang || "en-US";
-
-  if (Array.isArray(lang)) lang = lang[0];
 
   useEffect(() => {
     if (slug !== undefined) {
@@ -26,8 +22,8 @@ export default function PagePreviewClient({ slug }: { slug: string }) {
     }
   }, [slug, lang]);
 
-  // Blocks newly added to the hero or Page Body arrive as bare links, so
-  // re-fetch the page when the editor saves.
+  // Blocks newly added to the Page Body arrive as bare links, so re-fetch
+  // the page when the editor saves.
   useRefetchOnSave(
     () => {
       fetchPageDataPreview(slug, lang).then(setPageData).catch(console.error);
@@ -36,23 +32,28 @@ export default function PagePreviewClient({ slug }: { slug: string }) {
   );
 
   const updatedPageEntry = useContentfulLiveUpdates(pageData?.pageEntry);
-  const content = pageData
-    ? {
-        ...pageData,
-        pageEntry: updatedPageEntry || pageData.pageEntry,
-      }
-    : null;
-
-  if (!content || !content.pageEntry) return null;
+  const pageEntry = updatedPageEntry || pageData?.pageEntry;
+  if (!pageEntry) return null;
 
   return (
+    <PreviewPageBody
+      items={pageEntry.pageBodyCollection.items}
+      preview
+      lang={lang}
+      body={acesConfig.pageTypes.page?.body}
+    />
+  );
+};
+
+export default function PagePreviewClient({ slug }: { slug: string }) {
+  const params = useParams();
+  let lang = params.lang || "en-US";
+  if (Array.isArray(lang)) lang = lang[0];
+
+  // Live Preview hooks only work inside the provider.
+  return (
     <ContentfulLivePreviewProvider locale={lang}>
-      <PreviewPageBody
-        items={content.pageEntry.pageBodyCollection.items}
-        preview
-        lang={lang}
-        body={acesConfig.pageTypes.page?.body}
-      />
+      <PagePreviewBody slug={slug} lang={lang} />
     </ContentfulLivePreviewProvider>
   );
 }

@@ -103,7 +103,7 @@ const createClient = (preview: boolean) => ({
 
     let json: { data?: T; errors?: QueryResult<T>["errors"] } = {};
     try {
-      json = await res.json();
+      json = (await res.json()) ?? {};
     } catch {
       // Non-JSON body (e.g. gateway error); handled below.
     }
