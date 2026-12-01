@@ -1,8 +1,10 @@
+"use client";
+
 import { ContentfulLivePreview } from "@contentful/live-preview";
 
 import { CfBaseComponent } from "@aces/types";
 import { Box, FlexBox, MenuItem } from "@aces/ui";
-import { CfButton, CfButtonProps } from "@aces/cf";
+import { CfButton, CfButtonProps } from "@aces/cf/lib/cf-button/render";
 
 import { CfMenuItemType, isCfButton, isCfMenuItem, MenuLink } from "../menus";
 import { useOptimizedNestedList } from "@aces/optimization/nested";
