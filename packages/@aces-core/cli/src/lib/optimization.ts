@@ -201,5 +201,4 @@ export const addExperiencesFields = async (project: Project, creds: CfCredential
 
 export const APP_INSTALL_HINT =
   "Optimization needs the Contentful Personalization app. Install it on this space from the Contentful Marketplace " +
-  "(Apps → Marketplace → Contentful Personalization), then open Apps → Installed apps → Contentful Personalization → SDK keys " +
-  "for the Client ID and environment.";
+  "(Apps → Marketplace → Contentful Personalization). Optimization uses this project's Contentful space and environment; no extra keys.";

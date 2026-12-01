@@ -34,8 +34,6 @@ interface Options {
   demoContent?: boolean;
   appId?: string;
   optimization?: boolean;
-  optimizationClientId?: string;
-  optimizationEnvironment?: string;
   optimizationComponents?: string;
   space?: string;
   environment?: string;
@@ -320,18 +318,13 @@ async function main(dirArg: string | undefined, opts: Options) {
       ? await confirm({ message: "Add Contentful Optimization (personalization)?", default: false })
       : false);
   let optimizationComponents = opts.optimizationComponents;
-  let optimizationClientId = opts.optimizationClientId;
-  let optimizationEnvironment = opts.optimizationEnvironment;
   if (optimization && interactive) {
     console.log(
       pc.dim(
-        "  Install the Contentful Personalization app on the space you are installing into\n" +
-          "  (Apps → Marketplace → Contentful Personalization). Its Client ID and environment are under\n" +
-          "  Apps → Installed apps → Contentful Personalization → SDK keys. Leave them blank to add later.",
+        "  Install the Contentful Personalization app (Marketplace) on the space you are installing into.\n" +
+          "  Optimization uses that space and environment; no extra keys are needed.",
       ),
     );
-    optimizationClientId ??= await input({ message: "Optimization Client ID" });
-    optimizationEnvironment ??= await input({ message: "Optimization environment", default: "main" });
     if (!optimizationComponents) {
       const kept = components.filter((c) => withDeps.includes(c.id) || c.core);
       optimizationComponents =
@@ -413,8 +406,6 @@ async function main(dirArg: string | undefined, opts: Options) {
   if (optimization) {
     log.step("Contentful Optimization (aces optimization add)");
     const args = ["optimization", "add", "--yes", "--components", optimizationComponents || "none"];
-    if (optimizationClientId) args.push("--client-id", optimizationClientId);
-    if (optimizationEnvironment) args.push("--environment", optimizationEnvironment);
     if (opts.skipSetup || !setupOk) args.push("--no-model");
     const [cmd, cmdArgs] = execArgs(pm, "aces", args);
     if (!run(cmd, cmdArgs, target)) {
@@ -458,8 +449,6 @@ const program = new Command()
   .option("--no-demo-content", "import only a minimal starter (Apps entry + empty Home page)")
   .option("--optimization", "add Contentful Optimization (default: ask)")
   .option("--no-optimization", "don't add Contentful Optimization")
-  .option("--optimization-client-id <id>", "Client ID from Contentful Personalization → SDK keys")
-  .option("--optimization-environment <id>", "environment from Contentful Personalization → SDK keys")
   .option("--optimization-components <list>", "components to optimize (keys or titles, \"all\" or \"none\")")
   .option("--app-id <id>", "App ID for the Apps entry (default: ask / the folder name)")
   .option("--local <path>", "install @aces-core packages packed from a local ACES repo (testing)")

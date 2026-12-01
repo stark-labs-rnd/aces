@@ -2,13 +2,14 @@ import acesConfig from "@aces/config";
 import { defaultLocale } from "@aces/i18n";
 
 /**
- * Contentful Optimization settings. Client ID and environment come from the
- * Contentful Personalization app (Apps → Installed apps → Contentful
- * Personalization → SDK keys); `aces optimization add` writes them to .env.local.
+ * Contentful Optimization settings. The Optimization SDK (v2) addresses the
+ * Experience API by Contentful space and environment, the same ones the site
+ * reads content from. (The Client ID / "main" on the Personalization app's
+ * SDK keys screen belong to the legacy Ninetailed API and return 404 here.)
  */
 export const optimizationSettings = {
-  spaceId: process.env.NEXT_PUBLIC_CF_OPTIMIZATION_CLIENT_ID ?? "",
-  environment: process.env.NEXT_PUBLIC_CF_OPTIMIZATION_ENVIRONMENT || "main",
+  spaceId: process.env.NEXT_PUBLIC_CF_SPACE ?? "",
+  environment: process.env.NEXT_PUBLIC_CF_ENVIRONMENT || "master",
   locale: defaultLocale,
 } as const;
 

@@ -1,4 +1,4 @@
-import { checkbox, input } from "@inquirer/prompts";
+import { checkbox } from "@inquirer/prompts";
 
 import { CliError, log } from "../lib/log.js";
 import {
@@ -10,12 +10,10 @@ import {
   isOptimizationInstalled,
   setComponentOptimization,
 } from "../lib/optimization.js";
-import { loadProject, requireCma, writeEnv, type Project } from "../lib/project.js";
+import { loadProject, requireCma, type Project } from "../lib/project.js";
 import { runSync } from "./sync.js";
 
 export interface OptimizationAddOptions {
-  clientId?: string;
-  environment?: string;
   /** Comma-separated component keys or titles, "all" or "none". */
   components?: string;
   consent?: "granted" | "required";
@@ -60,21 +58,6 @@ export async function optimizationAddCommand(opts: OptimizationAddOptions) {
   log.step("Contentful Optimization");
   log.info(APP_INSTALL_HINT);
 
-  const ask = async (message: string, value: string | undefined, fallback?: string) => {
-    if (value) return value;
-    if (!interactive(opts)) return fallback ?? "";
-    return input({ message, default: fallback });
-  };
-  const clientId = await ask(
-    "Optimization Client ID (SDK keys)",
-    opts.clientId ?? project.env.NEXT_PUBLIC_CF_OPTIMIZATION_CLIENT_ID,
-  );
-  const environment = await ask(
-    "Optimization environment (SDK keys)",
-    opts.environment ?? project.env.NEXT_PUBLIC_CF_OPTIMIZATION_ENVIRONMENT,
-    "main",
-  );
-
   let components: string[];
   if (opts.components) components = resolveComponentList(project, opts.components);
   else if (interactive(opts)) {
@@ -88,12 +71,9 @@ export async function optimizationAddCommand(opts: OptimizationAddOptions) {
   const files = copyOptimizationFiles(project);
   log.ok(`src/libs/features/lib/optimization: ${files.length} files`);
 
-  writeEnv(project.envFile, {
-    NEXT_PUBLIC_CF_OPTIMIZATION_CLIENT_ID: clientId || undefined,
-    NEXT_PUBLIC_CF_OPTIMIZATION_ENVIRONMENT: environment || undefined,
-  });
-  if (clientId) log.ok("Wrote the Optimization Client ID and environment to .env.local");
-  else log.warn("No Client ID yet: set NEXT_PUBLIC_CF_OPTIMIZATION_CLIENT_ID in .env.local. Until then the site renders baselines.");
+  if (!project.env.NEXT_PUBLIC_CF_SPACE) {
+    log.warn("NEXT_PUBLIC_CF_SPACE is not set yet (run `aces setup`): Optimization uses the site's Contentful space and environment.");
+  }
 
   await enableOptimizationConfig(project, { components, consent: opts.consent });
   log.ok(`aces.config.ts: features.optimization on${components.length ? `; optimized: ${components.join(", ")}` : ""}`);

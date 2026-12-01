@@ -107,7 +107,7 @@ Preview URLs to Contentful.
 
 | Command | What it does | Options |
 |---|---|---|
-| `optimization add` | Installs Contentful Optimization (SDK, preview panel, env, config) and optimizes the components you pick | `--client-id` `--environment` `--components <list\|all\|none>` `--consent granted\|required` `--no-model` `--yes` |
+| `optimization add` | Installs Contentful Optimization (SDK, preview panel, config) and optimizes the components you pick | `--components <list\|all\|none>` `--consent granted\|required` `--no-model` `--yes` |
 
 **Components, page bodies, page types**
 
@@ -166,10 +166,11 @@ Contentful Optimization (the Personalization product) is optional:
 
 1. Install the **Contentful Personalization** app on the space (Marketplace).
 2. `pnpm aces optimization add` (or `create-aces-app --optimization`): it asks
-   for the Client ID and environment from Apps → Installed apps → Contentful
-   Personalization → SDK keys, and which components to optimize.
+   which components to optimize. It uses the site's Contentful space and
+   environment; no extra keys.
 3. Create audiences and experiences in Contentful and attach them to entries of
-   optimized components. Preview them with the Optimization panel in Live
+   optimized components, then **publish** the experience and the entry (the
+   live site reads published content). Preview them with the Optimization panel in Live
    Preview.
 
 Variants are resolved on the server, so visitors get their variant in the

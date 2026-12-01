@@ -1,6 +1,6 @@
 ---
 name: aces-optimization
-description: Add Contentful Optimization (personalization) to this ACES site, or optimize more components. Installs the Optimization SDK and preview panel, writes the Client ID / environment, wires the layout and proxy, and turns optimization on for the components the user picks. Use when the user says "add Optimization", "add personalization", "personalize <component>", or "set up Contentful Personalization". Frontend only: never creates audiences or experiences.
+description: Add Contentful Optimization (personalization) to this ACES site, or optimize more components. Installs the Optimization SDK and preview panel, wires the layout and proxy, and turns optimization on for the components the user picks. Use when the user says "add Optimization", "add personalization", "personalize <component>", or "set up Contentful Personalization". Frontend only: never creates audiences or experiences.
 ---
 
 # Add Contentful Optimization to an ACES site
@@ -26,9 +26,10 @@ code, docs and messages.
 ## 1. Ask (one message)
 
 1. "Is the **Contentful Personalization** app installed on the space? Install it
-   from the Marketplace if not. Its **Client ID** and **environment** are under
-   Apps → Installed apps → Contentful Personalization → SDK keys. Paste them, or
-   say *later*."
+   from the Marketplace if not." No keys are needed: the Optimization SDK uses
+   the site's own Contentful space and environment (`NEXT_PUBLIC_CF_SPACE` /
+   `NEXT_PUBLIC_CF_ENVIRONMENT`). Don't use the Client ID / `main` from the
+   app's SDK keys screen; that is the legacy API and returns 404.
 2. "Which components should be optimized?" List the components from
    `aces.config.ts` that are in a page body, and mark the ones that already have
    `optimization: true`.
@@ -41,7 +42,7 @@ Not installed yet (`features.optimization` is false or
 `src/libs/features/lib/optimization/server.ts` is missing):
 
 ```bash
-pnpm aces optimization add --client-id <id> --environment <env> --components "Hero,Lockup" --yes
+pnpm aces optimization add --components "Hero,Lockup" --yes
 # add --no-model to skip the Contentful field; --consent required to wait for a consent banner
 ```
 
@@ -94,6 +95,12 @@ Optimization code ends up in the browser bundle (build error about
 pnpm typecheck && pnpm lint && pnpm build
 pnpm aces doctor     # Optimization, Personalization app, nt_experiences fields
 ```
+
+Personalization on the live site needs the **published** entry to carry the
+experience: publish both the experience and the entry it is attached to
+(the live site reads the Delivery API). In Draft Mode the page renders in the
+browser from the Preview API, so variants appear after the SDK starts there;
+that is preview-only.
 
 Then tell the user how to test: create one audience + experience in
 Contentful Personalization on an optimized entry, open the page in Live Preview,

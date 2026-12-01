@@ -108,8 +108,6 @@ const optimization = program.command("optimization").description("Contentful Opt
 optimization
   .command("add")
   .description("Install Contentful Optimization: SDK, preview panel, env, config, optimized components")
-  .option("--client-id <id>", "Client ID from Contentful Personalization → SDK keys")
-  .option("--environment <id>", "Environment from Contentful Personalization → SDK keys")
   .option("--components <list>", "components to optimize: keys or titles, comma-separated, \"all\" or \"none\" (default: ask)")
   .option("--consent <mode>", "granted (default) or required (wait for setConsent(true))")
   .option("--no-model", "Don't add nt_experiences fields in Contentful")

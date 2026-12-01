@@ -6,7 +6,7 @@ them in the generated registry.
 
 | File | Role |
 |---|---|
-| `config.ts` | Client ID / environment (env), consent mode, preview panel switch |
+| `config.ts` | Space / environment (the site's own), consent mode, preview panel switch |
 | `contentful.ts` | CDA + Preview contentful.js clients used to read entries and their `nt_experiences` |
 | `server.ts` | Server binding: request root, page tracker, `RequestOptimizedEntry` |
 | `client.tsx` | Client binding for Draft Mode (preview API, live updates, no tracking) |

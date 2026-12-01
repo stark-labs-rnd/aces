@@ -71,9 +71,7 @@ export const runChecks = async (project: Project): Promise<Check[]> => {
     checks.push(
       !isOptimizationInstalled(project)
         ? { name: "Optimization", status: "fail", detail: "enabled in aces.config.ts but not installed (run `aces optimization add`)" }
-        : !env.NEXT_PUBLIC_CF_OPTIMIZATION_CLIENT_ID
-          ? { name: "Optimization", status: "warn", detail: "NEXT_PUBLIC_CF_OPTIMIZATION_CLIENT_ID not set (Personalization → SDK keys); baselines render" }
-          : { name: "Optimization", status: "ok", detail: `${optimized.length} optimized component(s), consent ${config.features.optimization.consent}` },
+        : { name: "Optimization", status: "ok", detail: `${optimized.length} optimized component(s), consent ${config.features.optimization.consent}` },
     );
   }
   if (!env.NEXT_PUBLIC_CF_SPACE) return checks;

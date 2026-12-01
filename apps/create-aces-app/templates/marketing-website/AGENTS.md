@@ -80,10 +80,15 @@ Contentful Optimization SDK (`@contentful/optimization-nextjs`) and the
 Optimization preview panel. **The framework never creates audiences or
 experiences**; editors (or a harness) do that in Contentful.
 
-- **Setup:** install the *Contentful Personalization* app on the space; its
-  Client ID and environment (Apps → Installed apps → Contentful
-  Personalization → SDK keys) go to `NEXT_PUBLIC_CF_OPTIMIZATION_CLIENT_ID` /
-  `NEXT_PUBLIC_CF_OPTIMIZATION_ENVIRONMENT`.
+- **Setup:** install the *Contentful Personalization* app on the space. No keys:
+  the Optimization SDK uses the site's own space and environment
+  (`NEXT_PUBLIC_CF_SPACE` / `NEXT_PUBLIC_CF_ENVIRONMENT`). The Client ID /
+  `main` on the app's SDK keys screen are for the legacy Ninetailed API and
+  return 404 from the SDK.
+- **Publish to personalize:** the live site reads the Delivery API, so the
+  experience *and* the entry it is attached to must be published. Draft Mode
+  renders in the browser from the Preview API (variants appear once the SDK
+  starts there); visitors never see that.
 - **Config:** `features.optimization: { enabled, consent: "granted" | "required",
   previewPanel }`, and `optimization: true` on each optimized component.
   `aces sync` wraps those components in the generated registry, so page
@@ -231,7 +236,7 @@ message.
 | `component add <name>` | Scaffolds `src/libs/cf/lib/cf-<name>/`, adds it to `components` and a page body (`--body`, default `default`), creates the content type (`--no-model` to skip). With Optimization installed it asks whether to optimize it (`--optimization` / `--no-optimization`) |
 | `page-body add <name>` | Adds a named page body; asks which components (or `--components a,b`) |
 | `page add <name>` | Scaffolds `src/app/[lang]/<plural>/[slug]/` (+ `--listing`), adds it to `pageTypes`, creates the content type. `--body <pageBody|richText>`, `--path <segment>`, `--specialty-page <value>` (listing only; default `<Plural> Listing`) |
-| `optimization add` | Installs Optimization: SDK + preview panel packages, implementation files, env (Client ID, environment), config, optimized components, `nt_experiences` fields. `--client-id` `--environment` `--components` `--consent` `--no-model` `--yes` |
+| `optimization add` | Installs Optimization: SDK + preview panel packages, implementation files, config, optimized components, `nt_experiences` fields. `--components` `--consent` `--no-model` `--yes` |
 | `component add-optimization <names...>` | Optimizes existing components (config flag, registry wrapper, `nt_experiences` field; `--no-model`) |
 | `component remove-optimization <names...>` | Stops optimizing them (keeps the field in Contentful) |
 | `component remove <name>` | Deletes the folder and exports, removes it from `components`, every page body and `contentful/*.json`. Refuses if other code uses it (`--force`). `--contentful` pushes the change; `--delete-content-type` also deletes the content type in the space (kept if it has entries); `--delete-entries` deletes its entries too |

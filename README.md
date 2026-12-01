@@ -42,7 +42,7 @@ depend on are added automatically.
 | `--app-id <id>` | App ID for the Apps entry (default: ask / the folder name) |
 | `--demo-content` / `--no-demo-content` | Demo pages and navigation, or a minimal starter |
 | `--optimization` / `--no-optimization` | Add Contentful Optimization (default: ask) |
-| `--optimization-client-id` `--optimization-environment` `--optimization-components` | Optimization values (from Contentful Personalization → SDK keys) and components to optimize |
+| `--optimization-components` | Components to optimize (keys or titles, `all` or `none`) |
 | `--pm <npm\|pnpm\|yarn\|bun>` | Package manager (default: the one that ran it) |
 | `--no-install` / `--no-git` / `--skip-setup` | Skip install, git init, or `aces setup` |
 | `--space` `--environment` `--delivery-token` `--preview-token` `--management-token` `--site-url` | Passed to `aces setup` |
