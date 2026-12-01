@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, type ReactNode } from "react";
+import { createContext, Suspense, useContext, useEffect, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 
 import { previewPanelEnabled } from "./config";
@@ -33,6 +33,10 @@ export const OptimizationPreviewRoot = ({ children }: { children: ReactNode }) =
       routeKey={pathname}
       buildPagePayload={() => ({ properties: { route: pathname } })}
     >
+      {/* Sends the page event, so the preview gets real selections (audiences, splits). */}
+      <Suspense fallback={null}>
+        <previewOptimization.NextAppAutoPageTracker />
+      </Suspense>
       <OptimizationPreviewContext.Provider value={true}>
         <PreviewPanel />
         {children}
