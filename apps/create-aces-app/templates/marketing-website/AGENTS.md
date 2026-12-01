@@ -113,6 +113,11 @@ experiences**; editors (or a harness) do that in Contentful.
   rendered variant. **Reset visitor** (bottom left) starts a new profile; the
   panel's Reset only clears its overrides, so profile-based audiences (UTM
   campaign, page views) stay on until the visitor is reset.
+- **Visitor cookie:** the SDK's `ctfl-opt-aid` can't be renamed, so sites on the
+  same host (two dev servers on localhost:3000 / :3001) share it. The proxy
+  checks an unknown visitor id once against this space (Experience API 404 =
+  foreign or stale) and drops it, so the page starts a fresh visitor instead
+  of failing; a known id is remembered in `aces-opt-verified`.
 - **Consent:** `"granted"` personalizes and tracks immediately; `"required"`
   waits until the site sets the `aces-optimization-consent=granted` cookie
   (server) or calls `setConsent(true)` (client).
