@@ -8,6 +8,7 @@ import { Text, List, ListItem, ListItemButton, Icon, FlexBox } from "@aces/ui";
 import { CfLink } from "@aces/cf/lib/cf-link/render";
 
 import { CfDropDownMenuType, CfMenuItemType } from ".";
+import { useOptimizedNested } from "@aces/optimization/nested";
 import { showsExternalIcon } from "@aces/cf/lib/cf-link/resolve";
 
 export const mobileMenuPaddingStyle = "1rem 1.5rem";
@@ -20,16 +21,20 @@ interface MobileMenuItemProps {
 }
 
 export const MobileMenuItem = ({
-  item,
+  item: baseline,
   lang = defaultLocale,
   fontSize,
   style,
 }: MobileMenuItemProps) => {
+  // Optimization: the visitor's variant of this Hyperlink (no-op when not optimized).
+  const item = useOptimizedNested(baseline.sys?.id, baseline);
   const { setMobileMenuOpen } = useUIState();
 
   const handleDrawerClose = () => {
     setMobileMenuOpen(false);
   };
+
+  if (!item) return null;
 
   return (
     <CfLink

@@ -12,7 +12,8 @@ them in the generated registry.
 | `client.tsx` | Client binding for Draft Mode (preview API, live updates, no tracking) |
 | `root.tsx` | Root used by `src/app/layout.tsx` (live: request root; Draft Mode: preview root) |
 | `preview-root.tsx` | Draft Mode root + preview panel |
-| `wrap-server.tsx` / `wrap-client.tsx` | Registry wrappers: resolve a block to its variant, render the variant's component |
+| `wrap-server.tsx` / `wrap-client.tsx` | Registry wrappers: resolve a block to its variant, render the variant's component, and provide nested variants |
+| `nested.tsx` / `nested-data.ts` / `nested-fetchers.ts` | Nested Optimization (Button, Hyperlink): baselines + prefetched variant data, `useOptimizedNested` hooks used by CfButton, CfTextLink and the navigation |
 | `proxy.ts` | Adds Optimization request context to the app proxy (`src/proxy.ts`) |
 
 Flicker-free by design: on the live site variants are resolved on the server

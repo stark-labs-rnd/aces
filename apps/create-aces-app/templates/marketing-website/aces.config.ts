@@ -65,6 +65,9 @@ export default defineAcesConfig({
     CodeEmbed: { title: "Code Embed", description: "Raw HTML/script embed", contentType: "codeEmbed", dir: "cf-code-embed" },
     Grid: { title: "Grid", description: "Grid of images and rich text items", contentType: "grid", dir: "cf-grid" },
     Header: { title: "Header", description: "Section heading", contentType: "header", dir: "cf-header" },
+    // Rendered inside other components; listed so they can be optimized.
+    Button: { title: "Button", contentType: "button", dir: "cf-button", core: true, nested: true },
+    Hyperlink: { title: "Hyperlink", contentType: "hyperlink", dir: "cf-hyperlink", core: true, nested: true },
     Image: { title: "Image", contentType: "image", dir: "cf-image", core: true },
     Lockup: { title: "Lockup", description: "Text and media side by side", contentType: "lockup", dir: "cf-lockup", requires: ["Video"] },
     RichTextSection: { title: "Rich Text Section", contentType: "richTextSection", dir: "cf-rich-text-section", core: true },

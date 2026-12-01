@@ -112,9 +112,20 @@ experiences**; editors (or a harness) do that in Contentful.
   sets its appearance to the Contentful Personalization app's editor, so
   editors attach experiences through the app. The CLI finds the app in the
   environment's installations.
-- **Scope:** only blocks rendered through the registry are optimized.
-  Components nested inside other components follow their parent; wrap others
-  explicitly with `optimizedServer` (see the skill).
+- **Nested components:** Button and Hyperlink are listed in `components` with
+  `nested: true` (rendered inside other components, never in a page body).
+  Optimize them like any component (`aces component add-optimization Button
+  Hyperlink`). Every block and the Apps entry (header / footer navigation)
+  then load their nested entries' experiences on the server (one CDA read)
+  and prefetch the variants' data; `CfButton`, `CfTextLink` and the
+  navigation lists swap in the variant with `useOptimizedNested` during
+  render, so it is in the first HTML (no flicker). To make another nested
+  component optimizable, mark it `nested: true`, add its fetcher to
+  `optimization/nested-fetchers.ts`, and call `useOptimizedNested` where it
+  renders.
+- **Scope:** blocks rendered through the registry, their nested Buttons /
+  Hyperlinks, and the navigation. Entries rendered outside these (e.g. a
+  custom page) can be wrapped with `optimizedServer` (see the skill).
 
 ## How the site is built
 

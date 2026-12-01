@@ -13,6 +13,7 @@ import {
   MobileMenuItem,
   mobileMenuPaddingStyle,
 } from "../menus";
+import { useOptimizedNestedList } from "@aces/optimization/nested";
 import { typography } from "@aces/theme";
 
 interface SecondaryNavigationMobileProps extends Pick<
@@ -27,6 +28,8 @@ export const SecondaryNavigationMobile = ({
   id,
   lang,
 }: SecondaryNavigationMobileProps) => {
+  // Optimization: nested Hyperlink / Button variants (no-op when not optimized).
+  const items = useOptimizedNestedList(data);
   return (
     <List
       {...ContentfulLivePreview.getProps({
@@ -37,7 +40,7 @@ export const SecondaryNavigationMobile = ({
     >
       <Divider margin={mobileMenuPaddingStyle} />
 
-      {data.map((item, index) => {
+      {items.map((item, index) => {
         const typename = item.__typename;
 
         if (!typename) {

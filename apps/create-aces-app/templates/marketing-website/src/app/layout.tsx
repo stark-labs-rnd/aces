@@ -46,19 +46,20 @@ export default async function RootLayout({
       className={`${headerFont.variable} ${primaryFont.variable}`}
     >
       <body className="bg-background" suppressHydrationWarning>
-        <HeaderServer
-          appId={appId}
-          sticky={acesConfig.ui.stickyHeader}
-          preview={isEnabled}
-          lang={lang}
-        />
-        <FlexBox component="main" flexDirection={"column"} flex={1}>
-          {/* Contentful Optimization (a pass-through until installed). */}
-          <OptimizationRoot preview={isEnabled} lang={lang}>
+        {/* Contentful Optimization (a pass-through until installed). It wraps
+            header and footer too, so navigation links can be optimized. */}
+        <OptimizationRoot preview={isEnabled} lang={lang}>
+          <HeaderServer
+            appId={appId}
+            sticky={acesConfig.ui.stickyHeader}
+            preview={isEnabled}
+            lang={lang}
+          />
+          <FlexBox component="main" flexDirection={"column"} flex={1}>
             {children}
-          </OptimizationRoot>
-        </FlexBox>
-        <FooterServer appId={appId} preview={isEnabled} lang={lang} />
+          </FlexBox>
+          <FooterServer appId={appId} preview={isEnabled} lang={lang} />
+        </OptimizationRoot>
         {isEnabled && <DraftModeBar />}
       </body>
     </html>

@@ -5,6 +5,7 @@ import { typography } from "@aces/theme";
 import { Box, FlexBox } from "@aces/ui";
 
 import { CfMenuItemType, isCfMenuItem, MenuLink } from "../menus";
+import { useOptimizedNestedList } from "@aces/optimization/nested";
 
 interface PrivacyNavigationProps extends Pick<CfBaseComponent, "id" | "lang"> {
   data: CfMenuItemType[];
@@ -15,6 +16,8 @@ export const PrivacyNavigation = ({
   id,
   lang,
 }: PrivacyNavigationProps) => {
+  // Optimization: nested Hyperlink / Button variants (no-op when not optimized).
+  const items = useOptimizedNestedList(data);
   return (
     <FlexBox
       alignItems="center"
@@ -27,7 +30,7 @@ export const PrivacyNavigation = ({
         locale: lang,
       })}
     >
-      {data.map((item, index) => {
+      {items.map((item, index) => {
         const typename = item.__typename;
 
         if (!typename) {

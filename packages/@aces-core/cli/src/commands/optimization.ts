@@ -25,12 +25,12 @@ export interface OptimizationAddOptions {
 
 const interactive = (opts: { yes?: boolean }) => !opts.yes && process.stdin.isTTY;
 
-/** Page body components (what can be optimized), as [key, title]. */
+/** What can be optimized: page body components and nested ones (Button, Hyperlink), as [key, title]. */
 const optimizable = (project: Project) => {
   const inBodies = new Set(Object.values(project.config.pageBodies).flatMap((b) => b.components));
   return Object.entries(project.config.components)
-    .filter(([key]) => inBodies.has(key))
-    .map(([key, c]) => [key, c.title] as const);
+    .filter(([key, c]) => inBodies.has(key) || c.nested)
+    .map(([key, c]) => [key, c.nested ? `${c.title} (inside other components)` : c.title] as const);
 };
 
 /** Resolve a list of component keys or titles (or "all" / "none"). */

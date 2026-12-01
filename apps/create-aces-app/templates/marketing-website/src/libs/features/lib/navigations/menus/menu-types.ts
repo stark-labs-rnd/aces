@@ -2,6 +2,7 @@ import { CfButtonProps } from "@aces/cf";
 import { CfLinkProps } from "@aces/types";
 
 export type CfMenuItemType = {
+  sys?: { id: string };
   internalTitle: string;
   title: string;
   link: CfLinkProps;

@@ -8,6 +8,7 @@ import { palette, typography } from "@aces/theme";
 import { FlexBox, Icon, InlineBox } from "@aces/ui";
 
 import { CfLink } from "../cf-link/render";
+import { useOptimizedNested } from "@aces/optimization/nested";
 import { showsExternalIcon } from "../cf-link/resolve";
 
 export interface CfHyperlinkProps extends CfBaseComponent {
@@ -16,13 +17,14 @@ export interface CfHyperlinkProps extends CfBaseComponent {
   alignment?: string;
 }
 
-export const CfTextLink = ({
-  link,
-  title,
-  alignment,
-  id,
-  lang,
-}: CfHyperlinkProps) => {
+export const CfTextLink = (baseline: CfHyperlinkProps) => {
+  // Optimization: the visitor's variant of this Hyperlink (no-op when not optimized).
+  const resolved = useOptimizedNested(baseline.id, baseline);
+  // Empty variant: render nothing (checked after the other hooks).
+  const hidden = !resolved;
+  const current = resolved ?? baseline;
+  const { link, title, alignment, lang } = current === baseline ? baseline : { ...baseline, ...current };
+  const id = current === baseline ? baseline.id : ((current as { sys?: { id: string } }).sys?.id ?? baseline.id);
   const [hover, setHover] = useState(false);
   const flexAlignment =
     alignment === "center"
@@ -70,6 +72,8 @@ export const CfTextLink = ({
   );
 
   if (!link) return content;
+
+  if (hidden) return null;
 
   return (
     <CfLink

@@ -15,6 +15,7 @@ import {
   isCfMenuItem,
   MobileMenuItem,
 } from "../menus";
+import { useOptimizedNestedList } from "@aces/optimization/nested";
 
 export interface MainNavigationMobileDefaultProps extends Pick<
   CfBaseComponent,
@@ -28,6 +29,8 @@ export const MainNavigationMobileDefault = ({
   id,
   lang,
 }: MainNavigationMobileDefaultProps) => {
+  // Optimization: nested Hyperlink / Button variants (no-op when not optimized).
+  const items = useOptimizedNestedList(data);
   return (
     <Box
       paddingTop={3}
@@ -37,7 +40,7 @@ export const MainNavigationMobileDefault = ({
         locale: lang,
       })}
     >
-      {data.map((item, index) => {
+      {items.map((item, index) => {
         const typename = item.__typename;
 
         if (!typename) {

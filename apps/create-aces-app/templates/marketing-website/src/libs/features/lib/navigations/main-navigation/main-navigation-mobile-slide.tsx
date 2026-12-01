@@ -15,6 +15,7 @@ import {
   isCfMenuItem,
   MobileMenuItem,
 } from "../menus";
+import { useOptimizedNestedList } from "@aces/optimization/nested";
 
 interface MainNavigationMobileSlideTopLevelProps extends Pick<
   CfBaseComponent,
@@ -28,6 +29,8 @@ export const MainNavigationMobileSlideTopLevel = ({
   id,
   lang,
 }: MainNavigationMobileSlideTopLevelProps) => {
+  // Optimization: nested Hyperlink / Button variants (no-op when not optimized).
+  const items = useOptimizedNestedList(data);
   return (
     <Box
       {...ContentfulLivePreview.getProps({
@@ -36,7 +39,7 @@ export const MainNavigationMobileSlideTopLevel = ({
         locale: lang,
       })}
     >
-      {data.map((item, index) => {
+      {items.map((item, index) => {
         const typename = item.__typename;
 
         if (!typename) {
@@ -87,6 +90,8 @@ export const MainNavigationMobileSlideSubLevel = ({
   id,
   lang,
 }: MainNavigationMobileSlideTopLevelProps) => {
+  // Optimization: nested Hyperlink / Button variants (no-op when not optimized).
+  const items = useOptimizedNestedList(data);
   return (
     <Box
       {...ContentfulLivePreview.getProps({
@@ -95,7 +100,7 @@ export const MainNavigationMobileSlideSubLevel = ({
         locale: lang,
       })}
     >
-      {data.map((item, index) => {
+      {items.map((item, index) => {
         const typename = item.__typename;
 
         if (!typename) {

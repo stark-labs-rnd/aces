@@ -56,6 +56,10 @@ export const validateProject = (project: Project): Pick<SyncResult, "errors" | "
 
   for (const [key, c] of Object.entries(config.components)) {
     const dir = join(project.paths.cfLib, "lib", c.dir);
+    if (c.nested) {
+      if (!existsSync(dir)) errors.push(`components.${key}: folder src/libs/cf/lib/${c.dir} does not exist`);
+      continue;
+    }
     const stem = c.name ?? key;
     if (!existsSync(dir)) {
       errors.push(`components.${key}: folder src/libs/cf/lib/${c.dir} does not exist`);
@@ -73,7 +77,8 @@ export const validateProject = (project: Project): Pick<SyncResult, "errors" | "
   }
 
   const used = new Set(Object.values(config.pageBodies).flatMap((b) => b.components));
-  for (const key of Object.keys(config.components)) {
+  for (const [key, c] of Object.entries(config.components)) {
+    if (c.nested) continue;
     if (!used.has(key)) warnings.push(`components.${key} is not in any page body (only usable inside other components or rich text)`);
   }
 
@@ -151,11 +156,15 @@ const modelsFromConfig = (project: Project): string | undefined => {
 /** Generated files, from the config. */
 export const generatedFiles = (project: Project): Record<string, string> => {
   const registry = generateRegistry(
-    Object.entries(project.config.components).map(([key, c]) => ({
-      key,
-      name: c.name,
-      optimization: c.optimization && project.config.features.optimization.enabled,
-    })),
+    (() => {
+      const on = project.config.features.optimization.enabled;
+      const all = Object.entries(project.config.components);
+      // Nested optimized components (Button, Hyperlink) resolve inside every block.
+      const nested = on && all.some(([, c]) => c.nested && c.optimization);
+      return all
+        .filter(([, c]) => !c.nested)
+        .map(([key, c]) => ({ key, name: c.name, optimization: on && c.optimization, wrap: nested }));
+    })(),
   );
   const models = modelsFromConfig(project);
   return {

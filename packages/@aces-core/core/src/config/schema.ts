@@ -35,6 +35,12 @@ export const ComponentSchema = z.object({
    * features.optimization.enabled.
    */
   optimization: z.boolean().default(false),
+  /**
+   * Rendered inside other components (Button, Hyperlink), never placed in a
+   * page body: not in the registry, but can be optimized (variants are
+   * resolved inside the parent).
+   */
+  nested: z.boolean().default(false),
 });
 
 /** A named list of components editors can place in a page type's body field. */

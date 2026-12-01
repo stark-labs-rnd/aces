@@ -8,8 +8,10 @@ export interface RegistryComponent {
   key: string;
   /** Export stem: Cf<name>Server / Cf<name>Client. */
   name?: string;
-  /** Wrap with the Optimization entry resolver. */
+  /** Resolve this block to the visitor's variant (Optimization). */
   optimization?: boolean;
+  /** Wrap anyway (nested Optimization: Buttons / Hyperlinks inside it). */
+  wrap?: boolean;
 }
 
 export const GENERATED_HEADER = (what: string) =>
@@ -21,7 +23,8 @@ const registryFile = (components: RegistryComponent[], kind: "Server" | "Client"
   const imports = [...new Set(sorted.map(exportName))].sort();
   const fn = kind === "Server" ? "cfServerComponents" : "cfClientComponents";
   const wrap = kind === "Server" ? "optimizedServer" : "optimizedClient";
-  const optimized = sorted.some((c) => c.optimization);
+  const wrapped = (c: RegistryComponent) => Boolean(c.optimization || c.wrap);
+  const optimized = sorted.some(wrapped);
   const purpose = kind === "Server" ? "server components (live site)" : "client components (Draft Mode / Live Preview)";
   return `${GENERATED_HEADER("components")}
 import type { ComponentType } from "react";
@@ -38,7 +41,7 @@ let registry: Registry | undefined;
  */
 export const ${fn} = (): Registry =>
   (registry ??= {
-${sorted.map((c) => c.optimization ? `    ${c.key}: ${wrap}(${exportName(c)}, ${fn}),` : `    ${c.key}: ${exportName(c)},`).join("\n")}
+${sorted.map((c) => (wrapped(c) ? `    ${c.key}: ${wrap}(${exportName(c)}, ${fn}${c.optimization ? "" : ", false"}),` : `    ${c.key}: ${exportName(c)},`)).join("\n")}
   });
 `;
 };

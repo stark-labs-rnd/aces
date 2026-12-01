@@ -13,6 +13,7 @@ import {
   isCfMenuItem,
   MenuLink,
 } from "../menus";
+import { useOptimizedNestedList } from "@aces/optimization/nested";
 import { headerFont, typography } from "@aces/theme";
 
 interface MainNavigationProps extends Pick<CfBaseComponent, "id" | "lang"> {
@@ -20,6 +21,8 @@ interface MainNavigationProps extends Pick<CfBaseComponent, "id" | "lang"> {
 }
 
 export const MainNavigation = ({ data, id, lang }: MainNavigationProps) => {
+  // Optimization: nested Hyperlink / Button variants (no-op when not optimized).
+  const items = useOptimizedNestedList(data);
   if (!data || data.length === 0) {
     return null;
   }
@@ -33,7 +36,7 @@ export const MainNavigation = ({ data, id, lang }: MainNavigationProps) => {
         locale: lang,
       })}
     >
-      {data.map((item, index) => {
+      {items.map((item, index) => {
         if (!item.__typename) return null;
 
         switch (item.__typename) {

@@ -5,6 +5,7 @@ import { Box, FlexBox, MenuItem } from "@aces/ui";
 import { CfButton, CfButtonProps } from "@aces/cf";
 
 import { CfMenuItemType, isCfButton, isCfMenuItem, MenuLink } from "../menus";
+import { useOptimizedNestedList } from "@aces/optimization/nested";
 import { palette, typography } from "@aces/theme";
 
 interface SecondaryNavigationProps extends Pick<
@@ -21,6 +22,8 @@ export const SecondaryNavigation = ({
   id,
   lang,
 }: SecondaryNavigationProps) => {
+  // Optimization: nested Hyperlink / Button variants (no-op when not optimized).
+  const items = useOptimizedNestedList(data);
   if (!data || data.length === 0) {
     return null;
   }
@@ -43,7 +46,7 @@ export const SecondaryNavigation = ({
           locale: lang,
         })}
       >
-        {data.map((item, index) => {
+        {items.map((item, index) => {
           if (!item.__typename) return null;
 
           switch (item.__typename) {

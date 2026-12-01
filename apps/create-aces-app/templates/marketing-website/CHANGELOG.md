@@ -31,6 +31,7 @@
 - `aces sync` writes page body components, Internal Link targets and Specialty Pages into `contentful/models.json`.
 
 ### Added
+- Nested Optimization: Button and Hyperlink (`nested: true` components) can be optimized inside blocks and in the header / footer navigation; variants are resolved during SSR (no flicker) and in Draft Mode with the preview panel. The Optimization root now wraps header and footer.
 - Optimization environment defaults to `main`.
 - Optimized components' Experiences (`nt_experiences`) field uses the Contentful Personalization app as its appearance.
 - Contentful Optimization (Optimization SDK v2): `aces optimization add`, `create-aces-app --optimization`, `aces component add --optimization`, `component add-optimization` / `remove-optimization`, the `aces-optimization` skill. Server-side variant resolution (flicker-free), preview panel in Draft Mode, consent modes, doctor checks. Replaces `features.personalization`.

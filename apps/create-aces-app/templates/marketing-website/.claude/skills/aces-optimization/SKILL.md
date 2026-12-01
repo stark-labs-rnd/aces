@@ -54,6 +54,9 @@ pnpm aces component remove-optimization Lockup
 
 New components: `pnpm aces component add "<Name>" --optimization`.
 
+Buttons and navigation / rich-text links are nested components (`nested: true`
+in aces.config.ts): `pnpm aces component add-optimization Button Hyperlink`.
+
 ## 3. Check the integration points (modified builds)
 
 The installer replaces the files in `src/libs/features/lib/optimization/`. They

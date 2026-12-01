@@ -15,6 +15,7 @@ import { Button, ButtonColor, ButtonVariant, Icon, IconEnum } from "@aces/ui";
 import { buttonStyles, ButtonStyleType } from "@aces/cf/lib/cf-button/index";
 import { CfLink } from "@aces/cf/lib/cf-link/render";
 import { CfModalClient } from "@aces/cf/lib/cf-modal/index";
+import { useOptimizedNested } from "@aces/optimization/nested";
 import { CfModalProps } from "@aces/cf/lib/cf-modal/render";
 
 export interface CfButtonProps extends CfBaseComponent {
@@ -40,20 +41,26 @@ export interface CfButtonUiProps extends CfBaseComponent {
   onClick?: () => void;
 }
 
-export const CfButton = ({
-  internalTitle,
-  title,
-  link,
-  buttonStyle,
-  rightIcon,
-  fullWidth,
-  fullWidthMobile,
-  customStyles,
-  __typename,
-  id,
-  lang,
-  preview,
-}: CfButtonProps) => {
+export const CfButton = (baseline: CfButtonProps) => {
+  // Optimization: the visitor's variant of this Button (no-op when not optimized).
+  const resolved = useOptimizedNested(baseline.id, baseline);
+  // Empty variant: render nothing (checked after the other hooks).
+  const hidden = !resolved;
+  const current = resolved ?? baseline;
+  const {
+    internalTitle,
+    title,
+    link,
+    buttonStyle,
+    rightIcon,
+    fullWidth,
+    fullWidthMobile,
+    customStyles,
+    __typename,
+    lang,
+    preview,
+  } = current === baseline ? baseline : { ...baseline, ...current };
+  const id = current === baseline ? baseline.id : ((current as { sys?: { id: string } }).sys?.id ?? baseline.id);
   const style = buttonStyles[buttonStyle];
 
   const { setActiveModal } = useUIState();
@@ -62,7 +69,7 @@ export const CfButton = ({
     return !!link && "internalTitle" in link;
   };
 
-  if (!Button || !style) return null;
+  if (hidden || !Button || !style) return null;
 
   if (isCfLink(link)) {
     return (

@@ -23,6 +23,7 @@ import {
   MobileMenuItem,
   mobileMenuPaddingStyle,
 } from ".";
+import { useOptimizedNestedList } from "@aces/optimization/nested";
 import { palette } from "@aces/theme";
 
 export interface DropdownMenuProps {
@@ -38,13 +39,14 @@ export const DropdownMenu = ({
   size,
   lang,
 }: DropdownMenuProps) => {
+  const items = useOptimizedNestedList(menu);
   if (!menu) return null;
 
   return (
     <DropDownMenu>
       <>{title}</>
       <SubMenu position="center">
-        {menu.map((menuItem) => (
+        {items.map((menuItem) => (
           <MenuItem
             key={menuItem.title}
             size={size}
