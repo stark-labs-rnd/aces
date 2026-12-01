@@ -3866,7 +3866,9 @@
     {
       "sys": {
         "id": "internalLink",
-        "type": "ContentType"
+        "type": "ContentType",
+        "version": 2,
+        "publishedVersion": 1
       },
       "name": "🔗 Internal Link",
       "description": "Link to a page, article or PDF on this site.",
@@ -3923,7 +3925,9 @@
     {
       "sys": {
         "id": "externalLink",
-        "type": "ContentType"
+        "type": "ContentType",
+        "version": 2,
+        "publishedVersion": 1
       },
       "name": "🔗 External Link",
       "description": "Link to another site, an email address or a phone number.",

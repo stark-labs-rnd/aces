@@ -31,7 +31,7 @@ renameContentType(files, "teamMember", "author", "🏷️ Author");
 
 // 3. Link -> Internal Link + External Link.
 const internalLink = {
-  sys: { id: "internalLink", type: "ContentType" },
+  sys: { id: "internalLink", type: "ContentType", version: 2, publishedVersion: 1 },
   name: "🔗 Internal Link",
   description: "Link to a page, article or PDF on this site.",
   displayField: "internalTitle",
@@ -45,7 +45,7 @@ const internalLink = {
   ],
 };
 const externalLink = {
-  sys: { id: "externalLink", type: "ContentType" },
+  sys: { id: "externalLink", type: "ContentType", version: 2, publishedVersion: 1 },
   name: "🔗 External Link",
   description: "Link to another site, an email address or a phone number.",
   displayField: "internalTitle",

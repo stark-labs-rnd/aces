@@ -81,26 +81,51 @@ export const checkModelFile = (contentFile: string): string[] => {
 /* eslint-enable @typescript-eslint/no-explicit-any */
 
 /**
- * contentful-import can create tags but not update them, so re-running an
- * import against a space that already has a tag fails. Drop tags that exist
- * (writing a temp copy of the file) so imports can be re-run safely.
+ * Write a temp copy of the import file when it needs adjusting:
+ * - contentful-import can create tags but not update them, so drop tags that
+ *   already exist (imports stay re-runnable).
+ * - models mode: mark every content type published (see below).
  */
-const withoutExistingTags = async (creds: CfCredentials, contentFile: string) => {
-  const data = JSON.parse(readFileSync(contentFile, "utf8")) as { tags?: { sys: { id: string } }[] };
-  if (!data.tags?.length) return contentFile;
+const prepareImportFile = async (
+  creds: CfCredentials,
+  contentFile: string,
+  mode: "models" | "content",
+) => {
+  const data = JSON.parse(readFileSync(contentFile, "utf8")) as {
+    tags?: { sys: { id: string } }[];
+    contentTypes?: { sys: { publishedVersion?: number } }[];
+  };
+  let changed = false;
 
-  const existing = await cmaClient(creds).tag.getMany({
-    spaceId: creds.spaceId,
-    environmentId: creds.environmentId,
-    query: { limit: 1000 },
-  });
-  const ids = new Set(existing.items.map((t) => t.sys.id));
-  const remaining = data.tags.filter((t) => !ids.has(t.sys.id));
-  if (remaining.length === data.tags.length) return contentFile;
+  // contentful-import only publishes what the file marks as published. A
+  // content type left in draft cannot hold entries, so always publish them.
+  if (mode === "models") {
+    for (const ct of data.contentTypes ?? []) {
+      if (!ct.sys.publishedVersion) {
+        ct.sys.publishedVersion = 1;
+        changed = true;
+      }
+    }
+  }
 
-  log.info(`Skipping ${data.tags.length - remaining.length} tag(s) that already exist`);
+  if (data.tags?.length) {
+    const existing = await cmaClient(creds).tag.getMany({
+      spaceId: creds.spaceId,
+      environmentId: creds.environmentId,
+      query: { limit: 1000 },
+    });
+    const ids = new Set(existing.items.map((t) => t.sys.id));
+    const remaining = data.tags.filter((t) => !ids.has(t.sys.id));
+    if (remaining.length !== data.tags.length) {
+      log.info(`Skipping ${data.tags.length - remaining.length} tag(s) that already exist`);
+      data.tags = remaining;
+      changed = true;
+    }
+  }
+
+  if (!changed) return contentFile;
   const tmp = join(mkdtempSync(join(tmpdir(), "aces-import-")), basename(contentFile));
-  writeFileSync(tmp, JSON.stringify({ ...data, tags: remaining }));
+  writeFileSync(tmp, JSON.stringify(data));
   return tmp;
 };
 
@@ -121,7 +146,7 @@ export const importFile = async (
       );
     }
   }
-  const file = await withoutExistingTags(creds, contentFile);
+  const file = await prepareImportFile(creds, contentFile, mode);
   await withReadableErrors(`${mode} import`, () => contentfulImport({
     spaceId: creds.spaceId,
     environmentId: creds.environmentId,
