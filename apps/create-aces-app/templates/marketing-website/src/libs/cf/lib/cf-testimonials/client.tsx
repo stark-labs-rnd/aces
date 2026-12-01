@@ -34,7 +34,8 @@ export const CfTestimonialsClient = ({
     <CfTestimonials
       internalTitle={updatedData.internalTitle}
       headline={updatedData.headline}
-      testimonials={updatedData.testimonialsCollection?.items}
+      quotes={updatedData.quotesCollection?.items ?? []}
+      layout={updatedData.layout}
       __typename={updatedData.__typename}
       id={id}
       lang={lang}

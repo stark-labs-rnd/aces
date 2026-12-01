@@ -64,7 +64,8 @@ export default defineAcesConfig({
     Image: { title: "Image", contentType: "image", dir: "cf-image", core: true },
     Lockup: { title: "Lockup", description: "Text and media side by side", contentType: "lockup", dir: "cf-lockup", requires: ["Video"] },
     RichTextSection: { title: "Rich Text Section", contentType: "richTextSection", dir: "cf-rich-text-section", core: true },
-    Testimonials: { title: "Testimonials", description: "Quotes with name, role and photo", contentType: "testimonials", dir: "cf-testimonials", owns: ["testimonial"] },
+    Quote: { title: "Quote", description: "A quote with the person who said it (block or pull quote)", contentType: "quote", dir: "cf-quote" },
+    Testimonials: { title: "Testimonials", description: "Quotes as a carousel, grid or single feature", contentType: "testimonials", dir: "cf-testimonials", requires: ["Quote"] },
     Video: { title: "Video", description: "YouTube, Vimeo or uploaded video with poster and transcript", contentType: "video", dir: "cf-video" },
   },
 
@@ -86,6 +87,7 @@ export default defineAcesConfig({
         "Video",
         "Banner",
         "Testimonials",
+        "Quote",
         "Grid",
         "Callout",
       ],

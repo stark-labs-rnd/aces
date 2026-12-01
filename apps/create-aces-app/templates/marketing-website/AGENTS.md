@@ -39,7 +39,7 @@ that layer's icon. `aces sync` and `aces doctor` warn when a name doesn't.
 
 | Layer | Icon | What it holds | Examples | Feeds |
 |---|---|---|---|---|
-| Content (global / semantic) | 🌐 | What something **is**: content with no presentation fields, reusable anywhere | Internal Link, External Link, Apps, Metadata, Person, Testimonial, Image, Video | Search, LLMs/data lakes, any component |
+| Content (global / semantic) | 🌐 | What something **is**: content with no presentation fields, reusable anywhere | Internal Link, External Link, Apps, Metadata, Person, Quote, Image, Video | Search, LLMs/data lakes, any component |
 | Component | 🔷 | How content is **shown**: maps 1:1 to a UI component (`cf-*`), holds layout/style options | Hero, Banner, Lockup, Button, Hyperlink, Accordion, Modal | Page bodies, other components, a UI library |
 | Template (page type) | 📄 | A **routable page**: route, SEO, and the body that composes components | Page, Article, PDF Document, page types from `aces page add` | The website / apps |
 
@@ -57,7 +57,10 @@ Rules:
    other block.
 3. **One semantic type, many presentations.** Before adding fields to a
    component, check whether they describe content that another component
-   would also show; if so, model it as 🌐 and reference it.
+   would also show; if so, model it as 🌐 and reference it. Example: a 🌐
+   Quote links to a 🌐 Person (also an article's author); 🔷 Testimonials
+   shows quotes as a carousel, grid or single feature, and the same Quote can
+   be a page body block or a pull quote in rich text.
 4. **Page types own routing and SEO only.** Slug, title, Specialty Page,
    `seo` (→ Metadata) and the body. Everything visual lives in components.
 5. **Names:** `<icon> <Title Case Name>`, camelCase ids, and an
@@ -165,7 +168,7 @@ message.
 | Command | Does |
 |---|---|
 | `setup` | Writes `.env.local`, sets the App ID, imports the model and demo/starter content, creates Live Preview URLs, runs doctor. `--yes` + flags for unattended runs |
-| `sync` | Validates config vs code, regenerates the registry. `--check` (CI), `--contentful` (push page body rules + Live Preview URLs) |
+| `sync` | Validates config vs code, regenerates the registry and the config-derived rules in `contentful/models.json` (page body components, Internal Link targets, Specialty Pages). `--check` (CI), `--contentful` (push page body rules + Live Preview URLs) |
 | `component add <name>` | Scaffolds `src/libs/cf/lib/cf-<name>/`, adds it to `components` and a page body (`--body`, default `default`), creates the content type (`--no-model` to skip) |
 | `page-body add <name>` | Adds a named page body; asks which components (or `--components a,b`) |
 | `page add <name>` | Scaffolds `src/app/[lang]/<plural>/[slug]/` (+ `--listing`), adds it to `pageTypes`, creates the content type. `--body <pageBody|richText>`, `--path <segment>`, `--specialty-page <value>` (listing only; default `<Plural> Listing`) |

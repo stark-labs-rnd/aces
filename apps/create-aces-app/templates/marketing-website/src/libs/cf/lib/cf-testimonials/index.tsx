@@ -28,7 +28,8 @@ export const CfTestimonialsServer = async ({
     <CfTestimonials
       internalTitle={data.internalTitle}
       headline={data.headline}
-      testimonials={data.testimonialsCollection?.items}
+      quotes={data.quotesCollection?.items ?? []}
+      layout={data.layout}
       __typename={data.__typename}
       id={id}
       lang={lang}

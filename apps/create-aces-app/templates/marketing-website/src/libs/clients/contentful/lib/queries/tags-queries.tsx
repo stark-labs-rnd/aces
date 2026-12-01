@@ -2,21 +2,6 @@ import { gql } from "../client";
 
 import { ImageFragment } from "./component-queries";
 
-export const TestimonialFragment = gql`
-  ${ImageFragment}
-
-  fragment Testimonial on Testimonial {
-    name
-    role
-    description {
-      json
-    }
-    profileImage {
-      ...Image
-    }
-  }
-`;
-
 export const AuthorFragment = gql`
   ${ImageFragment}
 

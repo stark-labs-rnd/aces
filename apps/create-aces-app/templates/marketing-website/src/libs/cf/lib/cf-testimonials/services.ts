@@ -2,18 +2,20 @@ import { gql } from "@aces/contentful";
 
 import { defaultLocale } from "@aces/i18n";
 import { cfClient, cfPreviewClient } from "@aces/contentful";
-import { TestimonialFragment } from "@aces/contentful";
+
+import { QuoteFragment } from "../cf-quote/services";
 
 export const TestimonialsQuery = gql`
-  ${TestimonialFragment}
+  ${QuoteFragment}
 
   query ($id: String!, $preview: Boolean!, $locale: String) {
     testimonials(id: $id, preview: $preview, locale: $locale) {
       internalTitle
       headline
-      testimonialsCollection {
+      layout
+      quotesCollection(limit: 24) {
         items {
-          ...Testimonial
+          ...Quote
         }
       }
       sys {

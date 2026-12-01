@@ -100,23 +100,47 @@ export const specialtyPageRule = (project: Project) => ({
   values: Object.keys(specialtyPagePaths(project.config)),
 });
 
-/** contentful/models.json with Page.specialtyPage options from the config. */
-const modelsWithSpecialtyPages = (project: Project): string | undefined => {
+type ModelField = {
+  id: string;
+  type?: string;
+  validations?: Record<string, unknown>[];
+  items?: { validations?: Record<string, unknown>[] };
+};
+
+/** Replace the first validation that has `key` (or add one). */
+const setRule = (holder: { validations?: Record<string, unknown>[] }, key: string, value: unknown) => {
+  const validations = holder.validations ?? [];
+  const i = validations.findIndex((v) => Array.isArray(v[key]));
+  if (i === -1) validations.push({ [key]: value });
+  else validations[i] = { ...validations[i], [key]: value };
+  holder.validations = validations;
+};
+
+/**
+ * contentful/models.json with the rules that come from aces.config.ts:
+ * each page type's allowed body components, Internal Link targets and the
+ * Specialty Page options. Rules for content types not in the file are skipped.
+ */
+const modelsFromConfig = (project: Project): string | undefined => {
   if (!existsSync(project.paths.models)) return undefined;
-  const current = readFileSync(project.paths.models, "utf8");
-  const models = JSON.parse(current) as {
-    contentTypes?: { sys: { id: string }; fields: { id: string; validations?: Record<string, unknown>[] }[] }[];
+  const models = JSON.parse(readFileSync(project.paths.models, "utf8")) as {
+    contentTypes?: { sys: { id: string }; fields: ModelField[] }[];
   };
-  const rule = specialtyPageRule(project);
-  const field = models.contentTypes
-    ?.find((ct) => ct.sys.id === rule.contentType)
-    ?.fields.find((f) => f.id === rule.field);
-  if (!field) return current;
-  const validations = field.validations ?? [];
-  const i = validations.findIndex((v) => Array.isArray(v.in));
-  if (i === -1) validations.push({ in: rule.values });
-  else validations[i] = { ...validations[i], in: rule.values };
-  field.validations = validations;
+  const ids = new Set((models.contentTypes ?? []).map((ct) => ct.sys.id));
+  const find = (contentType: string, field: string) =>
+    models.contentTypes?.find((ct) => ct.sys.id === contentType)?.fields.find((f) => f.id === field);
+
+  for (const rule of pageBodyRules(project)) {
+    const f = find(rule.contentType, rule.field);
+    if (f?.items) setRule(f.items, "linkContentType", rule.allowed.filter((id) => ids.has(id)));
+  }
+  const link = internalLinkRule(project);
+  const linkField = find(link.contentType, link.field);
+  if (linkField) setRule(linkField, "linkContentType", link.allowed.filter((id) => ids.has(id)));
+  const specialty = specialtyPageRule(project);
+  const specialtyField = find(specialty.contentType, specialty.field);
+  if (specialtyField) setRule(specialtyField, "in", specialty.values);
+
   return `${JSON.stringify(models, null, 2)}\n`;
 };
 
@@ -125,7 +149,7 @@ export const generatedFiles = (project: Project): Record<string, string> => {
   const registry = generateRegistry(
     Object.entries(project.config.components).map(([key, c]) => ({ key, name: c.name })),
   );
-  const models = modelsWithSpecialtyPages(project);
+  const models = modelsFromConfig(project);
   return {
     [project.paths.registry.server]: registry.server,
     [project.paths.registry.client]: registry.client,

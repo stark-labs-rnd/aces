@@ -459,7 +459,8 @@
                       "video",
                       "codeEmbed",
                       "header",
-                      "grid"
+                      "grid",
+                      "quote"
                     ],
                     "message": null
                   }
@@ -631,6 +632,7 @@
                   "video",
                   "banner",
                   "testimonials",
+                  "quote",
                   "grid",
                   "callout"
                 ]
@@ -2488,7 +2490,8 @@
                       "header",
                       "image",
                       "lockup",
-                      "video"
+                      "video",
+                      "quote"
                     ],
                     "message": null
                   }
@@ -2924,24 +2927,45 @@
           "omitted": false
         },
         {
-          "id": "testimonials",
-          "name": "Testimonials",
-          "type": "Array",
           "localized": false,
           "required": false,
           "validations": [],
           "disabled": false,
           "omitted": false,
+          "id": "quotes",
+          "name": "Quotes",
+          "type": "Array",
           "items": {
             "type": "Link",
+            "linkType": "Entry",
             "validations": [
               {
                 "linkContentType": [
-                  "testimonial"
+                  "quote"
                 ]
               }
-            ],
-            "linkType": "Entry"
+            ]
+          }
+        },
+        {
+          "localized": false,
+          "required": false,
+          "validations": [
+            {
+              "in": [
+                "Carousel",
+                "Grid",
+                "Single"
+              ]
+            }
+          ],
+          "disabled": false,
+          "omitted": false,
+          "id": "layout",
+          "name": "Layout",
+          "type": "Symbol",
+          "defaultValue": {
+            "en-US": "Carousel"
           }
         }
       ]
@@ -2955,7 +2979,7 @@
             "id": "mye01lpc35o8"
           }
         },
-        "id": "testimonial",
+        "id": "quote",
         "type": "ContentType",
         "createdAt": "2025-07-24T20:14:23.060Z",
         "updatedAt": "2025-07-24T20:14:34.306Z",
@@ -2994,71 +3018,56 @@
         },
         "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/testimonial"
       },
-      "displayField": "name",
-      "name": "🌐 Testimonial",
-      "description": "",
+      "displayField": "internalTitle",
+      "name": "🌐 Quote",
+      "description": "Something a person said: a testimonial, a pull quote, press coverage.",
       "fields": [
         {
-          "id": "name",
-          "name": "Name",
-          "type": "Symbol",
           "localized": false,
           "required": true,
           "validations": [],
           "disabled": false,
-          "omitted": false
+          "omitted": false,
+          "id": "internalTitle",
+          "name": "Internal Title",
+          "type": "Symbol"
         },
         {
-          "id": "role",
-          "name": "Role",
-          "type": "Symbol",
           "localized": true,
-          "required": false,
+          "required": true,
           "validations": [],
           "disabled": false,
-          "omitted": false
+          "omitted": false,
+          "id": "quote",
+          "name": "Quote",
+          "type": "Text"
         },
         {
-          "id": "description",
-          "name": "Description",
-          "type": "RichText",
           "localized": false,
           "required": false,
-          "validations": [
-            {
-              "enabledMarks": [
-                "italic",
-                "bold"
-              ],
-              "message": "Only italic and bold marks are allowed"
-            },
-            {
-              "enabledNodeTypes": [],
-              "message": "Nodes are not allowed"
-            },
-            {
-              "nodes": {}
-            }
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "profileImage",
-          "name": "Profile Image",
-          "type": "Link",
-          "localized": false,
-          "required": true,
           "validations": [
             {
               "linkContentType": [
-                "image"
+                "person"
               ]
             }
           ],
           "disabled": false,
           "omitted": false,
+          "id": "person",
+          "name": "Person",
+          "type": "Link",
           "linkType": "Entry"
+        },
+        {
+          "localized": true,
+          "required": false,
+          "validations": [],
+          "disabled": false,
+          "omitted": false,
+          "id": "source",
+          "name": "Source",
+          "type": "Symbol"
         }
       ]
     },
@@ -5972,8 +5981,13 @@
           "widgetNamespace": "builtin"
         },
         {
-          "fieldId": "testimonials",
+          "fieldId": "quotes",
           "widgetId": "entryLinksEditor",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "layout",
+          "widgetId": "dropdown",
           "widgetNamespace": "builtin"
         }
       ]
@@ -6008,7 +6022,7 @@
         },
         "contentType": {
           "sys": {
-            "id": "testimonial",
+            "id": "quote",
             "type": "Link",
             "linkType": "ContentType"
           }
@@ -6023,23 +6037,23 @@
       },
       "controls": [
         {
-          "fieldId": "name",
+          "fieldId": "internalTitle",
           "widgetId": "singleLine",
           "widgetNamespace": "builtin"
         },
         {
-          "fieldId": "role",
-          "widgetId": "singleLine",
+          "fieldId": "quote",
+          "widgetId": "multipleLine",
           "widgetNamespace": "builtin"
         },
         {
-          "fieldId": "description",
-          "widgetId": "richTextEditor",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "profileImage",
+          "fieldId": "person",
           "widgetId": "entryLinkEditor",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "source",
+          "widgetId": "singleLine",
           "widgetNamespace": "builtin"
         }
       ]

@@ -25,6 +25,8 @@
 - Banner theme: Primary / Secondary / Neutral; Rich Text Section background: None / Neutral / Primary.
 - `gridUpdated` → `grid`; Lockup subhead is long text; Author → 🌐 Person.
 - UI label "News & PR" → "Articles".
+- 🌐 Testimonial → 🌐 Quote (quote text, → Person, source). 🔷 Testimonials lists `quotes` with a `layout` (Carousel / Grid / Single). New `Quote` component (`cf-quote`) for page body blocks and pull quotes in Article / Rich Text Section body copy.
+- `aces sync` writes page body components, Internal Link targets and Specialty Pages into `contentful/models.json`.
 
 ### Added
 - Layered Content Modeling: content type names use 🌐 (global/semantic), 🔷 (component) or 📄 (page type); rules in AGENTS.md, warnings from `aces sync`/`doctor`, applied by `component add`/`page add`.

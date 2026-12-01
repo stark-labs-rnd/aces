@@ -1,147 +1,73 @@
-import { ContentfulLivePreview } from "@contentful/live-preview";
-
-import { CfBaseComponent, CfImageProps, CfRichText } from "@aces/types";
+import type { CfBaseComponent } from "@aces/types";
 import { generateId } from "@aces/utils";
 import { componentSpacing } from "@aces/theme";
-import {
-  Box,
-  Container,
-  FlexBox,
-  H1,
-  H2,
-  Slider,
-  SliderBtn,
-  Text,
-} from "@aces/ui";
-import { CfRichTextRender } from "../cf-rich-text-render";
-import { CfImage } from "../cf-image/render";
+import { Box, Col, Container, FlexBox, H2, Row, Slider, SliderBtn } from "@aces/ui";
 
-interface TestimonialProps {
-  name: string;
-  role: string;
-  description: CfRichText;
-  profileImage: CfImageProps;
-  id: string;
-  lang: string;
-  preview: boolean;
-}
+import { CfQuote, type CfQuoteProps } from "../cf-quote/render";
 
-export const Testimonial = ({
-  name,
-  role,
-  description,
-  profileImage,
-  id,
-  lang,
-  preview,
-}: TestimonialProps) => {
-  return (
-    <FlexBox flexDirection={"column"}>
-      {description?.json && (
-        <CfRichTextRender
-          lang={lang}
-          preview={preview}
-          richTextDocument={description.json}
-          {...ContentfulLivePreview.getProps({
-            entryId: id,
-            fieldId: "body",
-            locale: lang,
-          })}
-        />
-      )}
-      <FlexBox alignItems={"center"} paddingTop={5} gap={2}>
-        {profileImage?.image && (
-          <CfImage
-            __typename=""
-            id=""
-            image={profileImage.image}
-            internalTitle=""
-            lang={lang}
-            preview={preview}
-            nested
-            style={{ borderRadius: "50%" }}
-          />
-        )}
-        <FlexBox flexDirection={"column"}>
-          <Text
-            fontWeight={"700"}
-            {...ContentfulLivePreview.getProps({
-              entryId: id,
-              fieldId: "name",
-              locale: lang,
-            })}
-          >
-            {name}
-          </Text>
-          <Text
-            {...ContentfulLivePreview.getProps({
-              entryId: id,
-              fieldId: "role",
-              locale: lang,
-            })}
-          >
-            {role}
-          </Text>
-        </FlexBox>
-      </FlexBox>
-    </FlexBox>
-  );
-};
+export type TestimonialsLayout = "Carousel" | "Grid" | "Single";
 
 export interface CfTestimonialsProps extends CfBaseComponent {
   headline?: string;
-  testimonials: TestimonialProps[];
+  layout?: TestimonialsLayout | null;
+  quotes: CfQuoteProps[];
 }
 
+/** 🔷 Testimonials: presents 🌐 Quotes (each linked to a 🌐 Person). */
 export const CfTestimonials = ({
   internalTitle,
   headline,
-  testimonials,
+  layout,
+  quotes = [],
   __typename,
   id,
   lang,
   preview,
 }: CfTestimonialsProps) => {
   const sliderId = `${generateId(internalTitle)}-slider`;
+  const items = quotes.filter(Boolean);
+  const mode: TestimonialsLayout = layout ?? "Carousel";
+  const card = (q: CfQuoteProps, variant: "card" | "block" = "card") => (
+    <CfQuote {...q} variant={variant} nested id={q.sys?.id ?? ""} lang={lang} preview={preview} />
+  );
+
   return (
     <Box
       id={generateId(internalTitle)}
       data-component={__typename}
+      data-entry={id}
       marginY={{ xs: componentSpacing.xs, md: componentSpacing.md }}
     >
       <Container>
-        <FlexBox
-          justifyContent={"space-between"}
-          alignItems={"center"}
-          paddingBottom={5}
-        >
+        <FlexBox justifyContent={"space-between"} alignItems={"center"} paddingBottom={5}>
           {headline && <H2>{headline}</H2>}
-          <FlexBox>
-            <SliderBtn id={sliderId} direction="prev" />
-            <SliderBtn id={sliderId} direction="next" />
-          </FlexBox>
+          {mode === "Carousel" && items.length > 1 && (
+            <FlexBox>
+              <SliderBtn id={sliderId} direction="prev" />
+              <SliderBtn id={sliderId} direction="next" />
+            </FlexBox>
+          )}
         </FlexBox>
-        <Slider
-          id={sliderId}
-          slidesPerView={{ xs: 1, sm: 1, md: 3, lg: 3, xl: 3 }}
-          loop
-          offsetSlideBoxShadow
-        >
-          {(testimonials || []).map((testimonial, index) => {
-            return (
-              <Testimonial
-                description={testimonial.description}
-                name={testimonial.name}
-                profileImage={testimonial.profileImage}
-                role={testimonial.role}
-                key={`testimonial-${index}`}
-                id={id}
-                lang={lang}
-                preview={preview}
-              />
-            );
-          })}
-        </Slider>
+
+        {mode === "Single" && items[0] && card(items[0], "block")}
+
+        {mode === "Grid" && (
+          <Row spacing={4}>
+            {items.map((q, i) => (
+              <Col key={q.sys?.id ?? i} size={{ xs: 12, md: 6, lg: 4 }}>
+                {card(q)}
+              </Col>
+            ))}
+          </Row>
+        )}
+
+        {mode === "Carousel" && (
+          <Slider id={sliderId} slidesPerView={{ xs: 1, sm: 1, md: 3, lg: 3, xl: 3 }} loop offsetSlideBoxShadow>
+            {items.map((q, i) => (
+              <Box key={q.sys?.id ?? i}>{card(q)}</Box>
+            ))}
+          </Slider>
+        )}
       </Container>
     </Box>
   );

@@ -162,7 +162,9 @@ components are blocks editors add and reorder. Navigation links are
 uploaded file with a poster and transcript. Links are **Internal Link**
 (page, article or PDF, optional #anchor) or **External Link** (URL, mailto:,
 tel:). Buttons point at either kind of link or a **Modal**. Articles are
-filtered by Contentful **tags**, and their author is a **Person** entry.
+filtered by Contentful **tags**, and their author is a **Person** entry. **Testimonials** show **Quote** entries,
+each linked to a Person; a Quote can also be a page body block or a pull quote
+in rich text.
 
 ## Environment
 
