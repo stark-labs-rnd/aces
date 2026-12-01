@@ -1,25 +1,15 @@
 import { createClient } from "contentful";
 
 /**
- * contentful.js (CDA) clients the Optimization SDK uses to read entries and
- * their nt_experiences. The site itself keeps using GraphQL; these only
- * resolve which entry (baseline or variant) a block shows.
+ * Preview API client for the Optimization preview panel (Draft Mode only),
+ * which lists the space's audiences and experiences. Content itself, including
+ * each optimized entry's experiences, comes from the site's GraphQL queries.
  */
-const space = process.env.NEXT_PUBLIC_CF_SPACE || "missing-space";
-const environment = process.env.NEXT_PUBLIC_CF_ENVIRONMENT || "master";
 // contentful.js throws on an empty token at import; a placeholder keeps builds
-// without credentials working (requests then fail and baselines render).
-const token = (value?: string) => value || "missing-token";
-
-export const deliveryClient = createClient({
-  space,
-  environment,
-  accessToken: token(process.env.NEXT_PUBLIC_CF_ACCESS_TOKEN),
-});
-
+// without credentials working.
 export const previewClient = createClient({
-  space,
-  environment,
-  accessToken: token(process.env.NEXT_PUBLIC_CF_PREVIEW_ACCESS_TOKEN),
+  space: process.env.NEXT_PUBLIC_CF_SPACE || "missing-space",
+  environment: process.env.NEXT_PUBLIC_CF_ENVIRONMENT || "master",
+  accessToken: process.env.NEXT_PUBLIC_CF_PREVIEW_ACCESS_TOKEN || "missing-token",
   host: "preview.contentful.com",
 });

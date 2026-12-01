@@ -7,4 +7,8 @@ files with the real implementation; don't rename them, they are imported by:
 
 - `src/app/layout.tsx` → `OptimizationRoot`
 - `src/proxy.ts` → `withOptimization`
-- `src/libs/cf/registry/{server,client}.ts` (generated) → `optimizedServer` / `optimizedClient`
+- `CfButton`, `CfTextLink` and the navigation lists → `useOptimizedNested` / `useOptimizedNestedList` (`nested.tsx`)
+
+Optimized components import `OptimizedBlock` / `OptimizedBlockClient` and
+`NtExperienceFragment` from here; `aces component add-optimization` adds
+those lines and `remove-optimization` takes them out.

@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -78,12 +78,16 @@ export const installOptimizationPackages = (project: Project) => {
   if (res.status !== 0) throw new CliError(`${pm} ${args.join(" ")} failed`);
 };
 
+/** Files of the earlier registry-wrapper implementation (replaced by app-owned components). */
+const OBSOLETE_FILES = ["wrap-server.tsx", "wrap-client.tsx", "nested-data.ts", "nested-fetchers.ts"];
+
 /** Copy the implementation over the stub folder. Returns written file names. */
 export const copyOptimizationFiles = (project: Project): string[] => {
   const dest = optimizationDir(project);
   mkdirSync(dest, { recursive: true });
   const files = readdirSync(TEMPLATES);
   for (const f of files) copyFileSync(join(TEMPLATES, f), join(dest, f));
+  for (const f of OBSOLETE_FILES) rmSync(join(dest, f), { force: true });
   return files;
 };
 

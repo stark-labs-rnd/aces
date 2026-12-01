@@ -10,6 +10,7 @@ import { printChecks, runChecks } from "./doctor.js";
 import { buildPreviewConfigurations } from "./previews.js";
 import { setAllowedValues, setBodyAllowedTypes, upsertPreviewEnvironment } from "../lib/contentful.js";
 import { internalLinkRule, pageBodyRules, specialtyPageRule } from "../lib/sync.js";
+import { addExperiencesFields } from "../lib/optimization.js";
 
 export interface SetupOptions {
   space?: string;
@@ -98,6 +99,15 @@ export async function setupCommand(opts: SetupOptions) {
     }
     if (await setBodyAllowedTypes(creds, internalLinkRule(project))) log.ok("internalLink.page links to every page type");
     if (await setAllowedValues(creds, specialtyPageRule(project))) log.ok("page.specialtyPage matches the page type listings");
+    // Optimized components query ntExperiencesCollection: their types need the field.
+    const optimized = Object.entries(project.config.components).filter(([, c]) => c.optimization).map(([k]) => k);
+    if (project.config.features.optimization.enabled && optimized.length) {
+      try {
+        await addExperiencesFields(project, creds, optimized);
+      } catch (error) {
+        log.warn(`Experiences fields not added (${(error as Error).message}). Run \`aces component add-optimization ${optimized.join(" ")}\`.`);
+      }
+    }
   }
   if (opts.content) {
     const demo =

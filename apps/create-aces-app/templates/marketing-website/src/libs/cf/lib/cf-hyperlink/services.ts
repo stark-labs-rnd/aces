@@ -1,22 +1,14 @@
 import { gql } from "@aces/contentful";
 
-import { cfClient, cfPreviewClient, LinkFragment } from "@aces/contentful";
+import { cfClient, cfPreviewClient, HyperlinkFragment } from "@aces/contentful";
 import { defaultLocale } from "@aces/i18n";
 
 export const HyperlinkQuery = gql`
-  ${LinkFragment}
+  ${HyperlinkFragment}
 
   query ($id: String!, $preview: Boolean!, $locale: String) {
     hyperlink(id: $id, preview: $preview, locale: $locale) {
-      internalTitle
-      title
-      link {
-        ...InternalLink
-        ...ExternalLink
-      }
-      sys {
-        id
-      }
+      ...Hyperlink
     }
   }
 `;

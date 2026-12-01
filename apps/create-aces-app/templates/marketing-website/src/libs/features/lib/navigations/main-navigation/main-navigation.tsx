@@ -79,6 +79,7 @@ export const MainNavigation = ({ data, id, lang }: MainNavigationProps) => {
                 <Box key={index} marginY={2} paddingX={2}>
                   <CfButton
                     internalTitle={item.internalTitle}
+                    ntExperiencesCollection={item.ntExperiencesCollection}
                     buttonStyle={item.buttonStyle}
                     title={item.title}
                     link={item.link}

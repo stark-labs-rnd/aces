@@ -29,6 +29,8 @@ export interface CfBaseComponent extends CfTypeName {
   sys?: {
     id: string;
   };
+  /** Optimization: the entry's experiences, when its query selects them (nested Button / Hyperlink). */
+  ntExperiencesCollection?: { items: unknown[] } | null;
 }
 
 export interface WithMock {

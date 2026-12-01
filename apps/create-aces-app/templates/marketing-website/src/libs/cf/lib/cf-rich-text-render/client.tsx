@@ -144,6 +144,7 @@ const RichTextEmbedInline = ({
       return (
         <CfButton
           internalTitle={data.internalTitle}
+          ntExperiencesCollection={data.ntExperiencesCollection}
           title={data.title}
           link={data.link}
           buttonStyle={data.buttonStyle}
@@ -159,6 +160,7 @@ const RichTextEmbedInline = ({
       return (
         <CfTextLink
           internalTitle={data.internalTitle}
+          ntExperiencesCollection={data.ntExperiencesCollection}
           link={data.link}
           title={data.title}
           alignment={mapAlignment(alignment)}

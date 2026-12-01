@@ -8,6 +8,7 @@ import { componentNames, scaffoldComponent } from "../lib/scaffold.js";
 import { runSync, syncContentful } from "./sync.js";
 import { confirm } from "@inquirer/prompts";
 import { addExperiencesFields, isOptimizationInstalled } from "../lib/optimization.js";
+import { applyOptimizationCode } from "./optimization.js";
 import { requireCma } from "../lib/project.js";
 
 export interface ComponentAddOptions {
@@ -54,6 +55,7 @@ export async function componentAddCommand(name: string, opts: ComponentAddOption
   log.ok(`aces.config.ts: components.${n.pascal}${bodies.length ? `, added to ${bodies.map((b) => `pageBodies.${b}`).join(", ")}` : ""}`);
 
   project = await loadProject();
+  if (optimization) applyOptimizationCode(project, [n.pascal], true);
   await runSync(project, { quiet: true });
 
   if (!opts.model) {

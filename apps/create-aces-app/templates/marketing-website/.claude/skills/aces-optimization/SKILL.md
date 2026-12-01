@@ -16,8 +16,11 @@ code, docs and messages.
   optimized content types and its appearance (the Contentful Personalization
   app editor), and only when the user's space is the target.
 - **Ask before acting** (step 1). Don't guess components or credentials.
+- **App-owned, per component.** Each optimized component queries its own
+  experiences (GraphQL) and wraps its own render; there is no registry wrapper
+  and no contentful.js read on the live site.
 - **Flicker-free.** Live-site variants are resolved on the server
-  (`RequestOptimizedEntry`, `hydration: "preserve-server"`). Never wrap optimized
+  (`OptimizedBlock` → `RequestOptimizedEntry`, `hydration: "preserve-server"`). Never wrap optimized
   content in a `Suspense` fallback, never resolve variants in a client effect on
   the live site, never render baseline-then-swap.
 - Use the CLI first; edit files by hand only where this project differs from
@@ -58,31 +61,70 @@ New components: `pnpm aces component add "<Name>" --optimization`.
 Buttons and navigation / rich-text links are nested components (`nested: true`
 in aces.config.ts): `pnpm aces component add-optimization Button Hyperlink`.
 
-## 3. Check the integration points (modified builds)
+## 3. What the CLI writes (and how to do it by hand)
 
-The installer replaces the files in `src/libs/features/lib/optimization/`. They
-are used from three places; if this project changed them, re-add the hooks:
+Optimization is **app-owned and per component**: each optimized component
+fetches its own experiences in its own query and resolves its own variant.
+`add-optimization` edits the component's files; every added line is marked
+`aces:optimization`, and `remove-optimization` takes them out again. When the
+CLI can't place an edit (a modified component), it prints "By hand: …"; make
+the same edit:
 
-- `src/app/layout.tsx`: page content (not header/footer) wrapped in
-  `<OptimizationRoot preview={isEnabled} lang={lang}>…</OptimizationRoot>`
-  imported from `@aces/optimization/root`.
+**Block components** (in a page body), in `src/libs/cf/lib/cf-<name>/`:
+
+- `services.ts`: the entry query selects the experiences.
+  ```ts
+  import { NtExperienceFragment } from "@aces/optimization/fragments"; // aces:optimization
+  export const HeroQuery = gql\`
+    \${NtExperienceFragment} # aces:optimization
+    query (…) {
+      hero(id: $id, preview: $preview, locale: $locale) {
+        ntExperiencesCollection(limit: 5) { items { ...NtExperience } } # aces:optimization
+        …
+  ```
+- `index.tsx` (live site): the render is wrapped; the SDK picks the variant on
+  the server and a variant renders through its own component by entry ID.
+  ```tsx
+  import { OptimizedBlock } from "@aces/optimization/block-server"; // aces:optimization
+  return (
+    <OptimizedBlock data={data} id={id} lang={lang} preview={preview}>
+      <CfHero … />
+    </OptimizedBlock>
+  );
+  ```
+- `client.tsx` (Draft Mode): the same with `OptimizedBlockClient` from
+  `@aces/optimization/block-client` and the live-updated data
+  (`data={updatedData}`).
+
+**Nested components** (`nested: true`: Button, Hyperlink): the shared fragment
+in `src/libs/clients/contentful/lib/queries/component-queries.tsx` selects the
+experiences with the variants' fields inline, and the render calls
+`useOptimizedNested` (already in `CfButton`, `CfTextLink` and the navigation):
+```graphql
+fragment Button on Button {
+  ntExperiencesCollection(limit: 2) { items { ...NtExperience ntVariantsCollection(limit: 3) { items { ... on Button { ...ButtonFields } } } } } # aces:optimization
+  ...ButtonFields
+}
+```
+Keep these limits: Contentful caps GraphQL query complexity at 11000 and the
+header query multiplies menu items × experiences × variants. Parents that pass
+Button / Hyperlink fields one by one must also pass
+`ntExperiencesCollection={item.ntExperiencesCollection}`.
+
+**The field must exist first.** These queries select `ntExperiencesCollection`,
+so the content type needs the `nt_experiences` field (the CLI adds it unless
+`--no-model`; `aces setup` adds it for optimized components after importing
+the model). Without it the query fails and the component renders its skeleton;
+`aces doctor` reports it.
+
+Other integration points, if this project changed them:
+
+- `src/app/layout.tsx`: header, page and footer wrapped in
+  `<OptimizationRoot preview={isEnabled} lang={lang}>…</OptimizationRoot>` from
+  `@aces/optimization/root`.
 - `src/proxy.ts`: `export const proxy = withOptimization(<existing proxy>)` from
   `@aces/optimization/proxy`.
 - `tsconfig.json` paths: `"@aces/optimization/*": ["./src/libs/features/lib/optimization/*"]`.
-- The registry is generated: `pnpm aces sync --check` must pass. Optimized
-  components appear as `optimizedServer(...)` / `optimizedClient(...)` in
-  `src/libs/cf/registry/{server,client}.ts`.
-
-Components rendered **outside** the registry (directly in a custom page or
-inside another component) are not optimized automatically. Wrap them where
-they render:
-
-```tsx
-import { optimizedServer } from "@aces/optimization/wrap-server";
-import { cfServerComponents } from "@aces/cf/registry/server";
-const OptimizedHero = optimizedServer(CfHeroServer, cfServerComponents);
-// <OptimizedHero id={heroId} lang={lang} preview={isEnabled} />
-```
 
 `"use client"` files must import cf components by path
 (`@aces/cf/lib/cf-image/render`), not from the `@aces/cf` barrel, or server-only
@@ -93,7 +135,7 @@ Optimization code ends up in the browser bundle (build error about
 
 ```bash
 pnpm typecheck && pnpm lint && pnpm build
-pnpm aces doctor     # Optimization, Personalization app, nt_experiences fields
+pnpm aces doctor     # Optimization, component code vs config, Personalization app, nt_experiences fields
 ```
 
 Personalization on the live site needs the **published** entry to carry the

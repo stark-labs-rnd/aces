@@ -114,8 +114,8 @@ Preview URLs to Contentful.
 | Command | What it does | Options |
 |---|---|---|
 | `component add <name>` | Scaffolds `src/libs/cf/lib/cf-<name>/`, adds it to `components` and a page body, creates the content type; asks about Optimization when it is installed | `--body <key>` (repeatable; default `default`) `--title` `--description` `--optimization` / `--no-optimization` `--no-model` |
-| `component add-optimization <names...>` | Optimizes existing components | `--no-model` |
-| `component remove-optimization <names...>` | Stops optimizing them | |
+| `component add-optimization <names...>` | Optimizes existing components: adds the experiences to the component's query and wraps its render (lines marked `aces:optimization`) | `--no-model` |
+| `component remove-optimization <names...>` | Takes that code out again | |
 | `component remove <name>` (`rm`) | Deletes the folder and exports, removes it from the config, page bodies and `contentful/*.json` | `--force` `--keep-model` `--contentful` `--delete-content-type` `--delete-entries` `--yes` |
 | `page-body add <name>` | Adds a named list of components to `pageBodies` (asks which) | `--components <list\|all>` `--title` `--yes` |
 | `page-body remove <key>` (`rm`) | Removes a page body no page type uses | `--yes` |
@@ -173,8 +173,9 @@ Contentful Optimization (the Personalization product) is optional:
    live site reads published content). Preview them with the Optimization panel in Live
    Preview.
 
-Variants are resolved on the server, so visitors get their variant in the
-first HTML, with no flash of the baseline. An agent can add Optimization later with
+Each optimized component queries its own experiences (GraphQL) and resolves
+its own variant on the server, so visitors get their variant in the first
+HTML, with no flash of the baseline and no extra request. An agent can add Optimization later with
 the bundled `aces-optimization` skill. Details: `AGENTS.md` → Optimization.
 
 ## App ID

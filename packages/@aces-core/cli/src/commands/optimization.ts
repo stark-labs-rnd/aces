@@ -10,6 +10,7 @@ import {
   isOptimizationInstalled,
   setComponentOptimization,
 } from "../lib/optimization.js";
+import { optimizeComponentCode } from "../lib/optimize-code.js";
 import { loadProject, requireCma, type Project } from "../lib/project.js";
 import { runSync } from "./sync.js";
 
@@ -47,6 +48,20 @@ export const resolveComponentList = (project: Project, list: string): string[] =
   return keys;
 };
 
+/**
+ * Add / remove the Optimization code in components' own files (query +
+ * OptimizedBlock wrappers, or the nested fragment) and report it.
+ */
+export const applyOptimizationCode = (project: Project, keys: string[], on: boolean) => {
+  if (!keys.length) return;
+  const { changed, manual } = optimizeComponentCode(project, keys, on);
+  for (const file of changed) log.ok(file);
+  for (const item of manual) log.warn(`By hand: ${item}`);
+};
+
+const FIELD_NEEDED = (keys: string[]) =>
+  `The optimized components' queries now select ntExperiencesCollection: their content types need the nt_experiences field. Run \`aces component add-optimization ${keys.join(" ")}\` once Contentful is set up.`;
+
 /** aces optimization add: install Contentful Optimization into this project. */
 export async function optimizationAddCommand(opts: OptimizationAddOptions) {
   let project = await loadProject();
@@ -79,15 +94,16 @@ export async function optimizationAddCommand(opts: OptimizationAddOptions) {
   log.ok(`aces.config.ts: features.optimization on${components.length ? `; optimized: ${components.join(", ")}` : ""}`);
 
   project = await loadProject();
+  applyOptimizationCode(project, components, true);
   await runSync(project, { quiet: true });
 
   if (components.length && opts.model) {
     try {
       await addExperiencesFields(project, requireCma(project.env), components);
     } catch (error) {
-      log.warn(`Contentful not updated (${(error as Error).message}). Run \`aces component add-optimization ${components.join(" ")}\` later.`);
+      log.warn(`Contentful not updated (${(error as Error).message}). ${FIELD_NEEDED(components)}`);
     }
-  }
+  } else if (components.length) log.warn(FIELD_NEEDED(components));
   log.info("Create audiences and experiences in Contentful (Personalization), attach them to optimized entries, then preview with the Optimization panel in Live Preview.");
 }
 
@@ -105,17 +121,20 @@ export async function componentAddOptimizationCommand(names: string[], opts: Com
   await setComponentOptimization(project, keys, true);
   log.ok(`aces.config.ts: optimization on for ${keys.join(", ")}`);
   project = await loadProject();
+  applyOptimizationCode(project, keys, true);
   await runSync(project, { quiet: true });
   if (opts.model) await addExperiencesFields(project, requireCma(project.env), keys);
+  else log.warn(FIELD_NEEDED(keys));
 }
 
-/** aces component remove-optimization <names...> (keeps the nt_experiences field in Contentful). */
+/** aces component remove-optimization <names...>: takes the code out (keeps the nt_experiences field in Contentful). */
 export async function componentRemoveOptimizationCommand(names: string[]) {
   let project = await loadProject();
   const keys = resolveComponentList(project, names.join(","));
   await setComponentOptimization(project, keys, false);
   log.ok(`aces.config.ts: optimization off for ${keys.join(", ")}`);
   project = await loadProject();
+  applyOptimizationCode(project, keys, false);
   await runSync(project, { quiet: true });
   log.info("The nt_experiences field stays on the content type in Contentful (entries may use it); remove it there if you no longer need it.");
 }

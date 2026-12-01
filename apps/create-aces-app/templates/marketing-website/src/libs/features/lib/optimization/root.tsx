@@ -5,6 +5,6 @@ import type { ReactNode } from "react";
  * renders its children. `aces optimization add` replaces this folder with the
  * real implementation (see AGENTS.md → Optimization).
  */
-export const OptimizationRoot = ({ children }: { children: ReactNode; preview: boolean; lang: string }) => (
+export const OptimizationRoot = ({ children }: { children: ReactNode; preview: boolean; lang?: string }) => (
   <>{children}</>
 );

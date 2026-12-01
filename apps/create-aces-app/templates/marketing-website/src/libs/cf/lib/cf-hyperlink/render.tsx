@@ -19,7 +19,7 @@ export interface CfHyperlinkProps extends CfBaseComponent {
 
 export const CfTextLink = (baseline: CfHyperlinkProps) => {
   // Optimization: the visitor's variant of this Hyperlink (no-op when not optimized).
-  const resolved = useOptimizedNested(baseline.id, baseline);
+  const resolved = useOptimizedNested({ ...baseline, sys: { id: baseline.id } });
   // Empty variant: render nothing (checked after the other hooks).
   const hidden = !resolved;
   const current = resolved ?? baseline;

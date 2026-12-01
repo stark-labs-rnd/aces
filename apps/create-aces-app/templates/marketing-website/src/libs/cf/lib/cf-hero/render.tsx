@@ -190,6 +190,7 @@ export const CfHero = ({
                       <CfButton
                         key={index}
                         internalTitle={button.internalTitle}
+                        ntExperiencesCollection={button.ntExperiencesCollection}
                         title={button.title}
                         link={button.link}
                         buttonStyle={button.buttonStyle}

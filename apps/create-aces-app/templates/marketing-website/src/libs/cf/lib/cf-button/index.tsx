@@ -43,6 +43,7 @@ export const CfButtonServer = async ({ id, preview, lang }: CfFetchById) => {
   return (
     <CfButton
       internalTitle={data.internalTitle}
+      ntExperiencesCollection={data.ntExperiencesCollection}
       title={data.title}
       link={data.link}
       buttonStyle={data.buttonStyle}

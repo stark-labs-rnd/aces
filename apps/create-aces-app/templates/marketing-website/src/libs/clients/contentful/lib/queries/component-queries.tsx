@@ -90,11 +90,21 @@ export const ModalIdFragment = gql`
   }
 `;
 
+/**
+ * Nested components (Button, Hyperlink) use two fragments: `<Type>Fields`
+ * holds the fields, `<Type>` is what queries spread. Optimizing the
+ * component adds its experiences to `<Type>`, with the variants'
+ * `<Type>Fields` inline (`aces component add-optimization Button`).
+ */
 export const ButtonFragment = gql`
   ${LinkFragment}
   ${ModalIdFragment}
 
   fragment Button on Button {
+    ...ButtonFields
+  }
+
+  fragment ButtonFields on Button {
     internalTitle
     title
     link {
@@ -104,6 +114,27 @@ export const ButtonFragment = gql`
     }
     buttonStyle
     rightIcon
+    sys {
+      id
+    }
+    __typename
+  }
+`;
+
+export const HyperlinkFragment = gql`
+  ${LinkFragment}
+
+  fragment Hyperlink on Hyperlink {
+    ...HyperlinkFields
+  }
+
+  fragment HyperlinkFields on Hyperlink {
+    internalTitle
+    title
+    link {
+      ...InternalLink
+      ...ExternalLink
+    }
     sys {
       id
     }

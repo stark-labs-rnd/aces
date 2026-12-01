@@ -27,7 +27,7 @@ export const MobileMenuItem = ({
   style,
 }: MobileMenuItemProps) => {
   // Optimization: the visitor's variant of this Hyperlink (no-op when not optimized).
-  const item = useOptimizedNested(baseline.sys?.id, baseline);
+  const item = useOptimizedNested(baseline);
   const { setMobileMenuOpen } = useUIState();
 
   const handleDrawerClose = () => {

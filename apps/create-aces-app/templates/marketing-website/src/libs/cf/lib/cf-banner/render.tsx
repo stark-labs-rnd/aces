@@ -132,6 +132,7 @@ export const CfBanner = ({
                           <CfButton
                             key={generateId(item.internalTitle)}
                             internalTitle={item.internalTitle}
+                            ntExperiencesCollection={item.ntExperiencesCollection}
                             title={item.title}
                             link={item.link}
                             buttonStyle={item.buttonStyle}

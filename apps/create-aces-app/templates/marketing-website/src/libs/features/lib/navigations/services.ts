@@ -3,26 +3,12 @@ import { gql } from "@aces/contentful";
 import {
   ButtonFragment,
   cfClient,
+  HyperlinkFragment,
   cfPreviewClient,
-  LinkFragment,
 } from "@aces/contentful";
 
-export const MenuItemFragment = gql`
-  ${LinkFragment}
-
-  # Navigation links are 🔷 Hyperlink entries.
-  fragment MenuItem on Hyperlink {
-    internalTitle
-    title
-    link {
-      ...InternalLink
-      ...ExternalLink
-    }
-    sys {
-      id
-    }
-  }
-`;
+/** Navigation links are 🔷 Hyperlink entries (the shared Hyperlink fragment). */
+export const MenuItemFragment = HyperlinkFragment;
 
 export const DropdownMenuFragment = gql`
   ${MenuItemFragment}
@@ -32,7 +18,7 @@ export const DropdownMenuFragment = gql`
     title
     menuItemsCollection(limit: 12) {
       items {
-        ...MenuItem
+        ...Hyperlink
       }
     }
     sys {
@@ -56,14 +42,14 @@ export const HeaderNavigationsQuery = gql`
       items {
         mainNavigationCollection(limit: 8) {
           items {
-            ...MenuItem
+            ...Hyperlink
             ...DropdownMenu
             ...Button
           }
         }
         secondaryNavigationCollection(limit: 6) {
           items {
-            ...MenuItem
+            ...Hyperlink
             ...Button
           }
         }
@@ -85,12 +71,12 @@ export const FooterNavigationsQuery = gql`
       items {
         footerNavigationCollection(limit: 10) {
           items {
-            ...MenuItem
+            ...Hyperlink
           }
         }
         privacyNavigationCollection(limit: 10) {
           items {
-            ...MenuItem
+            ...Hyperlink
           }
         }
       }

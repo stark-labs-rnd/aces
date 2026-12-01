@@ -70,6 +70,7 @@ export const SecondaryNavigationMobile = ({
                 <Box key={index} marginY={2} paddingX={6}>
                   <CfButton
                     internalTitle={item.internalTitle}
+                    ntExperiencesCollection={item.ntExperiencesCollection}
                     buttonStyle={item.buttonStyle}
                     title={item.title}
                     link={item.link}

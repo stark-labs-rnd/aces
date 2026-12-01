@@ -43,7 +43,7 @@ export interface CfButtonUiProps extends CfBaseComponent {
 
 export const CfButton = (baseline: CfButtonProps) => {
   // Optimization: the visitor's variant of this Button (no-op when not optimized).
-  const resolved = useOptimizedNested(baseline.id, baseline);
+  const resolved = useOptimizedNested({ ...baseline, sys: { id: baseline.id } });
   // Empty variant: render nothing (checked after the other hooks).
   const hidden = !resolved;
   const current = resolved ?? baseline;

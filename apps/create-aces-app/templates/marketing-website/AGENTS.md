@@ -96,13 +96,20 @@ experiences**; editors (or a harness) do that in Contentful.
   starts there); visitors never see that.
 - **Config:** `features.optimization: { enabled, consent: "granted" | "required",
   previewPanel }`, and `optimization: true` on each optimized component.
-  `aces sync` wraps those components in the generated registry, so page
-  bodies, rich-text embeds and entry previews resolve them; component files are
-  not edited.
-- **How a block resolves:** the wrapper reads the entry and its
-  `nt_experiences` through the CDA (contentful.js), picks the visitor's variant
-  and renders the variant's component by entry ID (variants may be another
-  content type). The site's own data still comes from GraphQL.
+  Always change it with `aces component add-optimization` /
+  `remove-optimization`: they edit the config **and the component's code**.
+- **App-owned, per component:** an optimized component fetches its own
+  experiences in its own GraphQL query
+  (`ntExperiencesCollection { ...NtExperience }` in `services.ts`) and wraps
+  its render in `<OptimizedBlock data={data} …>` (`index.tsx`) /
+  `<OptimizedBlockClient …>` (`client.tsx`). The SDK picks the visitor's
+  variant from that data (`baselineEntry`); a variant renders through its own
+  component by entry ID (variants may be another content type). One query per
+  component, no extra request, no contentful.js on the live site. Added lines
+  are marked `aces:optimization`; `aces doctor` checks code and config agree.
+- **The field must exist:** those queries select `ntExperiencesCollection`, so
+  the content type needs the `nt_experiences` field (the CLI and `aces setup`
+  add it). Without it the component's query fails.
 - **Flicker-free by design:** the live site resolves variants on the server
   inside the first HTML (`RequestOptimizedEntry`, `preserve-server` hydration,
   no Suspense fallback around content), and the proxy forwards Optimization
@@ -124,7 +131,7 @@ experiences**; editors (or a harness) do that in Contentful.
   (server) or calls `setConsent(true)` (client).
 - **Files:** `src/libs/features/lib/optimization/` (stubs until installed; see
   its README). Hooks: `src/app/layout.tsx` (`OptimizationRoot`),
-  `src/proxy.ts` (`withOptimization`), the generated registry.
+  `src/proxy.ts` (`withOptimization`), and the optimized components' own files.
 - **Contentful field:** optimizing a component adds an `nt_experiences`
   field (Experiences, references to `nt_experience`) to its content type and
   sets its appearance to the Contentful Personalization app's editor, so
@@ -133,17 +140,20 @@ experiences**; editors (or a harness) do that in Contentful.
 - **Nested components:** Button and Hyperlink are listed in `components` with
   `nested: true` (rendered inside other components, never in a page body).
   Optimize them like any component (`aces component add-optimization Button
-  Hyperlink`). Every block and the Apps entry (header / footer navigation)
-  then load their nested entries' experiences on the server (one CDA read)
-  and prefetch the variants' data; `CfButton`, `CfTextLink` and the
-  navigation lists swap in the variant with `useOptimizedNested` during
-  render, so it is in the first HTML (no flicker). To make another nested
-  component optimizable, mark it `nested: true`, add its fetcher to
-  `optimization/nested-fetchers.ts`, and call `useOptimizedNested` where it
+  Hyperlink`): their shared fragment (`Button` / `Hyperlink` in
+  `component-queries.tsx`) then selects the experiences with the variants'
+  fields inline (`...ButtonFields`), so every query that spreads it (blocks,
+  navigation) carries them, and `CfButton`, `CfTextLink` and the navigation
+  lists swap in the variant with `useOptimizedNested` during render (first
+  HTML, no request). Parents pass `ntExperiencesCollection` along with the other
+  fields. Limits are 2 experiences × 3 variants: Contentful caps GraphQL query
+  complexity at 11000 and the header query multiplies them. To make another
+  nested component optimizable, split its fragment into `<Type>` +
+  `<Type>Fields`, mark it `nested: true`, and call `useOptimizedNested` where it
   renders.
-- **Scope:** blocks rendered through the registry, their nested Buttons /
-  Hyperlinks, and the navigation. Entries rendered outside these (e.g. a
-  custom page) can be wrapped with `optimizedServer` (see the skill).
+- **Scope:** every place an optimized component renders (page bodies,
+  rich-text embeds, entry previews, custom pages), since the component
+  resolves itself; nested Buttons / Hyperlinks wherever their fragment is used.
 
 ## How the site is built
 
@@ -250,8 +260,8 @@ message.
 | `page-body add <name>` | Adds a named page body; asks which components (or `--components a,b`) |
 | `page add <name>` | Scaffolds `src/app/[lang]/<plural>/[slug]/` (+ `--listing`), adds it to `pageTypes`, creates the content type. `--body <pageBody|richText>`, `--path <segment>`, `--specialty-page <value>` (listing only; default `<Plural> Listing`) |
 | `optimization add` | Installs Optimization: SDK + preview panel packages, implementation files, config, optimized components, `nt_experiences` fields. `--components` `--consent` `--no-model` `--yes` |
-| `component add-optimization <names...>` | Optimizes existing components (config flag, registry wrapper, `nt_experiences` field; `--no-model`) |
-| `component remove-optimization <names...>` | Stops optimizing them (keeps the field in Contentful) |
+| `component add-optimization <names...>` | Optimizes existing components: config flag, the component's query + `OptimizedBlock` wrappers (or the nested fragment), `nt_experiences` field (`--no-model`) |
+| `component remove-optimization <names...>` | Takes the Optimization code and flag out again (keeps the field in Contentful) |
 | `component remove <name>` | Deletes the folder and exports, removes it from `components`, every page body and `contentful/*.json`. Refuses if other code uses it (`--force`). `--contentful` pushes the change; `--delete-content-type` also deletes the content type in the space (kept if it has entries); `--delete-entries` deletes its entries too |
 | `page-body remove <key>` | Removes a page body that no page type uses |
 | `page remove <key>` | Deletes the page type's routes and config entry and its content type from `contentful/*.json` (same Contentful flags: `--contentful`, `--delete-content-type`, `--delete-entries`). Page can't be removed; Article needs `--force` (prefer `features.articles: false`) |

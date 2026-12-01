@@ -5,6 +5,7 @@ import { loadProject, type Project } from "../lib/project.js";
 import { previewSecret } from "../lib/secret.js";
 import { layerWarnings, syncLocal } from "../lib/sync.js";
 import { EXPERIENCE_TYPE, EXPERIENCES_FIELD, isOptimizationInstalled } from "../lib/optimization.js";
+import { isComponentCodeOptimized } from "../lib/optimize-code.js";
 
 type Status = "ok" | "warn" | "fail";
 interface Check {
@@ -73,6 +74,22 @@ export const runChecks = async (project: Project): Promise<Check[]> => {
         ? { name: "Optimization", status: "fail", detail: "enabled in aces.config.ts but not installed (run `aces optimization add`)" }
         : { name: "Optimization", status: "ok", detail: `${optimized.length} optimized component(s), consent ${config.features.optimization.consent}` },
     );
+    if (isOptimizationInstalled(project)) {
+      const notInCode = optimized.filter(([key]) => !isComponentCodeOptimized(project, key)).map(([key]) => key);
+      const notInConfig = Object.keys(config.components).filter((key) => !config.components[key].optimization && isComponentCodeOptimized(project, key));
+      checks.push(
+        notInCode.length || notInConfig.length
+          ? {
+              name: "Optimized component code",
+              status: "fail",
+              detail: [
+                notInCode.length ? `optimization: true but the code isn't optimized: ${notInCode.join(", ")} (aces component add-optimization)` : "",
+                notInConfig.length ? `code optimized but not in aces.config.ts: ${notInConfig.join(", ")} (aces component remove-optimization)` : "",
+              ].filter(Boolean).join("; "),
+            }
+          : { name: "Optimized component code", status: "ok" },
+      );
+    }
   }
   if (!env.NEXT_PUBLIC_CF_SPACE) return checks;
 
@@ -129,7 +146,7 @@ export const runChecks = async (project: Project): Promise<Check[]> => {
     );
     if (config.features.optimization.enabled) {
       if (!ids.has(EXPERIENCE_TYPE)) {
-        checks.push({ name: "Personalization app", status: "warn", detail: `no "${EXPERIENCE_TYPE}" content type: install Contentful Personalization from the Marketplace` });
+        checks.push({ name: "Personalization app", status: optimized.length ? "fail" : "warn", detail: `no "${EXPERIENCE_TYPE}" content type: install Contentful Personalization from the Marketplace` });
       } else {
         const withoutField = optimized
           .map(([, c]) => types.items.find((t) => t.sys.id === c.contentType))
@@ -137,7 +154,7 @@ export const runChecks = async (project: Project): Promise<Check[]> => {
           .map((t) => t!.sys.id);
         checks.push(
           withoutField.length
-            ? { name: "Optimized content types", status: "warn", detail: `no ${EXPERIENCES_FIELD} field on ${withoutField.join(", ")} (aces component add-optimization)` }
+            ? { name: "Optimized content types", status: "fail", detail: `no ${EXPERIENCES_FIELD} field on ${withoutField.join(", ")}: their queries select ntExperiencesCollection and fail (aces component add-optimization)` }
             : { name: "Optimized content types", status: "ok" },
         );
       }

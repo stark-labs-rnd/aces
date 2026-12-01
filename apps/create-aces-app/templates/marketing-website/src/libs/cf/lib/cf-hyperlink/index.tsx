@@ -30,6 +30,7 @@ export const CfHyperlinkServer = async ({
   return (
     <CfTextLink
       internalTitle={data.internalTitle}
+      ntExperiencesCollection={data.ntExperiencesCollection}
       link={data.link}
       title={data.title}
       __typename={data.__typename}

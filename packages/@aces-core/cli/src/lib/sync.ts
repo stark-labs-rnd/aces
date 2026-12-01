@@ -155,16 +155,12 @@ const modelsFromConfig = (project: Project): string | undefined => {
 
 /** Generated files, from the config. */
 export const generatedFiles = (project: Project): Record<string, string> => {
+  // Optimized components resolve their own variants (OptimizedBlock in their
+  // index.tsx / client.tsx), so the registry is the same with or without it.
   const registry = generateRegistry(
-    (() => {
-      const on = project.config.features.optimization.enabled;
-      const all = Object.entries(project.config.components);
-      // Nested optimized components (Button, Hyperlink) resolve inside every block.
-      const nested = on && all.some(([, c]) => c.nested && c.optimization);
-      return all
-        .filter(([, c]) => !c.nested)
-        .map(([key, c]) => ({ key, name: c.name, optimization: on && c.optimization, wrap: nested }));
-    })(),
+    Object.entries(project.config.components)
+      .filter(([, c]) => !c.nested)
+      .map(([key, c]) => ({ key, name: c.name })),
   );
   const models = modelsFromConfig(project);
   return {

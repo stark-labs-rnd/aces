@@ -1,67 +1,49 @@
 "use client";
 
-import { createContext, useContext, type ReactNode } from "react";
 import { useEntryResolver } from "@contentful/optimization-nextjs/client";
+
+import { optimizationEnabled } from "./config";
+import { toBaselineEntry, variantData } from "./entry";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-/** Baselines (with nt_experiences) and prefetched variant data, by entry id. */
-export interface NestedOptimizationData {
-  baselines: Record<string, unknown>;
-  variants: Record<string, unknown>;
-}
+/**
+ * Nested Optimization (Button, Hyperlink: `nested: true` components). Their
+ * GraphQL fragment carries `ntExperiencesCollection` with the variants' fields
+ * inline (app-owned), so the variant swaps in during render with no request:
+ * on the live site during the server render (selections come from the server
+ * handoff, so the first HTML already shows it), in Draft Mode live with the
+ * preview panel.
+ */
 
-interface Resolver {
-  /** Variant id for a baseline id; null = empty variant; undefined = not optimized. */
-  resolve: (id: string) => string | null | undefined;
-  variants: Record<string, unknown>;
-}
+type Resolve = (item: any) => any | null;
 
-const NestedContext = createContext<Resolver | null>(null);
-
-const Provider = ({ data, children }: { data: NestedOptimizationData; children: ReactNode }) => {
-  const parent = useContext(NestedContext);
-  // Selections come from the server handoff during SSR (preserve-server), so
-  // the first HTML already shows the variant; the preview panel updates them live.
+const useResolve = (): Resolve => {
   const { resolveEntryData } = useEntryResolver();
-  const value: Resolver = {
-    resolve: (id) => {
-      const baseline = data.baselines[id];
-      if (!baseline) return parent?.resolve(id);
-      const resolved = resolveEntryData(baseline as any) as any;
-      if (resolved?.isEmptyVariant) return null;
-      return resolved?.entry?.sys?.id ?? id;
-    },
-    variants: { ...parent?.variants, ...data.variants },
+  return (item) => {
+    const baseline = toBaselineEntry(item);
+    if (!baseline) return item;
+    const resolved = resolveEntryData(baseline) as any;
+    if (resolved?.isEmptyVariant) return null;
+    const variantId = resolved?.entry?.sys?.id;
+    if (!variantId || variantId === baseline.sys.id) return item;
+    return variantData(item, variantId) ?? item;
   };
-  return <NestedContext.Provider value={value}>{children}</NestedContext.Provider>;
 };
 
-/** Provides nested (Button, Hyperlink) variants to everything inside. */
-export const NestedOptimization = ({ data, children }: { data?: NestedOptimizationData | null; children: ReactNode }) =>
-  data && Object.keys(data.baselines).length ? <Provider data={data}>{children}</Provider> : <>{children}</>;
+const passThrough: Resolve = (item) => item;
+
+/** Hooks can't be skipped conditionally, so pick the implementation once (module constant). */
+const useResolver: () => Resolve = optimizationEnabled ? useResolve : () => passThrough;
 
 /** The visitor's variant of a nested entry: the variant's data, null (empty variant) or the item itself. */
-export const useOptimizedNested = <T,>(id: string | undefined, item: T): T | null => {
-  const ctx = useContext(NestedContext);
-  if (!ctx || !id) return item;
-  const variantId = ctx.resolve(id);
-  if (variantId === undefined || variantId === id) return item;
-  if (variantId === null) return null;
-  return (ctx.variants[variantId] as T | undefined) ?? item;
-};
+export const useOptimizedNested = <T,>(item: T): T | null => useResolver()(item);
 
-/** useOptimizedNested for a list (items carry sys.id); empty variants are dropped. */
+/** useOptimizedNested for a list; empty variants are dropped. */
 export const useOptimizedNestedList = <T,>(items: T[] | undefined | null): T[] => {
-  const ctx = useContext(NestedContext);
-  if (!items) return [];
-  if (!ctx) return items;
-  return items.flatMap((item) => {
-    const id = (item as { sys?: { id?: string } } | null)?.sys?.id;
-    if (!id) return [item];
-    const variantId = ctx.resolve(id);
-    if (variantId === undefined || variantId === id) return [item];
-    if (variantId === null) return [];
-    return [(ctx.variants[variantId] as T | undefined) ?? item];
+  const resolve = useResolver();
+  return (items ?? []).flatMap((item) => {
+    const resolved = resolve(item);
+    return resolved ? [resolved as T] : [];
   });
 };
