@@ -25,7 +25,7 @@ program
   .option("--preview-token <token>", "Content Preview API token")
   .option("--management-token <token>", "Content Management API token")
   .option("--site-url <url>", "Public site URL used in Live Preview URLs")
-  .option("--gtm-id <id>", "Google Tag Manager ID")
+  .option("--app-id <id>", "App ID: the Apps entry this site reads (aces.config.ts site.appId)")
   .option("-y, --yes", "Never prompt; fail if a value is missing")
   .option("--no-models", "Skip the content model import")
   .option("--demo-content", "Import demo content (sample pages and navigation) (default with --yes)")

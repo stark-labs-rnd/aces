@@ -85,17 +85,34 @@ export const checkModelFile = (contentFile: string): string[] => {
  * - contentful-import can create tags but not update them, so drop tags that
  *   already exist (imports stay re-runnable).
  * - models mode: mark every content type published (see below).
+ * - content mode: set the Apps entry's appId to the project's.
  */
 const prepareImportFile = async (
   creds: CfCredentials,
   contentFile: string,
   mode: "models" | "content",
+  appId?: string,
 ) => {
   const data = JSON.parse(readFileSync(contentFile, "utf8")) as {
     tags?: { sys: { id: string } }[];
     contentTypes?: { sys: { publishedVersion?: number } }[];
+    entries?: { sys: { contentType: { sys: { id: string } } }; fields: Record<string, Record<string, unknown>> }[];
   };
   let changed = false;
+
+  // The Apps entry (navigation, logo, footer) is looked up by aces.config.ts
+  // site.appId, so seed it with this project's app ID.
+  if (mode === "content" && appId) {
+    for (const e of data.entries ?? []) {
+      if (e.sys.contentType.sys.id !== "apps" || !e.fields.appId) continue;
+      for (const locale of Object.keys(e.fields.appId)) {
+        if (e.fields.appId[locale] !== appId) {
+          e.fields.appId[locale] = appId;
+          changed = true;
+        }
+      }
+    }
+  }
 
   // contentful-import only publishes what the file marks as published. A
   // content type left in draft cannot hold entries, so always publish them.
@@ -137,6 +154,8 @@ export const importFile = async (
   contentFile: string,
   mode: "models" | "content",
   assetsDirectory?: string,
+  /** content mode: app ID written into the Apps entry. */
+  appId?: string,
 ) => {
   if (mode === "models") {
     const problems = checkModelFile(contentFile);
@@ -146,7 +165,7 @@ export const importFile = async (
       );
     }
   }
-  const file = await prepareImportFile(creds, contentFile, mode);
+  const file = await prepareImportFile(creds, contentFile, mode, appId);
   await withReadableErrors(`${mode} import`, () => contentfulImport({
     spaceId: creds.spaceId,
     environmentId: creds.environmentId,

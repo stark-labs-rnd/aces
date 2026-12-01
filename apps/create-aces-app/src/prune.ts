@@ -130,3 +130,12 @@ export const pruneComponents = async (
 
   return removed;
 };
+
+/** Set aces.config.ts site.appId (the Apps entry the site reads). */
+export const setAppId = async (target: string, appId: string) => {
+  const { file, mod, config } = await loadConfig(target);
+  config.site.appId = appId;
+  await writeFile(mod, file, { quote: "double", trailingComma: true, tabWidth: 2 });
+  const src = readFileSync(file, "utf8");
+  if (!src.endsWith("\n")) writeFileSync(file, `${src}\n`);
+};

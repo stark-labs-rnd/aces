@@ -13,7 +13,12 @@
 - `vite.config.ts` only inlines `NEXT_PUBLIC_*` vars into public scripts.
 - Added missing `@mui/system` and `@types/react-transition-group`.
 
+### Removed
+- Google Tag Manager and `@next/third-parties` (`--gtm-id`); add tags per project.
+
 ### Added
+- App ID is asked for by create-aces-app / `aces setup --app-id`, written to `aces.config.ts`, and stamped into the Apps entry on content import (no more `NEXT_PUBLIC_CF_APP_ID`).
+- `AGENTS.md` is a full guide to the framework (architecture, config, CLI, recipes); `CLAUDE.md` points to it. `next dev` no longer injects its block (`agentRules: false`).
 - `aces.config.ts` is the one config: `components`, `pageBodies` and `pageTypes` registries, plus article/search/UI options (moved from `package.json` `aces` and `src/libs/features/config.ts`).
 - `aces sync` validates the config against the code and regenerates the component registry (`--check` for CI, `--contentful` to push page body rules and Live Preview URLs). `dev` and `build` run it.
 - `aces page add` scaffolds a routable page type (detail route, optional `--listing`, Live Preview, content type); `aces page-body add` defines a reusable page body.

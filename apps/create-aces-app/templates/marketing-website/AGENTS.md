@@ -1,9 +1,208 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# ACES project: guide for agents and developers
 
-## This is NOT the Next.js you know
+This is an **ACES** site: Next.js 16 (App Router) + Contentful, scaffolded by
+`create-aces-app` from the ACES framework. Read this before changing code.
+The human-facing overview is `README.md`.
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+## Ground rules
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+1. **`aces.config.ts` is the single source of truth.** Site, locales,
+   features, UI options, and the registries for components, page bodies and
+   page types all live there. Don't hard-code those values elsewhere.
+2. **Use the CLI to add components and page types** (`aces component add`,
+   `aces page-body add`, `aces page add`). It writes the code, the config and
+   the Contentful model together. Hand-written code must follow the same shapes.
+3. **Run `pnpm aces sync` after editing the registries** in `aces.config.ts`.
+   Never edit `src/libs/cf/registry/server.ts` or `client.ts`; they are
+   generated. `pnpm aces sync --check` must pass before you commit.
+4. **UI comes from `@aces/ui` only.** Base UI, lucide-react, cva and
+   tailwind-merge may only be imported inside `src/libs/ui` (ESLint enforces it).
+5. **Brand lives in tokens.** Colors, radii, spacing and type scale are the
+   `@theme` block in `src/app/styles.css`; fonts are in
+   `src/libs/theme/lib/config.ts`. Use the token classes, not raw values.
+6. **Secrets stay in `.env.local`.** `CF_PREVIEW_SECRET` and
+   `NEXT_CF_MANAGEMENT_TOKEN` are server/CLI only. Never prefix them with
+   `NEXT_PUBLIC_`, log them, or commit them.
+7. **Next.js 16 differs from older versions.** Middleware is `src/proxy.ts`,
+   request APIs (`params`, `searchParams`, `headers()`, `draftMode()`) are
+   async, and route types come from `next typegen`. When unsure, read the
+   version-matched docs in `node_modules/next/dist/docs/`.
+8. **Verify** with `pnpm typecheck && pnpm lint && pnpm build` before
+   calling work done.
 
-<!-- END:nextjs-agent-rules -->
+## How the site is built
+
+```
+aces.config.ts              the one config (see below)
+src/proxy.ts                locale detection, cookie, x-aces-locale header, /en-US redirects
+src/app/layout.tsx          root layout: header + footer from the Apps entry, Draft Mode bar
+src/app/[lang]/             routes, all locale-prefixed
+  page.tsx                  home (Page with specialtyPage = Homepage)
+  [...slug]/page.tsx        every other Page (page type "page")
+  articles/, search/        feature routes
+src/app/api/draft/*         Live Preview entry points (secret-checked, enable Draft Mode)
+src/libs/                   imported through @aces/* aliases (tsconfig.json)
+  cf/                       @aces/cf        Contentful components (cf-*) + generated registry
+  clients/contentful/       @aces/contentful GraphQL client, shared queries and fragments
+  features/                 @aces/features  app shell, navigation, articles, search, page body, draft mode, metadata
+  ui/                       @aces/ui        UI primitives (Tailwind 4 + Base UI)
+  theme/                    @aces/theme     tokens for JS, fonts
+  i18n/                     @aces/i18n      locales (from config) + UI strings in locale/<code>/
+  types/ utils/ hooks/ store/
+contentful/                 models.json (content model), content.json (demo), starter.json (minimal), assets/
+```
+
+Framework packages (versioned, don't copy their code in):
+- `@aces-core/core`: `defineAcesConfig`, locale proxy, metadata builder, utils.
+- `@aces-core/contentful`: fetch GraphQL client, `createDraftHandler`, `useRefetchOnSave`.
+- `@aces-core/cli`: the `aces` command.
+
+### Data flow
+
+Every component fetches its own data by entry ID. A page query returns only
+the body's `__typename` + `sys.id` list; the page body renderer looks each
+`__typename` up in the registry and renders that component with the ID. Live
+site uses server components (`index.tsx`); Draft Mode uses client components
+(`client.tsx`) with `useContentfulLiveUpdates`, so edits show instantly in
+Contentful's Live Preview.
+
+The **App ID** (`site.appId`) selects the **Apps** entry that holds the
+navigation, logo, socials and footer. `create-aces-app` / `aces setup`
+set it, and the content import stamps it into the Apps entry.
+
+## `aces.config.ts`
+
+| Section | What it controls |
+|---|---|
+| `site` | Name, App ID, public URL |
+| `i18n` | Locales (must exist in the space) and the default |
+| `seo` | Default social image |
+| `features` | `articles` (on/off, filters, sort, page size, order, tags, share), `search`, `personalization` |
+| `ui` | Sticky header, pagination query param |
+| `components` | The cf component library, keyed by GraphQL `__typename` |
+| `pageBodies` | Named component lists a page type's body allows; shareable |
+| `pageTypes` | Routable content types: route, optional listing, body, Live Preview path |
+| `contentful.previews` | Extra Live Preview URLs by content type (e.g. `apps`) |
+
+A component entry:
+
+```ts
+StatStrip: {
+  title: "Stat Strip",          // selector label
+  description: "Row of numbers",
+  contentType: "statStrip",     // Contentful content type id
+  dir: "cf-stat-strip",         // src/libs/cf/lib/<dir>
+  name: "StatStrip",            // optional export stem if ≠ key (CfStatStripServer/Client)
+  owns: ["stat"],               // optional child content types removed with it
+  requires: ["Image"],          // optional components it renders
+  core: false,                  // true = always installed
+}
+```
+
+A page type entry:
+
+```ts
+caseStudy: {
+  title: "Case Study",
+  contentType: "caseStudy",
+  route: "/case-studies/[slug]",   // under src/app/[lang]
+  listing: "/case-studies",        // optional
+  body: "caseStudy",               // a pageBodies key, or "richText"
+  bodyField: "pageBody",           // optional; default pageBody / body
+  preview: "/api/draft/…",         // optional; default /api/draft/page-type?type=caseStudy…
+}
+```
+
+The schema validates on import, so a bad reference (unknown component in a
+page body, unknown body on a page type) fails `dev`/`build` with a clear
+message.
+
+## CLI (`pnpm exec aces <command>`)
+
+| Command | Does |
+|---|---|
+| `setup` | Writes `.env.local`, sets the App ID, imports the model and demo/starter content, creates Live Preview URLs, runs doctor. `--yes` + flags for unattended runs |
+| `sync` | Validates config vs code, regenerates the registry. `--check` (CI), `--contentful` (push page body rules + Live Preview URLs) |
+| `component add <name>` | Scaffolds `src/libs/cf/lib/cf-<name>/`, adds it to `components` and a page body (`--body`, default `default`), creates the content type (`--no-model` to skip) |
+| `page-body add <name>` | Adds a named page body; asks which components (or `--components a,b`) |
+| `page add <name>` | Scaffolds `src/app/[lang]/<plural>/[slug]/` (+ `--listing`), adds it to `pageTypes`, creates the content type. `--body <pageBody|richText>`, `--path <segment>` |
+| `models import\|export` | Content model ⇄ `contentful/models.json` |
+| `content import\|export` | Entries/assets ⇄ `contentful/content.json` |
+| `previews` | Recreates the Live Preview URLs (e.g. after deploying) |
+| `doctor` | Checks env, tokens, the Apps entry, config vs code, and that every configured content type exists |
+
+After a CLI command creates or changes content types, run
+`aces models export` so `contentful/models.json` matches the space.
+
+## Recipes
+
+### Add a Contentful component
+
+```bash
+pnpm exec aces component add "Stat Strip" --description "Row of big numbers"
+```
+
+Then fill in the generated files in `src/libs/cf/lib/cf-stat-strip/`:
+
+| File | Role |
+|---|---|
+| `services.ts` | GraphQL fragment + query by ID (`fetch<Name>Data`). Add fields here |
+| `render.tsx` | `"use client"` presentational component. Add `ContentfulLivePreview.getProps({ entryId, fieldId, locale })` to editable elements |
+| `index.tsx` | Server component: fetch, then render (live site) |
+| `client.tsx` | Client component: fetch + `useContentfulLiveUpdates` (Draft Mode) |
+| `skeleton.tsx` | Loading/fallback state |
+
+Add the same fields to the content type in Contentful (or in
+`contentful/models.json` and `aces models import`). Components that are
+rendered inside other components (like Button, Link) don't need to be in
+`components` or a page body; only components editors place in a body do.
+
+### Create a page body and a page type
+
+```bash
+pnpm exec aces page-body add "Case Study" --components hero,richtextsection,"stat strip"
+pnpm exec aces page add "Case Study" --body caseStudy --listing
+```
+
+This creates `src/app/[lang]/case-studies/[slug]/{page,preview,services}`,
+`src/app/[lang]/case-studies/{page,services}`, the `caseStudy` content type
+(title, slug, pageBody, seo) and its Live Preview URL. To let another page
+type reuse a body, set its `body` to the same key and run
+`aces sync --contentful`.
+
+### Change which components a page type allows
+
+Edit the page body's `components` in `aces.config.ts`, then:
+
+```bash
+pnpm aces sync --contentful
+```
+
+### Toggle or tune a feature
+
+Edit `features` / `ui` in `aces.config.ts` (e.g. `search: false`,
+`articles.filters: "select"`). No other file needs to change.
+
+### Add a language
+
+Add the locale in Contentful, add it to `i18n.locales`, and add UI strings in
+`src/libs/i18n/locale/<code>/`.
+
+### Rebrand
+
+Edit `@theme` in `src/app/styles.css` and the fonts in
+`src/libs/theme/lib/config.ts`.
+
+## Conventions
+
+- Imports go through the `@aces/*` aliases, not deep relative paths across libs.
+- GraphQL documents use `gql` from `@aces/contentful`; `__typename` is added
+  automatically. Interpolate shared fragments (`MetadataFragment`,
+  `ImageFragment`…) instead of repeating fields.
+- Components accept `{ id, preview, lang }` (`CfFetchById`) plus optional
+  `nested` and `alignment`, and render a skeleton when data is missing.
+- Server components must not import client-only code. Anything with hooks or
+  Live Preview subscriptions lives in a `"use client"` file.
+- Content type ids are camelCase; GraphQL type names are their PascalCase.
+- Third-party tags (analytics, GTM) are not part of the framework; add them in
+  `src/app/layout.tsx` when a project needs them.

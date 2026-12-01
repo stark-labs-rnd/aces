@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // AGENTS.md is ACES's own guide; don't let `next dev` inject its block.
+  agentRules: false,
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "images.ctfassets.net" },

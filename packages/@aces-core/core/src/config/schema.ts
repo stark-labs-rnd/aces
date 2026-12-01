@@ -98,7 +98,10 @@ export const AcesConfigSchema = z
     site: z.object({
       name: z.string(),
       /** Matches the `appId` of the Apps entry in Contentful. */
-      appId: z.string().default("contentful-web"),
+      appId: z
+        .string()
+        .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "lowercase letters, numbers and dashes")
+        .default("contentful-web"),
       /** Public base URL; falls back to NEXT_PUBLIC_SITE_URL. */
       url: z.string().url().optional(),
     }),

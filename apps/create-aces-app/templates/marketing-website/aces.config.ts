@@ -15,8 +15,10 @@ import { defineAcesConfig } from "@aces-core/core/config";
 export default defineAcesConfig({
   site: {
     name: "ACES Marketing Website",
-    // Must match the `appId` field of the Apps entry in Contentful.
-    appId: process.env.NEXT_PUBLIC_CF_APP_ID || "contentful-web",
+    // The Apps entry in Contentful (navigation, logo, footer) whose `appId`
+    // matches this. Set by create-aces-app / `aces setup --app-id`; the
+    // content import writes it into the Apps entry.
+    appId: "contentful-web",
   },
 
   i18n: {

@@ -14,7 +14,7 @@ import { checkbox, confirm, input, select } from "@inquirer/prompts";
 import { Command } from "commander";
 import pc from "picocolors";
 
-import { pruneComponents, readTemplateComponents, withRequirements } from "./prune.js";
+import { pruneComponents, readTemplateComponents, setAppId, withRequirements } from "./prune.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const TEMPLATES_DIR = join(here, "../templates");
@@ -32,6 +32,7 @@ interface Options {
   local?: string;
   components?: string;
   demoContent?: boolean;
+  appId?: string;
   space?: string;
   environment?: string;
   deliveryToken?: string;
@@ -288,6 +289,19 @@ async function main(dirArg: string | undefined, opts: Options) {
   const withDeps = withRequirements(components, selected);
   const added = withDeps.filter((id) => !selected.includes(id));
 
+  // App ID: the Apps entry (navigation, logo, footer) this site reads.
+  const APP_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  const appId =
+    opts.appId ??
+    (interactive
+      ? await input({
+          message: "App ID (identifies this site's Apps entry in Contentful)",
+          default: toPackageName(target),
+          validate: (v) => APP_ID.test(v) || "Lowercase letters, numbers and dashes",
+        })
+      : toPackageName(target));
+  if (!APP_ID.test(appId)) throw new UserError(`Invalid app ID "${appId}" (lowercase letters, numbers and dashes).`);
+
   // Demo content: --demo-content / --no-demo-content, otherwise ask (default yes).
   const demoContent =
     opts.demoContent ??
@@ -298,6 +312,7 @@ async function main(dirArg: string | undefined, opts: Options) {
   log.step(`Creating ${pc.cyan(relative(process.cwd(), target) || ".")} from ${template}`);
   copyTemplate(template, target);
   const removed = await pruneComponents(target, components, withDeps);
+  await setAppId(target, appId);
   if (added.length) {
     log.ok(`Added required: ${added.map((id) => available.find((c) => c.id === id)?.title).join(", ")}`);
   }
@@ -350,6 +365,7 @@ async function main(dirArg: string | undefined, opts: Options) {
     flag("preview-token", opts.previewToken);
     flag("management-token", opts.managementToken);
     flag("site-url", opts.siteUrl);
+    flag("app-id", appId);
     if (demoContent !== undefined) pass.push(demoContent ? "--demo-content" : "--no-demo-content");
     if (!interactive) pass.push("--yes");
     const [cmd, args] = execArgs(pm, "aces", ["setup", ...pass]);
@@ -392,6 +408,7 @@ const program = new Command()
   .option("--components <list>", 'components to include, comma-separated titles or ids, or "all" (default: ask / all)')
   .option("--demo-content", "import demo content (default)")
   .option("--no-demo-content", "import only a minimal starter (Apps entry + empty Home page)")
+  .option("--app-id <id>", "App ID for the Apps entry (default: ask / the folder name)")
   .option("--local <path>", "install @aces-core packages packed from a local ACES repo (testing)")
   .option("--space <id>", "Contentful space ID (passed to aces setup)")
   .option("--environment <id>", "Contentful environment")

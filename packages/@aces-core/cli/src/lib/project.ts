@@ -56,7 +56,7 @@ export const loadEnv = (root: string): Record<string, string> => {
 export const loadProject = async (start?: string): Promise<Project> => {
   const root = findProjectRoot(start);
   const env = loadEnv(root);
-  // aces.config.ts may read process.env (e.g. NEXT_PUBLIC_CF_APP_ID).
+  // aces.config.ts may read process.env.
   for (const [k, v] of Object.entries(env)) process.env[k] ??= v;
 
   const jiti = createJiti(import.meta.url, { interopDefault: true, moduleCache: false, fsCache: false });

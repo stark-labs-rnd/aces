@@ -1,7 +1,6 @@
 import React from "react";
 import Script from "next/script";
 import { draftMode, headers } from "next/headers";
-import { GoogleTagManager } from "@next/third-parties/google";
 
 import { LocaleHeader, resolveLocale } from "@aces-core/core/i18n";
 import { headerFont, primaryFont } from "@aces/theme";
@@ -38,14 +37,12 @@ export default async function RootLayout({
   );
   const { isEnabled } = await draftMode();
   const appId = acesConfig.site.appId;
-  const gtmId = process.env.NEXT_PUBLIC_CF_GTM_ID || "";
 
   return (
     <html
       lang={lang}
       className={`${headerFont.variable} ${primaryFont.variable}`}
     >
-      {gtmId && <GoogleTagManager gtmId={gtmId} />}
       <body className="bg-background" suppressHydrationWarning>
         <HeaderServer
           appId={appId}

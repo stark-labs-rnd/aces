@@ -13,7 +13,7 @@ export async function importCommand(mode: Mode) {
   const file = mode === "models" ? project.paths.models : project.paths.content;
   if (!existsSync(file)) throw new CliError(`${relative(project.root, file)} not found.`);
   log.step(`Importing ${mode} into ${creds.spaceId}/${creds.environmentId}`);
-  await importFile(creds, file, mode, mode === "content" && existsSync(project.paths.assets) ? project.paths.assets : undefined);
+  await importFile(creds, file, mode, mode === "content" && existsSync(project.paths.assets) ? project.paths.assets : undefined, project.config.site.appId);
   log.ok(`Imported ${relative(project.root, file)}`);
 }
 

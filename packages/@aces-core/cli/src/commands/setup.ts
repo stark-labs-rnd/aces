@@ -3,6 +3,7 @@ import { confirm, input, password } from "@inquirer/prompts";
 
 import { importFile } from "../lib/contentful.js";
 import { CliError, log } from "../lib/log.js";
+import { editConfig, section } from "../lib/config-edit.js";
 import { loadProject, requireCma, writeEnv } from "../lib/project.js";
 import { generateSecret, previewSecret } from "../lib/secret.js";
 import { printChecks, runChecks } from "./doctor.js";
@@ -17,7 +18,8 @@ export interface SetupOptions {
   previewToken?: string;
   managementToken?: string;
   siteUrl?: string;
-  gtmId?: string;
+  /** Apps entry ID (aces.config.ts site.appId). */
+  appId?: string;
   yes?: boolean;
   models: boolean;
   content: boolean;
@@ -25,6 +27,8 @@ export interface SetupOptions {
   demoContent?: boolean;
   previews: boolean;
 }
+
+const APP_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 const FIELDS = [
   { key: "NEXT_PUBLIC_CF_SPACE", opt: "space", label: "Contentful space ID", secret: false },
@@ -41,7 +45,26 @@ const FIELDS = [
  * Values come from flags, then existing env, then prompts (unless --yes).
  */
 export async function setupCommand(opts: SetupOptions) {
-  const project = await loadProject();
+  let project = await loadProject();
+
+  // App ID: which Apps entry (navigation, logo, footer) this site reads.
+  const appId =
+    opts.appId ??
+    (opts.yes
+      ? project.config.site.appId
+      : await input({
+          message: "App ID (identifies this site's Apps entry in Contentful)",
+          default: project.config.site.appId,
+          validate: (v) => APP_ID.test(v) || "Lowercase letters, numbers and dashes",
+        }));
+  if (!APP_ID.test(appId)) throw new CliError(`Invalid app ID "${appId}" (lowercase letters, numbers and dashes).`);
+  if (appId !== project.config.site.appId) {
+    await editConfig(project.root, (config) => {
+      section(config, "site").appId = appId;
+    });
+    project = await loadProject();
+    log.ok(`aces.config.ts: site.appId = "${appId}"`);
+  }
   const values: Record<string, string> = {};
 
   for (const f of FIELDS) {
@@ -55,10 +78,8 @@ export async function setupCommand(opts: SetupOptions) {
     if (!value && "fallback" in f) value = f.fallback;
     if (value) values[f.key] = value;
   }
-  if (opts.gtmId) values.NEXT_PUBLIC_CF_GTM_ID = opts.gtmId;
   values.NEXT_PUBLIC_CF_GRAPHQL_URL =
     project.env.NEXT_PUBLIC_CF_GRAPHQL_URL || "https://graphql.contentful.com/content/v1/spaces";
-  values.NEXT_PUBLIC_CF_APP_ID = project.env.NEXT_PUBLIC_CF_APP_ID || project.config.site.appId;
   values.CF_PREVIEW_SECRET = previewSecret(project.env) || generateSecret();
 
   const missing = FIELDS.filter((f) => !values[f.key]).map((f) => `--${f.opt.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`);
@@ -85,7 +106,7 @@ export async function setupCommand(opts: SetupOptions) {
         : await confirm({ message: "Include demo content (sample pages and navigation)?", default: true }));
     const file = demo || !existsSync(project.paths.starter) ? project.paths.content : project.paths.starter;
     log.step(demo ? "Importing demo content" : "Importing starter content (Apps entry + empty Home page)");
-    await importFile(creds, file, "content", existsSync(project.paths.assets) ? project.paths.assets : undefined);
+    await importFile(creds, file, "content", existsSync(project.paths.assets) ? project.paths.assets : undefined, project.config.site.appId);
   }
   if (opts.previews) {
     log.step("Live Preview URLs");

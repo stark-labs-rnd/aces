@@ -12,6 +12,10 @@ Framework for Contentful + Next.js sites.
 
 The packages hold the engine (versioned, identical in every project). The
 template holds the skin (components and UI that each project owns and edits).
+Each project is driven by one `aces.config.ts`; see the template's
+[README](apps/create-aces-app/templates/marketing-website/README.md) for
+features and [AGENTS.md](apps/create-aces-app/templates/marketing-website/AGENTS.md)
+for architecture, conventions and recipes.
 
 ## Create a project
 
@@ -22,7 +26,8 @@ npx create-aces-app my-site --yes --space <id> --delivery-token <cda> \
 ```
 
 It asks for the template, which page components to include (`--components
-"Hero,Lockup"` or `all`), and whether to import demo content
+"Hero,Lockup"` or `all`), the App ID (`--app-id`, default: the folder name),
+and whether to import demo content
 (`--no-demo-content` imports only an Apps entry and an empty Home page). Then it
 installs with the package manager you ran it with (`--pm` to override) and runs
 `aces setup`. Image and Rich Text are always included; components that others
