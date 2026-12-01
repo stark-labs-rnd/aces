@@ -448,7 +448,9 @@ export const fetch${n.pascal}Listing = async (
   "page.tsx": `import type { Metadata } from "next";
 import { draftMode } from "next/headers";
 
-import { PaginationUrlParam, Pagination } from "@aces/features";
+import acesConfig from "@aces/config";
+import { fetchSpecialtyPageData } from "@aces/contentful";
+import { buildMetadata, PaginationUrlParam, Pagination } from "@aces/features";
 import { defaultLocale } from "@aces/i18n";
 import { Box, Container, H1, Link } from "@aces/ui";
 
@@ -457,7 +459,25 @@ import { fetch${n.pascal}Listing, PAGE_SIZE } from "./services";
 type Params = Promise<{ lang?: string }>;
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
-export const metadata: Metadata = { title: "${n.plural}" };
+/**
+ * The Page entry whose Specialty Page is this listing's value holds its
+ * title and SEO (aces.config.ts pageTypes.${o.key}.specialtyPage).
+ */
+const fetchListingPage = async (preview: boolean, lang: string) => {
+  const value = acesConfig.pageTypes.${o.key}?.specialtyPage;
+  if (!value) return undefined;
+  const { pageResponse } = await fetchSpecialtyPageData(value, preview, lang);
+  return pageResponse.data.pageCollection.items[0] as
+    | { title?: string; seo?: Parameters<typeof buildMetadata>[0] }
+    | undefined;
+};
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { lang = defaultLocale } = await params;
+  const { isEnabled } = await draftMode();
+  const page = await fetchListingPage(isEnabled, lang);
+  return page?.seo ? buildMetadata(page.seo, {}) : { title: page?.title ?? "${n.plural}" };
+}
 
 /** ${n.plural} listing (aces.config.ts pageTypes.${o.key}.listing). */
 export default async function ${n.pascal}ListingPage({
@@ -470,11 +490,14 @@ export default async function ${n.pascal}ListingPage({
   const { lang = defaultLocale } = await params;
   const page = Math.max(1, Number((await searchParams)[PaginationUrlParam]) || 1);
   const { isEnabled } = await draftMode();
-  const { total, items } = await fetch${n.pascal}Listing(page, isEnabled, lang);
+  const [{ total, items }, listingPage] = await Promise.all([
+    fetch${n.pascal}Listing(page, isEnabled, lang),
+    fetchListingPage(isEnabled, lang),
+  ]);
 
   return (
     <Container paddingY={8}>
-      <H1 marginBottom={6}>${n.plural}</H1>
+      <H1 marginBottom={6}>{listingPage?.title ?? "${n.plural}"}</H1>
       <Box component="ul">
         {items.map((item) => (
           <Box component="li" key={item.sys.id} marginBottom={3}>

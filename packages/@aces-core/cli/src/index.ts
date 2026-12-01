@@ -53,7 +53,7 @@ program
   .command("sync")
   .description("Validate aces.config.ts against the code and regenerate the component registry")
   .option("--check", "Change nothing; fail if anything is out of date (for CI)")
-  .option("--contentful", "Also push page body rules and Live Preview URLs to Contentful")
+  .option("--contentful", "Also push page body rules, Specialty Pages, Internal Link targets and Live Preview URLs to Contentful")
   .option("--site-url <url>", "Site URL for Live Preview URLs (with --contentful)")
   .action(syncCommand);
 
@@ -101,6 +101,7 @@ page
   .option("--body <name>", "a page body key, or \"richText\" (default: ask)")
   .option("--listing", "also scaffold a paginated listing page")
   .option("--path <segment>", "URL segment (default: kebab-case plural of the name)")
+  .option("--specialty-page <value>", "Specialty Page value for the listing (default: \"<Plural> Listing\")")
   .option("--no-model", "Only scaffold code; don't touch Contentful")
   .option("-y, --yes", "Never prompt")
   .action(pageAddCommand);

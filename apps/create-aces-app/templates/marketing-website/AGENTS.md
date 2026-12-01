@@ -107,11 +107,19 @@ caseStudy: {
   contentType: "caseStudy",
   route: "/case-studies/[slug]",   // under src/app/[lang]
   listing: "/case-studies",        // optional
+  specialtyPage: "Case Studies Listing", // optional; needs listing
   body: "caseStudy",               // a pageBodies key, or "richText"
   bodyField: "pageBody",           // optional; default pageBody / body
   preview: "/api/draft/…",         // optional; default /api/draft/page-type?type=caseStudy…
 }
 ```
+
+**Specialty Pages.** A Page entry's Specialty Page field marks it as the
+home page (`Homepage`) or as the Page that holds a listing's title and SEO
+(`Articles Listing`, and one per page type listing, e.g. `Case Studies
+Listing`). The field's options come from the config: `aces sync` writes them
+to `contentful/models.json` and `--contentful` to the space. A Page with a
+Specialty Page redirects to that path, and links to it resolve there.
 
 The schema validates on import, so a bad reference (unknown component in a
 page body, unknown body on a page type) fails `dev`/`build` with a clear
@@ -125,7 +133,7 @@ message.
 | `sync` | Validates config vs code, regenerates the registry. `--check` (CI), `--contentful` (push page body rules + Live Preview URLs) |
 | `component add <name>` | Scaffolds `src/libs/cf/lib/cf-<name>/`, adds it to `components` and a page body (`--body`, default `default`), creates the content type (`--no-model` to skip) |
 | `page-body add <name>` | Adds a named page body; asks which components (or `--components a,b`) |
-| `page add <name>` | Scaffolds `src/app/[lang]/<plural>/[slug]/` (+ `--listing`), adds it to `pageTypes`, creates the content type. `--body <pageBody|richText>`, `--path <segment>` |
+| `page add <name>` | Scaffolds `src/app/[lang]/<plural>/[slug]/` (+ `--listing`), adds it to `pageTypes`, creates the content type. `--body <pageBody|richText>`, `--path <segment>`, `--specialty-page <value>` (listing only; default `<Plural> Listing`) |
 | `component remove <name>` | Deletes the folder and exports, removes it from `components` and every page body and from `contentful/*.json`. Refuses if other code uses it (`--force`). `--contentful` pushes the change; `--delete-content-type` deletes the type in the space if it has no entries |
 | `page-body remove <key>` | Removes a page body that no page type uses |
 | `page remove <key>` | Deletes the page type's routes and config entry and its content type from `contentful/*.json` (same Contentful flags). Page can't be removed; Article needs `--force` (prefer `features.articles: false`) |

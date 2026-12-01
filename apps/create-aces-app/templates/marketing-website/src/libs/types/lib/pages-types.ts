@@ -10,9 +10,13 @@ export interface PageProps {
   slug: string;
 }
 
+/**
+ * Built-in Specialty Page values. Page types with a listing add their own
+ * (aces.config.ts pageTypes[].specialtyPage).
+ */
 export enum SpecialtyPages {
   Homepage = "Homepage",
-  Articles = "Articles",
+  Articles = "Articles Listing",
 }
 
 export enum RouteDirectory {
@@ -26,10 +30,10 @@ export type PageLinkTypes = "Page" | "Article" | "PdfDocument";
 
 export interface PageLinkProps {
   slug: string;
-  specialtyPage?: SpecialtyPages;
+  specialtyPage?: string;
   parentPage?: {
     slug: string;
-    specialtyPage?: SpecialtyPages;
+    specialtyPage?: string;
   };
   __typename: PageLinkTypes;
 }

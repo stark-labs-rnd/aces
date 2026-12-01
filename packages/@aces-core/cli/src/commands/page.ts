@@ -16,6 +16,8 @@ export interface PageAddOptions {
   listing?: boolean;
   /** URL segment (default: kebab-case plural, e.g. case-studies). */
   path?: string;
+  /** Specialty Page value for the listing (default: "<Plural> Listing"). */
+  specialtyPage?: string;
   model: boolean;
   yes?: boolean;
 }
@@ -52,6 +54,11 @@ export async function pageAddCommand(name: string, opts: PageAddOptions) {
   const bodyField = richText ? "body" : "pageBody";
   const route = `/${segment}/[slug]`;
   const listing = opts.listing ? `/${segment}` : undefined;
+  const specialtyPage = listing ? (opts.specialtyPage ?? `${n.plural} Listing`) : undefined;
+  if (specialtyPage) {
+    const taken = ["Homepage", ...Object.values(project.config.pageTypes).map((pt) => pt.specialtyPage)];
+    if (taken.includes(specialtyPage)) throw new CliError(`Specialty Page "${specialtyPage}" is already used (pass --specialty-page).`);
+  }
 
   log.step(`Scaffolding ${n.display} (${route}${listing ? ` + ${listing}` : ""})`);
   const created = scaffoldPageType(project, n, {
@@ -69,11 +76,11 @@ export async function pageAddCommand(name: string, opts: PageAddOptions) {
       title: n.display,
       contentType: n.contentType,
       route,
-      ...(listing ? { listing } : {}),
+      ...(listing ? { listing, specialtyPage } : {}),
       body,
     };
   });
-  log.ok(`aces.config.ts: pageTypes.${key}`);
+  log.ok(`aces.config.ts: pageTypes.${key}${specialtyPage ? ` (Specialty Page "${specialtyPage}")` : ""}`);
 
   project = await loadProject();
   await runSync(project, { quiet: true });

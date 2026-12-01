@@ -40,6 +40,8 @@ export const PageBodySchema = z.object({
 });
 
 export const RICH_TEXT_BODY = "richText";
+/** Specialty Page value for the home page (always available). */
+export const HOMEPAGE = "Homepage";
 
 /** A routable content type (Page, Article, Case Study...). */
 export const PageTypeSchema = z.object({
@@ -50,6 +52,11 @@ export const PageTypeSchema = z.object({
   route: z.string().startsWith("/"),
   /** Optional listing route, e.g. "/case-studies". */
   listing: z.string().startsWith("/").optional(),
+  /**
+   * Specialty Page value that marks the Page entry holding the listing's
+   * SEO (and title), e.g. "Case Studies Listing". Requires `listing`.
+   */
+  specialtyPage: z.string().optional(),
   /** A `pageBodies` key, or "richText" for a single rich text field. */
   body: z.string(),
   /** Contentful field that holds the body. */
@@ -172,7 +179,18 @@ export const AcesConfigSchema = z
         }
       }
     }
+    const specialty = new Map<string, string>([[HOMEPAGE, "(built in)"]]);
     for (const [key, pt] of Object.entries(cfg.pageTypes)) {
+      if (pt.specialtyPage) {
+        if (!pt.listing) {
+          ctx.addIssue({ code: "custom", path: ["pageTypes", key, "specialtyPage"], message: "needs a listing route" });
+        }
+        const other = specialty.get(pt.specialtyPage);
+        if (other) {
+          ctx.addIssue({ code: "custom", path: ["pageTypes", key, "specialtyPage"], message: `"${pt.specialtyPage}" is already used by ${other}` });
+        }
+        specialty.set(pt.specialtyPage, key);
+      }
       if (pt.body !== RICH_TEXT_BODY && !(pt.body in cfg.pageBodies)) {
         ctx.addIssue({
           code: "custom",
@@ -206,3 +224,13 @@ export type AcesLocale = z.output<typeof LocaleSchema>;
 export type AcesComponent = z.output<typeof ComponentSchema>;
 export type AcesPageBody = z.output<typeof PageBodySchema>;
 export type AcesPageType = AcesConfig["pageTypes"][string];
+
+/** Specialty Page values -> path: Homepage plus every page type listing. */
+export const specialtyPagePaths = (cfg: Pick<AcesConfig, "pageTypes">): Record<string, string> => ({
+  [HOMEPAGE]: "/",
+  ...Object.fromEntries(
+    Object.values(cfg.pageTypes)
+      .filter((pt) => pt.specialtyPage && pt.listing)
+      .map((pt) => [pt.specialtyPage!, pt.listing!]),
+  ),
+});

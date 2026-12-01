@@ -96,7 +96,7 @@ const finish = async (project: Project, opts: RemoveOptions, contentTypes: strin
   if (opts.contentful || opts.deleteContentType) await syncContentful(fresh);
   if (opts.deleteContentType) await deleteContentTypes(fresh, contentTypes);
   else if (!opts.contentful) {
-    log.info("Contentful unchanged. `aces sync --contentful` updates page body rules and previews there.");
+    log.info("Contentful unchanged. `aces sync --contentful` updates page body rules, Specialty Pages, link targets and previews there.");
   }
 };
 
@@ -215,8 +215,19 @@ export async function pageRemoveCommand(key: string, opts: RemoveOptions) {
 
   await ask(
     opts,
-    `Remove pageTypes.${key}: delete src/app/[lang]${pt.route}${pt.listing ? ` and ${pt.listing}` : ""}${opts.keepModel ? "" : `, and ${pt.contentType} from contentful/*.json`}?`,
+    `Remove pageTypes.${key}: delete src/app/[lang]${pt.route}${pt.listing ? ` and ${pt.listing}` : ""}${pt.specialtyPage ? `, the Specialty Page "${pt.specialtyPage}"` : ""}${opts.keepModel ? "" : `, and ${pt.contentType} from contentful/*.json`}?`,
   );
+  if (pt.specialtyPage && (opts.contentful || opts.deleteContentType)) {
+    const creds = requireCma(project.env);
+    const used = await cmaClient(creds).entry.getMany({
+      spaceId: creds.spaceId,
+      environmentId: creds.environmentId,
+      query: { content_type: "page", "fields.specialtyPage": pt.specialtyPage, limit: 1 },
+    });
+    if (used.total) {
+      log.warn(`A Page entry still has Specialty Page "${pt.specialtyPage}". It will fail validation on its next publish; change or archive it in Contentful.`);
+    }
+  }
   removeRoute(project, pt.route, true);
   if (pt.listing) removeRoute(project, pt.listing, false);
   await editConfig(project.root, (config: any) => {

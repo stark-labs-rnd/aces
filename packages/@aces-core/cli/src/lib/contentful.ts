@@ -370,6 +370,26 @@ export const setBodyAllowedTypes = async (
   return true;
 };
 
+/** Set the allowed values (`in` validation) of a Symbol field. Returns false when unchanged. */
+export const setAllowedValues = async (
+  creds: CfCredentials,
+  { contentType, field, values }: { contentType: string; field: string; values: string[] },
+): Promise<boolean> => {
+  const client = cmaClient(creds);
+  const params = { spaceId: creds.spaceId, environmentId: creds.environmentId, contentTypeId: contentType };
+  const ct = await client.contentType.get(params);
+  const target = ct.fields.find((f) => f.id === field);
+  if (!target) throw new CliError(`${contentType}.${field} not found in the space.`);
+  const validations = target.validations ?? [];
+  const rule = validations.find((v) => Array.isArray(v.in));
+  const current = (rule?.in ?? []) as string[];
+  if (current.length === values.length && current.every((v, i) => v === values[i])) return false;
+  target.validations = [...validations.filter((v) => v !== rule), { in: values }];
+  const updated = await client.contentType.update(params, ct);
+  await client.contentType.publish(params, updated);
+  return true;
+};
+
 type CmaField = Parameters<ReturnType<typeof cmaClient>["contentType"]["createWithId"]>[1]["fields"][number];
 
 /** Create a routable page type content type (title, slug, SEO, body). */

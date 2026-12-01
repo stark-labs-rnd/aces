@@ -17,6 +17,7 @@
 - Google Tag Manager and `@next/third-parties` (`--gtm-id`); add tags per project.
 
 ### Added
+- Specialty Pages come from `aces.config.ts`: Homepage plus one per page type listing (`pageTypes[].specialtyPage`). "News & PR" is now "Articles Listing" (the code expected "Articles", so it never matched). `aces page add --listing` / `page remove` add and remove the value; redirects, links and Live Preview resolve them from the config.
 - App ID is asked for by create-aces-app / `aces setup --app-id`, written to `aces.config.ts`, and stamped into the Apps entry on content import (no more `NEXT_PUBLIC_CF_APP_ID`).
 - `AGENTS.md` is a full guide to the framework (architecture, config, CLI, recipes); `CLAUDE.md` points to it. `next dev` no longer injects its block (`agentRules: false`).
 - `aces.config.ts` is the one config: `components`, `pageBodies` and `pageTypes` registries, plus article/search/UI options (moved from `package.json` `aces` and `src/libs/features/config.ts`).

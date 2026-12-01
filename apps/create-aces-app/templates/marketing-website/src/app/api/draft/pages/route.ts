@@ -1,8 +1,7 @@
 import { createDraftHandler } from "@aces-core/contentful/draft";
 
 import { cfPreviewClient, gql } from "@aces/contentful";
-import { EnableArticles } from "@aces/features";
-import { RouteDirectory, SpecialtyPages } from "@aces/types";
+import { specialtyPagePath } from "@aces/utils";
 
 const PageQuery = gql`
   query ($slug: String!, $locale: String!) {
@@ -35,10 +34,8 @@ export const GET = createDraftHandler({
     const page = data?.pageCollection?.items?.[0];
     if (!page) return null;
 
-    if (page.specialtyPage === SpecialtyPages.Homepage)
-      return RouteDirectory.Homepage;
-    if (page.specialtyPage === SpecialtyPages.Articles && EnableArticles)
-      return RouteDirectory.Articles;
+    const special = specialtyPagePath(page.specialtyPage);
+    if (special) return special;
     if (page.parentPage?.slug) return `/${page.parentPage.slug}/${slug}`;
     return `/${slug}`;
   },

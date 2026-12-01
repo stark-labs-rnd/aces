@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { generateRegistry } from "@aces-core/core/codegen";
-import { RICH_TEXT_BODY } from "@aces-core/core/config";
+import { RICH_TEXT_BODY, specialtyPagePaths } from "@aces-core/core/config";
 
 import type { Project } from "./project.js";
 
@@ -64,14 +64,43 @@ export const validateProject = (project: Project): Pick<SyncResult, "errors" | "
   return { errors, warnings };
 };
 
+/** Page.specialtyPage options: Homepage + every page type listing. */
+export const specialtyPageRule = (project: Project) => ({
+  contentType: "page",
+  field: "specialtyPage",
+  values: Object.keys(specialtyPagePaths(project.config)),
+});
+
+/** contentful/models.json with Page.specialtyPage options from the config. */
+const modelsWithSpecialtyPages = (project: Project): string | undefined => {
+  if (!existsSync(project.paths.models)) return undefined;
+  const current = readFileSync(project.paths.models, "utf8");
+  const models = JSON.parse(current) as {
+    contentTypes?: { sys: { id: string }; fields: { id: string; validations?: Record<string, unknown>[] }[] }[];
+  };
+  const rule = specialtyPageRule(project);
+  const field = models.contentTypes
+    ?.find((ct) => ct.sys.id === rule.contentType)
+    ?.fields.find((f) => f.id === rule.field);
+  if (!field) return current;
+  const validations = field.validations ?? [];
+  const i = validations.findIndex((v) => Array.isArray(v.in));
+  if (i === -1) validations.push({ in: rule.values });
+  else validations[i] = { ...validations[i], in: rule.values };
+  field.validations = validations;
+  return `${JSON.stringify(models, null, 2)}\n`;
+};
+
 /** Generated files, from the config. */
 export const generatedFiles = (project: Project): Record<string, string> => {
   const registry = generateRegistry(
     Object.entries(project.config.components).map(([key, c]) => ({ key, name: c.name })),
   );
+  const models = modelsWithSpecialtyPages(project);
   return {
     [project.paths.registry.server]: registry.server,
     [project.paths.registry.client]: registry.client,
+    ...(models ? { [project.paths.models]: models } : {}),
   };
 };
 

@@ -94,7 +94,8 @@ export default defineAcesConfig({
 
   /**
    * Routable content types. `aces page add <name>` scaffolds the route,
-   * services and Live Preview client, and adds it here.
+   * services and Live Preview client, and adds it here. `specialtyPage`
+   * is the Page entry (Specialty Page field) that holds a listing's SEO.
    */
   pageTypes: {
     page: {
@@ -109,6 +110,7 @@ export default defineAcesConfig({
       contentType: "article",
       route: "/articles/[slug]",
       listing: "/articles",
+      specialtyPage: "Articles Listing",
       body: "richText",
       bodyField: "bodyCopy",
       preview: "/api/draft/articles?secret={secret}&slug={entry.fields.slug}&locale={locale}",

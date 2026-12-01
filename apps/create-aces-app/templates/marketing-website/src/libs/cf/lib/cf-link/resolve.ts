@@ -3,8 +3,8 @@ import {
   type CfLinkProps,
   type PageLinkProps,
   RouteDirectory,
-  SpecialtyPages,
 } from "@aces/types";
+import { specialtyPagePath } from "@aces/utils";
 
 export interface ResolvedLink {
   href: string;
@@ -31,10 +31,8 @@ export const pagePath = (page: PageLinkProps): string => {
     case "PdfDocument":
       return `${RouteDirectory.PDF}/${page.slug}`;
     default:
-      if (page.specialtyPage === SpecialtyPages.Homepage)
-        return RouteDirectory.Homepage;
-      if (page.specialtyPage === SpecialtyPages.Articles)
-        return RouteDirectory.Articles;
+      const special = specialtyPagePath(page.specialtyPage);
+      if (special) return special;
       return `/${page.parentPage ? `${page.parentPage.slug}/` : ""}${page.slug}`;
   }
 };

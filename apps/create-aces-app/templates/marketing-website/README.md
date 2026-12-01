@@ -107,8 +107,8 @@ Preview URLs to Contentful.
 | `component remove <name>` (`rm`) | Deletes the folder and exports, removes it from the config, page bodies and `contentful/*.json` | `--force` `--keep-model` `--contentful` `--delete-content-type` `--yes` |
 | `page-body add <name>` | Adds a named list of components to `pageBodies` (asks which) | `--components <list\|all>` `--title` `--yes` |
 | `page-body remove <key>` (`rm`) | Removes a page body no page type uses | `--yes` |
-| `page add <name>` | Scaffolds `/<plural>/[slug]` (+ listing), adds it to `pageTypes`, creates the content type and Live Preview URL, makes it linkable | `--body <key\|richText>` `--listing` `--path <segment>` `--no-model` `--yes` |
-| `page remove <key>` (`rm`) | Deletes the routes, config entry and model entry | `--force` (Article only) `--keep-model` `--contentful` `--delete-content-type` `--yes` |
+| `page add <name>` | Scaffolds `/<plural>/[slug]` (+ listing with its own Specialty Page, e.g. "Case Studies Listing"), adds it to `pageTypes`, creates the content type and Live Preview URL, makes it linkable | `--body <key\|richText>` `--listing` `--specialty-page <value>` `--path <segment>` `--no-model` `--yes` |
+| `page remove <key>` (`rm`) | Deletes the routes, config entry, model entry and its Specialty Page value | `--force` (Article only) `--keep-model` `--contentful` `--delete-content-type` `--yes` |
 
 `pnpm aces <command> --help` shows the details. With npm use `npx aces <command>`. After a command creates or
 changes content types in Contentful, run `pnpm aces models export` so
@@ -147,6 +147,10 @@ and footer. The site finds it by `site.appId` in `aces.config.ts`.
 so the two always match.
 
 ## Content model
+
+A Page's **Specialty Page** field marks the home page (`Homepage`) or the Page
+that holds a listing's title and SEO (`Articles Listing`, plus one per page
+type listing). The options come from `aces.config.ts`.
 
 Pages are a single **Page Body**: Hero, Rich Text Section, Image and the other
 components are blocks editors add and reorder. Links are **Internal Link**

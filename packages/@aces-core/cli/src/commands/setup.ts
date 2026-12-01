@@ -8,8 +8,8 @@ import { loadProject, requireCma, writeEnv } from "../lib/project.js";
 import { generateSecret, previewSecret } from "../lib/secret.js";
 import { printChecks, runChecks } from "./doctor.js";
 import { buildPreviewConfigurations } from "./previews.js";
-import { setBodyAllowedTypes, upsertPreviewEnvironment } from "../lib/contentful.js";
-import { internalLinkRule, pageBodyRules } from "../lib/sync.js";
+import { setAllowedValues, setBodyAllowedTypes, upsertPreviewEnvironment } from "../lib/contentful.js";
+import { internalLinkRule, pageBodyRules, specialtyPageRule } from "../lib/sync.js";
 
 export interface SetupOptions {
   space?: string;
@@ -98,6 +98,7 @@ export async function setupCommand(opts: SetupOptions) {
       if (await setBodyAllowedTypes(creds, rule)) log.ok(`${rule.contentType}.${rule.field} matches pageBodies.${project.config.pageTypes[rule.pageType]?.body}`);
     }
     if (await setBodyAllowedTypes(creds, internalLinkRule(project))) log.ok("internalLink.page links to every page type");
+    if (await setAllowedValues(creds, specialtyPageRule(project))) log.ok("page.specialtyPage matches the page type listings");
   }
   if (opts.content) {
     const demo =

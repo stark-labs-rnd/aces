@@ -1,8 +1,8 @@
-import { setBodyAllowedTypes, upsertPreviewEnvironment } from "../lib/contentful.js";
+import { setAllowedValues, setBodyAllowedTypes, upsertPreviewEnvironment } from "../lib/contentful.js";
 import { CliError, log } from "../lib/log.js";
 import { loadProject, requireCma, type Project } from "../lib/project.js";
 import { previewSecret } from "../lib/secret.js";
-import { internalLinkRule, pageBodyRules, syncLocal } from "../lib/sync.js";
+import { internalLinkRule, pageBodyRules, specialtyPageRule, syncLocal } from "../lib/sync.js";
 import { buildPreviewConfigurations } from "./previews.js";
 
 export interface SyncOptions {
@@ -21,6 +21,13 @@ export const syncContentful = async (project: Project, { siteUrl }: { siteUrl?: 
     const label = `${rule.contentType}.${rule.field}`;
     if (changed) log.ok(`${label}: ${rule.allowed.length} component types allowed`);
     else log.info(`${label}: up to date`);
+  }
+  const specialty = specialtyPageRule(project);
+  try {
+    if (await setAllowedValues(creds, specialty)) log.ok(`page.specialtyPage: ${specialty.values.join(", ")}`);
+    else log.info("page.specialtyPage: up to date");
+  } catch (error) {
+    log.warn(`page.specialtyPage not updated: ${(error as Error).message}`);
   }
   const link = internalLinkRule(project);
   try {
