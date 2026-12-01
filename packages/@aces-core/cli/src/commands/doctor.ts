@@ -3,7 +3,7 @@ import pc from "picocolors";
 import { cmaClient } from "../lib/contentful.js";
 import { loadProject, type Project } from "../lib/project.js";
 import { previewSecret } from "../lib/secret.js";
-import { syncLocal } from "../lib/sync.js";
+import { layerWarnings, syncLocal } from "../lib/sync.js";
 
 type Status = "ok" | "warn" | "fail";
 interface Check {
@@ -41,6 +41,12 @@ export const runChecks = async (project: Project): Promise<Check[]> => {
       : sync.changed.length
         ? { name: "Config vs code", status: "warn", detail: `out of date: ${sync.changed.join(", ")} (run \`aces sync\`)` }
         : { name: "Config vs code", status: "ok" },
+  );
+  const layers = layerWarnings(project);
+  checks.push(
+    layers.length
+      ? { name: "Layered Content Modeling", status: "warn", detail: layers.join("; ") }
+      : { name: "Layered Content Modeling", status: "ok" },
   );
 
   const required = [
