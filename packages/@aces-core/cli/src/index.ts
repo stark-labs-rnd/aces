@@ -30,7 +30,7 @@ program
   .option("--delivery-token <token>", "Content Delivery API token")
   .option("--preview-token <token>", "Content Preview API token")
   .option("--management-token <token>", "Content Management API token")
-  .option("--site-url <url>", "Public site URL used in Live Preview URLs")
+  .option("--site-url <url>", "Deployed site URL for Live Preview (default: aces.config.ts site.url or http://localhost:3000)")
   .option("--app-id <id>", "App ID: the Apps entry this site reads (aces.config.ts site.appId)")
   .option("-y, --yes", "Never prompt; fail if a value is missing")
   .option("--no-models", "Skip the content model import")
@@ -59,7 +59,7 @@ content.command("export").description("Export entries and assets to contentful/c
 program
   .command("previews")
   .description("Create or update Live Preview URLs from aces.config.ts and the component registry")
-  .option("--site-url <url>", "Override the site URL")
+  .option("--site-url <url>", "Site URL (default: aces.config.ts site.url or http://localhost:3000)")
   .action(previewsCommand);
 
 program

@@ -72,7 +72,7 @@ export async function optimizationAddCommand(opts: OptimizationAddOptions) {
   const environment = await ask(
     "Optimization environment (SDK keys)",
     opts.environment ?? project.env.NEXT_PUBLIC_CF_OPTIMIZATION_ENVIRONMENT,
-    project.env.NEXT_PUBLIC_CF_ENVIRONMENT || "master",
+    "main",
   );
 
   let components: string[];

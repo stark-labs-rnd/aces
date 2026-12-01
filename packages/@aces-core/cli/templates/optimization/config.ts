@@ -8,7 +8,7 @@ import { defaultLocale } from "@aces/i18n";
  */
 export const optimizationSettings = {
   spaceId: process.env.NEXT_PUBLIC_CF_OPTIMIZATION_CLIENT_ID ?? "",
-  environment: process.env.NEXT_PUBLIC_CF_OPTIMIZATION_ENVIRONMENT || "master",
+  environment: process.env.NEXT_PUBLIC_CF_OPTIMIZATION_ENVIRONMENT || "main",
   locale: defaultLocale,
 } as const;
 

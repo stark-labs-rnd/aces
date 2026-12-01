@@ -105,6 +105,9 @@ const ArticlePreviewBody = ({ slug }: ArticlePreviewClientProps) => {
   const lang = langParam as Locale;
 
   const [pageData, setPageData] = useState<any>(null);
+  // Share links need an absolute URL; read it after mount (no hydration mismatch).
+  const [origin, setOrigin] = useState("");
+  useEffect(() => setOrigin(window.location.origin), []);
   const { t } = useGetLocale(lang, "common");
 
   useEffect(() => {
@@ -149,7 +152,7 @@ const ArticlePreviewBody = ({ slug }: ArticlePreviewClientProps) => {
         >
           {ArticleFeatures.ShowSocialShare && (
             <SocialShareToolbar
-              url={`${process.env.NEXT_PUBLIC_SITE_URL}${RouteDirectory.Articles}/${slug}`}
+              url={`${origin}${RouteDirectory.Articles}/${slug}`}
               hideXTwitter
             />
           )}

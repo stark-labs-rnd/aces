@@ -9,6 +9,8 @@ import { estimateReadTime, flattenObjectArray, formatDate } from "@aces/utils";
 import { palette, shape } from "@aces/theme";
 import { Box, Container, Divider, FlexBox, H3, H6, Text } from "@aces/ui";
 import { CfImageCoverServer, CfRichTextRender } from "@aces/cf";
+
+import { siteOrigin } from "../../../site-origin";
 import {
   ArticleFeatures,
   ArticlePageBreadcrumbs,
@@ -99,7 +101,7 @@ export default async function ArticlePage({
           >
             {ArticleFeatures.ShowSocialShare && (
               <SocialShareToolbar
-                url={`${process.env.NEXT_PUBLIC_SITE_URL}${RouteDirectory.Articles}/${slug}`}
+                url={`${await siteOrigin()}${RouteDirectory.Articles}/${slug}`}
                 hideXTwitter
               />
             )}

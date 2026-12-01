@@ -108,6 +108,13 @@ export const writeEnv = (file: string, values: Record<string, string | undefined
   writeFileSync(file, `${out.join("\n")}\n`, { mode: 0o600 });
 };
 
+/**
+ * Base URL for Live Preview URLs: --site-url, aces.config.ts site.url,
+ * NEXT_PUBLIC_SITE_URL (older projects), else local dev.
+ */
+export const previewBaseUrl = (project: { config: { site: { url?: string } }; env: Record<string, string> }, override?: string) =>
+  override || project.config.site.url || project.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
 export interface CfCredentials {
   spaceId: string;
   environmentId: string;

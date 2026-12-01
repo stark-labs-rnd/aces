@@ -331,7 +331,7 @@ async function main(dirArg: string | undefined, opts: Options) {
       ),
     );
     optimizationClientId ??= await input({ message: "Optimization Client ID" });
-    optimizationEnvironment ??= await input({ message: "Optimization environment", default: opts.environment || "master" });
+    optimizationEnvironment ??= await input({ message: "Optimization environment", default: "main" });
     if (!optimizationComponents) {
       const kept = components.filter((c) => withDeps.includes(c.id) || c.core);
       optimizationComponents =
@@ -468,7 +468,7 @@ const program = new Command()
   .option("--delivery-token <token>", "Content Delivery API token")
   .option("--preview-token <token>", "Content Preview API token")
   .option("--management-token <token>", "Content Management API token")
-  .option("--site-url <url>", "Site URL for Live Preview")
+  .option("--site-url <url>", "deployed site URL for Live Preview (default: localhost)")
   .action(main);
 
 program.parseAsync().catch((error: unknown) => {

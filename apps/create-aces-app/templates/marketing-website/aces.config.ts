@@ -19,6 +19,10 @@ export default defineAcesConfig({
     // matches this. Set by create-aces-app / `aces setup --app-id`; the
     // content import writes it into the Apps entry.
     appId: "contentful-web",
+    // Public URL of the deployed site. Optional: used for Live Preview URLs
+    // (`aces previews`, default http://localhost:3000) and absolute links;
+    // without it the request host is used.
+    // url: "https://www.example.com",
   },
 
   i18n: {

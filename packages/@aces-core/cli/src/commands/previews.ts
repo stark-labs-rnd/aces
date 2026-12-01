@@ -1,5 +1,5 @@
 import { log } from "../lib/log.js";
-import { loadProject, requireCma } from "../lib/project.js";
+import { loadProject, previewBaseUrl, requireCma } from "../lib/project.js";
 import { upsertPreviewEnvironment, type PreviewConfiguration } from "../lib/contentful.js";
 import { CliError } from "../lib/log.js";
 import { previewSecret } from "../lib/secret.js";
@@ -40,8 +40,7 @@ export const buildPreviewConfigurations = (
 export async function previewsCommand(opts: { siteUrl?: string }) {
   const project = await loadProject();
   const creds = requireCma(project.env);
-  const siteUrl = opts.siteUrl || project.config.site.url || project.env.NEXT_PUBLIC_SITE_URL;
-  if (!siteUrl) throw new CliError("Missing site URL (--site-url or NEXT_PUBLIC_SITE_URL).");
+  const siteUrl = previewBaseUrl(project, opts.siteUrl);
   const secret = previewSecret(project.env);
   if (!secret) throw new CliError("Missing CF_PREVIEW_SECRET (run `aces setup`).");
 

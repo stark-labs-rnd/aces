@@ -1,6 +1,6 @@
 import { setAllowedValues, setBodyAllowedTypes, upsertPreviewEnvironment } from "../lib/contentful.js";
 import { CliError, log } from "../lib/log.js";
-import { loadProject, requireCma, type Project } from "../lib/project.js";
+import { loadProject, previewBaseUrl, requireCma, type Project } from "../lib/project.js";
 import { previewSecret } from "../lib/secret.js";
 import { internalLinkRule, pageBodyRules, specialtyPageRule, syncLocal } from "../lib/sync.js";
 import { buildPreviewConfigurations } from "./previews.js";
@@ -37,10 +37,10 @@ export const syncContentful = async (project: Project, { siteUrl }: { siteUrl?: 
     log.warn(`internalLink.page not updated: ${(error as Error).message}`);
   }
 
-  const url = siteUrl || project.config.site.url || project.env.NEXT_PUBLIC_SITE_URL;
+  const url = previewBaseUrl(project, siteUrl);
   const secret = previewSecret(project.env);
-  if (!url || !secret) {
-    log.warn("Skipped Live Preview URLs (needs NEXT_PUBLIC_SITE_URL and CF_PREVIEW_SECRET).");
+  if (!secret) {
+    log.warn("Skipped Live Preview URLs (needs CF_PREVIEW_SECRET; run `aces setup`).");
     return;
   }
   const configs = buildPreviewConfigurations(project, url, secret);

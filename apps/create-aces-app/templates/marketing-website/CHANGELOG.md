@@ -14,6 +14,7 @@
 - Added missing `@mui/system` and `@types/react-transition-group`.
 
 ### Removed
+- `NEXT_PUBLIC_SITE_URL` and the Site URL setup prompt. Live Preview uses `site.url` (aces.config.ts) or `--site-url`, default http://localhost:3000; metadata and share links use `site.url` or the request host.
 - Google Tag Manager and `@next/third-parties` (`--gtm-id`); add tags per project.
 
 ### Changed (content model, Layered Content Modeling)
@@ -30,6 +31,7 @@
 - `aces sync` writes page body components, Internal Link targets and Specialty Pages into `contentful/models.json`.
 
 ### Added
+- Optimization environment defaults to `main`.
 - Contentful Optimization (Optimization SDK v2): `aces optimization add`, `create-aces-app --optimization`, `aces component add --optimization`, `component add-optimization` / `remove-optimization`, the `aces-optimization` skill. Server-side variant resolution (flicker-free), preview panel in Draft Mode, consent modes, doctor checks. Replaces `features.personalization`.
 - Client components import cf components by path (no `@aces/cf` barrel in `"use client"` files).
 - `--delete-entries` on `component remove` / `page remove` (deletes the content type and its entries, after a confirmation with the count), and `aces models delete <id...>` for content types left behind. Both first remove the type from other types' link rules in the space.

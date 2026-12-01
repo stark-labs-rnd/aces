@@ -54,7 +54,6 @@ export const runChecks = async (project: Project): Promise<Check[]> => {
     "NEXT_PUBLIC_CF_SPACE",
     "NEXT_PUBLIC_CF_ACCESS_TOKEN",
     "NEXT_PUBLIC_CF_PREVIEW_ACCESS_TOKEN",
-    "NEXT_PUBLIC_SITE_URL",
   ];
   const missing = required.filter((k) => !env[k]);
   checks.push(

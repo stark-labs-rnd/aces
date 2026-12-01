@@ -18,12 +18,12 @@ import "swiper/css/pagination";
 
 import acesConfig from "@aces/config";
 
+import { siteOrigin } from "./site-origin";
 import "./styles.css";
 
 export async function generateMetadata() {
-  return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL!),
-  };
+  // Absolute URLs for social images: site.url, or the request host.
+  return { metadataBase: new URL(await siteOrigin()) };
 }
 
 export default async function RootLayout({

@@ -4,7 +4,7 @@ import { confirm, input, password } from "@inquirer/prompts";
 import { importFile } from "../lib/contentful.js";
 import { CliError, log } from "../lib/log.js";
 import { editConfig, section } from "../lib/config-edit.js";
-import { loadProject, requireCma, writeEnv } from "../lib/project.js";
+import { loadProject, previewBaseUrl, requireCma, writeEnv } from "../lib/project.js";
 import { generateSecret, previewSecret } from "../lib/secret.js";
 import { printChecks, runChecks } from "./doctor.js";
 import { buildPreviewConfigurations } from "./previews.js";
@@ -36,7 +36,6 @@ const FIELDS = [
   { key: "NEXT_PUBLIC_CF_ACCESS_TOKEN", opt: "deliveryToken", label: "Content Delivery API token", secret: true },
   { key: "NEXT_PUBLIC_CF_PREVIEW_ACCESS_TOKEN", opt: "previewToken", label: "Content Preview API token", secret: true },
   { key: "NEXT_CF_MANAGEMENT_TOKEN", opt: "managementToken", label: "Content Management API token", secret: true },
-  { key: "NEXT_PUBLIC_SITE_URL", opt: "siteUrl", label: "Site URL", secret: false, fallback: "http://localhost:3000" },
 ] as const;
 
 /**
@@ -112,7 +111,7 @@ export async function setupCommand(opts: SetupOptions) {
   }
   if (opts.previews) {
     log.step("Live Preview URLs");
-    const configs = await buildPreviewConfigurations(project, values.NEXT_PUBLIC_SITE_URL, values.CF_PREVIEW_SECRET);
+    const configs = await buildPreviewConfigurations(project, previewBaseUrl(project, opts.siteUrl), values.CF_PREVIEW_SECRET);
     log.ok(`Preview environment ${await upsertPreviewEnvironment(creds, configs)}`);
   }
 
