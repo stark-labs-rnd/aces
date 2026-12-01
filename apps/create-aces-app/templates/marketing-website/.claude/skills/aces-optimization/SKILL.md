@@ -108,6 +108,14 @@ as a new visitor (ACES hooks it to reset the SDK profile, not only the panel's
 overrides, and drops `utm_*` from the URL first). Outside Draft Mode, use a
 private window.
 
+Troubleshooting: "Experience API request … may not be retried" with a 404
+means the browser sent a visitor id from another space (the `ctfl-opt-aid`
+cookie is shared by every site on the host, e.g. two dev servers on
+localhost). The Optimization proxy (`withOptimization` in `src/proxy.ts`) checks
+unknown ids once and drops foreign ones; if the error appears, check that
+`src/proxy.ts` still wraps the app proxy with it. To keep two local builds
+apart, open one on `127.0.0.1` instead of `localhost`.
+
 Then tell the user how to test: create one audience + experience in
 Contentful Personalization on an optimized entry, open the page in Live Preview,
 and switch variants in the Optimization preview panel. On the live site the

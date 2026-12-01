@@ -192,7 +192,7 @@ set it, and the content import stamps it into the Apps entry.
 | `site` | Name, App ID, public URL |
 | `i18n` | Locales (must exist in the space) and the default |
 | `seo` | Default social image |
-| `features` | `articles` (on/off, filters, sort, page size, order, tags, share), `search`, `personalization` |
+| `features` | `articles` (on/off, filters, sort, page size, order, tags, share), `search`, `optimization` |
 | `ui` | Sticky header, pagination query param |
 | `components` | The cf component library, keyed by GraphQL `__typename` |
 | `pageBodies` | Named component lists a page type's body allows; shareable |
