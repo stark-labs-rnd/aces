@@ -40,6 +40,16 @@ export const PageBodySchema = z.object({
 });
 
 export const RICH_TEXT_BODY = "richText";
+
+/**
+ * Layered Content Modeling: every content type name starts with the icon of
+ * its layer.
+ *   🌐 global / semantic content (links, SEO, authors, modals, apps)
+ *   🔷 components (page body sections and the components inside them)
+ *   📄 page types (routable templates: Page, Article, ...)
+ */
+export const LAYER_ICONS = { global: "🌐", component: "🔷", page: "📄" } as const;
+export type ContentLayer = keyof typeof LAYER_ICONS;
 /** Specialty Page value for the home page (always available). */
 export const HOMEPAGE = "Homepage";
 

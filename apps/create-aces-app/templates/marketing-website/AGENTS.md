@@ -27,8 +27,41 @@ The human-facing overview is `README.md`.
    request APIs (`params`, `searchParams`, `headers()`, `draftMode()`) are
    async, and route types come from `next typegen`. When unsure, read the
    version-matched docs in `node_modules/next/dist/docs/`.
-8. **Verify** with `pnpm typecheck && pnpm lint && pnpm build` before
+8. **Model in layers.** Follow Layered Content Modeling (below) for every
+   content type you add or change.
+9. **Verify** with `pnpm typecheck && pnpm lint && pnpm build` before
    calling work done.
+
+## Layered Content Modeling
+
+Every content type belongs to one of three layers, and its name starts with
+that layer's icon. `aces sync` and `aces doctor` warn when a name doesn't.
+
+| Layer | Icon | What it holds | Examples | Feeds |
+|---|---|---|---|---|
+| Content (global / semantic) | 🌐 | What something **is**: content with no presentation fields, reusable anywhere | Internal Link, External Link, Modal, Apps, Metadata, Author, Testimonial | Search, LLMs/data lakes, any component |
+| Component | 🔷 | How content is **shown**: maps 1:1 to a UI component (`cf-*`), holds layout/style options | Hero, Banner, Lockup, Button, Menu Item, Accordion | Page bodies, other components, a UI library |
+| Template (page type) | 📄 | A **routable page**: route, SEO, and the body that composes components | Page, Article, PDF Document, page types from `aces page add` | The website / apps |
+
+Rules:
+
+1. **Pick the layer by asking "what vs how".** Fields that describe the
+   content (title, text, person, URL, date) belong in 🌐. Fields that only
+   make sense on screen (alignment, theme, columns, hide on mobile) belong in
+   🔷. A route + slug + SEO makes a 📄.
+2. **References point down the layers:** 📄 → 🔷 → 🌐. A page type composes
+   components; components present semantic content. Semantic types should
+   not reference components (Internal Link → page types is the exception: a
+   link's destination is content).
+3. **One semantic type, many presentations.** Before adding fields to a
+   component, check whether they describe content that another component
+   would also show; if so, model it as 🌐 and reference it.
+4. **Page types own routing and SEO only.** Slug, title, Specialty Page,
+   `seo` (→ Metadata) and the body. Everything visual lives in components.
+5. **Names:** `<icon> <Title Case Name>`, camelCase ids, and an
+   `internalTitle` display field on every 🔷 (editors need to find entries
+   by purpose). The CLI applies the icons: `component add` creates 🔷,
+   `page add` creates 📄.
 
 ## How the site is built
 

@@ -49,7 +49,7 @@
         "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/menuItem"
       },
       "displayField": "internalTitle",
-      "name": "🌐 Menu Item",
+      "name": "🔷 Menu Item",
       "description": "",
       "fields": [
         {
@@ -184,7 +184,7 @@
         "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/button"
       },
       "displayField": "internalTitle",
-      "name": "🔶 Button",
+      "name": "🔷 Button",
       "description": "",
       "fields": [
         {
@@ -888,7 +888,7 @@
         "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/imageOverlayHero"
       },
       "displayField": "internalTitle",
-      "name": "💠 Hero",
+      "name": "🔷 Hero",
       "description": "",
       "fields": [
         {
@@ -1976,7 +1976,7 @@
         "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/accordion"
       },
       "displayField": "internalTitle",
-      "name": "🔶 Accordion",
+      "name": "🔷 Accordion",
       "description": "",
       "fields": [
         {
@@ -2110,7 +2110,7 @@
         "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/linkText"
       },
       "displayField": "internalTitle",
-      "name": "🔶 Hyperlink",
+      "name": "🔷 Hyperlink",
       "description": "",
       "fields": [
         {
@@ -2219,7 +2219,7 @@
         "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/dropdownMenu"
       },
       "displayField": "internalTitle",
-      "name": "🌐 Dropdown Menu",
+      "name": "🔷 Dropdown Menu",
       "description": "",
       "fields": [
         {
@@ -2324,7 +2324,7 @@
         "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/teamMember"
       },
       "displayField": "name",
-      "name": "🏷️ Author",
+      "name": "🌐 Author",
       "description": "",
       "fields": [
         {
@@ -3150,7 +3150,7 @@
         "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/testimonial"
       },
       "displayField": "name",
-      "name": "🏷️ Testimonial",
+      "name": "🌐 Testimonial",
       "description": "",
       "fields": [
         {
@@ -3870,7 +3870,7 @@
         "version": 2,
         "publishedVersion": 1
       },
-      "name": "🔗 Internal Link",
+      "name": "🌐 Internal Link",
       "description": "Link to a page, article or PDF on this site.",
       "displayField": "internalTitle",
       "fields": [
@@ -3929,7 +3929,7 @@
         "version": 2,
         "publishedVersion": 1
       },
-      "name": "🔗 External Link",
+      "name": "🌐 External Link",
       "description": "Link to another site, an email address or a phone number.",
       "displayField": "internalTitle",
       "fields": [

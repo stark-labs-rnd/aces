@@ -1,4 +1,5 @@
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { LAYER_ICONS } from "@aces-core/core/config";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, relative } from "node:path";
 import { createRequire } from "node:module";
@@ -304,7 +305,7 @@ export const upsertPreviewEnvironment = async (
 
 export const ensureComponentContentType = async (
   creds: CfCredentials,
-  { id, name, kind }: { id: string; name: string; kind: "Block" | "Hero" },
+  { id, name }: { id: string; name: string },
 ) => {
   const client = cmaClient(creds);
   const params = { spaceId: creds.spaceId, environmentId: creds.environmentId };
@@ -320,7 +321,7 @@ export const ensureComponentContentType = async (
   const created = await client.contentType.createWithId(
     { ...params, contentTypeId: id },
     {
-      name: `${kind === "Hero" ? "💠" : "🔷"} ${name}`,
+      name: `${LAYER_ICONS.component} ${name}`,
       displayField: "internalTitle",
       fields: [
         {
@@ -451,7 +452,7 @@ export const ensurePageTypeContentType = async (
 
   const created = await client.contentType.createWithId(
     { ...params, contentTypeId: id },
-    { name: `📄 ${name}`, displayField: "title", fields },
+    { name: `${LAYER_ICONS.page} ${name}`, displayField: "title", fields },
   );
   await client.contentType.publish({ ...params, contentTypeId: id }, created);
 

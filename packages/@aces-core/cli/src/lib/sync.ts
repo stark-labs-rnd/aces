@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { generateRegistry } from "@aces-core/core/codegen";
-import { RICH_TEXT_BODY, specialtyPagePaths } from "@aces-core/core/config";
+import { LAYER_ICONS, RICH_TEXT_BODY, specialtyPagePaths } from "@aces-core/core/config";
 
 import type { Project } from "./project.js";
 
@@ -19,6 +19,32 @@ export const routeFile = (project: Project, route: string) =>
 
 const exportsName = (file: string, name: string) =>
   existsSync(file) && new RegExp(`export\\s+(const|function|async function)\\s+${name}\\b`).test(readFileSync(file, "utf8"));
+
+/**
+ * Layered Content Modeling: content type names in contentful/models.json
+ * start with their layer's icon. Page types must be 📄, page body
+ * components 🔷; anything else may be 🌐 or 🔷.
+ */
+export const layerWarnings = (project: Project): string[] => {
+  if (!existsSync(project.paths.models)) return [];
+  const models = JSON.parse(readFileSync(project.paths.models, "utf8")) as {
+    contentTypes?: { sys: { id: string }; name: string }[];
+  };
+  const pageTypes = new Set(Object.values(project.config.pageTypes).map((pt) => pt.contentType));
+  const components = new Set(Object.values(project.config.components).map((c) => c.contentType));
+  const icons = Object.values(LAYER_ICONS) as string[];
+  const out: string[] = [];
+  for (const ct of models.contentTypes ?? []) {
+    const id = ct.sys.id;
+    const expected = pageTypes.has(id) ? LAYER_ICONS.page : components.has(id) ? LAYER_ICONS.component : undefined;
+    if (expected && !ct.name.startsWith(expected)) {
+      out.push(`content type "${ct.name}" (${id}) should be named "${expected} …" (${expected === LAYER_ICONS.page ? "page type" : "component"})`);
+    } else if (!expected && !icons.some((i) => ct.name.startsWith(i))) {
+      out.push(`content type "${ct.name}" (${id}) has no layer icon (🌐 global, 🔷 component, 📄 page type)`);
+    }
+  }
+  return out;
+};
 
 /** Check config against the code on disk. */
 export const validateProject = (project: Project): Pick<SyncResult, "errors" | "warnings"> => {
@@ -49,6 +75,8 @@ export const validateProject = (project: Project): Pick<SyncResult, "errors" | "
   for (const key of Object.keys(config.components)) {
     if (!used.has(key)) warnings.push(`components.${key} is not in any page body (only usable inside other components or rich text)`);
   }
+
+  warnings.push(...layerWarnings(project));
 
   for (const [key, pt] of Object.entries(config.pageTypes)) {
     if (!existsSync(routeFile(project, pt.route))) {

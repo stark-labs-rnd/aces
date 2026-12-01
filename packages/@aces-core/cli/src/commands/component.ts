@@ -48,7 +48,7 @@ export async function componentAddCommand(name: string, opts: ComponentAddOption
   }
   const creds = requireCma(project.env);
   log.step(`Contentful model in ${creds.spaceId}/${creds.environmentId}`);
-  await ensureComponentContentType(creds, { id: n.contentType, name: n.display, kind: "Block" });
+  await ensureComponentContentType(creds, { id: n.contentType, name: n.display });
   await syncContentful(project);
   log.info("Run `aces models export` to save the model to contentful/models.json.");
 }

@@ -148,6 +148,10 @@ so the two always match.
 
 ## Content model
 
+The model follows **Layered Content Modeling**: 🌐 global/semantic content,
+🔷 components, 📄 page types. Each content type's name starts with its layer's
+icon; see `AGENTS.md` for the rules.
+
 A Page's **Specialty Page** field marks the home page (`Homepage`) or the Page
 that holds a listing's title and SEO (`Articles Listing`, plus one per page
 type listing). The options come from `aces.config.ts`.
