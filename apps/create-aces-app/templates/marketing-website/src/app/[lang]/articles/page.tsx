@@ -1,3 +1,4 @@
+import acesConfig from "@aces/config";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { draftMode } from "next/headers";
@@ -13,7 +14,6 @@ import {
   ArticleListingSkeleton,
   ArticlesPageBreadcrumbs,
   buildMetadata,
-  EnableArticles,
   FeaturedArticlesServer,
   fetchArticles,
   fetchAllArticlesTotal,
@@ -75,7 +75,7 @@ export default async function ArticlesPage({
   const { isEnabled } = await draftMode();
   const { lang = defaultLocale } = resolvedParams;
 
-  if (!EnableArticles) {
+  if (!acesConfig.features.articles.enabled) {
     notFound();
   }
 

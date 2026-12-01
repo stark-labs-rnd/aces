@@ -14,12 +14,3 @@ export interface ContentfulMetadata {
   tags: ArticleTag[];
 }
 
-/** Article author (content type `author`). */
-export interface ArticleAuthor {
-  name: string;
-  role?: string;
-  description?: string;
-  bio?: { json: unknown };
-  profileImage?: unknown;
-  sys: { id: string };
-}

@@ -1,3 +1,4 @@
+import acesConfig from "@aces/config";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { draftMode } from "next/headers";
@@ -8,7 +9,6 @@ import { PageProps } from "@aces/types";
 import { Box, Container } from "@aces/ui";
 import {
   buildMetadata,
-  EnableSearch,
   GlobalSearchQuery,
   SearchBar,
   SearchParams,
@@ -61,7 +61,7 @@ export default async function SearchPage({
   const { isEnabled } = await draftMode();
   const { lang = defaultLocale } = resolvedParams;
 
-  if (!EnableSearch) {
+  if (!acesConfig.features.search.enabled) {
     notFound();
   }
 

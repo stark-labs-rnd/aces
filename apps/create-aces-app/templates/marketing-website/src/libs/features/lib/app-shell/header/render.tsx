@@ -1,5 +1,6 @@
 "use client";
 
+import acesConfig from "@aces/config";
 import { useEffect, useState } from "react";
 
 import { CfBaseComponent, RouteDirectory } from "@aces/types";
@@ -22,7 +23,6 @@ import {
   MobileNavigationsButton,
   MobileNavigationsDrawerSlide,
 } from "../drawers";
-import { EnableSearch } from "../../../config";
 
 interface HeaderProps extends Omit<
   CfBaseComponent,
@@ -131,7 +131,7 @@ export const Header = ({
                     justifyContent: "flex-end",
                   }}
                 >
-                  {EnableSearch && (
+                  {acesConfig.features.search.enabled && (
                     <Box marginRight={1}>
                       <GlobalSearchButton
                         color="secondary"
@@ -162,7 +162,7 @@ export const Header = ({
                         id={id}
                         lang={lang}
                       />
-                      {EnableSearch && (
+                      {acesConfig.features.search.enabled && (
                         <FlexBox
                           marginLeft={{ lg: 2, xl: 10 }}
                           alignItems={"center"}

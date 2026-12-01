@@ -6,7 +6,6 @@ import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import type { CustomCssProps, ResponsiveSpacing } from "@aces/types";
 import { palette } from "@aces/theme";
 
-import { Box, type BoxProps } from "./box";
 import { cn, renderSx } from "./system";
 
 export interface TabsProps {
@@ -109,7 +108,7 @@ export function Tab({ label, value, children, style, ...props }: TabProps) {
       {styles}
       <BaseTabs.Tab
         value={value}
-        className={(state) =>
+        className={() =>
           cn(
             "inline-flex min-h-12 min-w-[90px] max-w-[360px] shrink-0 cursor-pointer items-center justify-center bg-transparent px-4 py-3 text-sm font-medium uppercase leading-tight tracking-[0.02857em] text-text-secondary outline-none data-[active]:text-primary data-[disabled]:cursor-default data-[disabled]:opacity-40",
             className,
@@ -124,15 +123,3 @@ export function Tab({ label, value, children, style, ...props }: TabProps) {
   );
 }
 
-interface TabPanelProps extends Pick<BoxProps, "style" | "children"> {
-  index: number;
-  value: number | null;
-}
-
-export function TabPanel({ index, value, style, children }: TabPanelProps) {
-  return (
-    <Box role="tabpanel" hidden={value !== index}>
-      {value === index && <Box style={style}>{children}</Box>}
-    </Box>
-  );
-}

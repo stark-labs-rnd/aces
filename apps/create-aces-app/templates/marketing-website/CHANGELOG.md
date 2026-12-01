@@ -35,6 +35,11 @@
 ### Fixed
 - Optimization used the Personalization app's Client ID / environment, which the v2 SDK's Experience API rejects (404), failing the server render (and causing a client re-render flash). It now uses the site's Contentful space and environment; the Client ID prompts and env vars are gone.
 
+### Cleanup
+- Removed `src/libs/features/config.ts`: features read `aces.config.ts` directly (`acesConfig.features.*`, `acesConfig.ui.paginationParam`).
+- Removed unused code: `LogoServer` / `SocialsServer` and their queries and skeletons (header and footer use the fragments), the unused "default" mobile navigation variant, `CfButtonListing`, `BaseLink`, `AppQuery`, `fetchPageSysData`, `useTheme`, `useCustomMediaQuery`, `darken`, unused types, and MUI-compatibility UI leftovers nothing used (`Badge`, `Paper`, `Stack`, `TransitionGroup`, `HTMLVideo`, `Collapse`, `AvatarGroup`, `TextButton`, `LinkButton`, `FormGroup`, `FormLabel`, `FormControlLabel`, `OutlinedInput`, `InputLabel`, `TabPanel`).
+- Every content type in `contentful/models.json` has a one-line description; `component add` / `page add` set one on new types and `aces sync` warns when one is missing.
+
 ### Changed (Optimization)
 - Optimization is now **app-owned and per component**, as the Optimization SDK recommends when the app owns its data layer. `aces component add-optimization` edits the component itself: its GraphQL query selects `ntExperiencesCollection { ...NtExperience }`, and `index.tsx` / `client.tsx` wrap the render in `OptimizedBlock` / `OptimizedBlockClient`, which pass that data to the SDK as `baselineEntry`. `remove-optimization` takes the marked (`aces:optimization`) lines out again. Replaces the registry wrappers, which read every optimized entry a second time through contentful.js (an extra, uncached request before the component's own query). Nested Button / Hyperlink variants come inline with their shared fragment (`Button` / `Hyperlink` + `<Type>Fields`), replacing the CDA prefetch; limits are 2 experiences × 3 variants to stay under Contentful's GraphQL complexity limit. contentful.js is now only used by the preview panel. `aces setup` adds the `nt_experiences` field to optimized content types; `aces doctor` checks component code against the config.
 

@@ -1,12 +1,12 @@
 "use client";
 
+import acesConfig from "@aces/config";
 import { useEffect, useState } from "react";
 
 import { defaultLocale, Locale } from "@aces/i18n";
 import { useGetLocale, useQueryParam } from "@aces/hooks";
 import { Col, Container, Row, Text } from "@aces/ui";
 
-import { PaginationUrlParam } from "../../../config";
 import { Pagination } from "../../pagination";
 import {
   GlobalSearchQuery,
@@ -65,7 +65,7 @@ export const SearchListing = ({
 
       setResults(newResults);
       setTotal(updatedTotal);
-      setQueryParam(PaginationUrlParam, "1");
+      setQueryParam(acesConfig.ui.paginationParam, "1");
     } catch (error) {
       console.error("Error fetching updated results:", error);
     } finally {
@@ -118,11 +118,11 @@ export const SearchListing = ({
   }, [getQueryParam(SearchContentTypeQuery), getQueryParam(GlobalSearchQuery)]);
 
   useEffect(() => {
-    const pageParam = getQueryParam(PaginationUrlParam);
+    const pageParam = getQueryParam(acesConfig.ui.paginationParam);
     const pageValue = pageParam ? parseInt(pageParam, 10) : 1;
 
     loadPage(pageValue);
-  }, [getQueryParam(PaginationUrlParam)]);
+  }, [getQueryParam(acesConfig.ui.paginationParam)]);
 
   return (
     <Container>

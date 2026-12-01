@@ -7,5 +7,3 @@ export * from "./lib/navigations";
 export * from "./lib/page-body";
 export * from "./lib/pagination";
 export * from "./lib/search";
-
-export * from "./config";

@@ -77,33 +77,6 @@ interface MobileNavigationsDrawerProps {
 
 const drawerMaxWidth = 350;
 
-export const MobileNavigationsDrawerDefault = ({
-  children,
-  lang = defaultLocale,
-}: MobileNavigationsDrawerProps) => {
-  const { mobileMenuOpen, setMobileMenuOpen } = useUIState();
-
-  const handleDrawerClose = () => {
-    setMobileMenuOpen(false);
-  };
-
-  return (
-    <Drawer
-      anchor="right"
-      open={mobileMenuOpen}
-      onClose={handleDrawerClose}
-      minWidth={drawerMaxWidth}
-    >
-      <Box role="presentation">
-        <List>
-          <MobileNavigationsDrawerHeader lang={lang} />
-          {children}
-        </List>
-      </Box>
-    </Drawer>
-  );
-};
-
 export const MobileNavigationsDrawerSlide = ({
   children,
   lang = defaultLocale,

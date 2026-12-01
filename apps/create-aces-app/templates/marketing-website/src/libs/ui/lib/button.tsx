@@ -3,7 +3,6 @@ import { cva } from "class-variance-authority";
 
 import type { CustomCssProps, Shape } from "@aces/types";
 
-import { Box } from "./box";
 import { cn, renderSx } from "./system";
 
 export type ButtonColor =
@@ -180,35 +179,3 @@ export const Button = ({
   );
 };
 
-interface TextButtonProps extends ButtonProps {
-  stretch?: boolean;
-}
-
-export const TextButton = ({
-  stretch,
-  className,
-  children,
-  ...rest
-}: TextButtonProps) => (
-  <Button
-    color="inherit"
-    variant="text"
-    className={cn("relative min-w-0 !p-0 hover:bg-transparent", className)}
-    {...rest}
-  >
-    {stretch && <Box component="span" className="absolute inset-0 z-[1]" />}
-    {children}
-  </Button>
-);
-
-export const LinkButton = ({ className, ...props }: ButtonProps) => (
-  <Button
-    color="inherit"
-    variant="text"
-    className={cn(
-      "min-w-0 !p-0 text-primary hover:bg-transparent hover:text-primary-dark hover:underline",
-      className,
-    )}
-    {...props}
-  />
-);

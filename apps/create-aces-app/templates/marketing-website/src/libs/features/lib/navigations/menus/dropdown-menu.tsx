@@ -1,28 +1,11 @@
 "use client";
 
-import { useState } from "react";
-
 import { type Locale } from "@aces/i18n";
 import { CfBaseComponent, Size } from "@aces/types";
-import {
-  DropDownMenu,
-  MenuItem,
-  SubMenu,
-  Text,
-  List,
-  ListItem,
-  ListItemButton,
-  Icon,
-  Collapse,
-} from "@aces/ui";
+import { DropDownMenu, MenuItem, SubMenu } from "@aces/ui";
 import { CfLink } from "@aces/cf/lib/cf-link/render";
 
-import {
-  CfDropDownMenuType,
-  CfMenuItemType,
-  MobileMenuItem,
-  mobileMenuPaddingStyle,
-} from ".";
+import { CfDropDownMenuType, CfMenuItemType } from ".";
 import { useOptimizedNestedList } from "@aces/optimization/nested";
 import { palette } from "@aces/theme";
 
@@ -81,31 +64,3 @@ export interface MobileMenuItemProps extends Pick<CfBaseComponent, "lang"> {
   item: CfDropDownMenuType;
 }
 
-export const DropDownMenuMobile = ({ item, lang }: MobileMenuItemProps) => {
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-
-  return (
-    <>
-      <ListItem disablePadding>
-        <ListItemButton
-          onClick={() => setDropdownOpen(!dropdownOpen)}
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            padding: mobileMenuPaddingStyle,
-          }}
-        >
-          <Text>{item.title}</Text>
-          <Icon icon={dropdownOpen ? "ArrowDropUp" : "ArrowDropDown"} />
-        </ListItemButton>
-      </ListItem>
-      <Collapse in={dropdownOpen} timeout="auto" unmountOnExit>
-        <List>
-          {item.menuItemsCollection.items.map((menuItem, index) => (
-            <MobileMenuItem key={index} item={menuItem} lang={lang} />
-          ))}
-        </List>
-      </Collapse>
-    </>
-  );
-};

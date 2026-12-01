@@ -450,7 +450,7 @@ import { draftMode } from "next/headers";
 
 import acesConfig from "@aces/config";
 import { fetchSpecialtyPageData } from "@aces/contentful";
-import { buildMetadata, PaginationUrlParam, Pagination } from "@aces/features";
+import { buildMetadata, Pagination } from "@aces/features";
 import { defaultLocale } from "@aces/i18n";
 import { Box, Container, H1, Link } from "@aces/ui";
 
@@ -488,7 +488,7 @@ export default async function ${n.pascal}ListingPage({
   searchParams: SearchParams;
 }) {
   const { lang = defaultLocale } = await params;
-  const page = Math.max(1, Number((await searchParams)[PaginationUrlParam]) || 1);
+  const page = Math.max(1, Number((await searchParams)[acesConfig.ui.paginationParam]) || 1);
   const { isEnabled } = await draftMode();
   const [{ total, items }, listingPage] = await Promise.all([
     fetch${n.pascal}Listing(page, isEnabled, lang),

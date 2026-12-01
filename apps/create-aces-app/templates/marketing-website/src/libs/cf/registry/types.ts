@@ -6,5 +6,3 @@ export type CfRegistryProps = CfFetchById & {
   alignment?: CfAlignment;
 };
 
-/** @deprecated use CfRegistryProps */
-export type CfClientRegistryProps = CfRegistryProps;

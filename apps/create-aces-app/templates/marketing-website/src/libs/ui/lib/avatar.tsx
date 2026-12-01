@@ -5,7 +5,6 @@ import { Avatar as BaseAvatar } from "@base-ui/react/avatar";
 
 import type { CustomCssProps } from "@aces/types";
 
-import { Box } from "./box";
 import { cn, renderSx } from "./system";
 
 interface AvatarProps {
@@ -50,33 +49,3 @@ export function Avatar({
   );
 }
 
-interface AvatarGroupProps {
-  max?: number;
-  style?: CustomCssProps;
-  className?: string;
-  children?: React.ReactNode;
-}
-
-export function AvatarGroup({
-  max = 5,
-  children,
-  style,
-  className,
-}: AvatarGroupProps) {
-  const items = React.Children.toArray(children);
-  const extra = items.length - max;
-  const shown = extra > 0 ? items.slice(0, max - 1) : items;
-  return (
-    <Box
-      display="flex"
-      className={cn(
-        "flex-row-reverse justify-end [&>*]:-ml-2 [&>*]:border-2 [&>*]:border-white [&>*:last-child]:ml-0",
-        className,
-      )}
-      style={style}
-    >
-      {extra > 0 && <Avatar>{`+${extra + 1}`}</Avatar>}
-      {shown.reverse()}
-    </Box>
-  );
-}

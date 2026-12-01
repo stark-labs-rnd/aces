@@ -97,10 +97,6 @@ export const alpha = (color: string, opacity: number) =>
 export const lighten = (color: string, amount: number) =>
   `color-mix(in srgb, ${color} ${Math.round((1 - amount) * 100)}%, white)`;
 
-/** Darken a color towards black by `amount` (0..1). */
-export const darken = (color: string, amount: number) =>
-  `color-mix(in srgb, ${color} ${Math.round((1 - amount) * 100)}%, black)`;
-
 export const common = { white: v("white"), black: v("black") };
 
 export const primary = {

@@ -50,7 +50,7 @@
       },
       "displayField": "internalTitle",
       "name": "🔷 Button",
-      "description": "",
+      "description": "A call-to-action button that opens a link or a modal.",
       "fields": [
         {
           "id": "internalTitle",
@@ -191,7 +191,7 @@
       },
       "displayField": "internalTitle",
       "name": "🌐 Image",
-      "description": "",
+      "description": "An image with alt text, reusable anywhere on the site.",
       "fields": [
         {
           "id": "internalTitle",
@@ -293,7 +293,7 @@
       },
       "displayField": "internalTitle",
       "name": "🔷 Rich Text Section",
-      "description": "",
+      "description": "A section of formatted text, with layout and background options.",
       "fields": [
         {
           "id": "internalTitle",
@@ -532,7 +532,7 @@
       },
       "displayField": "title",
       "name": "📄 Page",
-      "description": "",
+      "description": "A web page: its URL, SEO and the components in its body.",
       "fields": [
         {
           "id": "title",
@@ -709,7 +709,7 @@
       },
       "displayField": "internalTitle",
       "name": "🔷 Accordions",
-      "description": "",
+      "description": "A group of expandable sections (FAQ style).",
       "fields": [
         {
           "id": "internalTitle",
@@ -950,7 +950,7 @@
       },
       "displayField": "internalTitle",
       "name": "🔷 Header",
-      "description": "",
+      "description": "A section heading placed between page body components.",
       "fields": [
         {
           "id": "internalTitle",
@@ -1093,7 +1093,7 @@
       },
       "displayField": "internalTitle",
       "name": "🔷 Code Embed",
-      "description": "",
+      "description": "HTML or a script embedded on the page (forms, widgets).",
       "fields": [
         {
           "id": "internalTitle",
@@ -1171,7 +1171,7 @@
       },
       "displayField": "appName",
       "name": "🌐 Apps",
-      "description": "",
+      "description": "Site settings for one app: logos, navigation, footer and social links.",
       "fields": [
         {
           "id": "appName",
@@ -1454,7 +1454,7 @@
       },
       "displayField": "internalTitle",
       "name": "🔷 Accordion",
-      "description": "",
+      "description": "One expandable section in an Accordions group.",
       "fields": [
         {
           "id": "internalTitle",
@@ -1588,7 +1588,7 @@
       },
       "displayField": "internalTitle",
       "name": "🔷 Hyperlink",
-      "description": "",
+      "description": "A text link to a page, article, PDF or another site.",
       "fields": [
         {
           "id": "internalTitle",
@@ -1684,7 +1684,7 @@
       },
       "displayField": "internalTitle",
       "name": "🔷 Dropdown Menu",
-      "description": "",
+      "description": "A navigation item that opens a list of links.",
       "fields": [
         {
           "id": "internalTitle",
@@ -1940,7 +1940,7 @@
       },
       "displayField": "title",
       "name": "📄 Article",
-      "description": "",
+      "description": "A dated post with an author, featured image and body copy.",
       "fields": [
         {
           "id": "title",
@@ -2187,7 +2187,7 @@
       },
       "displayField": "internalTitle",
       "name": "📄 PDF Document",
-      "description": "",
+      "description": "A PDF file with its own URL on the site.",
       "fields": [
         {
           "id": "internalTitle",
@@ -2286,7 +2286,7 @@
       },
       "displayField": "internalTitle",
       "name": "🔷 Testimonials",
-      "description": null,
+      "description": "Quotes shown as a carousel, grid or single feature.",
       "fields": [
         {
           "id": "internalTitle",
@@ -2507,7 +2507,7 @@
       },
       "displayField": "internalTitle",
       "name": "🔷 Modal",
-      "description": "",
+      "description": "A pop-up dialog with components, opened by a button.",
       "fields": [
         {
           "id": "internalTitle",
@@ -2612,7 +2612,7 @@
       },
       "displayField": "internalTitle",
       "name": "🔷 Grid",
-      "description": "",
+      "description": "Components laid out in columns.",
       "fields": [
         {
           "id": "internalTitle",
@@ -2777,7 +2777,7 @@
       },
       "displayField": "internalTitle",
       "name": "🌐 Metadata",
-      "description": "",
+      "description": "SEO and social sharing settings for a page or article.",
       "fields": [
         {
           "id": "internalTitle",
@@ -3084,7 +3084,7 @@
       },
       "displayField": "internalTitle",
       "name": "🔷 Hero",
-      "description": "",
+      "description": "The large banner at the top of a page: headline, image and buttons.",
       "fields": [
         {
           "id": "internalTitle",
@@ -3242,7 +3242,7 @@
       },
       "displayField": "internalTitle",
       "name": "🔷 Banner",
-      "description": "",
+      "description": "A full-width band with a headline, text, media and buttons.",
       "fields": [
         {
           "id": "internalTitle",
@@ -3451,7 +3451,7 @@
       },
       "displayField": "internalTitle",
       "name": "🔷 Lockup",
-      "description": "",
+      "description": "A headline, text and buttons beside an image or video.",
       "fields": [
         {
           "id": "internalTitle",

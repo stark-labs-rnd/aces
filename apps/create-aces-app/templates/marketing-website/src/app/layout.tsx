@@ -1,5 +1,4 @@
 import React from "react";
-import Script from "next/script";
 import { draftMode, headers } from "next/headers";
 
 import { LocaleHeader, resolveLocale } from "@aces-core/core/i18n";

@@ -52,5 +52,3 @@ export const CfLink = ({
   );
 };
 
-/** @deprecated Use CfLink. */
-export const BaseLink = CfLink;

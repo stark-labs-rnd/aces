@@ -11,7 +11,7 @@ import {
 } from "@aces/types";
 import { generateId } from "@aces/utils";
 import { palette } from "@aces/theme";
-import { Button, ButtonColor, ButtonVariant, Icon, IconEnum } from "@aces/ui";
+import { Button, Icon, IconEnum } from "@aces/ui";
 import { buttonStyles, ButtonStyleType } from "@aces/cf/lib/cf-button/index";
 import { CfLink } from "@aces/cf/lib/cf-link/render";
 import { CfModalClient } from "@aces/cf/lib/cf-modal/index";
@@ -132,7 +132,6 @@ const CfButtonUi = ({
   __typename,
   id,
   lang,
-  preview,
 }: CfButtonUiProps) => {
   return (
     <Button
@@ -169,62 +168,3 @@ const CfButtonUi = ({
   );
 };
 
-export interface CfButtonListingProps extends CfBaseComponent {
-  rightIcon?: IconEnum;
-  title: string;
-  link: CfLinkProps | CfModalProps;
-  style: {
-    color: ButtonColor;
-    variant: ButtonVariant;
-  };
-}
-
-export const CfButtonListing = ({
-  id,
-  lang,
-  preview,
-  internalTitle,
-  __typename,
-  rightIcon,
-  title,
-  link,
-  style,
-}: CfButtonListingProps) => {
-  const isCfModal = (link: any): link is CfModalProps => {
-    return !!link && "internalTitle" in link;
-  };
-
-  if (!Button || !style) return null;
-
-  if (isCfLink(link)) {
-    return (
-      <CfLink link={link}>
-        <Button
-          key={generateId(internalTitle)}
-          id={generateId(internalTitle)}
-          data-component={__typename}
-          color={style.color}
-          variant={style.variant}
-          style={{
-            justifyContent: "space-between",
-            border: "none",
-            borderRadius: 0,
-            width: "100%",
-          }}
-          endIcon={
-            rightIcon && (
-              <Icon
-                icon={rightIcon as IconEnum}
-                color={palette.primary.main}
-                marginLeft={4}
-                style={{ transform: "rotate(-45deg)" }}
-              />
-            )
-          }
-        >
-          {title}
-        </Button>
-      </CfLink>
-    );
-  }
-};

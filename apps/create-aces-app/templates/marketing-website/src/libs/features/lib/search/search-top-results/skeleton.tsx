@@ -1,5 +1,5 @@
 import { palette } from "@aces/theme";
-import { Box, Col, Container, Row, Text, Skeleton } from "@aces/ui";
+import { Box, Col, Container, Row, Skeleton } from "@aces/ui";
 import { SearchableContentTypes, SearchConfig } from "../config";
 import { ResultsCardSkeleton } from "../search-results/skeleton";
 

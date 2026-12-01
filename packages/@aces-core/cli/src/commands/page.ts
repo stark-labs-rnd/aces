@@ -18,6 +18,8 @@ export interface PageAddOptions {
   path?: string;
   /** Specialty Page value for the listing (default: "<Plural> Listing"). */
   specialtyPage?: string;
+  /** One-line description of the content type, shown to editors. */
+  description?: string;
   model: boolean;
   yes?: boolean;
 }
@@ -96,6 +98,7 @@ export async function pageAddCommand(name: string, opts: PageAddOptions) {
   await ensurePageTypeContentType(creds, {
     id: n.contentType,
     name: n.display,
+    description: opts.description ?? `A ${n.display} page: its URL, SEO and ${richText ? "body copy" : "the components in its body"}.`,
     bodyField,
     richText,
     allowed: rule?.allowed ?? [],

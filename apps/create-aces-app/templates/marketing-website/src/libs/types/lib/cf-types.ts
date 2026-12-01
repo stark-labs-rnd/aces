@@ -5,12 +5,6 @@ import { CSSProperties } from "react";
 
 // SYS && Base Component Types
 
-export interface CfSystemId {
-  sys: {
-    id: string;
-  };
-}
-
 export type CfTypeName = {
   __typename: string;
 };
@@ -46,11 +40,6 @@ export interface SmallPadding {
   smallPadding?: boolean;
 }
 
-export type CfLocale = {
-  locale: string;
-  label: string;
-};
-
 // Author Component Selection Types
 
 export type CfAlignment = "Left" | "Center" | "Right";
@@ -65,24 +54,9 @@ export type CfContainerWidth = "Default" | "Narrow";
 
 export type CfHeaderType = "H1" | "H2" | "H3" | "H4" | "H5" | "H6";
 
-export type CfSpacing = "none" | "sm" | "md" | "lg";
-
-export type CfLinkTarget = "_self" | "_blank";
-
 export type CfBorderSelector = "None" | "Top" | "Bottom" | "Top & Bottom";
 
 export type CfGridItemsStyleTypes = "No Style" | "Borders" | "Cards";
-
-export type CfColorPicker = {
-  id: string;
-  name: string;
-  value: string;
-};
-
-export enum CfColorPickerPalette {
-  Primary = "Primary",
-  Secondary = "Secondary",
-}
 
 export type CfComponentSpacing = "xs" | "sm" | "md" | "lg" | "xl";
 

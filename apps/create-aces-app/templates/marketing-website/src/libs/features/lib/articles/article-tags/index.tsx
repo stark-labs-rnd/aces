@@ -1,6 +1,6 @@
+import acesConfig from "@aces/config";
 import { Chip, FlexBox } from "@aces/ui";
 
-import { ArticleFeatures } from "../../../config";
 import { ArticleTag } from "../article-types";
 
 interface ArticleTagsProps {
@@ -9,7 +9,7 @@ interface ArticleTagsProps {
 
 /** Contentful tags on an article, shown as chips. */
 export const ArticleTags = ({ tags }: ArticleTagsProps) => {
-  if (!ArticleFeatures.ShowArticleTags || !tags?.length) return null;
+  if (!acesConfig.features.articles.tags || !tags?.length) return null;
 
   return (
     <FlexBox flexWrap="wrap" marginY={6}>

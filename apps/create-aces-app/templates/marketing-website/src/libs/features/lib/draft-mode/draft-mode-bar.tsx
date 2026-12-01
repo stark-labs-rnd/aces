@@ -33,6 +33,7 @@ export const DraftModeBar = () => {
           </Text.Small>
           {/* A full page load, not a client-side link: the route clears the
               Draft Mode cookie and the whole page must re-render without it. */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- needs a full page load */}
           <a href="/api/disable-draft">
             <Button>
               <Text.Small>Exit Draft Mode</Text.Small>

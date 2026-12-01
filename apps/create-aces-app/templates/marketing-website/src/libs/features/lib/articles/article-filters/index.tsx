@@ -1,5 +1,6 @@
 "use client";
 
+import acesConfig from "@aces/config";
 import { defaultLocale, Locale } from "@aces/i18n";
 import { useGetLocale } from "@aces/hooks";
 import { Box, FlexBox, Skeleton, Text } from "@aces/ui";
@@ -11,7 +12,6 @@ import { ArticleTagWithCount } from "../article-types";
 
 import { ListingDisplay } from "./listing-display";
 
-import { ArticleFeatures } from "../../../config";
 
 interface ArticleListingFiltersProps {
   tags: ArticleTagWithCount[];
@@ -28,7 +28,7 @@ export const ArticleListingFilters = ({
 
   return (
     <Box>
-      {ArticleFeatures.ShowListingTitle && (
+      {acesConfig.features.articles.listingTitle && (
         <Box marginBottom={4}>
           {loading ? (
             <Skeleton variant="text" width={100} />
@@ -44,9 +44,9 @@ export const ArticleListingFilters = ({
         width={"100%"}
       >
         <Box width={"100%"}>
-          {ArticleFeatures.ShowFilters === "select" ? (
+          {acesConfig.features.articles.filters === "select" ? (
             <TagSelect tags={tags} lang={lang} />
-          ) : ArticleFeatures.ShowFilters === "toggle" ? (
+          ) : acesConfig.features.articles.filters === "toggle" ? (
             <TagToggle tags={tags} total={total} lang={lang} />
           ) : null}
         </Box>
@@ -56,12 +56,12 @@ export const ArticleListingFilters = ({
           justifyContent={{ xs: "flex-end" }}
           width={{ xs: "100%", md: "auto" }}
         >
-          {ArticleFeatures.ShowSort && (
+          {acesConfig.features.articles.sort && (
             <Box marginTop={{ xs: 5, md: 0 }}>
               <ArticlesSort lang={lang} />
             </Box>
           )}
-          {ArticleFeatures.ShowDisplayTypes && (
+          {acesConfig.features.articles.displayTypes && (
             <Box display={{ xs: "none", md: "block" }}>
               <ListingDisplay lang={lang} />
             </Box>

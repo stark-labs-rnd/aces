@@ -48,13 +48,6 @@ const focusColor: Record<InputColor, string> = {
   success: "after:border-success",
 };
 
-const outlineFocus: Record<InputColor, string> = {
-  primary: "focus-within:border-primary",
-  secondary: "focus-within:border-secondary",
-  error: "focus-within:border-error",
-  success: "focus-within:border-success",
-};
-
 const Field = ({
   inputComponent,
   multiline,
@@ -128,84 +121,6 @@ export const Input = ({
         <Field {...field} />
         {endAdornment}
       </div>
-    </>
-  );
-};
-
-interface OutlinedInputProps extends BaseInputProps {
-  label?: React.ReactNode;
-}
-
-/** Outlined input (MUI OutlinedInput). `label` is used as aria-label. */
-export const OutlinedInput = ({
-  backgroundColor = palette.common.white,
-  color = "primary",
-  error,
-  fullWidth,
-  startAdornment,
-  endAdornment,
-  label,
-  style,
-  ...field
-}: OutlinedInputProps) => {
-  const { className, styles } = renderSx(style);
-  return (
-    <>
-      {styles}
-      <div
-        className={cn(
-          "relative inline-flex h-[50px] cursor-text items-center rounded-[2.5px] border border-black/[0.23] px-[14px] text-base leading-[1.4375em] text-text hover:border-black/[0.87] focus-within:border-2 focus-within:px-[13px]",
-          outlineFocus[error ? "error" : color],
-          error && "border-error",
-          fullWidth && "w-full",
-          className,
-        )}
-        style={{ backgroundColor }}
-      >
-        {startAdornment}
-        <Field
-          {...field}
-          inputProps={{
-            ...(typeof label === "string" ? { "aria-label": label } : {}),
-            ...field.inputProps,
-          }}
-        />
-        {endAdornment}
-      </div>
-    </>
-  );
-};
-
-interface InputLabelProps {
-  id?: string;
-  htmlFor?: string;
-  className?: string;
-  style?: CustomCssProps;
-  children?: React.ReactNode;
-}
-
-export const InputLabel = ({
-  id,
-  htmlFor,
-  className,
-  children,
-  style,
-}: InputLabelProps) => {
-  const { className: sxClass, styles } = renderSx(style);
-  return (
-    <>
-      {styles}
-      <label
-        id={id ? `${id}-input-label` : undefined}
-        htmlFor={htmlFor}
-        className={cn(
-          "block max-w-full truncate text-base leading-[1.4375em] text-text",
-          sxClass,
-          className,
-        )}
-      >
-        {children}
-      </label>
     </>
   );
 };

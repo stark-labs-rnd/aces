@@ -342,7 +342,7 @@ export const upsertPreviewEnvironment = async (
 
 export const ensureComponentContentType = async (
   creds: CfCredentials,
-  { id, name }: { id: string; name: string },
+  { id, name, description }: { id: string; name: string; description: string },
 ) => {
   const client = cmaClient(creds);
   const params = { spaceId: creds.spaceId, environmentId: creds.environmentId };
@@ -359,6 +359,7 @@ export const ensureComponentContentType = async (
     { ...params, contentTypeId: id },
     {
       name: `${LAYER_ICONS.component} ${name}`,
+      description,
       displayField: "internalTitle",
       fields: [
         {
@@ -433,9 +434,10 @@ type CmaField = Parameters<ReturnType<typeof cmaClient>["contentType"]["createWi
 /** Create a routable page type content type (title, slug, SEO, body). */
 export const ensurePageTypeContentType = async (
   creds: CfCredentials,
-  { id, name, bodyField, richText, allowed }: {
+  { id, name, description, bodyField, richText, allowed }: {
     id: string;
     name: string;
+    description: string;
     bodyField: string;
     richText: boolean;
     allowed: string[];
@@ -489,7 +491,7 @@ export const ensurePageTypeContentType = async (
 
   const created = await client.contentType.createWithId(
     { ...params, contentTypeId: id },
-    { name: `${LAYER_ICONS.page} ${name}`, displayField: "title", fields },
+    { name: `${LAYER_ICONS.page} ${name}`, description, displayField: "title", fields },
   );
   await client.contentType.publish({ ...params, contentTypeId: id }, created);
 

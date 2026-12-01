@@ -5,4 +5,3 @@ export * from "./search-top-results";
 export * from "./config";
 export * from "./search-params";
 export * from "./services";
-export * from "./skeleton";

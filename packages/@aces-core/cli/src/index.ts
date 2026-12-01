@@ -137,6 +137,7 @@ page
   .option("--listing", "also scaffold a paginated listing page")
   .option("--path <segment>", "URL segment (default: kebab-case plural of the name)")
   .option("--specialty-page <value>", "Specialty Page value for the listing (default: \"<Plural> Listing\")")
+  .option("--description <text>", "one-line description of the content type, shown to editors")
   .option("--no-model", "Only scaffold code; don't touch Contentful")
   .option("-y, --yes", "Never prompt")
   .action(pageAddCommand);

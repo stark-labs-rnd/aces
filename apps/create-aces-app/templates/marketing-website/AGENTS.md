@@ -73,7 +73,11 @@ Rules:
    `seo` (→ Metadata) and the body. Everything visual lives in components.
 5. **Names:** `<icon> <Title Case Name>`, camelCase ids, and an
    `internalTitle` display field on every 🔷 (editors need to find entries
-   by purpose). The CLI applies the icons: `component add` creates 🔷,
+   by purpose).
+6. **Descriptions:** every content type has a one-line description that tells
+   editors what it is for ("Link to another site, an email address or a phone
+   number."). `component add --description` / `page add --description` set it;
+   `aces sync` and `aces doctor` warn when one is missing. The CLI applies the icons: `component add` creates 🔷,
    `page add` creates 📄.
 
 ## Optimization (Contentful Personalization)

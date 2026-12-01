@@ -1,3 +1,4 @@
+import acesConfig from "@aces/config";
 import type { Metadata } from "next";
 import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
@@ -12,13 +13,11 @@ import { CfImageCoverServer, CfRichTextRender } from "@aces/cf";
 
 import { siteOrigin } from "../../../site-origin";
 import {
-  ArticleFeatures,
   ArticlePageBreadcrumbs,
   ArticleTags,
   AuthorBlock,
   BackToArticleListing,
   buildMetadata,
-  EnableArticles,
   RelatedArticlesServer,
   SocialShareToolbar,
 } from "@aces/features";
@@ -37,7 +36,7 @@ export async function generateMetadata({
 
   const pageResponse = await fetchArticlePageData(slug, isEnabled);
 
-  if (!pageResponse || !EnableArticles) {
+  if (!pageResponse || !acesConfig.features.articles.enabled) {
     notFound();
   }
 
@@ -59,7 +58,7 @@ export default async function ArticlePage({
   const t = await getLocale(lang, "common");
   const pageResponse = await fetchArticlePageData(slug, isEnabled, lang);
 
-  if (!pageResponse || !EnableArticles) {
+  if (!pageResponse || !acesConfig.features.articles.enabled) {
     notFound();
   }
 
@@ -99,7 +98,7 @@ export default async function ArticlePage({
             width={{ xs: "100%", lg: templateRailsWidth }}
             paddingTop={8}
           >
-            {ArticleFeatures.ShowSocialShare && (
+            {acesConfig.features.articles.socialShare && (
               <SocialShareToolbar
                 url={`${await siteOrigin()}${RouteDirectory.Articles}/${slug}`}
                 hideXTwitter

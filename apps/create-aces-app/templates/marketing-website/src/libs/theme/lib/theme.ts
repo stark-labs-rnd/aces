@@ -10,4 +10,3 @@ export const theme = {
     units.map((u) => `${u * spacing}px`).join(" "),
 };
 
-export type ThemeType = typeof theme;

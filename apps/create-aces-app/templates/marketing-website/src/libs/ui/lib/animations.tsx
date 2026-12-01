@@ -1,13 +1,13 @@
 "use client";
 
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 import type { CustomCssProps } from "@aces/types";
 
 import { cn, renderSx } from "./system";
 
 /*
- * CSS-transition replacements for MUI Collapse / Fade / Grow / Slide / Zoom.
+ * CSS-transition replacements for MUI Fade / Grow / Slide / Zoom.
  * Same prop names (`in`, `timeout`, `mountOnEnter`, `unmountOnExit`).
  */
 
@@ -23,9 +23,6 @@ interface TransitionBaseProps {
   style?: CustomCssProps | React.CSSProperties;
   children?: React.ReactNode;
 }
-
-const useIsoLayoutEffect =
-  typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 const duration = (timeout: Timeout | undefined, phase: "enter" | "exit") => {
   if (timeout === undefined || timeout === "auto") return 300;
@@ -143,81 +140,3 @@ export const Slide = makeTransition("Slide", ({ direction = "up" }) => ({
   transform: slideOffset[direction] ?? slideOffset.up,
 }));
 
-interface CollapseProps extends TransitionBaseProps {
-  collapsedSize?: number | string;
-}
-
-/** Height transition (MUI Collapse). `timeout="auto"` scales with height. */
-export const Collapse = ({
-  in: inProp = false,
-  timeout = 300,
-  mountOnEnter,
-  unmountOnExit,
-  collapsedSize = 0,
-  className,
-  style,
-  children,
-}: CollapseProps) => {
-  const { mounted, visible, phase } = useTransitionPhase(
-    inProp,
-    timeout === "auto" ? 300 : timeout,
-    mountOnEnter,
-    unmountOnExit,
-  );
-  const inner = useRef<HTMLDivElement>(null);
-  const [height, setHeight] = useState<string>(
-    inProp
-      ? "auto"
-      : typeof collapsedSize === "number"
-        ? `${collapsedSize}px`
-        : collapsedSize,
-  );
-  const collapsed =
-    typeof collapsedSize === "number" ? `${collapsedSize}px` : collapsedSize;
-
-  useIsoLayoutEffect(() => {
-    const el = inner.current;
-    const full = el ? `${el.scrollHeight}px` : "auto";
-    if (phase === "entering") setHeight(full);
-    else if (phase === "entered") setHeight("auto");
-    else if (phase === "exiting") {
-      // From auto -> measured px -> collapsed, so the transition runs.
-      setHeight(full);
-      requestAnimationFrame(() => setHeight(collapsed));
-    } else setHeight(collapsed);
-  }, [phase, collapsed]);
-
-  const ms =
-    timeout === "auto"
-      ? autoDuration(inner.current?.scrollHeight ?? 0)
-      : duration(timeout, visible ? "enter" : "exit");
-
-  const { className: sxClass, styles } = styleProps(style);
-  if (!mounted) return null;
-
-  return (
-    <>
-      {styles}
-      <div
-        className={cn("overflow-hidden", sxClass, className)}
-        style={{
-          height,
-          transition: `height ${ms}ms cubic-bezier(0.4, 0, 0.2, 1)`,
-          visibility:
-            phase === "exited" && !inProp && collapsed === "0px"
-              ? "hidden"
-              : undefined,
-        }}
-      >
-        <div ref={inner}>{children}</div>
-      </div>
-    </>
-  );
-};
-
-/** MUI's height-based duration for timeout="auto". */
-const autoDuration = (height: number) => {
-  if (!height) return 0;
-  const constant = height / 36;
-  return Math.round((4 + 15 * constant ** 0.25 + constant / 5) * 10);
-};

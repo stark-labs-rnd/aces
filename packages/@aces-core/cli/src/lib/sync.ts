@@ -28,7 +28,7 @@ const exportsName = (file: string, name: string) =>
 export const layerWarnings = (project: Project): string[] => {
   if (!existsSync(project.paths.models)) return [];
   const models = JSON.parse(readFileSync(project.paths.models, "utf8")) as {
-    contentTypes?: { sys: { id: string }; name: string }[];
+    contentTypes?: { sys: { id: string }; name: string; description?: string }[];
   };
   const pageTypes = new Set(Object.values(project.config.pageTypes).map((pt) => pt.contentType));
   const components = new Set(Object.values(project.config.components).map((c) => c.contentType));
@@ -43,6 +43,7 @@ export const layerWarnings = (project: Project): string[] => {
     } else if (!icons.some((i) => ct.name.startsWith(i))) {
       out.push(`content type "${ct.name}" (${id}) has no layer icon (🌐 global, 🔷 component, 📄 page type)`);
     }
+    if (!ct.description?.trim()) out.push(`content type "${ct.name}" (${id}) has no description: add a one-line description for editors`);
   }
   return out;
 };

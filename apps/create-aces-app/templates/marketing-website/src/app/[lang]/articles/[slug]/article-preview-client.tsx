@@ -1,5 +1,6 @@
 "use client";
 
+import acesConfig from "@aces/config";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { ContentfulLivePreview } from "@contentful/live-preview";
@@ -29,7 +30,6 @@ import {
 import { CfImageCoverClient } from "@aces/cf/lib/cf-image/client";
 import { CfRichTextRenderClient } from "@aces/cf/lib/cf-rich-text-render/client";
 import {
-  ArticleFeatures,
   ArticleTags,
   AuthorBlock,
   SocialShareToolbar,
@@ -150,7 +150,7 @@ const ArticlePreviewBody = ({ slug }: ArticlePreviewClientProps) => {
           width={{ xs: "100%", lg: templateRailsWidth }}
           paddingTop={8}
         >
-          {ArticleFeatures.ShowSocialShare && (
+          {acesConfig.features.articles.socialShare && (
             <SocialShareToolbar
               url={`${origin}${RouteDirectory.Articles}/${slug}`}
               hideXTwitter

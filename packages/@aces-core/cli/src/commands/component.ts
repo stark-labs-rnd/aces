@@ -6,7 +6,7 @@ import { CliError, log } from "../lib/log.js";
 import { loadProject } from "../lib/project.js";
 import { componentNames, scaffoldComponent } from "../lib/scaffold.js";
 import { runSync, syncContentful } from "./sync.js";
-import { confirm } from "@inquirer/prompts";
+import { confirm, input } from "@inquirer/prompts";
 import { addExperiencesFields, isOptimizationInstalled } from "../lib/optimization.js";
 import { applyOptimizationCode } from "./optimization.js";
 import { requireCma } from "../lib/project.js";
@@ -39,13 +39,20 @@ export async function componentAddCommand(name: string, opts: ComponentAddOption
     throw new CliError("Optimization isn't installed. Run `aces optimization add` first (or drop --optimization).");
   }
 
+  // Every content type carries a one-line description for editors.
+  const description =
+    opts.description ??
+    (process.stdin.isTTY
+      ? await input({ message: `One-line description of ${n.display} (shown to editors):`, default: `${n.display} component.` })
+      : `${n.display} component.`);
+
   log.step(`Scaffolding ${n.display} (src/libs/cf/lib/${n.dir})`);
   for (const f of scaffoldComponent(project, n)) log.ok(relative(project.root, f));
 
   await editConfig(project.root, (config) => {
     section(config, "components")[n.pascal] = {
       title: opts.title ?? n.display,
-      ...(opts.description ? { description: opts.description } : {}),
+      description,
       contentType: n.contentType,
       dir: n.dir,
       ...(optimization ? { optimization: true } : {}),
@@ -64,7 +71,7 @@ export async function componentAddCommand(name: string, opts: ComponentAddOption
   }
   const creds = requireCma(project.env);
   log.step(`Contentful model in ${creds.spaceId}/${creds.environmentId}`);
-  await ensureComponentContentType(creds, { id: n.contentType, name: n.display });
+  await ensureComponentContentType(creds, { id: n.contentType, name: n.display, description });
   await syncContentful(project);
   if (optimization) await addExperiencesFields(project, creds, [n.pascal]);
   log.info("Run `aces models export` to save the model to contentful/models.json.");

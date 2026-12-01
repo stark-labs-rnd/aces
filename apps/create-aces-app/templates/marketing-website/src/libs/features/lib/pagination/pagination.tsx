@@ -1,5 +1,6 @@
 "use client";
 
+import acesConfig from "@aces/config";
 import { useQueryParam } from "@aces/hooks";
 import {
   PaginationProps as UiPaginationProps,
@@ -7,7 +8,6 @@ import {
   FlexBox,
 } from "@aces/ui";
 
-import { PaginationUrlParam } from "../../config";
 import { useEffect } from "react";
 
 interface PaginationProps extends Pick<UiPaginationProps, "color" | "count"> {
@@ -23,11 +23,11 @@ export const Pagination = ({
 }: PaginationProps) => {
   const { getQueryParam, setQueryParam } = useQueryParam();
 
-  const pageParam = getQueryParam(PaginationUrlParam);
+  const pageParam = getQueryParam(acesConfig.ui.paginationParam);
   const pageValue = pageParam ? parseInt(pageParam, 10) : 1;
 
   const handleOnChange = (event: React.ChangeEvent<unknown>, value: number) => {
-    setQueryParam(PaginationUrlParam, value.toString());
+    setQueryParam(acesConfig.ui.paginationParam, value.toString());
     if (onChange) {
       onChange();
     }
@@ -35,7 +35,7 @@ export const Pagination = ({
 
   useEffect(() => {
     if (!pageParam) {
-      setQueryParam(PaginationUrlParam, "1");
+      setQueryParam(acesConfig.ui.paginationParam, "1");
     }
   }, []);
 

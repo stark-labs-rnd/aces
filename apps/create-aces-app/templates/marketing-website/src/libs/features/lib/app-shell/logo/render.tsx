@@ -3,7 +3,8 @@ import { CfImageProps, ResponsiveSpacing } from "@aces/types";
 import { Box } from "@aces/ui";
 import { CfImage } from "@aces/cf";
 
-import { logoVariant } from ".";
+
+export type logoVariant = "fullColorLogo" | "knockoutLogo";
 
 export type LogosType = {
   knockoutLogo: CfImageProps;

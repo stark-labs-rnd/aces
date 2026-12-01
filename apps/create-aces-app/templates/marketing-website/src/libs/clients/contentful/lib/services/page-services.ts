@@ -7,25 +7,6 @@ import {
   SpecialtyPageQuery,
 } from "../queries/page-queries";
 
-export const fetchPageSysData = async (
-  slug: string,
-  preview = false,
-  locale: Locale = defaultLocale,
-) => {
-  const client = preview ? cfPreviewClient : cfClient;
-  try {
-    const pageResponse = await client.query({
-      query: PageQuery,
-      variables: { slug, preview, locale },
-    });
-
-    return pageResponse;
-  } catch (error) {
-    console.error("Error fetching page data:", error);
-    throw error;
-  }
-};
-
 export const fetchPageData = async (
   slug: string,
   preview = false,

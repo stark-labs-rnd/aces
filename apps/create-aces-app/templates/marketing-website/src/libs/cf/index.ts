@@ -29,7 +29,6 @@ export * from "./lib/cf-image/skeleton";
 
 export * from "./lib/cf-link/render";
 export * from "./lib/cf-link/resolve";
-export * from "./lib/cf-link/skeleton";
 
 export * from "./lib/cf-hyperlink";
 export * from "./lib/cf-hyperlink/render";

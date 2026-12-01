@@ -45,7 +45,7 @@ export const CfModal = ({
         )}
         <ModalContent>
           <>
-            {modalBodyCollection.items.map((item, index) => {
+            {modalBodyCollection.items.map((item) => {
               const typename = item.__typename;
 
               if (!typename) {

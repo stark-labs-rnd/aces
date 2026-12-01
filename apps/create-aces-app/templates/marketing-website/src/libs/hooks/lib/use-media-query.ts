@@ -34,13 +34,3 @@ export function useMediaQuery() {
   };
 }
 
-export function useCustomMediaQuery(customBreakpoint: number) {
-  return {
-    isLargerThanCustom: useMatchMedia(
-      customBreakpoint ? `(min-width:${customBreakpoint}px)` : "",
-    ),
-    isSmallerThanCustom: useMatchMedia(
-      customBreakpoint ? `(max-width:${customBreakpoint}px)` : "",
-    ),
-  };
-}
