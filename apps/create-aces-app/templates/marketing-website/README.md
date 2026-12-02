@@ -163,7 +163,7 @@ pnpm aces sync --contentful                                # push config changes
 pnpm aces models export                                    # save the space's model locally
 ```
 
-To start a new project, use `npx create-aces-app <folder>` (see the ACES repo README).
+To start a new project, use `npx create-aces-app <folder>` (see the [ACES docs](https://www.aces-core.dev/)).
 
 **Feature options** (article filters, sort, page size, search on/off, sticky
 header, pagination param) are under `features` and `ui` in `aces.config.ts`.

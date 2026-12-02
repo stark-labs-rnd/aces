@@ -2,6 +2,8 @@
 
 The core of the ACES framework for Contentful + Next.js sites: the project config, the locale proxy, metadata and utilities.
 
+Docs: [aces-core.dev](https://www.aces-core.dev/) · Source: [GitHub](https://github.com/stark-labs-rnd/aces)
+
 You don't usually install this yourself. Projects created with [`create-aces-app`](https://www.npmjs.com/package/create-aces-app) depend on it already.
 
 ```bash
@@ -38,3 +40,7 @@ export default defineAcesConfig({
 ```bash
 pnpm up "@aces-core/*"
 ```
+
+## License
+
+MIT. See [LICENSE](https://github.com/stark-labs-rnd/aces/blob/main/LICENSE).
