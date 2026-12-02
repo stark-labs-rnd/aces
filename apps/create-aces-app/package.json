@@ -1,6 +1,6 @@
 {
   "name": "create-aces-app",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Create an ACES (Contentful + Next.js) project.",
   "keywords": [
     "aces",

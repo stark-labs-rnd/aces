@@ -116,9 +116,13 @@ experiences**; editors (or a harness) do that in Contentful.
   component by entry ID (variants may be another content type). One query per
   component, no extra request, no contentful.js on the live site. Added lines
   are marked `aces:optimization`; `aces doctor` checks code and config agree.
-- **The field must exist:** those queries select `ntExperiencesCollection`, so
-  the content type needs the `nt_experiences` field (the CLI and `aces setup`
-  add it). Without it the component's query fails.
+- **Missing fields fall back to baselines:** those queries select
+  `ntExperiencesCollection`, which needs the content type's `nt_experiences`
+  field (the CLI and `aces setup` add it once the Personalization app is
+  installed). When the space lacks it (app not installed yet, a new
+  environment), the GraphQL client retries without the Optimization fields and
+  logs one warning, so pages render baselines instead of failing. It checks
+  again every 5 minutes. `aces doctor` reports the missing fields.
 - **Flicker-free by design:** the live site resolves variants on the server
   inside the first HTML (`RequestOptimizedEntry`, `preserve-server` hydration,
   no Suspense fallback around content), and the proxy forwards Optimization
