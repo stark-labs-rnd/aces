@@ -14,6 +14,8 @@ export interface ComponentNames {
   contentType: string;
   /** "cf-hero-banner": folder under src/libs/cf/lib */
   dir: string;
+  /** "hero-banner": data-slot hook and skin file name */
+  kebab: string;
 }
 
 export const componentNames = (input: string): ComponentNames => {
@@ -31,6 +33,7 @@ export const componentNames = (input: string): ComponentNames => {
     camel: pascal.charAt(0).toLowerCase() + pascal.slice(1),
     contentType: pascal.charAt(0).toLowerCase() + pascal.slice(1),
     dir: `cf-${kebab}`,
+    kebab,
   };
 };
 
@@ -87,22 +90,29 @@ export const Cf${n.pascal}Client = ({ id, preview, lang }: CfFetchById) => {
 import { ContentfulLivePreview } from "@contentful/live-preview";
 
 import type { CfBaseComponent } from "@aces/types";
-import { componentSpacing } from "@aces/theme";
-import { Box, Container, H3 } from "@aces/ui";
+import { Container, H3 } from "@aces/ui";
 import { generateId } from "@aces/utils";
 
 export interface Cf${n.pascal}Props extends CfBaseComponent {
   // TODO: add the fields from the ${n.contentType} content type
 }
 
+/**
+ * Markup + layout only. Give parts data-slot hooks and put the look
+ * (colors, borders, radii, fonts) in src/styles/skin/${n.kebab}.css, using
+ * tokens; a section with its own background sets data-surface. See
+ * "Restyling" in AGENTS.md.
+ */
 export const Cf${n.pascal} = ({ internalTitle, __typename, id, lang }: Cf${n.pascal}Props) => (
-  <Box
+  <section
     id={generateId(internalTitle)}
     data-component={__typename}
-    marginY={{ xs: componentSpacing.xs, md: componentSpacing.md }}
+    data-slot="${n.kebab}"
+    className="my-4 md:my-8"
   >
     <Container>
       <H3
+        data-slot="${n.kebab}-title"
         {...ContentfulLivePreview.getProps({
           entryId: id,
           fieldId: "internalTitle",
@@ -112,7 +122,7 @@ export const Cf${n.pascal} = ({ internalTitle, __typename, id, lang }: Cf${n.pas
         {internalTitle}
       </H3>
     </Container>
-  </Box>
+  </section>
 );
 `,
   "services.ts": `import { cfClient, cfPreviewClient, gql } from "@aces/contentful";
@@ -334,8 +344,8 @@ const ${n.pascal}PreviewBody = ({ slug, lang }: PreviewProps) => {
   if (!live) return null;
 
   return ${o.richText ? `(
-    <Container paddingY={8}>
-      <H1 marginBottom={6}>{live.title}</H1>
+    <Container className="py-8">
+      <H1 className="mb-6">{live.title}</H1>
       {live.${o.bodyField} && (
         <CfRichTextRenderClient richTextDocument={live.${o.bodyField}.json} preview lang={lang} />
       )}
@@ -385,8 +395,8 @@ export default async function ${n.pascal}Page({ params }: { params: Params }) {
   if (!entry) notFound();
 
   return (
-${o.richText ? `    <Container paddingY={8}>
-      <H1 marginBottom={6}>{entry.title}</H1>
+${o.richText ? `    <Container className="py-8">
+      <H1 className="mb-6">{entry.title}</H1>
       {entry.${o.bodyField} && (
         <CfRichTextRender richTextDocument={entry.${o.bodyField}.json} preview={false} lang={lang} />
       )}
@@ -496,11 +506,11 @@ export default async function ${n.pascal}ListingPage({
   ]);
 
   return (
-    <Container paddingY={8}>
-      <H1 marginBottom={6}>{listingPage?.title ?? "${n.plural}"}</H1>
+    <Container className="py-8">
+      <H1 className="mb-6">{listingPage?.title ?? "${n.plural}"}</H1>
       <Box component="ul">
         {items.map((item) => (
-          <Box component="li" key={item.sys.id} marginBottom={3}>
+          <Box component="li" key={item.sys.id} className="mb-3">
             <Link href={\`${o.route.replace(/\[\.{0,3}slug\]/, "${item.slug}")}\`}>{item.title}</Link>
           </Box>
         ))}

@@ -98,12 +98,24 @@ Preview URLs to Contentful.
 | Command | What it does | Options |
 |---|---|---|
 | `setup` | Sets the App ID, writes `.env.local`, imports the content model and demo or starter content, creates Live Preview URLs, runs `doctor` | `--space` `--environment` `--delivery-token` `--preview-token` `--management-token` `--site-url` `--app-id` `--yes` (no prompts) `--no-models` `--demo-content` / `--no-demo-content` `--no-content` `--no-previews` |
-| `doctor` | Checks env vars, tokens, the Apps entry, config vs code, and that every configured content type exists | `--json` |
+| `doctor` | Checks env vars, tokens, the Apps entry, config vs code, the skin (`ui.skin` vs `src/styles/skin/`), and that every configured content type exists | `--json` |
 | `sync` | Validates `aces.config.ts` against the code and regenerates the component registry | `--check` (change nothing, fail if out of date; for CI) `--contentful` (also push page body rules, Internal Link targets, Live Preview URLs) `--site-url` |
 | `previews` | Creates or updates the Live Preview URLs for every page type and component | `--site-url` |
 | `models import` / `models export` | Content model ⇄ `contentful/models.json` | |
 | `models delete <id...>` | Deletes content types from the space and `contentful/*.json` (and links to them); e.g. one left behind by a removal | `--delete-entries` `--keep-model` `--force` `--yes` |
 | `content import` / `content export` | Entries and assets ⇄ `contentful/content.json` + `contentful/assets/` | |
+
+`setup` and the Contentful commands also read `CONTENTFUL_SPACE_ID`,
+`CONTENTFUL_ENVIRONMENT`, `CONTENTFUL_DELIVERY_TOKEN`, `CONTENTFUL_PREVIEW_TOKEN` and
+`CONTENTFUL_MANAGEMENT_TOKEN` from the environment, so tokens needn't be flags.
+
+**Look (skin)**
+
+| Command | What it does | Options |
+|---|---|---|
+| `skin add base` | Adds the ACES Base skin to `src/styles/skin/` and imports it; sets `ui.skin: "base"` | `--tokens` (also write the Base colors and fonts) `--overwrite` |
+| `skin remove` | Unstyled: deletes `src/styles/skin/` and its import; sets `ui.skin: "none"`. `src/styles/custom/` is kept | `--tokens` (also reset tokens and fonts to neutral) `--yes` |
+| `skin eject <name>` | Moves one skin file (e.g. `hero`) to `src/styles/custom/`, which the project owns | |
 
 **Optimization**
 
@@ -159,8 +171,12 @@ header, pagination param) are under `features` and `ui` in `aces.config.ts`.
 **Add a language:** add the locale to the Contentful space, add it to
 `i18n.locales` in `aces.config.ts`, and add `src/libs/i18n/locale/<code>/*.json`.
 
-**Rebrand:** edit the `@theme` block in `src/app/styles.css` and the fonts in
-`src/libs/theme/lib/config.ts`.
+**Rebrand / restyle:** edit the tokens in `src/styles/tokens.css` (surfaces,
+action and link colors, radii, type scale) and the fonts in
+`src/libs/theme/lib/fonts.ts`, then the component files in `src/styles/skin/`.
+Sections switch background with `data-surface`. The full order of moves is
+*Restyling* in `AGENTS.md`. Switch looks with `pnpm aces skin add base` /
+`pnpm aces skin remove`.
 
 ## Optimization
 

@@ -25,6 +25,7 @@ ACES instead of restyling them, because the look was baked into the markup.
 - `@aces/theme` exports only `fontVariables` and `breakpoints`; `palette`, `shape`, `typography`, `alpha` etc. are gone (use token utilities). Fonts moved to `src/libs/theme/lib/fonts.ts`.
 - Primitive APIs: `Box`/`FlexBox` take `className` instead of MUI-style system props; `Container` takes `width="page|text|full"`; text components take no `color`; `Link` takes `tone`; `Icon` takes `className`; `Row`/`Col` are replaced by CSS grid classes.
 - Search results and article links resolve through `pagePath()` (custom page type routes link correctly).
+- `aces component add` / `aces page add` scaffold 1.1 markup: `data-slot` hooks and layout classes, no style props; the generated render points at `src/styles/skin/<name>.css` for looks.
 
 ### Fixed
 - `CfRichTextRender` forced `palette.text.primary` inline, so rich text on a light panel in a dark site needed a `color` prop; text now inherits the section's color.
