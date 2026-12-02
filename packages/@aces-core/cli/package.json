@@ -2,6 +2,15 @@
   "name": "@aces-core/cli",
   "version": "1.0.0",
   "description": "ACES framework CLI: project setup, Contentful models/content/previews, component scaffolding, doctor.",
+  "keywords": [
+    "aces",
+    "contentful",
+    "nextjs",
+    "next.js",
+    "headless-cms",
+    "live-preview",
+    "personalization"
+  ],
   "license": "UNLICENSED",
   "type": "module",
   "files": [

@@ -1,0 +1,100 @@
+# create-aces-app
+
+Create a Contentful + Next.js 16 marketing site with one command.
+
+```bash
+npx create-aces-app my-site
+```
+
+`create-aces-app` copies the ACES template into a new folder and installs it. Then it sets up the Contentful space behind it:
+
+- imports the content model (25 described content types)
+- seeds demo pages and navigation
+- creates Live Preview URLs
+- runs a health check
+
+When it finishes you have a running site, and editors can start building pages in Contentful.
+
+## Requirements
+
+- **Node.js 22 or later.** npm, pnpm, yarn or bun all work.
+- **A Contentful space you can write to.** Use a new or sandbox space or environment, because setup imports a content model and, by default, demo content.
+- **Three tokens for that space:**
+  - a Content Delivery API token
+  - a Content Preview API token
+  - a Content Management API token
+
+  Create the first two under *Settings → API keys*, and the management token under *Settings → CMA tokens*.
+
+## Usage
+
+```bash
+npx create-aces-app my-site        # or: pnpm create aces-app my-site
+cd my-site
+pnpm dev                           # http://localhost:3000
+```
+
+The CLI asks which template and page components to use, the App ID, whether to import demo content, and whether to add Contentful Optimization. Next it installs dependencies with the package manager you ran it with. Then it runs `aces setup`, which asks for the space ID and tokens and does the Contentful setup.
+
+### Unattended (CI, scripts, agents)
+
+Pass every value as a flag and add `--yes`. Nothing prompts, and a missing value fails the run.
+
+```bash
+npx create-aces-app my-site --yes \
+  --space <space-id> --delivery-token <cda> --preview-token <cpa> --management-token <cma> \
+  --components all --app-id my-site --no-optimization
+```
+
+## Options
+
+| Option | |
+|---|---|
+| `-t, --template <name>` | Template to copy. Default: ask (today only `marketing-website`). |
+| `--components <list\|all>` | Page components to include, by key or title. Image and Rich Text are always included, and components others depend on are added for you. |
+| `--app-id <id>` | App ID of the site's Apps entry in Contentful (navigation, logo, footer). Default: the folder name. |
+| `--demo-content` / `--no-demo-content` | Demo pages and navigation, or a minimal starter (an Apps entry and an empty Home page). |
+| `--optimization` / `--no-optimization` | Add Contentful Optimization (personalization). Default: ask. |
+| `--optimization-components <list>` | Components to optimize: keys or titles, `all` or `none`. |
+| `--pm <npm\|pnpm\|yarn\|bun>` | Package manager. Default: the one that ran the command. |
+| `--no-install` | Don't install dependencies. This also skips setup. |
+| `--no-git` | Don't run `git init`. |
+| `--skip-setup` | Don't run `aces setup`. Run `pnpm aces:setup` later. |
+| `--space` `--environment` `--delivery-token` `--preview-token` `--management-token` `--site-url` | Passed to `aces setup`. |
+| `-y, --yes` | Never prompt. |
+
+The management token is used only by the CLI. It's written to `.env.local`, which the project's `.gitignore` excludes; don't add it to your host's environment.
+
+## What you get
+
+A Next.js 16 (App Router) project with:
+
+- **A page builder.** Editors compose pages from components: Hero, Banner, Lockup, Grid, Accordions, Testimonials, Video, Code Embed, Rich Text, Image and more. Each page type can allow its own set.
+- **Page types.** Page (`/[...slug]`) and Article (`/articles/[slug]`, with a filterable listing). Add your own with `aces page add`.
+- **Live Preview and Draft Mode** for every page type and component.
+- **Articles:** search, localization and SEO metadata.
+- **Contentful Optimization (optional).** Variants are resolved on the server, so they're in the first HTML and the baseline never flashes.
+- **UI:** Tailwind 4 tokens and Base UI primitives.
+- **One config file**, `aces.config.ts`. The `aces` CLI scaffolds components and page types, keeps the config and the Contentful model in sync, and checks the project with `aces doctor`.
+
+## After creating a project
+
+```bash
+pnpm aces component add "Logo Wall"            # a new component: code, config and content type
+pnpm aces page add "Case Study" --listing      # a new routable page type
+pnpm aces optimization add                     # add Contentful Optimization later
+pnpm aces doctor                               # check env, tokens and the Contentful space
+pnpm aces --help                               # every command
+```
+
+Each project includes a `README.md` and an `AGENTS.md` (architecture, conventions and recipes, written for developers and AI agents).
+
+## Packages
+
+Projects depend on the ACES packages by version, so upgrading the framework doesn't touch your components:
+
+| Package | |
+|---|---|
+| [`@aces-core/core`](https://www.npmjs.com/package/@aces-core/core) | Project config, locale proxy, metadata and utilities |
+| [`@aces-core/contentful`](https://www.npmjs.com/package/@aces-core/contentful) | GraphQL client, Draft Mode handlers, Live Preview helpers |
+| [`@aces-core/cli`](https://www.npmjs.com/package/@aces-core/cli) | The `aces` command |

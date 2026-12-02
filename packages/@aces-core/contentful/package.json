@@ -2,6 +2,15 @@
   "name": "@aces-core/contentful",
   "version": "1.0.0",
   "description": "ACES framework Contentful layer: GraphQL client, draft/preview route handlers, Live Preview helpers.",
+  "keywords": [
+    "aces",
+    "contentful",
+    "nextjs",
+    "next.js",
+    "headless-cms",
+    "live-preview",
+    "personalization"
+  ],
   "license": "UNLICENSED",
   "type": "module",
   "sideEffects": false,
