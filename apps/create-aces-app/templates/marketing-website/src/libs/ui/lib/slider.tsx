@@ -148,8 +148,8 @@ export const Slider = ({
           paddingBottom: pagination ? "4rem" : "0.5rem",
         }}
         navigation={{
-          nextEl: `#${id}-next`,
-          prevEl: `#${id}-prev`,
+          nextEl: `#${navId(id, "next")}`,
+          prevEl: `#${navId(id, "prev")}`,
         }}
         onSwiper={setThumbsSwiper}
         {...props}
@@ -176,6 +176,14 @@ export const Slider = ({
   );
 };
 
+/**
+ * Id of a nav button. Swiper finds the buttons by CSS selector, and ids built
+ * from entry titles can hold characters a selector can't (an apostrophe in
+ * "What They're Saying"), so keep only selector-safe ones.
+ */
+const navId = (id: string, direction: "next" | "prev") =>
+  `slider-${id.replace(/[^A-Za-z0-9_-]/g, "")}-${direction}`;
+
 export const SliderBtn = ({
   id,
   direction,
@@ -187,7 +195,7 @@ export const SliderBtn = ({
 }: SliderBtnProps) => (
   <div data-slot="slider-button" data-direction={direction}>
     <IconButton
-      id={`${id}-${direction}`}
+      id={navId(id, direction)}
       shape={buttonShape}
       aria-label={direction === "next" ? "next" : "previous"}
       size={size}
