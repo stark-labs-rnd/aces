@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.2.0] - 2026-12-02
+
+Fixes from building a personalization demo on 1.1.
+
+### Fixed
+- **Inline rich text embeds hung the page.** An inline Button, Hyperlink or Dynamic Tag inside a paragraph made the server render suspend and re-fetch forever (the response never finished). Embed handlers now return an element; the lookup runs in its own server component. Embeds also pass `preview` and `lang` (draft-only embeds resolved to nothing in Draft Mode) and skip a missing entry instead of throwing.
+- **Server components could not use `cookies()` / `headers()`.** The generated client registry imported the `@aces/cf` barrel, which pulled every server component into the browser graph. `aces sync` now imports each component by path (run it once after upgrading), cf `index.tsx` files start with `import "server-only"` so a leak fails the build, and preview clients import `@aces/features` by path (new `@aces/features/*` alias in `tsconfig.json`; add it to existing projects).
+- **"ContentfulOptimization is already initialized".** A carousel whose title had an apostrophe built an invalid CSS selector; the crash remounted the Optimization root while the old SDK was still registered. Slider nav ids are now selector-safe, and the roots clear a leftover SDK before a remount (`sdk-guard.tsx`; run `aces optimization add` again to update installed files).
+- Rich Text Section rendered the server rich text renderer in Draft Mode; it now uses the server renderer on the live site and the client renderer in Draft Mode.
+
+### Added
+- **Dynamic Tags** (Contentful Personalization merge tags) in rich text: resolved by the SDK from the visitor's profile, on the server in the first HTML and on the client as the profile changes. The tag's fallback text without Optimization.
+- `features.optimization.location`: `"ip"` (default) or `"profile"`. `"profile"` stops the Experience API from geolocating the caller's IP, which on a server is the host, not the visitor. `aces optimization add` keeps existing `previewPanel` / `location` settings.
+- `redirects()` in `next.config.ts` and an AGENTS.md recipe for legacy URLs (including `.html`, which the locale proxy skips).
+
 ## [1.1.2] - 2026-12-02
 
 ### Changed
