@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.2] - 2026-12-02
+
+### Changed
+- MIT license (was unlicensed). Each package ships a `LICENSE`, and its npm page links to the docs (https://www.aces-core.dev/) and the GitHub repo.
+- Demo content navigation: ACES Docs, GitHub, npm and Next.js. The Service Docs dropdown (Contentful API, Vercel) is gone; Contentful Login stays in the secondary navigation.
+- CHANGELOG: no client names.
+
 ## [1.1.1] - 2026-12-02
 
 1.1.0 was published before these fixes were merged.
@@ -7,10 +14,6 @@
 ### Fixed
 - `aces component add` / `aces page add` generated the removed 1.0 style API (`componentSpacing`, `marginY`, `paddingY`, `marginBottom`), so new components and page types didn't typecheck in a 1.1 project. They now scaffold `data-slot` hooks and layout classes, and the generated render points at `src/styles/skin/<name>.css` for looks.
 - Optimization preview: the "Reset visitor" button uses surface tokens instead of `bg-white` (which the 1.1 lint rule flagged in every optimized project).
-
-### Changed
-- MIT license; package pages link to the docs (aces-core.dev) and the GitHub repo.
-- Demo content navigation: ACES Docs, GitHub, npm and Next.js (the Service Docs dropdown is gone).
 
 ### Docs
 - Template README: restyle guide, `aces skin` commands, `CONTENTFUL_*` env vars, doctor's skin check.
