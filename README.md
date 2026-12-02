@@ -69,6 +69,22 @@ Requires Node 22+ and pnpm 12 (`packageManager` pins it; pnpm 10+ switches autom
 
 ## Release
 
-Bump versions in `packages/@aces-core/*` and `apps/create-aces-app`, `pnpm build`,
-publish the packages before `create-aces-app` (it embeds their versions), and tag
-`vX.Y.Z`. Projects pin `@aces-core/*` versions in their package.json.
+Bump the version in `packages/@aces-core/*` and `apps/create-aces-app` (they share one
+version), merge to `main`, then publish from a clean `main`:
+
+```bash
+pnpm publish:all                  # build, then publish all four in dependency order
+```
+
+`publish:all` skips versions already on npm, so re-run it if one fails (e.g. an expired
+2FA code). One package at a time (each builds first):
+
+```bash
+pnpm publish:core
+pnpm publish:contentful
+pnpm publish:cli
+pnpm publish:create-aces-app      # last: it embeds the other versions
+```
+
+npm asks for a 2FA code; run these in an interactive terminal, or add `-- --otp=<code>`.
+Then tag `vX.Y.Z`. Projects pin `@aces-core/*` versions in their package.json.
