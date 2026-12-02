@@ -11,7 +11,16 @@
     "live-preview",
     "personalization"
   ],
-  "license": "UNLICENSED",
+  "license": "MIT",
+  "homepage": "https://www.aces-core.dev/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stark-labs-rnd/aces.git",
+    "directory": "apps/create-aces-app"
+  },
+  "bugs": {
+    "url": "https://github.com/stark-labs-rnd/aces/issues"
+  },
   "type": "module",
   "bin": {
     "create-aces-app": "./dist/index.js"

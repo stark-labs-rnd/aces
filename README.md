@@ -2,6 +2,8 @@
 
 Framework for Contentful + Next.js sites.
 
+**Docs:** [aces-core.dev](https://www.aces-core.dev/) · **npm:** [create-aces-app](https://www.npmjs.com/package/create-aces-app)
+
 | Path | Package | Purpose |
 |---|---|---|
 | `apps/create-aces-app` | `create-aces-app` | Scaffolds a project from a template |
@@ -89,3 +91,7 @@ pnpm publish:create-aces-app      # last: it embeds the other versions
 
 npm asks for a 2FA code; run these in an interactive terminal, or add `-- --otp=<code>`.
 Then tag `vX.Y.Z`. Projects pin `@aces-core/*` versions in their package.json.
+
+## License
+
+MIT. See [LICENSE](https://github.com/stark-labs-rnd/aces/blob/main/LICENSE).

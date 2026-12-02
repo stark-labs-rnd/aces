@@ -8,13 +8,17 @@
 - `aces component add` / `aces page add` generated the removed 1.0 style API (`componentSpacing`, `marginY`, `paddingY`, `marginBottom`), so new components and page types didn't typecheck in a 1.1 project. They now scaffold `data-slot` hooks and layout classes, and the generated render points at `src/styles/skin/<name>.css` for looks.
 - Optimization preview: the "Reset visitor" button uses surface tokens instead of `bg-white` (which the 1.1 lint rule flagged in every optimized project).
 
+### Changed
+- MIT license; package pages link to the docs (aces-core.dev) and the GitHub repo.
+- Demo content navigation: ACES Docs, GitHub, npm and Next.js (the Service Docs dropdown is gone).
+
 ### Docs
 - Template README: restyle guide, `aces skin` commands, `CONTENTFUL_*` env vars, doctor's skin check.
 - `src/libs/cf/README.md` (was empty) and `src/libs/features/README.md` describe file roles, where looks live, and `getAppShell` / `render`.
 
 ## [1.1.0] - 2026-12-02
 
-Theme: the ACES UI gets out of the way. Feedback from the Spotify Ads Help build
+Theme: the ACES UI gets out of the way. Feedback from building demos on 1.0
 showed projects rebuilding header, buttons, accordions and rich text next to
 ACES instead of restyling them, because the look was baked into the markup.
 

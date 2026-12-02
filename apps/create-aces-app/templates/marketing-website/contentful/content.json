@@ -87,6 +87,13 @@
               "sys": {
                 "type": "Link",
                 "linkType": "Entry",
+                "id": "3iIDMFael9Ax28oAd8o47V"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Entry",
                 "id": "2sdbEiK45VYe9FUm64h388"
               }
             },
@@ -94,7 +101,14 @@
               "sys": {
                 "type": "Link",
                 "linkType": "Entry",
-                "id": "2bgFbBD1nffTIbBAMOE0k3"
+                "id": "33pn74TYOPDNg8U8OCil37"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Entry",
+                "id": "6ZNsrRg2Pi2J4SFjXDhQh5"
               }
             }
           ]
@@ -439,10 +453,10 @@
       },
       "fields": {
         "internalTitle": {
-          "en-US": "ACES Repo Menu Item"
+          "en-US": "GitHub Menu Item"
         },
         "title": {
-          "en-US": "ACES Repo"
+          "en-US": "GitHub"
         },
         "link": {
           "en-US": {
@@ -522,7 +536,7 @@
       },
       "fields": {
         "internalTitle": {
-          "en-US": "ACES Repo Link"
+          "en-US": "GitHub Link"
         },
         "url": {
           "en-US": "https://github.com/stark-labs-rnd/aces"
@@ -705,105 +719,6 @@
             "id": "mye01lpc35o8"
           }
         },
-        "id": "2bgFbBD1nffTIbBAMOE0k3",
-        "type": "Entry",
-        "createdAt": "2025-07-24T23:00:45.801Z",
-        "updatedAt": "2025-07-24T23:03:45.528Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "publishedVersion": 6,
-        "publishedAt": "2025-07-24T23:03:45.528Z",
-        "firstPublishedAt": "2025-07-24T23:03:45.528Z",
-        "createdBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "updatedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "publishedCounter": 1,
-        "version": 7,
-        "publishedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "fieldStatus": {
-          "*": {
-            "en-US": "published"
-          }
-        },
-        "automationTags": [],
-        "contentType": {
-          "sys": {
-            "type": "Link",
-            "linkType": "ContentType",
-            "id": "dropdownMenu"
-          }
-        },
-        "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/entries/2bgFbBD1nffTIbBAMOE0k3"
-      },
-      "fields": {
-        "internalTitle": {
-          "en-US": "Service Docs Dropdown Menu"
-        },
-        "title": {
-          "en-US": "Service Docs"
-        },
-        "menuItems": {
-          "en-US": [
-            {
-              "sys": {
-                "type": "Link",
-                "linkType": "Entry",
-                "id": "3iIDMFael9Ax28oAd8o47V"
-              }
-            },
-            {
-              "sys": {
-                "type": "Link",
-                "linkType": "Entry",
-                "id": "6ZNsrRg2Pi2J4SFjXDhQh5"
-              }
-            },
-            {
-              "sys": {
-                "type": "Link",
-                "linkType": "Entry",
-                "id": "33pn74TYOPDNg8U8OCil37"
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "metadata": {
-        "tags": [],
-        "concepts": []
-      },
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "mye01lpc35o8"
-          }
-        },
         "id": "3iIDMFael9Ax28oAd8o47V",
         "type": "Entry",
         "createdAt": "2025-07-24T23:01:03.124Z",
@@ -858,10 +773,10 @@
       },
       "fields": {
         "internalTitle": {
-          "en-US": "Contentful API Docs Menu Link"
+          "en-US": "ACES Docs Menu Item"
         },
         "title": {
-          "en-US": "Contentful API"
+          "en-US": "ACES Docs"
         },
         "link": {
           "en-US": {
@@ -941,10 +856,10 @@
       },
       "fields": {
         "internalTitle": {
-          "en-US": "Contentful API Link"
+          "en-US": "ACES Docs Link"
         },
         "url": {
-          "en-US": "https://www.contentful.com/developers/docs/references/"
+          "en-US": "https://www.aces-core.dev/"
         },
         "openInNewTab": {
           "en-US": true
@@ -1021,7 +936,7 @@
           "en-US": "Next.js Docs Menu Item"
         },
         "title": {
-          "en-US": "Next.js Docs"
+          "en-US": "Next.js"
         },
         "link": {
           "en-US": {
@@ -1178,10 +1093,10 @@
       },
       "fields": {
         "internalTitle": {
-          "en-US": "Vercel Docs Menu Item"
+          "en-US": "npm Menu Item"
         },
         "title": {
-          "en-US": "Vercel Docs"
+          "en-US": "npm"
         },
         "link": {
           "en-US": {
@@ -1261,10 +1176,10 @@
       },
       "fields": {
         "internalTitle": {
-          "en-US": "Vercel Docs Link"
+          "en-US": "npm Link"
         },
         "url": {
-          "en-US": "https://vercel.com/docs"
+          "en-US": "https://www.npmjs.com/package/create-aces-app"
         },
         "openInNewTab": {
           "en-US": true

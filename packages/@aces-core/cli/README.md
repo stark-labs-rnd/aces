@@ -2,6 +2,8 @@
 
 `aces`, the command-line tool for ACES projects (Contentful + Next.js). It sets up the Contentful space, scaffolds components and page types, keeps `aces.config.ts` and the content model in sync, and checks the project.
 
+Docs: [aces-core.dev](https://www.aces-core.dev/) · Source: [GitHub](https://github.com/stark-labs-rnd/aces)
+
 Projects created with [`create-aces-app`](https://www.npmjs.com/package/create-aces-app) include it. Run it with `pnpm aces <command>`, or `npx aces <command>` with npm.
 
 ```bash
@@ -43,3 +45,7 @@ Contentful commands use the space and tokens in `.env.local`. They need `NEXT_CF
 ```bash
 pnpm up "@aces-core/*"
 ```
+
+## License
+
+MIT. See [LICENSE](https://github.com/stark-labs-rnd/aces/blob/main/LICENSE).
