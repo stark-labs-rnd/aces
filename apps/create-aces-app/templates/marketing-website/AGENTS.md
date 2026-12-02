@@ -31,9 +31,12 @@ The human-facing overview is `README.md`.
    version-matched docs in `node_modules/next/dist/docs/`.
 8. **Model in layers.** Follow Layered Content Modeling (below) for every
    content type you add or change.
-9. **`"use client"` files import cf components by path** (`@aces/cf/lib/cf-image/render`),
-   never from the `@aces/cf` barrel: the barrel includes server components and
-   the server registry, which must not reach the browser bundle.
+9. **`"use client"` files import by path** (`@aces/cf/lib/cf-image/render`,
+   `@aces/features/lib/page-body/page-body-preview`), never from the
+   `@aces/cf` or `@aces/features` barrels: they include server components,
+   which must not reach the browser bundle. Each cf `index.tsx` starts with
+   `import "server-only"`, so a leak fails the build. Server components may
+   then use `cookies()` / `headers()` freely.
 10. **Responsive layout uses CSS breakpoints**, not `useMediaQuery`: the hook is
    `false` on the server, so anything it hides or swaps renders wrong in the
    first HTML and jumps after load. Render both and toggle with responsive
@@ -136,6 +139,18 @@ experiences**; editors (or a harness) do that in Contentful.
   localStorage: the Optimization root clears that stored state before the SDK
   starts when it was saved for another space/environment (e.g. the project was
   pointed at a new space on the same localhost port).
+- **Dynamic Tags:** a Dynamic Tag (merge tag, `nt_mergetag`) embedded inline
+  in rich text renders the visitor's value (`{{location.city}}`, a trait)
+  resolved by the SDK from the request's profile, in the first HTML, or the
+  tag's fallback text (always the fallback without Optimization). Tags only go
+  in rich text: a headline that needs one is a rich text field.
+- **Location:** `features.optimization.location` is `"ip"` (default: the
+  Experience API geolocates the caller) or `"profile"` (never from the IP;
+  only what the site sends). Server-rendered pages call the API from the
+  server, so on a host such as Vercel `"ip"` locates the server: use
+  `"profile"` and set the location in the visitor's profile yourself. Location
+  audience rules look like
+  `{ type: "location", key: "region", operator: "equal", value: "New Jersey" }`.
 - **Consent:** `"granted"` personalizes and tracks immediately; `"required"`
   waits until the site sets the `aces-optimization-consent=granted` cookie
   (server) or calls `setConsent(true)` (client).
@@ -358,6 +373,16 @@ Edit the page body's `components` in `aces.config.ts`, then:
 
 ```bash
 pnpm aces sync --contentful
+```
+
+### Redirect legacy URLs
+
+Put migration redirects in `redirects()` in `next.config.ts`. They run
+before `src/proxy.ts`, so they also catch `.html` and other paths with a file
+extension (the locale proxy skips those):
+
+```ts
+{ source: "/:path*/:id(\\d+).html", destination: "/:path*/:id", permanent: true }
 ```
 
 ### Toggle or tune a feature

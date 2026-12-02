@@ -3,6 +3,7 @@ import Script from "next/script";
 
 import { optimizationEnabled, optimizationSettings } from "./config";
 import { OptimizationPreviewRoot } from "./preview-root";
+import { SingleSdkGuard } from "./sdk-guard";
 import { RequestNextAppAutoPageTracker, RequestOptimizationRoot } from "./server";
 
 /**
@@ -56,6 +57,7 @@ export const OptimizationRoot = ({
     <>
       <ForgetForeignVisitor />
       <RequestOptimizationRoot>
+        <SingleSdkGuard />
         {/* The tracker reads search params and renders nothing. */}
         <Suspense fallback={null}>
           <RequestNextAppAutoPageTracker />

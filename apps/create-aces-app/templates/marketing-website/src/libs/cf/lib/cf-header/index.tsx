@@ -1,3 +1,5 @@
+import "server-only";
+
 import type { CfAlignment, CfFetchById, Nested } from "@aces/types";
 
 import { CfHeader } from "./render";

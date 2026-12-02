@@ -18,6 +18,8 @@ selects its experiences in its own GraphQL query and wraps its own render.
 | `client.tsx` | Client binding for Draft Mode (live updates) |
 | `root.tsx` | Root used by `src/app/layout.tsx` (live: request root; Draft Mode: preview root) |
 | `preview-root.tsx` | Draft Mode root, preview panel, Reset Profile → new visitor |
+| `sdk-guard.tsx` | Clears a leftover browser SDK instance before a remounted root starts (one SDK per page) |
+| `dynamic-tag.tsx` / `dynamic-tag-client.tsx` | Dynamic Tags in rich text: the visitor's value from the profile (server: in the first HTML), else the tag's fallback |
 | `contentful.ts` | Preview API client for the preview panel's audience / experience lists |
 | `proxy.ts` | Adds Optimization request context to the app proxy (`src/proxy.ts`); drops foreign visitor ids |
 

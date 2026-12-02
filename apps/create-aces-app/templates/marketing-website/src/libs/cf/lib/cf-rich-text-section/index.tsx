@@ -1,4 +1,8 @@
+import "server-only";
+
 import type { CfFetchById, Nested, SmallPadding } from "@aces/types";
+
+import { CfRichTextRender } from "../cf-rich-text-render";
 
 import { CfRichTextSection } from "./render";
 import { fetchRichTextSectionData } from "./services";
@@ -17,7 +21,7 @@ export const CfRichTextSectionServer = async ({
   let data;
 
   try {
-    data = await fetchRichTextSectionData(id, preview);
+    data = await fetchRichTextSectionData(id, preview, lang);
   } catch (error) {
     console.error("Failed to fetch data:", error);
     return <RichTextSectionSkeleton />;
@@ -42,6 +46,7 @@ export const CfRichTextSectionServer = async ({
       id={id}
       lang={lang}
       preview={preview}
+      RichText={CfRichTextRender}
     />
   );
 };

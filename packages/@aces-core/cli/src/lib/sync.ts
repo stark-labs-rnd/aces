@@ -164,7 +164,7 @@ export const generatedFiles = (project: Project): Record<string, string> => {
   const registry = generateRegistry(
     Object.entries(project.config.components)
       .filter(([, c]) => !c.nested)
-      .map(([key, c]) => ({ key, name: c.name })),
+      .map(([key, c]) => ({ key, name: c.name, dir: c.dir })),
   );
   const models = modelsFromConfig(project);
   return {

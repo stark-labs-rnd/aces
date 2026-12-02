@@ -23,5 +23,12 @@ export const consentGranted = optimization.consent === "granted";
 
 export const previewPanelEnabled = optimization.previewPanel;
 
+/**
+ * Experience API options. location "profile": send an empty location so the
+ * API never geolocates the caller's IP (on a server that is the host, not the
+ * visitor); the profile keeps the location the site sets.
+ */
+export const optimizationApi = optimization.location === "profile" ? { api: { location: {} } } : {};
+
 /** Cookie a consent banner sets to "granted" when consent is "required". */
 export const CONSENT_COOKIE = "aces-optimization-consent";

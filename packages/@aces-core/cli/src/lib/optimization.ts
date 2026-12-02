@@ -99,11 +99,12 @@ export const enableOptimizationConfig = async (
   await editConfig(project.root, (config: any) => {
     const features = section(config, "features");
     const current = features.optimization;
-    const keepConsent = current && typeof current === "object" ? current.consent : undefined;
+    const keep = current && typeof current === "object" ? current : {};
     features.optimization = {
       enabled: true,
-      consent: consent ?? keepConsent ?? "granted",
-      previewPanel: true,
+      consent: consent ?? keep.consent ?? "granted",
+      previewPanel: keep.previewPanel ?? true,
+      ...(keep.location ? { location: keep.location } : {}),
     };
     for (const key of components) section(config, "components")[key].optimization = true;
   });

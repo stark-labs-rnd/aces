@@ -28,7 +28,9 @@ import {
 import { CfImageCoverClient } from "@aces/cf/lib/cf-image/client";
 import { pagePath } from "@aces/cf/lib/cf-link/resolve";
 import { CfRichTextRenderClient } from "@aces/cf/lib/cf-rich-text-render/client";
-import { ArticleTags, AuthorBlock, SocialShareToolbar } from "@aces/features";
+import { ArticleTags } from "@aces/features/lib/articles/article-tags";
+import { AuthorBlock } from "@aces/features/lib/articles/authors";
+import { SocialShareToolbar } from "@aces/features/lib/articles/social-share";
 
 import { fetchArticlePageDataPreview } from "./services";
 

@@ -42,3 +42,41 @@ export const fetchRichTextEmbedEntry = async (
     return null;
   }
 };
+
+/**
+ * A Dynamic Tag (Contentful Personalization merge tag, content type
+ * nt_mergetag) embedded inline in rich text: "Storage near {{city}}".
+ */
+export interface DynamicTagData {
+  ntName?: string | null;
+  ntMergetagId: string;
+  ntFallback?: string | null;
+}
+
+const DynamicTagQuery = gql`
+  query ($id: String!, $preview: Boolean!, $locale: String!) {
+    ntMergetag(id: $id, preview: $preview, locale: $locale) {
+      ntName
+      ntMergetagId
+      ntFallback
+    }
+  }
+`;
+
+export const fetchDynamicTag = async (
+  id: string,
+  preview = false,
+  locale: string = defaultLocale,
+): Promise<DynamicTagData | null> => {
+  const client = preview ? cfPreviewClient : cfClient;
+  try {
+    const response = await client.query({
+      query: DynamicTagQuery,
+      variables: { id, preview, locale },
+    });
+    return response?.data?.ntMergetag ?? null;
+  } catch (error) {
+    console.error(`Error fetching Dynamic Tag ${id}:`, error);
+    return null;
+  }
+};

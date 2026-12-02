@@ -11,7 +11,7 @@ import {
 import acesConfig from "@aces/config";
 import { fetchPageDataPreview } from "@aces/contentful";
 
-import { PreviewPageBody } from "../page-body";
+import { PreviewPageBody } from "../page-body/page-body-preview";
 
 const PagePreviewBody = ({ slug, lang }: { slug: string; lang: string }) => {
   const [pageData, setPageData] = useState<any>(null);

@@ -11,6 +11,12 @@ const nextConfig: NextConfig = {
     ],
     dangerouslyAllowSVG: true,
   },
+  // Legacy URLs from a site migration. These run before src/proxy.ts, so they
+  // also catch paths with a file extension, which the locale proxy skips:
+  //   { source: "/:path*/:id(\\d+).html", destination: "/:path*/:id", permanent: true }
+  async redirects() {
+    return [];
+  },
   async headers() {
     return [
       {
