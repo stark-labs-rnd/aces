@@ -14,7 +14,7 @@ import { checkbox, confirm, input, select } from "@inquirer/prompts";
 import { Command } from "commander";
 import pc from "picocolors";
 
-import { pruneComponents, readTemplateComponents, setAppId, withRequirements } from "./prune.js";
+import { pruneComponents, readTemplateComponents, applySkin, setAppId, withRequirements } from "./prune.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const TEMPLATES_DIR = join(here, "../templates");
@@ -41,6 +41,7 @@ interface Options {
   previewToken?: string;
   managementToken?: string;
   siteUrl?: string;
+  skin?: string;
 }
 
 const log = {
@@ -317,6 +318,28 @@ async function main(dirArg: string | undefined, opts: Options) {
       : toPackageName(target));
   if (!APP_ID.test(appId)) throw new UserError(`Invalid app ID "${appId}" (lowercase letters, numbers and dashes).`);
 
+  // Styling: --skin base|none, otherwise ask (default Base skin).
+  const skin =
+    opts.skin ??
+    (interactive
+      ? await select({
+          message: "Styling?",
+          choices: [
+            {
+              value: "base",
+              name: "Base skin",
+              description: "A styled starter site (ACES look). Restyle it through tokens and src/styles/skin/.",
+            },
+            {
+              value: "none",
+              name: "Unstyled",
+              description: "Same components and layout, no look: neutral tokens, system fonts. Bring your own design.",
+            },
+          ],
+        })
+      : "base");
+  if (skin !== "base" && skin !== "none") throw new UserError(`Unknown --skin "${skin}" (base or none).`);
+
   // Demo content: --demo-content / --no-demo-content, otherwise ask (default yes).
   const demoContent =
     opts.demoContent ??
@@ -354,6 +377,8 @@ async function main(dirArg: string | undefined, opts: Options) {
   copyTemplate(template, target);
   const removed = await pruneComponents(target, components, withDeps);
   await setAppId(target, appId);
+  await applySkin(target, skin);
+  log.ok(skin === "base" ? "Styling: Base skin" : "Styling: Unstyled (`aces skin add base` adds the Base skin later)");
   if (added.length) {
     log.ok(`Added required: ${added.map((id) => available.find((c) => c.id === id)?.title).join(", ")}`);
   }
@@ -463,13 +488,14 @@ const program = new Command()
   .option("--optimization", "add Contentful Optimization (default: ask)")
   .option("--no-optimization", "don't add Contentful Optimization")
   .option("--optimization-components <list>", "components to optimize (keys or titles, \"all\" or \"none\")")
+  .option("--skin <name>", "styling: base (ACES Base skin) or none (Unstyled) (default: ask / base)")
   .option("--app-id <id>", "App ID for the Apps entry (default: ask / the folder name)")
   .option("--local <path>", "install @aces-core packages packed from a local ACES repo (testing)")
-  .option("--space <id>", "Contentful space ID (passed to aces setup)")
+  .option("--space <id>", "Contentful space ID (or CONTENTFUL_SPACE_ID; passed to aces setup)")
   .option("--environment <id>", "Contentful environment")
-  .option("--delivery-token <token>", "Content Delivery API token")
-  .option("--preview-token <token>", "Content Preview API token")
-  .option("--management-token <token>", "Content Management API token")
+  .option("--delivery-token <token>", "Content Delivery API token (or CONTENTFUL_DELIVERY_TOKEN)")
+  .option("--preview-token <token>", "Content Preview API token (or CONTENTFUL_PREVIEW_TOKEN)")
+  .option("--management-token <token>", "Content Management API token (or CONTENTFUL_MANAGEMENT_TOKEN, which keeps it out of ps/history)")
   .option("--site-url <url>", "deployed site URL for Live Preview (default: localhost)")
   .action(main);
 

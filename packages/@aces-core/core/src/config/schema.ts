@@ -176,6 +176,13 @@ export const AcesConfigSchema = z
     ui: z
       .object({
         stickyHeader: z.boolean().default(false),
+        /**
+         * Which look the project uses: "base" (the ACES Base skin in
+         * src/styles/skin/) or "none" (Unstyled: structure only). Changed by
+         * `aces skin add base` / `aces skin remove`, which also add/remove
+         * the files; `aces doctor` checks they agree.
+         */
+        skin: z.enum(["base", "none"]).default("base"),
         /** Query param used by paginated listings. */
         paginationParam: z.string().default("page"),
       })

@@ -4,6 +4,7 @@ import { loadFile, writeFile } from "magicast";
 import { getDefaultExportOptions } from "magicast/helpers";
 
 import { removeContentTypes } from "@aces-core/core/model";
+import { removeSkin, removeUnstyledSources, unstyledSources, type SkinName } from "@aces-core/core/skin";
 
 /** A cf component, from the template's aces.config.ts `components`. */
 export interface TemplateComponent {
@@ -135,6 +136,28 @@ export const pruneComponents = async (
 export const setAppId = async (target: string, appId: string) => {
   const { file, mod, config } = await loadConfig(target);
   config.site.appId = appId;
+  await writeFile(mod, file, { quote: "double", trailingComma: true, tabWidth: 2 });
+  const src = readFileSync(file, "utf8");
+  if (!src.endsWith("\n")) writeFileSync(file, `${src}\n`);
+};
+
+/**
+ * Styling choice. "base": keep the ACES Base skin. "none" (Unstyled): drop
+ * src/styles/skin/ and its import and use the neutral Unstyled tokens and
+ * system fonts. Either way the template's *.unstyled.* sources go away and
+ * aces.config.ts ui.skin records the choice (`aces skin add|remove` later).
+ */
+export const applySkin = async (target: string, skin: SkinName) => {
+  if (skin === "none") {
+    const src = unstyledSources(target);
+    removeSkin(target, {
+      tokens: { css: readFileSync(src.tokens, "utf8"), fonts: readFileSync(src.fonts, "utf8") },
+    });
+  }
+  removeUnstyledSources(target);
+  const { file, mod, config } = await loadConfig(target);
+  config.ui ??= {};
+  config.ui.skin = skin;
   await writeFile(mod, file, { quote: "double", trailingComma: true, tabWidth: 2 });
   const src = readFileSync(file, "utf8");
   if (!src.endsWith("\n")) writeFileSync(file, `${src}\n`);

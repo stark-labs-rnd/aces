@@ -36,6 +36,9 @@ export const layerWarnings = (project: Project): string[] => {
   const out: string[] = [];
   for (const ct of models.contentTypes ?? []) {
     const id = ct.sys.id;
+    // App-owned types (Contentful Personalization: nt_experience, nt_audience,
+    // nt_mergetag) are not part of the layered model.
+    if (id.startsWith("nt_")) continue;
     if (pageTypes.has(id) && !ct.name.startsWith(LAYER_ICONS.page)) {
       out.push(`content type "${ct.name}" (${id}) is a page type: name it "${LAYER_ICONS.page} …"`);
     } else if (components.has(id) && ![LAYER_ICONS.component, LAYER_ICONS.global].some((i) => ct.name.startsWith(i))) {
