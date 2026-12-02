@@ -60,7 +60,7 @@ export const applyOptimizationCode = (project: Project, keys: string[], on: bool
 };
 
 const FIELD_NEEDED = (keys: string[]) =>
-  `The optimized components' queries now select ntExperiencesCollection: their content types need the nt_experiences field. Run \`aces component add-optimization ${keys.join(" ")}\` once Contentful is set up.`;
+  `The optimized components need the nt_experiences field on their content types; until it exists they render their baseline. Run \`aces component add-optimization ${keys.join(" ")}\` once the Contentful Personalization app is installed.`;
 
 /** aces optimization add: install Contentful Optimization into this project. */
 export async function optimizationAddCommand(opts: OptimizationAddOptions) {

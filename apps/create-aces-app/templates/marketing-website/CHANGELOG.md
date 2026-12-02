@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.2.2] - 2026-12-02
+
+### Fixed
+- **Optimization falls back to baselines when the space has no Optimization fields.** A project with optimized components failed on first load (`Cannot query field "ntExperiencesCollection" on type "Hero"`) until the Personalization app was installed and `aces component add-optimization` had added the fields. The GraphQL client (`@aces-core/contentful`) now retries such a query without its Optimization parts (experience fields and fragments, nested variants, Dynamic Tag lookups), logs one warning, and remembers it for 5 minutes, so installing the app later picks personalization back up without a restart. No project code changes; update `@aces-core/contentful`.
+
 ## [1.2.1] - 2026-12-02
 
 ### Fixed

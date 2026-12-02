@@ -162,7 +162,7 @@ export const runChecks = async (project: Project): Promise<Check[]> => {
           .map((t) => t!.sys.id);
         checks.push(
           withoutField.length
-            ? { name: "Optimized content types", status: "fail", detail: `no ${EXPERIENCES_FIELD} field on ${withoutField.join(", ")}: their queries select ntExperiencesCollection and fail (aces component add-optimization)` }
+            ? { name: "Optimized content types", status: "warn", detail: `no ${EXPERIENCES_FIELD} field on ${withoutField.join(", ")}: they render their baseline, never a variant (aces component add-optimization)` }
             : { name: "Optimized content types", status: "ok" },
         );
       }
