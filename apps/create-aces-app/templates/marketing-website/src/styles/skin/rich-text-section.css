@@ -4,12 +4,12 @@
 [data-slot="rich-text-section"][data-surface="accent"] {
   background: linear-gradient(
     270deg,
-    var(--color-primary) 0%,
-    var(--color-primary-light) 100%
+    var(--color-accent) 0%,
+    var(--color-accent-soft) 100%
   );
 }
 
 /* Divider lines (Top / Bottom / Top & Bottom): 1.0.1 grey-300. */
 [data-slot="rich-text-section"][data-border] {
-  border-color: var(--color-grey-300);
+  border-color: var(--color-border);
 }

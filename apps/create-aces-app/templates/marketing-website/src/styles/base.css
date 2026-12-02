@@ -215,3 +215,35 @@
     line-height: var(--text-caption2--line-height);
   }
 }
+
+/*
+ * Minimal affordance for buttons so an Unstyled site stays usable: padding,
+ * a border, and a filled primary. Neutral and token-based; the Base skin
+ * (a higher layer) replaces all of it.
+ */
+@layer base {
+  [data-slot="button"] {
+    padding: 0.625rem 1.25rem;
+    border: 1px solid currentColor;
+    border-radius: var(--radius-control);
+    line-height: 1.2;
+    text-align: center;
+    &[data-variant="primary"] {
+      background: var(--color-action);
+      border-color: var(--color-action);
+      color: var(--color-on-action);
+    }
+    &[data-variant="secondary"] {
+      background: var(--color-on-surface);
+      border-color: var(--color-on-surface);
+      color: var(--color-surface-solid);
+    }
+    &:is([data-variant="ghost"], [data-variant="link"]) {
+      padding: 0;
+      border: 0;
+    }
+    &[data-variant="link"] {
+      text-decoration: underline;
+    }
+  }
+}

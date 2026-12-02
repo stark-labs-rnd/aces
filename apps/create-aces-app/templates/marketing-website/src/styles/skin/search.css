@@ -1,14 +1,22 @@
 /* Search: bar, tabs, top results band, result cards and rows. */
 
 [data-slot="search-bar"] [data-slot="input"] {
-  background: var(--color-grey-100);
+  background: color-mix(
+    in srgb,
+    var(--color-on-surface) 5%,
+    var(--color-surface-solid)
+  );
   border-radius: var(--radius-control);
   padding-left: var(--spacing);
 }
 
 /* Top results band: lighter than the alt surface in the Base skin. */
 [data-slot="search-top-results"][data-surface="alt"] {
-  --color-surface: var(--color-grey-50);
+  --color-surface: color-mix(
+    in srgb,
+    var(--color-on-page) 2%,
+    var(--color-page)
+  );
 }
 
 [data-slot="search-result-card"] {
@@ -17,7 +25,11 @@
     transition: background-color 80ms ease;
   }
   &:hover [data-slot="card"] {
-    background: var(--color-grey-100);
+    background: color-mix(
+      in srgb,
+      var(--color-on-surface) 5%,
+      var(--color-surface-solid)
+    );
   }
   & [data-slot="search-result-title"] {
     transition: color 80ms ease;

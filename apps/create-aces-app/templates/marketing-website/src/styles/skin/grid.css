@@ -2,20 +2,20 @@
 
 /* Cards: bordered panels on their own surface (page / alt / accent). */
 [data-slot="grid-item"][data-variant="cards"] {
-  border: 1px solid var(--color-grey-300);
+  border: 1px solid var(--color-border);
   border-radius: calc(var(--radius-base) * 2.5);
 }
 [data-slot="grid-item"][data-variant="cards"][data-surface="accent"] {
   background: linear-gradient(
     270deg,
-    var(--color-primary) 0%,
-    var(--color-primary-light) 100%
+    var(--color-accent) 0%,
+    var(--color-accent-soft) 100%
   );
 }
 
 /* Borders: divider lines between items (bottom on mobile, right from md). */
 [data-slot="grid-item"][data-variant="borders"] {
-  --grid-line: 1px solid var(--color-grey-300);
+  --grid-line: 1px solid var(--color-border);
   border-bottom: var(--grid-line);
   padding-bottom: calc(var(--spacing) * 12);
   margin-bottom: calc(var(--spacing) * 8);

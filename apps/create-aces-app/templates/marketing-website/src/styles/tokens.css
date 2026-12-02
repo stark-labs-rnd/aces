@@ -56,6 +56,8 @@
   --color-on-inverse: var(--color-white);
   --color-accent: var(--color-primary);
   --color-on-accent: var(--color-primary-contrast);
+  /* Light end of accent gradients and hover tints; follows --color-accent. */
+  --color-accent-soft: color-mix(in srgb, var(--color-accent) 35%, white);
 
   /* The current surface. base.css remaps these inside [data-surface]. */
   --color-surface: var(--color-page);

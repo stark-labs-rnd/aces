@@ -4,14 +4,14 @@
 [data-slot="banner"][data-surface="accent"] {
   background: linear-gradient(
     90deg,
-    var(--color-primary) 0%,
-    var(--color-primary-light) 100%
+    var(--color-accent) 0%,
+    var(--color-accent-soft) 100%
   );
 }
 [data-slot="banner"][data-surface="accent"][data-align="right"] {
   background: linear-gradient(
     270deg,
-    var(--color-primary) 0%,
-    var(--color-primary-light) 100%
+    var(--color-accent) 0%,
+    var(--color-accent-soft) 100%
   );
 }

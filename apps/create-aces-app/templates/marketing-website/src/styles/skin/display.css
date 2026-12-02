@@ -1,7 +1,11 @@
 /* Small display primitives: avatar, divider, breadcrumbs, list, progress. */
 
 [data-slot="avatar"] {
-  background: var(--color-grey-400);
+  background: color-mix(
+    in srgb,
+    var(--color-on-surface) 36%,
+    var(--color-surface-solid)
+  );
   color: var(--color-white);
 }
 
