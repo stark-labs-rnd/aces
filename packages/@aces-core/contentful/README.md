@@ -2,6 +2,8 @@
 
 The Contentful layer of the ACES framework for Next.js sites: a fetch-based GraphQL client, Draft Mode route handlers and Live Preview helpers.
 
+Docs: [aces-core.dev](https://www.aces-core.dev/) · Source: [GitHub](https://github.com/stark-labs-rnd/aces)
+
 You don't usually install this yourself. Projects created with [`create-aces-app`](https://www.npmjs.com/package/create-aces-app) depend on it already.
 
 ```bash
@@ -40,3 +42,7 @@ The handler compares the request's secret with the server-only `CF_PREVIEW_SECRE
 ```bash
 pnpm up "@aces-core/*"
 ```
+
+## License
+
+MIT. See [LICENSE](https://github.com/stark-labs-rnd/aces/blob/main/LICENSE).

@@ -1,6 +1,6 @@
 {
   "name": "@aces-core/core",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "ACES framework core: project config, i18n proxy, metadata and utilities.",
   "keywords": [
     "aces",
@@ -11,7 +11,16 @@
     "live-preview",
     "personalization"
   ],
-  "license": "UNLICENSED",
+  "license": "MIT",
+  "homepage": "https://www.aces-core.dev/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stark-labs-rnd/aces.git",
+    "directory": "packages/@aces-core/core"
+  },
+  "bugs": {
+    "url": "https://github.com/stark-labs-rnd/aces/issues"
+  },
   "type": "module",
   "sideEffects": false,
   "files": [

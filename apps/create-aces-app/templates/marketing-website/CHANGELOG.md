@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.2] - 2026-12-02
+
+### Changed
+- MIT license (was unlicensed). Each package ships a `LICENSE`, and its npm page links to the docs (https://www.aces-core.dev/) and the GitHub repo.
+- Demo content navigation: ACES Docs, GitHub, npm and Next.js. The Service Docs dropdown (Contentful API, Vercel) is gone; Contentful Login stays in the secondary navigation.
+- CHANGELOG: no client names.
+
 ## [1.1.1] - 2026-12-02
 
 1.1.0 was published before these fixes were merged.
@@ -14,7 +21,7 @@
 
 ## [1.1.0] - 2026-12-02
 
-Theme: the ACES UI gets out of the way. Feedback from the Spotify Ads Help build
+Theme: the ACES UI gets out of the way. Feedback from building demos on 1.0
 showed projects rebuilding header, buttons, accordions and rich text next to
 ACES instead of restyling them, because the look was baked into the markup.
 

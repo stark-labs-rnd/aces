@@ -2,6 +2,8 @@
 
 Create a Contentful + Next.js 16 marketing site with one command.
 
+Docs: [aces-core.dev](https://www.aces-core.dev/) · Source: [GitHub](https://github.com/stark-labs-rnd/aces)
+
 ```bash
 npx create-aces-app my-site
 ```
@@ -103,3 +105,7 @@ Projects depend on the ACES packages by version, so upgrading the framework does
 | [`@aces-core/core`](https://www.npmjs.com/package/@aces-core/core) | Project config, locale proxy, metadata and utilities |
 | [`@aces-core/contentful`](https://www.npmjs.com/package/@aces-core/contentful) | GraphQL client, Draft Mode handlers, Live Preview helpers |
 | [`@aces-core/cli`](https://www.npmjs.com/package/@aces-core/cli) | The `aces` command |
+
+## License
+
+MIT. See [LICENSE](https://github.com/stark-labs-rnd/aces/blob/main/LICENSE).
