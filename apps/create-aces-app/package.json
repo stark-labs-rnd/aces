@@ -1,7 +1,16 @@
 {
   "name": "create-aces-app",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Create an ACES (Contentful + Next.js) project.",
+  "keywords": [
+    "aces",
+    "contentful",
+    "nextjs",
+    "next.js",
+    "headless-cms",
+    "live-preview",
+    "personalization"
+  ],
   "license": "UNLICENSED",
   "type": "module",
   "bin": {
