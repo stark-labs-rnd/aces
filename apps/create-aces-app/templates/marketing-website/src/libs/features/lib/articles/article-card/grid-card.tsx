@@ -1,13 +1,10 @@
 "use client";
 
-import { useState } from "react";
-
-import { RouteDirectory } from "@aces/types";
 import { estimateReadTime, formatDate, truncate } from "@aces/utils";
 import { useGetLocale } from "@aces/hooks";
-import { palette, shape } from "@aces/theme";
-import { FlexBox, H6, LinkWrapper, Skeleton, Text } from "@aces/ui";
+import { Box, FlexBox, H6, LinkWrapper, Skeleton, Text } from "@aces/ui";
 import { CfImageCover } from "@aces/cf/lib/cf-image/render";
+import { pagePath } from "@aces/cf/lib/cf-link/resolve";
 
 import { ArticleCardProps } from "./types";
 
@@ -21,60 +18,49 @@ export const ArticleCard = ({
   lang,
   preview,
 }: ArticleCardProps) => {
-  const [hover, setHover] = useState(false);
   const { t, loading } = useGetLocale(lang, "common");
 
   const readTime = estimateReadTime(bodyCopy.json);
 
   return (
     <LinkWrapper
-      href={`${RouteDirectory.Articles}/${slug}`}
-      style={{ width: "100%" }}
+      href={pagePath({ __typename: "Article", slug })}
+      className="flex w-full"
     >
       <FlexBox
-        flexDirection="column"
-        width="100%"
-        onMouseEnter={() => setHover(true)}
-        onMouseLeave={() => setHover(false)}
-        style={{
-          cursor: "pointer",
-        }}
+        data-slot="article-card"
+        data-variant="grid"
+        className="w-full cursor-pointer flex-col"
       >
-        <CfImageCover
-          internalTitle={featuredImage.internalTitle}
-          image={featuredImage.image}
-          coverWidth={"100%"}
-          coverHeight={200}
-          nested={true}
-          borderRadius={shape.borderRadius}
-          style={{
-            transition: "250ms ease",
-            transform: hover ? "scale(1.05)" : "none",
-          }}
-          __typename={featuredImage.__typename}
-          id={featuredImage?.sys?.id || ""}
-          lang={lang}
-          preview={preview}
-        />
-        <FlexBox flexDirection="column" marginTop={3} gap={2}>
-          <Text.Small color={palette.grey[500]}>
+        <Box
+          data-slot="article-card-media"
+          className="h-[200px] overflow-hidden"
+        >
+          <CfImageCover
+            internalTitle={featuredImage.internalTitle}
+            image={featuredImage.image}
+            coverWidth="100%"
+            coverHeight="100%"
+            nested={true}
+            __typename={featuredImage.__typename}
+            id={featuredImage?.sys?.id || ""}
+            lang={lang}
+            preview={preview}
+          />
+        </Box>
+        <FlexBox
+          data-slot="article-card-content"
+          className="mt-3 flex-col gap-2"
+        >
+          <Text.Small data-slot="article-card-date" className="text-muted">
             {formatDate(publishDate, lang)}
           </Text.Small>
-          <Text
-            fontWeight={700}
-            color={hover ? palette.primary.main : palette.text.primary}
-            style={{
-              transition: "250ms ease",
-            }}
-          >
-            {title}
-          </Text>
-          <H6 component="p">{truncate(excerpt, 14)}</H6>
+          <Text data-slot="article-card-title">{title}</Text>
+          <H6 data-slot="article-card-excerpt" component="p">
+            {truncate(excerpt, 14)}
+          </H6>
           {!loading ? (
-            <Text.Small
-              color={palette.primary.main}
-              style={{ textDecoration: "underline" }}
-            >{`${readTime.readTimeMinutes} ${t.postType.min} ${t.postType.read}`}</Text.Small>
+            <Text.Small data-slot="article-card-read-time">{`${readTime.readTimeMinutes} ${t.postType.min} ${t.postType.read}`}</Text.Small>
           ) : (
             <Skeleton variant="text" width="80px" />
           )}

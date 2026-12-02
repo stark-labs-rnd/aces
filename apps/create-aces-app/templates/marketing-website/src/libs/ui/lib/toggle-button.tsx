@@ -2,16 +2,16 @@
 
 import React, { createContext, useContext } from "react";
 
-import type { CustomCssProps, ResponsiveSpacing } from "@aces/types";
-
-import { cn, renderSx } from "./system";
+import { cn } from "./system";
 
 /*
- * Toggle buttons. Selected buttons get `aria-pressed` and `data-selected`
- * (style them with "&[data-selected]").
+ * Toggle buttons. Selected buttons get `aria-pressed`, `data-selected` and
+ * data-state="active". Hooks: toggle-button-group (data-orientation),
+ * toggle-button (data-tone, data-size). Looks: skin/toggle-button.css.
  */
 
-type ToggleColor = "standard" | "primary" | "secondary";
+/** neutral: selected on a subtle tint (default); action: in the action color. */
+export type ToggleTone = "neutral" | "action";
 type ToggleSize = "small" | "medium" | "large";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type ToggleValue = any;
@@ -23,7 +23,7 @@ type ToggleHandler = (
 interface GroupContextValue {
   value?: ToggleValue;
   exclusive?: boolean;
-  color?: ToggleColor;
+  tone?: ToggleTone;
   size?: ToggleSize;
   disabled?: boolean;
   fullWidth?: boolean;
@@ -45,17 +45,10 @@ const sizeClass: Record<ToggleSize, string> = {
   large: "p-[15px] text-[0.9375rem]",
 };
 
-const selectedColor: Record<ToggleColor, string> = {
-  standard: "data-[selected]:bg-black/[0.08] data-[selected]:text-black/[0.87]",
-  primary: "data-[selected]:bg-primary/[0.08] data-[selected]:text-primary",
-  secondary:
-    "data-[selected]:bg-secondary/[0.08] data-[selected]:text-secondary",
-};
-
 interface ToggleButtonProps {
   value?: ToggleValue;
   children?: React.ReactNode;
-  color?: ToggleColor;
+  tone?: ToggleTone;
   disabled?: boolean;
   disableFocusRipple?: boolean;
   disableRipple?: boolean;
@@ -65,28 +58,29 @@ interface ToggleButtonProps {
   onChange?: ToggleHandler;
   onClick?: ToggleHandler;
   "aria-label"?: string;
-  style?: CustomCssProps;
+  className?: string;
+  style?: React.CSSProperties;
 }
 
 export const ToggleButton = ({
   value,
   children,
-  color,
+  tone,
   disabled,
   fullWidth,
   selected,
   size,
   onChange,
   onClick,
+  className,
   style,
   "aria-label": ariaLabel,
 }: ToggleButtonProps) => {
   const group = useContext(GroupContext);
   const isOn = selected ?? isSelected(value, group?.value);
-  const resolvedColor = color ?? group?.color ?? "standard";
+  const resolvedTone = tone ?? group?.tone ?? "neutral";
   const resolvedSize = size ?? group?.size ?? "medium";
   const isDisabled = disabled ?? group?.disabled ?? false;
-  const { className, styles } = renderSx(style);
 
   const handleClick = (event: React.MouseEvent<HTMLElement>) => {
     if (onClick) {
@@ -110,34 +104,35 @@ export const ToggleButton = ({
   };
 
   return (
-    <>
-      {styles}
-      <button
-        type="button"
-        value={value}
-        disabled={isDisabled}
-        aria-pressed={isOn}
-        aria-label={ariaLabel}
-        data-selected={isOn ? "" : undefined}
-        onClick={handleClick}
-        className={cn(
-          "inline-flex cursor-pointer items-center justify-center rounded-[2.5px] border border-black/[0.12] bg-transparent font-medium uppercase leading-[1.75] tracking-[0.02857em] text-black/[0.54] transition-colors duration-150 hover:bg-black/[0.04] disabled:cursor-default disabled:text-black/[0.26]",
-          sizeClass[resolvedSize],
-          selectedColor[resolvedColor],
-          (fullWidth ?? group?.fullWidth) && "w-full",
-          isDisabled && "Mui-disabled",
-          className,
-        )}
-      >
-        {children}
-      </button>
-    </>
+    <button
+      type="button"
+      data-slot="toggle-button"
+      data-tone={resolvedTone}
+      data-size={resolvedSize}
+      data-state={isOn ? "active" : undefined}
+      data-selected={isOn ? "" : undefined}
+      value={value}
+      disabled={isDisabled}
+      aria-pressed={isOn}
+      aria-label={ariaLabel}
+      onClick={handleClick}
+      className={cn(
+        // Token colors keep it usable in Unstyled; the skin retunes them.
+        "inline-flex cursor-pointer items-center justify-center border border-border disabled:cursor-default [&:disabled:not([data-selected])]:opacity-40 aria-pressed:bg-subtle",
+        sizeClass[resolvedSize],
+        (fullWidth ?? group?.fullWidth) && "w-full",
+        className,
+      )}
+      style={style}
+    >
+      {children}
+    </button>
   );
 };
 
 interface ToggleButtonGroupProps {
   children?: React.ReactNode;
-  color?: ToggleColor;
+  tone?: ToggleTone;
   disabled?: boolean;
   exclusive?: boolean;
   fullWidth?: boolean;
@@ -146,18 +141,14 @@ interface ToggleButtonGroupProps {
   onChange?: ToggleHandler;
   onClick?: React.MouseEventHandler<HTMLDivElement>;
   value?: ToggleValue;
-  style?: CustomCssProps;
-  marginY?: ResponsiveSpacing;
-  marginX?: ResponsiveSpacing;
-  marginTop?: ResponsiveSpacing;
-  marginBottom?: ResponsiveSpacing;
-  marginLeft?: ResponsiveSpacing;
-  marginRight?: ResponsiveSpacing;
+  /** Spacing via classes (my-4). */
+  className?: string;
+  style?: React.CSSProperties;
 }
 
 export const ToggleButtonGroup = ({
   children,
-  color,
+  tone,
   disabled,
   exclusive,
   fullWidth,
@@ -166,37 +157,29 @@ export const ToggleButtonGroup = ({
   onChange,
   onClick,
   value,
-  marginY,
-  marginX,
-  marginTop,
-  marginBottom,
-  marginLeft,
-  marginRight,
+  className,
   style,
 }: ToggleButtonGroupProps) => {
-  const { className, styles } = renderSx([
-    { marginY, marginX, marginTop, marginBottom, marginLeft, marginRight },
-    style,
-  ]);
   const vertical = orientation === "vertical";
 
   return (
     <GroupContext.Provider
-      value={{ value, exclusive, color, size, disabled, fullWidth, onChange }}
+      value={{ value, exclusive, tone, size, disabled, fullWidth, onChange }}
     >
-      {styles}
       <div
         role="group"
+        data-slot="toggle-button-group"
+        data-orientation={orientation}
         onClick={onClick}
         className={cn(
-          "inline-flex rounded-[2.5px]",
-          vertical ? "flex-col" : "flex-row",
-          fullWidth && "w-full",
+          "inline-flex",
           vertical
-            ? "[&>button:not(:first-child)]:-mt-px [&>button:not(:first-child)]:rounded-t-none [&>button:not(:first-child)]:border-t-transparent [&>button:not(:last-child)]:rounded-b-none"
-            : "[&>button:not(:first-child)]:-ml-px [&>button:not(:first-child)]:rounded-l-none [&>button:not(:first-child)]:border-l-transparent [&>button:not(:last-child)]:rounded-r-none",
+            ? "flex-col [&>button:not(:first-child)]:-mt-px"
+            : "flex-row [&>button:not(:first-child)]:-ml-px",
+          fullWidth && "w-full",
           className,
         )}
+        style={style}
       >
         {children}
       </div>

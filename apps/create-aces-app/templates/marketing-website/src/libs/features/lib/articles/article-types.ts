@@ -13,4 +13,3 @@ export interface ArticleTagWithCount extends ArticleTag {
 export interface ContentfulMetadata {
   tags: ArticleTag[];
 }
-

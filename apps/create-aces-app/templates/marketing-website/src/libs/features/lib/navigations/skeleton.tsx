@@ -2,15 +2,11 @@ import { FlexBox, Skeleton } from "@aces/ui";
 
 export const NavigationSkeleton = () => {
   return (
-    <FlexBox alignItems="center" justifyContent="center">
-      <FlexBox
-        alignItems="center"
-        justifyContent="space-between"
-        style={{ display: { xs: "none", md: "flex" } }}
-      >
-        <Skeleton width={68} height={10} style={{ marginLeft: 3 }} />
-        <Skeleton width={68} height={10} style={{ marginLeft: 3 }} />
-        <Skeleton width={68} height={10} style={{ marginLeft: 3 }} />
+    <FlexBox className="items-center justify-center">
+      <FlexBox className="hidden items-center justify-between md:flex">
+        <Skeleton width={68} height={10} className="ml-3" />
+        <Skeleton width={68} height={10} className="ml-3" />
+        <Skeleton width={68} height={10} className="ml-3" />
       </FlexBox>
     </FlexBox>
   );

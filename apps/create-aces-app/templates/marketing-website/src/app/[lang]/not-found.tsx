@@ -11,10 +11,10 @@ export default async function Custom404() {
   const t = await getLocale(userLang, "errors");
 
   return (
-    <FlexBox flex={1}>
-      <Container style={{ display: "flex", flex: 1 }}>
-        <FlexBox alignItems={"center"} justifyContent="center" flex={1}>
-          <Text fontWeight={600}>{t.notFound}</Text>
+    <FlexBox data-slot="not-found" className="flex-1">
+      <Container className="flex flex-1">
+        <FlexBox className="flex-1 items-center justify-center">
+          <Text data-slot="not-found-message">{t.notFound}</Text>
         </FlexBox>
       </Container>
     </FlexBox>

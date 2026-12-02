@@ -11,7 +11,6 @@ import {
   SmallPadding,
 } from "@aces/types";
 import { generateId } from "@aces/utils";
-import { componentSpacing, palette } from "@aces/theme";
 import { Box, Container, FlexBox } from "@aces/ui";
 import { CfRichTextRender } from "@aces/cf";
 
@@ -24,6 +23,36 @@ export interface CfRichTextSectionProps
   bodyCopy: CfRichText;
   border: CfBorderSelector;
 }
+
+/** Contentful background → section surface (colors follow automatically). */
+const SURFACE: Record<string, "alt" | "accent" | undefined> = {
+  Neutral: "alt",
+  Primary: "accent",
+};
+
+/** Vertical padding (1.0.1 componentSpacing: xs 4, sm 6, md 8, lg 12, xl 24). */
+const SPACING: Record<CfComponentSpacing, string> = {
+  xs: "py-4",
+  sm: "py-6",
+  md: "py-8",
+  lg: "py-12",
+  xl: "py-24",
+};
+
+const BORDER: Record<CfBorderSelector, string | undefined> = {
+  None: undefined,
+  Top: "top",
+  Bottom: "bottom",
+  "Top & Bottom": "both",
+};
+
+/** The divider lines are structural, so they stay in Unstyled. */
+const BORDER_CLASS: Record<CfBorderSelector, string> = {
+  None: "",
+  Top: "border-t border-border",
+  Bottom: "border-b border-border",
+  "Top & Bottom": "border-y border-border",
+};
 
 export const CfRichTextSection = ({
   internalTitle,
@@ -41,45 +70,37 @@ export const CfRichTextSection = ({
   preview,
 }: CfRichTextSectionProps) => {
   const isNarrow = containerWidth === "Narrow";
-
-  const hasTopBorder = border === "Top" || border === "Top & Bottom";
-  const hasBottomBorder = border === "Bottom" || border === "Top & Bottom";
-  const borderStyles = `1px solid ${palette.grey[300]}`;
-
-  const hasBackgroundColor =
-    backgroundColor !== "None" && backgroundColor !== null;
-  const backgroundColors = {
-    Neutral: palette.tertiary.grayblue,
-    "Primary": palette.gradient.primaryMainLight270,
-  };
-  const forgroundColors = {
-    Neutral: palette.text.primary,
-    "Primary": palette.common.white,
-  };
+  const surface = backgroundColor ? SURFACE[backgroundColor] : undefined;
 
   return (
     <Box
       id={generateId(internalTitle)}
       data-component={__typename}
-      paddingY={nested ? 0 : componentSpacing[cfComponentSpacing]}
-      style={{
-        background: hasBackgroundColor
-          ? backgroundColors[backgroundColor]
-          : undefined,
-        borderTop: hasTopBorder ? borderStyles : "none",
-        borderBottom: hasBottomBorder ? borderStyles : "none",
-        width: "100%",
-      }}
+      data-slot="rich-text-section"
+      data-surface={surface}
+      data-border={border ? BORDER[border] : undefined}
+      data-align={alignment?.toLowerCase()}
+      data-width={isNarrow ? "narrow" : "default"}
+      className={[
+        "w-full",
+        nested ? "" : (SPACING[cfComponentSpacing] ?? SPACING.md),
+        border ? BORDER_CLASS[border] : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
     >
       <Container
-        maxWidth={isNarrow ? "md" : "xl"}
         nested={nested}
-        smallPadding={smallPadding}
+        className={
+          nested
+            ? undefined
+            : [isNarrow && "max-w-[960px]", smallPadding && "px-8"]
+                .filter(Boolean)
+                .join(" ") || undefined
+        }
       >
         <FlexBox
-          maxWidth={isNarrow ? "700px" : "none"}
-          flexDirection="column"
-          marginX={"auto"}
+          className={`mx-auto flex-col${isNarrow ? " max-w-[700px]" : ""}`}
         >
           <CfRichTextRender
             richTextDocument={bodyCopy.json}
@@ -87,9 +108,6 @@ export const CfRichTextSection = ({
             lang={lang}
             preview={preview}
             enableMaxTextWidth
-            color={
-              hasBackgroundColor ? forgroundColors[backgroundColor] : "inherit"
-            }
             {...ContentfulLivePreview.getProps({
               entryId: id,
               fieldId: "bodyCopy",

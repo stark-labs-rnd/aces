@@ -1,47 +1,35 @@
 import { locales } from "./locales";
 
 type Locale = string;
+/**
+ * A translation namespace: the name of any JSON file in
+ * src/libs/i18n/locale/<locale>/ (common, seo, components, errors, or one a
+ * project adds, e.g. help.json → "help").
+ */
 export type TranslationSection = string;
 
-const normalizeLocale = (locale: string): string => {
-  return locale.replace("-", "");
+const translationFolder = (locale: Locale): string => {
+  const match = locales.find(
+    (l) =>
+      l.locale === locale ||
+      l.locale.replace("-", "") === locale.replace("-", ""),
+  );
+  if (!match) throw new Error(`getLocale: unknown locale "${locale}"`);
+  return match.trans;
 };
-
-const generateTranslations = () => {
-  const translations: Record<
-    Locale,
-    Record<TranslationSection, () => Promise<any>>
-  > = {};
-
-  locales.forEach(({ locale, trans }) => {
-    const normalizedLocale = normalizeLocale(locale);
-    translations[normalizedLocale] = {
-      common: () =>
-        import(`../locale/${trans}/common.json`).then(
-          (module) => module.default,
-        ),
-      seo: () =>
-        import(`../locale/${trans}/seo.json`).then((module) => module.default),
-      components: () =>
-        import(`../locale/${trans}/components.json`).then(
-          (module) => module.default,
-        ),
-      errors: () =>
-        import(`../locale/${trans}/errors.json`).then(
-          (module) => module.default,
-        ),
-    };
-  });
-
-  return translations;
-};
-
-const translations = generateTranslations();
 
 export const getLocale = async (
   locale: Locale,
   section: TranslationSection,
 ) => {
-  const normalizedLocale = normalizeLocale(locale);
-  return translations[normalizedLocale][section]();
+  const trans = translationFolder(locale);
+  try {
+    // The bundler includes every locale/<code>/<section>.json for this import.
+    const mod = await import(`../locale/${trans}/${section}.json`);
+    return mod.default;
+  } catch {
+    throw new Error(
+      `getLocale: no "${section}" translations for ${locale} (expected src/libs/i18n/locale/${trans}/${section}.json)`,
+    );
+  }
 };

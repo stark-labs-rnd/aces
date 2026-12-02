@@ -2,25 +2,23 @@ import React from "react";
 
 import { defaultLocale, getLocale, Locale } from "@aces/i18n";
 import { RouteDirectory } from "@aces/types";
-import { palette, typography } from "@aces/theme";
-import { Breadcrumbs, InlineBox, Link } from "@aces/ui";
+import { Box, Breadcrumbs, InlineBox, Link } from "@aces/ui";
 
 interface PageBreadcrumb {
   children: React.ReactNode;
   disable?: boolean;
 }
 
+/**
+ * One breadcrumb. Hooks: page-breadcrumb (data-state="current" for the
+ * disabled last item); size and colors come from the skin.
+ */
 const PageBreadcrumb = ({ children, disable }: PageBreadcrumb) => {
   return (
     <InlineBox
-      style={{
-        fontSize: typography.caption2.fontSize,
-        color: disable ? palette.grey[500] : palette.primary.main,
-        pointerEvents: disable ? "none" : "cursor",
-        "& a": {
-          textDecoration: disable ? "none" : "underline",
-        },
-      }}
+      data-slot="page-breadcrumb"
+      data-state={disable ? "current" : undefined}
+      className={disable ? "pointer-events-none" : undefined}
     >
       {children}
     </InlineBox>
@@ -39,18 +37,30 @@ export const ArticlesPageBreadcrumbs = async ({
   const t = await getLocale(lang, "common");
 
   return (
-    <Breadcrumbs>
-      {showHome && (
-        <PageBreadcrumb>
-          <Link href={RouteDirectory.Homepage}>{t.breadcrumbs.home}</Link>
+    <Box data-slot="page-breadcrumbs">
+      <Breadcrumbs>
+        {showHome && (
+          <PageBreadcrumb>
+            <Link
+              href={RouteDirectory.Homepage}
+              variant="inherit"
+              underline="always"
+            >
+              {t.breadcrumbs.home}
+            </Link>
+          </PageBreadcrumb>
+        )}
+        <PageBreadcrumb disable>
+          <Link
+            href={RouteDirectory.Articles}
+            variant="inherit"
+            aria-current="page"
+          >
+            {t.breadcrumbs.articles}
+          </Link>
         </PageBreadcrumb>
-      )}
-      <PageBreadcrumb disable>
-        <Link href={RouteDirectory.Articles} aria-current="page">
-          {t.breadcrumbs.articles}
-        </Link>
-      </PageBreadcrumb>
-    </Breadcrumbs>
+      </Breadcrumbs>
+    </Box>
   );
 };
 
@@ -69,23 +79,38 @@ export const ArticlePageBreadcrumbs = async ({
   const t = await getLocale(lang, "common");
 
   return (
-    <Breadcrumbs marginY={7}>
-      {showHome && (
+    <Box data-slot="page-breadcrumbs" className="my-7">
+      <Breadcrumbs>
+        {showHome && (
+          <PageBreadcrumb>
+            <Link
+              href={RouteDirectory.Homepage}
+              variant="inherit"
+              underline="always"
+            >
+              {t.breadcrumbs.home}
+            </Link>
+          </PageBreadcrumb>
+        )}
         <PageBreadcrumb>
-          <Link href={RouteDirectory.Homepage}>{t.breadcrumbs.home}</Link>
+          <Link
+            href={RouteDirectory.Articles}
+            variant="inherit"
+            underline="always"
+            aria-current="page"
+          >
+            {t.breadcrumbs.articles}
+          </Link>
         </PageBreadcrumb>
-      )}
-      <PageBreadcrumb>
-        <Link href={RouteDirectory.Articles} aria-current="page">
-          {t.breadcrumbs.articles}
-        </Link>
-      </PageBreadcrumb>
-      <PageBreadcrumb disable>
-        <Link href={`${RouteDirectory.Articles}/${article.slug}`}>
-          {article.title}
-        </Link>
-      </PageBreadcrumb>
-    </Breadcrumbs>
+        <PageBreadcrumb disable>
+          <Link
+            href={`${RouteDirectory.Articles} variant="inherit"/${article.slug}`}
+          >
+            {article.title}
+          </Link>
+        </PageBreadcrumb>
+      </Breadcrumbs>
+    </Box>
   );
 };
 
@@ -96,17 +121,29 @@ export const SearchPageBreadcrumbs = async ({
   const t = await getLocale(lang, "common");
 
   return (
-    <Breadcrumbs>
-      {showHome && (
-        <PageBreadcrumb>
-          <Link href={RouteDirectory.Homepage}>{t.breadcrumbs.home}</Link>
+    <Box data-slot="page-breadcrumbs">
+      <Breadcrumbs>
+        {showHome && (
+          <PageBreadcrumb>
+            <Link
+              href={RouteDirectory.Homepage}
+              variant="inherit"
+              underline="always"
+            >
+              {t.breadcrumbs.home}
+            </Link>
+          </PageBreadcrumb>
+        )}
+        <PageBreadcrumb disable>
+          <Link
+            href={RouteDirectory.Search}
+            variant="inherit"
+            aria-current="page"
+          >
+            {t.breadcrumbs.search}
+          </Link>
         </PageBreadcrumb>
-      )}
-      <PageBreadcrumb disable>
-        <Link href={RouteDirectory.Search} aria-current="page">
-          {t.breadcrumbs.search}
-        </Link>
-      </PageBreadcrumb>
-    </Breadcrumbs>
+      </Breadcrumbs>
+    </Box>
   );
 };

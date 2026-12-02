@@ -2,77 +2,49 @@
 
 import React, { useState } from "react";
 
-import type { CustomCssProps, Size } from "@aces/types";
-import { headerFont, palette, typography } from "@aces/theme";
+import type { Size } from "@aces/types";
 
 import { Box } from "./box";
 import { Icon } from "./icons";
-import { cn, mergeSx, type Responsive } from "./system";
+import { cn } from "./system";
 
 /*
- * Navigation menus (replaces MUI MenuList / MenuItem / ListItemText).
- * Hover/focus driven dropdowns; markup is ul[role=menu] > li[role=menuitem].
+ * Navigation menus. Hover/focus driven dropdowns; markup is
+ * ul[role=menu] > li[role=menuitem].
+ * Hooks: menu, menu-list, menu-item (data-variant="dropdown" | "item",
+ * data-state open|closed on dropdowns, data-hover="underline"),
+ * menu-item-label (data-variant="header"), submenu (data-position).
+ * Looks: skin/menu.css.
  */
 
 export interface MenuProps {
-  textAlign?: Responsive<string>;
-  flexDirection?: Responsive<string>;
-  alignItems?: Responsive<string>;
-  gap?: Responsive<number | string>;
-  columnGap?: Responsive<number | string>;
-  columns?: {
-    xs: number;
-    sm?: number;
-    md?: number;
-    lg?: number;
-    xl?: number;
-  };
+  /** Layout of the list via classes, e.g. "flex-col gap-4" or "grid grid-cols-2". */
+  className?: string;
+  "aria-label"?: string;
   children?: React.ReactNode;
 }
 
 export const Menu = ({
-  textAlign = "left",
-  flexDirection = "row",
-  alignItems = "center",
-  gap = 0,
-  columnGap = 0,
-  columns,
+  className,
+  "aria-label": ariaLabel,
   children,
-}: MenuProps) => {
-  const isGrid = Boolean(columns);
-
-  return (
-    <nav>
-      <Box
-        component="ul"
-        role="menu"
-        className="m-0 list-none py-2"
-        style={{
-          display: isGrid ? "grid" : "flex",
-          flexDirection,
-          gridTemplateColumns: isGrid
-            ? {
-                xs: `repeat(${columns?.xs}, 1fr)`,
-                sm: `repeat(${columns?.sm}, 1fr)`,
-                md: `repeat(${columns?.md}, 1fr)`,
-                lg: `repeat(${columns?.lg}, 1fr)`,
-                xl: `repeat(${columns?.xl}, 1fr)`,
-              }
-            : "auto",
-          alignItems,
-          textAlign,
-          gap,
-          columnGap,
-        }}
-      >
-        {children}
-      </Box>
-    </nav>
-  );
-};
+}: MenuProps) => (
+  <nav data-slot="menu" aria-label={ariaLabel}>
+    <ul
+      data-slot="menu-list"
+      role="menu"
+      className={cn(
+        "m-0 flex list-none items-center py-2 text-left",
+        className,
+      )}
+    >
+      {children}
+    </ul>
+  </nav>
+);
 
 const itemBase =
-  "relative flex min-h-0 cursor-pointer items-center justify-start whitespace-break-spaces no-underline outline-none hover:bg-black/[0.04] focus-visible:bg-black/[0.12]";
+  "relative flex min-h-0 cursor-pointer items-center justify-start whitespace-break-spaces no-underline";
 
 const ItemText = ({
   children,
@@ -81,25 +53,18 @@ const ItemText = ({
   children?: React.ReactNode;
   header?: boolean;
 }) => (
-  <Box
-    style={{
-      flex: "1 1 auto",
-      minWidth: 0,
-      marginY: "4px",
-      textAlign: "left",
-      fontSize: "inherit",
-      fontWeight: 400,
-      "& > span": {
-        display: "block",
-        fontSize: typography.subtitle2.fontSize,
-        ...(header
-          ? { fontFamily: headerFont.style.fontFamily }
-          : { paddingY: "0.25rem" }),
-      },
-    }}
-  >
-    <span>{children}</span>
-  </Box>
+  <span className="my-1 min-w-0 flex-auto text-left">
+    <span
+      data-slot="menu-item-label"
+      data-variant={header ? "header" : undefined}
+      className={cn(
+        "block text-[length:var(--text-subtitle2)]",
+        !header && "py-1",
+      )}
+    >
+      {children}
+    </span>
+  </span>
 );
 
 interface MenuItemProps {
@@ -110,11 +75,13 @@ interface MenuItemProps {
   disableGutters?: boolean;
   onMouseEnter?: React.MouseEventHandler<HTMLElement>;
   onMouseLeave?: React.MouseEventHandler<HTMLElement>;
-  style?: CustomCssProps;
+  className?: string;
+  style?: React.CSSProperties;
   children?: React.ReactNode;
 }
 
 export const DropDownMenu = ({
+  className,
   style,
   children,
   onMouseEnter,
@@ -131,24 +98,20 @@ export const DropDownMenu = ({
       component="li"
       role="menuitem"
       tabIndex={-1}
+      data-slot="menu-item"
+      data-variant="dropdown"
+      data-state={open ? "open" : "closed"}
       className={cn(
         itemBase,
-        "transition-opacity duration-100 ease-in-out starting:opacity-0 hover:no-underline",
+        "py-7 transition-opacity duration-100 ease-in-out starting:opacity-0 lg:px-4 xl:px-5",
+        className,
       )}
-      style={mergeSx(
-        {
-          paddingTop: "1.75rem",
-          paddingBottom: "1.75rem",
-          paddingLeft: { lg: "1rem", xl: "1.25rem" },
-          paddingRight: { lg: "1rem", xl: "1.25rem" },
-        },
-        style,
-      )}
+      style={style}
       onFocus={() => setOpen(true)}
       onMouseEnter={onMouseEnter ?? (() => setOpen(true))}
       onMouseLeave={onMouseLeave ?? (() => setOpen(false))}
     >
-      <Box style={{ alignItems: "center", display: "flex" }}>
+      <span className="flex items-center">
         <ItemText header>
           {React.Children.toArray(children).filter(
             (child) => React.isValidElement(child) && child.type !== SubMenu,
@@ -158,11 +121,10 @@ export const DropDownMenu = ({
           <Icon
             icon={open ? "ExpandLess" : "ExpandMore"}
             size={20}
-            color={palette.text.primary}
-            marginLeft={1}
+            className="ml-1"
           />
         )}
-      </Box>
+      </span>
       {hasNestedMenu &&
         open &&
         React.Children.map(children, (child) =>
@@ -177,6 +139,7 @@ export const MenuItem = ({
   disableGutters = false,
   noPadding = false,
   hoverUnderline = false,
+  className,
   style,
   children,
 }: MenuItemProps) => (
@@ -184,67 +147,59 @@ export const MenuItem = ({
     component="li"
     role="menuitem"
     tabIndex={-1}
-    className={itemBase}
-    style={mergeSx(
-      {
-        paddingTop: noPadding ? 0 : nested ? "0.5rem" : "1.5rem",
-        paddingBottom: noPadding ? 0 : nested ? "0.5rem" : "1.5rem",
-        paddingLeft: disableGutters
-          ? 0
-          : { xs: ".5rem", lg: ".5rem", xl: "1rem" },
-        paddingRight: disableGutters
-          ? 0
-          : { xs: ".5rem", lg: ".5rem", xl: "1rem" },
-        "&:hover": {
-          textDecoration: hoverUnderline ? "underline" : "none",
-          ...(hoverUnderline && { backgroundColor: "transparent" }),
-        },
-      },
-      style,
+    data-slot="menu-item"
+    data-variant={nested ? "nested" : "item"}
+    data-hover={hoverUnderline ? "underline" : undefined}
+    className={cn(
+      itemBase,
+      noPadding ? "py-0" : nested ? "py-2" : "py-6",
+      disableGutters ? "px-0" : "px-2 xl:px-4",
+      className,
     )}
+    style={style}
   >
-    <Box style={{ alignItems: "center", display: "flex" }}>
+    <span className="flex items-center">
       <ItemText>{children}</ItemText>
-    </Box>
+    </span>
   </Box>
 );
 
 interface SubMenuProps {
+  /** Drop shadow on the panel (skin: data-shadow). */
   boxShadow?: boolean;
   minWidth?: string;
   position?: "left" | "right" | "center";
+  className?: string;
   children?: React.ReactNode;
 }
 
+const SUBMENU_POSITION = {
+  left: "left-0 right-auto",
+  right: "left-auto right-0",
+  center: "left-1/2 right-auto -translate-x-1/2",
+};
+
+/** Dropdown panel: a page surface, so it reads the same on any header. */
 export const SubMenu = ({
   children,
   boxShadow = true,
   minWidth = "180px",
   position = "right",
+  className,
 }: SubMenuProps) => (
-  <Box
-    component="ul"
+  <ul
+    data-slot="submenu"
+    data-position={position}
+    data-shadow={boxShadow ? "" : undefined}
+    data-surface="page"
     role="menu"
-    className="m-0 flex list-none flex-col"
-    style={{
-      paddingY: "12px",
-      paddingX: "10px",
-      position: "absolute",
-      top: "calc(100% - 12px)",
-      left: position === "left" ? 0 : position === "center" ? "50%" : "auto",
-      right: position === "right" ? 0 : "auto",
-      transform: position === "center" ? "translateX(-50%)" : "none",
-      minWidth,
-      width: "calc(100% + 10px)",
-      height: "auto",
-      backgroundColor: palette.common.white,
-      border: `1px solid ${palette.grey[200]}`,
-      borderRadius: "10px",
-      color: palette.text.primary,
-      zIndex: 99,
-      boxShadow: boxShadow ? "0px 1px 2px 0px rgba(0, 0, 0, 0.25)" : "none",
-    }}
+    className={cn(
+      "absolute top-[calc(100%-12px)] z-[99] m-0 flex h-auto w-[calc(100%+10px)] list-none flex-col px-2.5 py-3",
+      SUBMENU_POSITION[position],
+      className,
+    )}
+    style={{ minWidth }}
   >
     {children}
-  </Box>
+  </ul>
 );

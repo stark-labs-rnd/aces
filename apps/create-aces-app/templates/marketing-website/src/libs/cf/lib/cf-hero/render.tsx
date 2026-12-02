@@ -1,17 +1,11 @@
 "use client";
 
 import { ContentfulLivePreview } from "@contentful/live-preview";
+import { clsx } from "clsx";
 
 import { CfBaseComponent, CfImageProps } from "@aces/types";
 import { generateId } from "@aces/utils";
-import {
-  alpha,
-  breakpoints,
-  containerPadding,
-  palette,
-  shape,
-} from "@aces/theme";
-import { Box, Container, ImageFill, FlexBox, Text, Image, H2 } from "@aces/ui";
+import { Box, Container, FlexBox, H2, Image, ImageFill, Text } from "@aces/ui";
 
 import { CfButton, CfButtonProps } from "../cf-button/render";
 
@@ -39,23 +33,26 @@ export const CfHero = ({
   lang,
   preview,
 }: CfHeroProps) => {
+  const hasContent =
+    headline ||
+    subhead ||
+    (buttonsCollection && buttonsCollection?.items.length > 0);
 
   return (
     <FlexBox
       id={generateId(internalTitle)}
       data-component={__typename}
-      justifyContent="center"
-      position="relative"
-      minHeight={{ xs: "none", md: slim ? "380px" : "470px" }}
+      data-slot="hero"
+      data-surface="alt"
+      data-variant={fullOverlay ? "overlay" : "default"}
+      data-size={slim ? "slim" : "default"}
+      className={clsx(
+        "relative justify-center",
+        slim ? "md:min-h-[380px]" : "md:min-h-[470px]",
+      )}
     >
       <FlexBox
-        alignItems="center"
-        flexDirection="column"
-        justifyContent="center"
-        width="100%"
-        style={{
-          backgroundColor: palette.tertiary.grayblue,
-        }}
+        className="w-full flex-col items-center justify-center"
         {...ContentfulLivePreview.getProps({
           entryId: id,
           fieldId: "image",
@@ -65,7 +62,7 @@ export const CfHero = ({
         {/* Mobile (no overlay): image above the text; otherwise it fills the
             hero. Both render and CSS picks one, so the server HTML matches. */}
         {image?.image?.url && !fullOverlay && (
-          <Box display={{ xs: "block", md: "none" }} width="100%">
+          <Box data-slot="hero-media" className="block w-full md:hidden">
             <Image
               url={image.image.url}
               alt={image.altText}
@@ -76,86 +73,50 @@ export const CfHero = ({
           </Box>
         )}
         {image?.image?.url && (
+          // Centered, capped at the xxl width (ImageFill fills its wrapper).
           <Box
-            // Centered like before (ImageFill is absolute, capped at the xxl width).
-            display={fullOverlay ? "flex" : { xs: "none", md: "flex" }}
-            justifyContent="center"
-            position="absolute"
-            top={0}
-            left={0}
-            width="100%"
-            height="100%"
+            data-slot="hero-media"
+            className={clsx(
+              "absolute inset-0 justify-center",
+              fullOverlay ? "flex" : "hidden md:flex",
+            )}
           >
-            <ImageFill
-              url={image.image.url}
-              alt={image.altText}
-              width={image.image.width}
-              height={image.image.height}
-              containerMaxWidth={breakpoints.values.xxl}
-            />
+            <Box className="relative h-full w-full max-w-[1920px]">
+              <ImageFill
+                url={image.image.url}
+                alt={image.altText}
+                width={image.image.width}
+                height={image.image.height}
+              />
+            </Box>
           </Box>
         )}
 
-        {fullOverlay &&
-          (headline ||
-            subhead ||
-            (buttonsCollection && buttonsCollection?.items.length > 0)) && (
-            <Box
-              position="absolute"
-              top={0}
-              left={0}
-              width="100%"
-              height="100%"
-              style={{
-                background: alpha(palette.common.black, 0.4),
-              }}
-            />
-          )}
-        {(headline ||
-          subhead ||
-          (buttonsCollection && buttonsCollection?.items.length > 0)) && (
+        {fullOverlay && hasContent && (
+          <Box data-slot="hero-overlay" className="absolute inset-0" />
+        )}
+        {hasContent && (
           <Container
-            style={
-              fullOverlay
-                ? undefined
-                : // Full-bleed text on mobile (was nested on small screens).
-                  {
-                    paddingLeft: { ...containerPadding, xs: 0, sm: 0 },
-                    paddingRight: { ...containerPadding, xs: 0, sm: 0 },
-                  }
-            }
+            // Full-bleed text box on mobile when it sits under the image.
+            className={fullOverlay ? undefined : "max-md:px-0"}
           >
-            <FlexBox justifyContent={fullOverlay ? "center" : "flex-start"}>
+            <FlexBox
+              className={fullOverlay ? "justify-center" : "justify-start"}
+            >
               <FlexBox
-                alignItems={fullOverlay ? "center" : "start"}
-                flexDirection="column"
-                gap={6}
-                justifyContent="center"
-                marginY={{
-                  xs: fullOverlay ? 12 : 0,
-                  md: fullOverlay ? 4 : 12,
-                }}
-                maxWidth={{
-                  xs: fullOverlay ? "650px" : "none",
-                  md: fullOverlay ? "800px" : "650px",
-                }}
-                paddingX={{
-                  xs: fullOverlay ? 10 : containerPadding.xs,
-                  md: fullOverlay ? 5 : 10,
-                }}
-                paddingY={fullOverlay ? 5 : 10}
-                position="relative"
-                width={{ xs: "100%", md: fullOverlay ? "100%" : "65%" }}
-                style={{
-                  background: fullOverlay ? "none" : palette.primary.main,
-                  borderRadius: { xs: 0, md: shape.borderRadius },
-                  zIndex: 2,
-                }}
+                data-slot="hero-content"
+                data-surface={fullOverlay ? "overlay" : "accent"}
+                className={clsx(
+                  "relative z-[2] w-full flex-col justify-center gap-6",
+                  fullOverlay
+                    ? "my-12 max-w-[650px] items-center px-10 py-5 md:my-4 md:max-w-[800px] md:px-5"
+                    : "my-0 max-w-none items-start px-5 py-10 md:my-12 md:w-[65%] md:max-w-[650px] md:px-10",
+                )}
               >
                 {headline && (
                   <H2
+                    data-slot="hero-title"
                     align={fullOverlay ? "center" : "left"}
-                    color={palette.common.white}
                     component="h1"
                     {...ContentfulLivePreview.getProps({
                       entryId: id,
@@ -168,8 +129,8 @@ export const CfHero = ({
                 )}
                 {subhead && (
                   <Text.Subtitle
+                    data-slot="hero-subtitle"
                     align={fullOverlay ? "center" : "left"}
-                    color={palette.common.white}
                     {...ContentfulLivePreview.getProps({
                       entryId: id,
                       fieldId: "subhead",
@@ -181,10 +142,11 @@ export const CfHero = ({
                 )}
                 {buttonsCollection && (
                   <FlexBox
-                    alignItems={fullOverlay ? "center" : "flex-start"}
-                    flexDirection={{ xs: "column", sm: "row" }}
-                    flexWrap="wrap"
-                    gap={5}
+                    data-slot="hero-actions"
+                    className={clsx(
+                      "flex-col flex-wrap gap-5 sm:flex-row",
+                      fullOverlay ? "items-center" : "items-start",
+                    )}
                   >
                     {buttonsCollection.items.map((button, index) => (
                       <CfButton

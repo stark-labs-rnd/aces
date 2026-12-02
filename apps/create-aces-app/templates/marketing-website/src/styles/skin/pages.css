@@ -1,0 +1,5 @@
+/* Route-level pages (not found, ...). */
+
+[data-slot="not-found-message"] {
+  font-weight: 600;
+}

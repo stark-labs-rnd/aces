@@ -8,12 +8,17 @@ import {
   Nested,
 } from "@aces/types";
 import { generateId } from "@aces/utils";
-import { componentSpacing, maxTextWidth, palette, shape } from "@aces/theme";
-import { Box, Col, Container, Row } from "@aces/ui";
+import { Box, Container } from "@aces/ui";
 
 import { CfRichTextSectionProps } from "../cf-rich-text-section/render";
 import { CfRichTextSectionServer } from "../cf-rich-text-section";
 import { CfImageServer } from "../cf-image";
+import {
+  cardSurface,
+  gridItemProps,
+  gridRowProps,
+  gridVariant,
+} from "./layout";
 
 export interface CfGridProps extends CfBaseComponent, Nested {
   showDividers: boolean;
@@ -36,62 +41,14 @@ export const CfGrid = ({
   lang,
   preview,
 }: CfGridProps) => {
-  const isBorderStyle = gridItemsStyle === "Borders";
-  const isCardStyle = gridItemsStyle === "Cards";
-
-  const alignItemsStyle =
-    verticalAlignment === "Center"
-      ? "center"
-      : verticalAlignment === "Bottom"
-        ? "flex-end"
-        : "flex-start";
-
-  const bordersStyle = {
-    borderRight: { xs: "none", md: `1px solid ${palette.grey[300]}` },
-    borderBottom: { xs: `1px solid ${palette.grey[300]}`, sm: "none" },
-    paddingLeft: { xs: 0, sm: 2, md: 6 },
-    paddingRight: { xs: 0, sm: 8, md: 24 },
-    paddingBottom: { xs: 12, sm: 0, md: 0 },
-    marginBottom: { xs: 8, sm: 8, md: 0 },
-    maxWidth: maxTextWidth,
-    display: "flex",
-    alignItems: alignItemsStyle,
-    "&:first-child": { paddingLeft: 0 },
-    "&:nth-child(even)": {
-      borderRight: { sm: "none", md: `1px solid ${palette.grey[300]}` },
-    },
-    "&:nth-child(odd):not(:first-child)": {
-      paddingLeft: { sm: 0, md: 6 },
-    },
-    "&:last-child": {
-      borderRight: "none",
-      borderBottom: "none",
-      paddingBottom: 0,
-      marginBottom: 0,
-    },
-  };
-
-  const cardStyle = {
-    background: palette.common.white,
-    color: palette.text.primary,
-    border: `1px solid ${palette.grey[300]}`,
-    borderRadius: shape.borderRadius,
-    display: "flex",
-    alignItems: alignItemsStyle,
-    padding: 8,
-  };
-
-  const colSize = {
-    xs: 12,
-    sm: gridColumnCount >= 3 ? 6 : 12,
-    md: 12 / gridColumnCount,
-  };
-
   return (
     <Box
       id={generateId(internalTitle)}
       data-component={__typename}
-      marginY={{ xs: componentSpacing.xs, md: componentSpacing.md }}
+      data-slot="grid"
+      data-variant={gridVariant(gridItemsStyle)}
+      data-dividers={showDividers ? "true" : undefined}
+      className="my-4 md:my-8"
       {...ContentfulLivePreview.getProps({
         entryId: id,
         fieldId: "listItems",
@@ -99,11 +56,7 @@ export const CfGrid = ({
       })}
     >
       <Container nested={nested}>
-        <Row
-          columnSpacing={!showDividers ? 12 : 6}
-          rowSpacing={10}
-          flexDirection={{ xs: "column", sm: "row" }}
-        >
+        <Box {...gridRowProps(gridColumnCount, showDividers)}>
           {listItems.map((item, index) => {
             const typename = item.__typename;
 
@@ -117,25 +70,13 @@ export const CfGrid = ({
               case "RichTextSection":
                 if (isCfRichText(item)) {
                   return (
-                    <Col
+                    <Box
                       key={`${id}-${index}`}
-                      size={colSize}
-                      style={
-                        isBorderStyle
-                          ? bordersStyle
-                          : isCardStyle
-                            ? {
-                                ...cardStyle,
-                                background:
-                                  item.backgroundColor === "Neutral"
-                                    ? palette.tertiary.grayblue
-                                    : item.backgroundColor ===
-                                        "Primary"
-                                      ? palette.gradient.primaryMainLight270
-                                      : palette.common.white,
-                              }
-                            : {}
-                      }
+                      {...gridItemProps(
+                        gridItemsStyle,
+                        verticalAlignment,
+                        cardSurface(item.backgroundColor),
+                      )}
                     >
                       <CfRichTextSectionServer
                         id={item?.sys?.id || ""}
@@ -143,21 +84,14 @@ export const CfGrid = ({
                         lang={lang}
                         nested={true}
                       />
-                    </Col>
+                    </Box>
                   );
                 }
               case "Image":
                 return (
-                  <Col
+                  <Box
                     key={`${id}-${index}`}
-                    size={colSize}
-                    style={
-                      isBorderStyle
-                        ? bordersStyle
-                        : isCardStyle
-                          ? cardStyle
-                          : {}
-                    }
+                    {...gridItemProps(gridItemsStyle, verticalAlignment)}
                   >
                     <CfImageServer
                       id={item?.sys?.id || ""}
@@ -165,13 +99,13 @@ export const CfGrid = ({
                       lang={lang}
                       nested={true}
                     />
-                  </Col>
+                  </Box>
                 );
               default:
                 return null;
             }
           })}
-        </Row>
+        </Box>
       </Container>
     </Box>
   );

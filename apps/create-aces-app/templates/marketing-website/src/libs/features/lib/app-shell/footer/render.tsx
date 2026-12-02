@@ -2,12 +2,15 @@ import { ContentfulLivePreview } from "@contentful/live-preview";
 
 import { CfBaseComponent, RouteDirectory } from "@aces/types";
 import { currentYear } from "@aces/utils";
-import { Col, Container, FlexBox, Link, Row, Text } from "@aces/ui";
+import { Container, FlexBox, Link } from "@aces/ui";
 
-import { FooterNavigation, PrivacyNavigation } from "../../navigations";
-import { Logo, LogosType } from "../logo/render";
-import { Socials } from "../socials/render";
-import { palette } from "@aces/theme";
+import {
+  CfMenuItemType,
+  FooterNavigation,
+  PrivacyNavigation,
+} from "../../navigations";
+import { Logo, LogosType, logoVariantFor, ShellSurface } from "../logo/render";
+import { Socials, SocialsProps } from "../socials/render";
 
 interface FooterProps extends Omit<
   CfBaseComponent,
@@ -15,24 +18,28 @@ interface FooterProps extends Omit<
 > {
   logos: LogosType;
   navigations: {
-    footerNavigation: [];
-    privacyNavigation: [];
+    footerNavigation: CfMenuItemType[];
+    privacyNavigation: CfMenuItemType[];
   };
   copyright?: string;
-  socials?: {
-    facebook?: string;
-    xTwitter?: string;
-    instagram?: string;
-    linkedin?: string;
-    youtube?: string;
-  };
+  socials?: SocialsProps;
+  /** Surface of the footer band (default "page"); picks the logo variant. */
+  surface?: ShellSurface;
+  className?: string;
 }
 
+/**
+ * Site footer: its own band (data-surface), separated from the page by the
+ * skin's top border. Hooks: site-footer, site-footer-logo, site-footer-nav,
+ * site-footer-bottom, site-footer-copyright, site-footer-socials.
+ */
 export const Footer = ({
   logos,
   navigations,
   copyright,
   socials,
+  surface = "page",
+  className,
   id,
   preview,
   lang,
@@ -40,32 +47,32 @@ export const Footer = ({
   return (
     <FlexBox
       component="footer"
-      paddingY={{ xs: 8, md: 10 }}
-      style={{
-        backgroundColor: "common.white",
-        borderTop: `1px solid ${palette.border.light}`,
-        width: "100%",
-      }}
+      data-slot="site-footer"
+      data-surface={surface}
+      className={["w-full py-8 md:py-10", className].filter(Boolean).join(" ")}
     >
       <Container>
-        <Row alignItems="center">
-          <Col size={{ xs: 12, md: 4 }}>
+        <div className="grid grid-cols-12 items-center">
+          <div className="col-span-12 md:col-span-4">
             <FlexBox
-              justifyContent={{ xs: "center", md: "flex-start" }}
-              marginBottom={{ xs: 4, md: 0 }}
+              data-slot="site-footer-logo"
+              className="mb-4 justify-center md:mb-0 md:justify-start"
             >
               <Link href={RouteDirectory.Homepage}>
                 <Logo
                   logos={logos}
-                  variant="fullColorLogo"
-                  width={{ xs: 175, md: 190 }}
+                  variant={logoVariantFor(surface)}
+                  className="w-[175px] md:w-[190px]"
                   preview={preview}
                   lang={lang}
                 />
               </Link>
             </FlexBox>
-          </Col>
-          <Col size={{ xs: 12, md: 8 }}>
+          </div>
+          <div
+            data-slot="site-footer-nav"
+            className="col-span-12 md:col-span-8"
+          >
             <FooterNavigation
               data={navigations.footerNavigation}
               id={id}
@@ -76,54 +83,39 @@ export const Footer = ({
               id={id}
               lang={lang}
             />
-          </Col>
-        </Row>
-        <Row
-          marginTop={8}
-          flexDirection={{ xs: "column-reverse", md: "row" }}
-          alignItems={{ xs: "center" }}
+          </div>
+        </div>
+        <div
+          data-slot="site-footer-bottom"
+          className="mt-8 grid grid-cols-12 items-center"
         >
-          <Col size={{ xs: 12, md: 3 }}>
-            <Text
-              style={{
-                fontSize: "14px",
-                textAlign: { xs: "center", md: "left" },
-                marginTop: { xs: 4, md: 0 },
-              }}
-              {...ContentfulLivePreview.getProps({
-                entryId: id,
-                fieldId: "copyrightText",
-                locale: lang,
-              })}
-            >{`© ${currentYear()} ${copyright ? copyright : ""}`}</Text>
-          </Col>
-          <Col size={{ xs: 12, md: 9 }}>
-            <Row
-              flexDirection={{ xs: "column", md: "row" }}
-              alignItems={{ xs: "center" }}
-            >
-              <Col size={{ xs: 12, md: 9 }}></Col>
-              <Col size={{ xs: 12, md: 3 }}>
-                <FlexBox
-                  justifyContent={{ xs: "center", md: "flex-end" }}
-                  {...ContentfulLivePreview.getProps({
-                    entryId: id,
-                    fieldId: "facebook",
-                    locale: lang,
-                  })}
-                >
-                  <Socials
-                    facebook={socials?.facebook}
-                    xTwitter={socials?.xTwitter}
-                    instagram={socials?.instagram}
-                    linkedin={socials?.linkedin}
-                    youtube={socials?.youtube}
-                  />
-                </FlexBox>
-              </Col>
-            </Row>
-          </Col>
-        </Row>
+          <p
+            data-slot="site-footer-copyright"
+            className="order-last col-span-12 mt-4 mb-0 text-center md:order-none md:col-span-3 md:mt-0 md:text-left"
+            {...ContentfulLivePreview.getProps({
+              entryId: id,
+              fieldId: "copyrightText",
+              locale: lang,
+            })}
+          >{`© ${currentYear()} ${copyright ? copyright : ""}`}</p>
+          <FlexBox
+            data-slot="site-footer-socials"
+            className="col-span-12 justify-center md:col-span-9 md:justify-end"
+            {...ContentfulLivePreview.getProps({
+              entryId: id,
+              fieldId: "facebook",
+              locale: lang,
+            })}
+          >
+            <Socials
+              facebook={socials?.facebook}
+              xTwitter={socials?.xTwitter}
+              instagram={socials?.instagram}
+              linkedin={socials?.linkedin}
+              youtube={socials?.youtube}
+            />
+          </FlexBox>
+        </div>
       </Container>
     </FlexBox>
   );

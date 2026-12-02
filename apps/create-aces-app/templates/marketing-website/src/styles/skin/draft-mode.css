@@ -1,0 +1,9 @@
+/* Draft Mode bar (features/draft-mode): floating grey pill. */
+[data-slot="draft-mode-bar"] {
+  background: var(--color-grey-200);
+  border-radius: 0.25rem;
+  box-shadow: 0 4px 8px rgb(0 0 0 / 0.25);
+}
+[data-slot="draft-mode-bar-label"] {
+  border-right: 1px solid var(--color-grey-400);
+}

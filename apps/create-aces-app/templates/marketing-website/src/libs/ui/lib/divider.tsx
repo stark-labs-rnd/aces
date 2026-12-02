@@ -1,39 +1,33 @@
 import React from "react";
 
-import type { CustomCssProps, ResponsiveSpacing } from "@aces/types";
-
-import { Box } from "./box";
 import { cn } from "./system";
 
 interface DividerProps {
   orientation?: "horizontal" | "vertical";
   flexItem?: boolean;
-  margin?: ResponsiveSpacing;
-  marginY?: ResponsiveSpacing;
-  marginX?: ResponsiveSpacing;
-  style?: CustomCssProps;
+  /** Spacing via classes (my-6, mx-4). */
   className?: string;
+  style?: React.CSSProperties;
 }
 
+/**
+ * Hairline in the surface's border color (readable in Unstyled). The skin
+ * retunes its tone via --color-border on [data-slot="divider"].
+ */
 export function Divider({
   orientation = "horizontal",
   flexItem,
-  margin,
-  marginY,
-  marginX,
   style,
   className,
 }: DividerProps) {
   return (
-    <Box
-      component="hr"
+    <hr
+      data-slot="divider"
+      data-orientation={orientation}
       role="separator"
       aria-orientation={orientation}
-      margin={margin ?? 0}
-      marginY={marginY}
-      marginX={marginX}
       className={cn(
-        "shrink-0 border-0 border-solid border-divider",
+        "m-0 shrink-0 border-0 border-solid border-border",
         orientation === "vertical"
           ? cn("h-auto border-r", flexItem ? "self-stretch" : "h-full")
           : "border-b",

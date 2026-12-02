@@ -1,5 +1,5 @@
 import { Locale } from "@aces/i18n";
-import { Box, Col, Divider, FlexBox, Row, Text } from "@aces/ui";
+import { Box, Divider, FlexBox, Text } from "@aces/ui";
 
 import { ArticleCardProps } from "../article-card";
 
@@ -36,12 +36,21 @@ export const FeaturedArticlesServer = async ({
 
   if (data.length) {
     return (
-      <Box marginY={8}>
+      <Box data-slot="featured-articles" className="my-8">
         {title ? (
-          <Text.SubtitleSmall marginBottom={4}>{title}</Text.SubtitleSmall>
+          <Text.SubtitleSmall
+            data-slot="featured-articles-title"
+            className="mb-4"
+          >
+            {title}
+          </Text.SubtitleSmall>
         ) : null}
-        <Row columnSpacing={5} rowSpacing={5} marginBottom={10}>
-          <Col size={{ xs: 12, md: data.length < 2 ? 12 : 8 }}>
+        <Box className="mb-10 grid grid-cols-12 gap-5">
+          <Box
+            className={
+              data.length < 2 ? "col-span-12" : "col-span-12 md:col-span-8"
+            }
+          >
             {data.slice(0, 1).map((item: ArticleCardProps) => (
               <PrimaryFeaturedArticlesCard
                 key={item.slug}
@@ -55,13 +64,14 @@ export const FeaturedArticlesServer = async ({
                 preview={preview}
               />
             ))}
-          </Col>
-          <Col size={{ xs: 12, md: 4 }}>
+          </Box>
+          <Box className="col-span-12 md:col-span-4">
             <FlexBox
-              flexDirection={"column"}
-              gap={5}
-              justifyContent={"space-between"}
-              height={data.length > 3 ? "100%" : "auto"}
+              className={
+                data.length > 3
+                  ? "h-full flex-col justify-between gap-5"
+                  : "h-auto flex-col justify-between gap-5"
+              }
             >
               {data.slice(1, 5).map((item: ArticleCardProps) => (
                 <FeaturedArticlesCard
@@ -76,8 +86,8 @@ export const FeaturedArticlesServer = async ({
                 />
               ))}
             </FlexBox>
-          </Col>
-        </Row>
+          </Box>
+        </Box>
         <Divider />
       </Box>
     );

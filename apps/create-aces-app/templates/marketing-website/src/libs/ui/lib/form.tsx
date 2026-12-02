@@ -1,39 +1,40 @@
 import React from "react";
 
-import type { CustomCssProps, Size } from "@aces/types";
+import type { Size } from "@aces/types";
 
-import { cn, renderSx } from "./system";
+import { cn } from "./system";
 
 interface FormControlProps {
   variant?: "outlined" | "standard" | "filled";
   size?: Size;
   fullWidth?: boolean;
-  style?: CustomCssProps;
   className?: string;
+  style?: React.CSSProperties;
   children?: React.ReactNode;
 }
 
+/** Field wrapper (label + control). Hook: [data-slot="form-control"]. */
 export function FormControl({
+  variant,
+  size,
   fullWidth,
-  style,
   className,
+  style,
   children,
 }: FormControlProps) {
-  const { className: sxClass, styles } = renderSx(style);
   return (
-    <>
-      {styles}
-      <div
-        className={cn(
-          "relative m-0 inline-flex min-w-0 flex-col border-0 p-0 align-top",
-          fullWidth && "w-full",
-          sxClass,
-          className,
-        )}
-      >
-        {children}
-      </div>
-    </>
+    <div
+      data-slot="form-control"
+      data-variant={variant}
+      data-size={size}
+      className={cn(
+        "relative m-0 inline-flex min-w-0 flex-col border-0 p-0 align-top",
+        fullWidth && "w-full",
+        className,
+      )}
+      style={style}
+    >
+      {children}
+    </div>
   );
 }
-

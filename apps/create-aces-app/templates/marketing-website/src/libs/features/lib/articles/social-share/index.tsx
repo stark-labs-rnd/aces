@@ -1,6 +1,6 @@
 import React from "react";
 
-import { FlexBox, Icon, IconButton, LinkWrapper } from "@aces/ui";
+import { FlexBox, Icon, Link } from "@aces/ui";
 
 interface SocialShareToolbarProps {
   url: string;
@@ -10,6 +10,9 @@ interface SocialShareToolbarProps {
   hideLinkedin?: boolean;
 }
 
+const SHARE_LINK = "size-12 justify-center";
+
+/** Share links. Looks: skin [data-slot="social-share-link"] (round outlined buttons). */
 export const SocialShareToolbar = ({
   url,
   text = "",
@@ -30,44 +33,47 @@ export const SocialShareToolbar = ({
 
   return (
     <FlexBox
-      flexDirection={{ xs: "row", lg: "column" }}
-      alignItems={"flex-start"}
-      gap={3}
+      data-slot="social-share"
+      className="flex-row items-start gap-3 lg:flex-col"
     >
       {!hideFacebook && (
-        <LinkWrapper
+        <Link
           href={shareLinks.facebook}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="Share on Facebook"
+          data-slot="social-share-link"
+          data-network="facebook"
+          className={SHARE_LINK}
         >
-          <IconButton variant="outlined" color="light">
-            <Icon icon="Facebook" />
-          </IconButton>
-        </LinkWrapper>
+          <Icon icon="Facebook" />
+        </Link>
       )}
       {!hideXTwitter && (
-        <LinkWrapper
+        <Link
           href={shareLinks.twitter}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="Share on X"
+          data-slot="social-share-link"
+          data-network="x"
+          className={SHARE_LINK}
         >
-          <IconButton variant="outlined" color="light">
-            <FlexBox padding={"2px"}>
-              <Icon icon="X" size={24} />
-            </FlexBox>
-          </IconButton>
-        </LinkWrapper>
+          <Icon icon="X" size={24} />
+        </Link>
       )}
       {!hideLinkedin && (
-        <LinkWrapper
+        <Link
           href={shareLinks.linkedin}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="Share on LinkedIn"
+          data-slot="social-share-link"
+          data-network="linkedin"
+          className={SHARE_LINK}
         >
-          <IconButton variant="outlined" color="light">
-            <Icon icon="LinkedIn" />
-          </IconButton>
-        </LinkWrapper>
+          <Icon icon="LinkedIn" />
+        </Link>
       )}
     </FlexBox>
   );

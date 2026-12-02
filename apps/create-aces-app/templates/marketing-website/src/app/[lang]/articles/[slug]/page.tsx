@@ -5,11 +5,10 @@ import { notFound } from "next/navigation";
 import { ContentfulLivePreview } from "@contentful/live-preview";
 
 import { defaultLocale, getLocale } from "@aces/i18n";
-import { PageProps, RouteDirectory } from "@aces/types";
+import { PageProps } from "@aces/types";
 import { estimateReadTime, flattenObjectArray, formatDate } from "@aces/utils";
-import { palette, shape } from "@aces/theme";
 import { Box, Container, Divider, FlexBox, H3, H6, Text } from "@aces/ui";
-import { CfImageCoverServer, CfRichTextRender } from "@aces/cf";
+import { CfImageCoverServer, CfRichTextRender, pagePath } from "@aces/cf";
 
 import { siteOrigin } from "../../../site-origin";
 import {
@@ -68,143 +67,141 @@ export default async function ArticlePage({
 
   const readTime = estimateReadTime(pageResponse.bodyCopy?.json || null);
 
-  const templateRailsWidth = "240px";
-
   return (
-    <>
-      <Container>
-        <ArticlePageBreadcrumbs
-          article={{
-            slug: pageResponse.slug,
-            title: pageResponse.title,
-          }}
-          lang={lang}
-        />
-        {pageResponse.featuredImage?.sys?.id && (
+    <Container data-slot="article">
+      <ArticlePageBreadcrumbs
+        article={{
+          slug: pageResponse.slug,
+          title: pageResponse.title,
+        }}
+        lang={lang}
+      />
+      {pageResponse.featuredImage?.sys?.id && (
+        <Box
+          data-slot="article-hero"
+          className="h-80 overflow-hidden md:h-[580px]"
+        >
           <CfImageCoverServer
             id={pageResponse.featuredImage.sys.id}
             lang={lang}
             preview={isEnabled}
-            borderRadius={shape.borderRadius}
             coverWidth="100%"
-            coverHeight={{ xs: "320px", md: "580px" }}
+            coverHeight="100%"
             nested={true}
           />
-        )}
-        <FlexBox flexDirection={{ xs: "column", lg: "row" }}>
-          <FlexBox
-            flexDirection="column"
-            justifyContent="space-between"
-            width={{ xs: "100%", lg: templateRailsWidth }}
-            paddingTop={8}
-          >
-            {acesConfig.features.articles.socialShare && (
-              <SocialShareToolbar
-                url={`${await siteOrigin()}${RouteDirectory.Articles}/${slug}`}
-                hideXTwitter
-              />
-            )}
-            <Box display={{ xs: "none", lg: "block" }}>
-              <BackToArticleListing lang={lang} />
-            </Box>
-          </FlexBox>
-          <Container maxWidth="md" nested style={{ flex: 1 }}>
-            <Box marginTop={8}>
-              <FlexBox flexDirection={{ xs: "column", sm: "row" }} gap={2}>
-                <FlexBox flexDirection={{ xs: "column" }} marginBottom={5}>
-                  {pageResponse.author && (
-                    <Box marginRight={8} marginBottom={2}>
-                      <Text
-                        {...ContentfulLivePreview.getProps({
-                          entryId: pageResponse.sys.id,
-                          fieldId: "author",
-                          locale: lang,
-                        })}
-                      >
-                        {`${t.by} `} <b>{pageResponse.author.name}</b>
-                      </Text>
-                    </Box>
-                  )}
-                  <FlexBox>
-                    <H6
-                      component="p"
-                      color={palette.grey[500]}
+        </Box>
+      )}
+      <FlexBox className="flex-col lg:flex-row">
+        <FlexBox
+          data-slot="article-rail"
+          className="w-full flex-col justify-between pt-8 lg:w-[240px]"
+        >
+          {acesConfig.features.articles.socialShare && (
+            <SocialShareToolbar
+              url={`${await siteOrigin()}${pagePath({ __typename: "Article", slug })}`}
+              hideXTwitter
+            />
+          )}
+          <Box className="hidden lg:block">
+            <BackToArticleListing lang={lang} />
+          </Box>
+        </FlexBox>
+        <Container nested className="mx-auto max-w-[960px] flex-1">
+          <Box data-slot="article-header" className="mt-8">
+            <FlexBox className="flex-col gap-2 sm:flex-row">
+              <FlexBox data-slot="article-meta" className="mb-5 flex-col">
+                {pageResponse.author && (
+                  <Box data-slot="article-byline" className="mb-2 mr-8">
+                    <Text
                       {...ContentfulLivePreview.getProps({
                         entryId: pageResponse.sys.id,
-                        fieldId: "publishDate",
+                        fieldId: "author",
                         locale: lang,
                       })}
                     >
-                      {formatDate(pageResponse.publishDate, lang)}
-                    </H6>
-                    <Box marginLeft={{ xs: 8 }}>
-                      <H6 component="p" color={palette.grey[500]}>
-                        {`${readTime.readTimeMinutes} ${t.postType.min} ${t.postType.read}`}
-                      </H6>
-                    </Box>
-                  </FlexBox>
+                      {`${t.by} `} <b>{pageResponse.author.name}</b>
+                    </Text>
+                  </Box>
+                )}
+                <FlexBox className="text-muted">
+                  <H6
+                    data-slot="article-date"
+                    component="p"
+                    {...ContentfulLivePreview.getProps({
+                      entryId: pageResponse.sys.id,
+                      fieldId: "publishDate",
+                      locale: lang,
+                    })}
+                  >
+                    {formatDate(pageResponse.publishDate, lang)}
+                  </H6>
+                  <H6
+                    data-slot="article-read-time"
+                    component="p"
+                    className="ml-8"
+                  >
+                    {`${readTime.readTimeMinutes} ${t.postType.min} ${t.postType.read}`}
+                  </H6>
                 </FlexBox>
               </FlexBox>
-              <H3
-                component="h1"
+            </FlexBox>
+            <H3
+              data-slot="article-title"
+              component="h1"
+              {...ContentfulLivePreview.getProps({
+                entryId: pageResponse.sys.id,
+                fieldId: "title",
+                locale: lang,
+              })}
+            >
+              {pageResponse.title}
+            </H3>
+            <ArticleTags tags={pageResponse.contentfulMetadata?.tags} />
+          </Box>
+          <Box data-slot="article-body" className="my-8">
+            {pageResponse.bodyCopy && (
+              <CfRichTextRender
+                richTextDocument={pageResponse.bodyCopy.json}
+                preview={isEnabled}
+                lang={lang}
                 {...ContentfulLivePreview.getProps({
                   entryId: pageResponse.sys.id,
-                  fieldId: "title",
+                  fieldId: "bodyCopy",
                   locale: lang,
                 })}
-              >
-                {pageResponse.title}
-              </H3>
-              <ArticleTags tags={pageResponse.contentfulMetadata?.tags} />
-            </Box>
-            <Box marginY={8}>
-              {pageResponse.bodyCopy && (
-                <CfRichTextRender
-                  richTextDocument={pageResponse.bodyCopy.json}
-                  preview={isEnabled}
-                  lang={lang}
-                  {...ContentfulLivePreview.getProps({
-                    entryId: pageResponse.sys.id,
-                    fieldId: "bodyCopy",
-                    locale: lang,
-                  })}
-                />
-              )}
-              {pageResponse.author && (
-                <>
-                  <Divider marginY={16} marginX={{ xs: 2, md: 18 }} />
-                  <AuthorBlock
-                    profileImage={pageResponse.author.profileImage}
-                    name={pageResponse.author.name}
-                    role={pageResponse.author.role}
-                  />
-                </>
-              )}
-            </Box>
-          </Container>
-          <Box width={{ xs: "100%", lg: templateRailsWidth }}>
-            <FlexBox
-              justifyContent="center"
-              display={{ xs: "flex", lg: "none " }}
-            >
-              <BackToArticleListing showIcon={false} lang={lang} />
-            </FlexBox>
-          </Box>
-        </FlexBox>
-        <Box marginBottom={15}>
-          <RelatedArticlesServer
-            title={t.postType.relatedArticlesTitle}
-            tags={flattenObjectArray(
-              pageResponse.contentfulMetadata?.tags || [],
-              "id",
+              />
             )}
-            excludeSlug={[slug]}
-            limit={4}
-            preview={isEnabled}
-            lang={lang}
-          />
+            {pageResponse.author && (
+              <>
+                <Divider className="mx-2 my-16 md:mx-18" />
+                <AuthorBlock
+                  profileImage={pageResponse.author.profileImage}
+                  name={pageResponse.author.name}
+                  role={pageResponse.author.role}
+                />
+              </>
+            )}
+          </Box>
+        </Container>
+        <Box className="w-full lg:w-[240px]">
+          <FlexBox className="justify-center lg:hidden">
+            <BackToArticleListing showIcon={false} lang={lang} />
+          </FlexBox>
         </Box>
-      </Container>
-    </>
+      </FlexBox>
+      <Box className="mb-15">
+        <RelatedArticlesServer
+          title={t.postType.relatedArticlesTitle}
+          tags={flattenObjectArray(
+            pageResponse.contentfulMetadata?.tags || [],
+            "id",
+          )}
+          excludeSlug={[slug]}
+          limit={4}
+          preview={isEnabled}
+          lang={lang}
+        />
+      </Box>
+    </Container>
   );
 }

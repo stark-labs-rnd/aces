@@ -14,7 +14,11 @@ export const BackToArticleListing = async ({
   const t = await getLocale(lang, "common");
 
   return (
-    <Link href={RouteDirectory.Articles} color="primary">
+    <Link
+      href={RouteDirectory.Articles}
+      tone="link"
+      data-slot="article-back-link"
+    >
       {showIcon && <Icon icon="ChevronLeft" />}
       {t.postType.backToArticleListing}
     </Link>

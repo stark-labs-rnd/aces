@@ -1,13 +1,10 @@
 "use client";
 
-import { useState } from "react";
-
-import { RouteDirectory } from "@aces/types";
 import { estimateReadTime, formatDate, truncate } from "@aces/utils";
 import { useGetLocale } from "@aces/hooks";
-import { palette, shape } from "@aces/theme";
-import { Box, Col, FlexBox, H6, LinkWrapper, Row, Skeleton, Text } from "@aces/ui";
+import { Box, FlexBox, H6, LinkWrapper, Skeleton, Text } from "@aces/ui";
 import { CfImageCover } from "@aces/cf/lib/cf-image/render";
+import { pagePath } from "@aces/cf/lib/cf-link/resolve";
 
 import { ArticleCardProps } from "./types";
 
@@ -21,78 +18,66 @@ export const ArticleListCard = ({
   lang,
   preview,
 }: ArticleCardProps) => {
-  const [hover, setHover] = useState(false);
   const { t, loading } = useGetLocale(lang, "common");
 
   const readTime = estimateReadTime(bodyCopy.json);
 
   return (
     <LinkWrapper
-      href={`${RouteDirectory.Articles}/${slug}`}
-      style={{ width: "100%" }}
+      href={pagePath({ __typename: "Article", slug })}
+      className="block w-full"
     >
-      <Row alignItems={"center"} columnSpacing={5}>
-        <Col size={{ xs: 12, md: 4 }}>
+      <Box
+        data-slot="article-card"
+        data-variant="list"
+        className="grid cursor-pointer grid-cols-12 items-center gap-x-5"
+      >
+        <Box
+          data-slot="article-card-media"
+          className="col-span-12 h-[200px] overflow-hidden md:col-span-4 md:h-[180px]"
+        >
           <CfImageCover
             internalTitle={featuredImage.internalTitle}
             image={featuredImage.image}
-            coverWidth={"100%"}
-            coverHeight={{ xs: 200, md: 180 }}
+            coverWidth="100%"
+            coverHeight="100%"
             nested={true}
-            borderRadius={shape.borderRadius}
-            style={{
-              transition: "250ms ease",
-              transform: hover ? "scale(1.05)" : "none",
-            }}
             __typename={featuredImage.__typename}
             id={featuredImage?.sys?.id || ""}
             lang={lang}
             preview={preview}
           />
-        </Col>
-        <Col size={{ xs: 12, md: 8 }}>
-          <FlexBox
-            justifyContent={"center"}
-            flexDirection="column"
-            width="100%"
-            onMouseEnter={() => setHover(true)}
-            onMouseLeave={() => setHover(false)}
-            style={{
-              cursor: "pointer",
-            }}
+        </Box>
+        <FlexBox
+          data-slot="article-card-content"
+          className="col-span-12 mt-3 flex-col justify-center gap-2 md:col-span-8"
+        >
+          <Text.Small data-slot="article-card-date" className="text-muted">
+            {formatDate(publishDate, lang)}
+          </Text.Small>
+          <Text data-slot="article-card-title">{title}</Text>
+          {/* Shorter excerpt on mobile, picked by CSS (no reflow after load). */}
+          <H6
+            data-slot="article-card-excerpt"
+            component="p"
+            className="block md:hidden"
           >
-            <FlexBox flexDirection="column" marginTop={3} gap={2}>
-              <Text.Small color={palette.grey[500]}>
-                {formatDate(publishDate, lang)}
-              </Text.Small>
-              <Text
-                fontWeight={700}
-                color={hover ? palette.primary.main : palette.text.primary}
-                style={{
-                  transition: "250ms ease",
-                }}
-              >
-                {title}
-              </Text>
-              {/* Shorter excerpt on mobile, picked by CSS (no reflow after load). */}
-              <Box display={{ xs: "block", md: "none" }}>
-                <H6 component="p">{truncate(excerpt, 14)}</H6>
-              </Box>
-              <Box display={{ xs: "none", md: "block" }}>
-                <H6 component="p">{truncate(excerpt, 40)}</H6>
-              </Box>
-              {!loading ? (
-                <Text.Small
-                  color={palette.primary.main}
-                  style={{ textDecoration: "underline" }}
-                >{`${readTime.readTimeMinutes} ${t.postType.min} ${t.postType.read}`}</Text.Small>
-              ) : (
-                <Skeleton variant="text" width="80px" />
-              )}
-            </FlexBox>
-          </FlexBox>
-        </Col>
-      </Row>
+            {truncate(excerpt, 14)}
+          </H6>
+          <H6
+            data-slot="article-card-excerpt"
+            component="p"
+            className="hidden md:block"
+          >
+            {truncate(excerpt, 40)}
+          </H6>
+          {!loading ? (
+            <Text.Small data-slot="article-card-read-time">{`${readTime.readTimeMinutes} ${t.postType.min} ${t.postType.read}`}</Text.Small>
+          ) : (
+            <Skeleton variant="text" width="80px" />
+          )}
+        </FlexBox>
+      </Box>
     </LinkWrapper>
   );
 };

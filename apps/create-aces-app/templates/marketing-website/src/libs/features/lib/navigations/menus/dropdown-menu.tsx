@@ -7,7 +7,6 @@ import { CfLink } from "@aces/cf/lib/cf-link/render";
 
 import { CfDropDownMenuType, CfMenuItemType } from ".";
 import { useOptimizedNestedList } from "@aces/optimization/nested";
-import { palette } from "@aces/theme";
 
 export interface DropdownMenuProps {
   title: string;
@@ -16,6 +15,10 @@ export interface DropdownMenuProps {
   lang?: Locale;
 }
 
+/**
+ * Main navigation dropdown. The li / panel come from @aces/ui DropDownMenu +
+ * SubMenu; hooks here: dropdown-menu-trigger, dropdown-menu-link.
+ */
 export const DropdownMenu = ({
   title,
   menu,
@@ -27,31 +30,16 @@ export const DropdownMenu = ({
 
   return (
     <DropDownMenu>
-      <>{title}</>
+      <span data-slot="dropdown-menu-trigger">{title}</span>
       <SubMenu position="center">
         {items.map((menuItem) => (
-          <MenuItem
-            key={menuItem.title}
-            size={size}
-            noPadding
-            style={{
-              display: "block",
-              width: "100%",
-              "&:hover": {
-                background: palette.common.white,
-                color: palette.primary.main,
-              },
-            }}
-          >
+          <MenuItem key={menuItem.title} size={size} noPadding>
             <CfLink
               link={menuItem.link}
               lang={lang}
-              style={{
-                display: "block",
-                padding: "4px 0px",
-              }}
+              className="block w-full py-1"
             >
-              {menuItem.title}
+              <span data-slot="dropdown-menu-link">{menuItem.title}</span>
             </CfLink>
           </MenuItem>
         ))}
@@ -63,4 +51,3 @@ export const DropdownMenu = ({
 export interface MobileMenuItemProps extends Pick<CfBaseComponent, "lang"> {
   item: CfDropDownMenuType;
 }
-

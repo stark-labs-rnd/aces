@@ -11,7 +11,9 @@ import { withOptimization } from "@aces/optimization/proxy";
 export const proxy = withOptimization(createLocaleProxy(acesConfig));
 
 export const config = {
+  // Skip Next internals, static files and metadata routes (robots.txt,
+  // sitemap.xml, llms.txt, manifest): they live outside /[lang].
   matcher: [
-    "/((?!_next|static|images|favicon.ico|assets|fonts|api|scripts).*)",
+    "/((?!_next|static|images|assets|fonts|api|scripts|favicon\\.ico|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|manifest\\.webmanifest).*)",
   ],
 };

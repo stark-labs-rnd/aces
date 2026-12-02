@@ -1,0 +1,24 @@
+/* Chip */
+[data-slot="chip"] {
+  border-radius: var(--radius-control);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.05rem;
+}
+[data-slot="chip"][data-size="small"] {
+  font-size: 0.75rem;
+}
+[data-slot="chip"][data-variant="filled"] {
+  background: color-mix(in srgb, var(--color-on-surface) 8%, transparent);
+}
+[data-slot="chip"][data-variant="filled"][data-tone="accent"] {
+  background: var(--color-action);
+  color: var(--color-on-action);
+}
+[data-slot="chip"][data-variant="outlined"] {
+  border: 1px solid var(--color-border);
+}
+[data-slot="chip"][data-variant="outlined"][data-tone="accent"] {
+  border-color: var(--color-action);
+  color: var(--color-action);
+}

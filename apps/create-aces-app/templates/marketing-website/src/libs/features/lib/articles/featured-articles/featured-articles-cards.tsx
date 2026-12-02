@@ -1,25 +1,22 @@
 "use client";
 
-import { useState } from "react";
-
 import { Locale } from "@aces/i18n";
-import { CfImageProps, CfRichText, RouteDirectory } from "@aces/types";
+import { CfImageProps, CfRichText } from "@aces/types";
 import { estimateReadTime, formatDate, truncate } from "@aces/utils";
 import { useGetLocale } from "@aces/hooks";
-import { palette, shape } from "@aces/theme";
 import {
-  Col,
+  Box,
   FlexBox,
   H4,
   H6,
   Icon,
-  IconButton,
+  InlineBox,
   LinkWrapper,
-  Row,
   Skeleton,
   Text,
 } from "@aces/ui";
 import { CfImageCover, CfImageFill } from "@aces/cf/lib/cf-image/render";
+import { pagePath } from "@aces/cf/lib/cf-link/resolve";
 
 export interface FeaturedArticlesCardProps {
   featuredImage: CfImageProps;
@@ -32,6 +29,7 @@ export interface FeaturedArticlesCardProps {
   preview: boolean;
 }
 
+/** Large card: image fills the card, content in a panel over it. */
 export const PrimaryFeaturedArticlesCard = ({
   featuredImage,
   title,
@@ -42,57 +40,43 @@ export const PrimaryFeaturedArticlesCard = ({
   lang,
   preview,
 }: FeaturedArticlesCardProps) => {
-  const [hover, setHover] = useState(false);
   const { t, loading } = useGetLocale(lang, "common");
 
   const readTime = estimateReadTime(bodyCopy.json);
 
   return (
-    <LinkWrapper href={`${RouteDirectory.Articles}/${slug}`}>
+    <LinkWrapper
+      href={pagePath({ __typename: "Article", slug })}
+      className="block h-full"
+    >
       <FlexBox
-        flexDirection="column"
-        width="100%"
-        height="100%"
-        onMouseEnter={() => setHover(true)}
-        onMouseLeave={() => setHover(false)}
-        position="relative"
-        style={{
-          cursor: "pointer",
-        }}
+        data-slot="featured-article"
+        data-variant="primary"
+        className="relative h-full w-full cursor-pointer flex-col"
       >
-        <CfImageFill
-          internalTitle={featuredImage.internalTitle}
-          image={featuredImage.image}
-          containerMaxWidth={"100%"}
-          containerHeight={"100%"}
-          borderRadius={shape.borderRadius}
-          style={{
-            transition: "250ms ease",
-            transform: hover ? "scale(1.05)" : "none",
-            position: "absolute",
-          }}
-          __typename={featuredImage.__typename}
-          id={featuredImage?.sys?.id || ""}
-          lang={lang}
-          preview={preview}
-        />
-        <FlexBox
-          padding={{ xs: 5, sm: 8 }}
-          position="relative"
-          minHeight="100%"
-          style={{
-            zIndex: 2,
-          }}
+        <Box
+          data-slot="featured-article-media"
+          className="absolute inset-0 overflow-hidden"
         >
+          <CfImageFill
+            internalTitle={featuredImage.internalTitle}
+            image={featuredImage.image}
+            __typename={featuredImage.__typename}
+            id={featuredImage?.sys?.id || ""}
+            lang={lang}
+            preview={preview}
+          />
+        </Box>
+        <FlexBox className="relative z-[2] min-h-full p-5 sm:p-8">
           <FlexBox
-            bgcolor={palette.common.white}
-            borderRadius={shape.borderRadius}
-            flexDirection="column"
-            gap={4}
-            padding={{ xs: 5, sm: 8 }}
-            maxWidth={450}
+            data-slot="featured-article-content"
+            data-surface="page"
+            className="max-w-[450px] flex-col gap-4 p-5 sm:p-8"
           >
-            <Text.Small color={palette.grey[500]}>
+            <Text.Small
+              data-slot="featured-article-date"
+              className="text-muted"
+            >
               {formatDate(publishDate, lang)} .{"  "}
               {!loading ? (
                 `${readTime.readTimeMinutes} ${t.postType.min} ${t.postType.read}`
@@ -102,23 +86,27 @@ export const PrimaryFeaturedArticlesCard = ({
                   width="60px"
                   variant="text"
                   component="span"
-                  style={{ display: "inline-block" }}
+                  className="inline-block"
                 />
               )}
             </Text.Small>
-            <H4
-              color={hover ? palette.primary.main : palette.text.primary}
-              style={{
-                transition: "250ms ease",
-              }}
-            >
-              {title}
-            </H4>
-            {excerpt && <Text lineHeight={1.6}>{truncate(excerpt, 50)}</Text>}
-            <FlexBox justifyContent={"flex-end"} marginTop={2}>
-              <IconButton size="large" variant="outlined">
+            <H4 data-slot="featured-article-title">{title}</H4>
+            {excerpt && (
+              <Text
+                data-slot="featured-article-excerpt"
+                className="leading-[1.6]"
+              >
+                {truncate(excerpt, 50)}
+              </Text>
+            )}
+            <FlexBox className="mt-2 justify-end">
+              <InlineBox
+                data-slot="featured-article-arrow"
+                aria-hidden="true"
+                className="inline-flex items-center justify-center p-[26px]"
+              >
                 <Icon icon="ArrowTopRight" size={24} />
-              </IconButton>
+              </InlineBox>
             </FlexBox>
           </FlexBox>
         </FlexBox>
@@ -127,6 +115,7 @@ export const PrimaryFeaturedArticlesCard = ({
   );
 };
 
+/** Small card: image left, text right. */
 export const FeaturedArticlesCard = ({
   featuredImage,
   title,
@@ -136,78 +125,48 @@ export const FeaturedArticlesCard = ({
   lang,
   preview,
 }: FeaturedArticlesCardProps) => {
-  const [hover, setHover] = useState(false);
   const { t, loading } = useGetLocale(lang, "common");
 
   const readTime = estimateReadTime(bodyCopy.json);
 
   return (
     <LinkWrapper
-      href={`${RouteDirectory.Articles}/${slug}`}
-      style={{
-        display: "flex",
-        flex: 1,
-      }}
+      href={pagePath({ __typename: "Article", slug })}
+      className="flex flex-1"
     >
-      <FlexBox
-        onMouseEnter={() => setHover(true)}
-        onMouseLeave={() => setHover(false)}
-        flex={1}
-        style={{
-          cursor: "pointer",
-        }}
+      <Box
+        data-slot="featured-article"
+        data-variant="secondary"
+        className="grid flex-1 cursor-pointer grid-cols-2 gap-4"
       >
-        <Row columnSpacing={4} rowSpacing={4} flexDirection={{ xs: "row" }}>
-          <Col size={{ xs: 6 }}>
-            <CfImageCover
-              internalTitle={featuredImage.internalTitle}
-              image={featuredImage.image}
-              coverWidth={"100%"}
-              coverHeight={"100%"}
-              nested={true}
-              borderRadius={shape.borderRadius}
-              style={{
-                transition: "250ms ease",
-                transform: hover ? "scale(1.05)" : "none",
-              }}
-              __typename={featuredImage.__typename}
-              id={featuredImage?.sys?.id || ""}
-              lang={lang}
-              preview={preview}
-            />
-          </Col>
-          <Col size={{ xs: 6 }}>
-            <FlexBox
-              flexDirection="column"
-              justifyContent="center"
-              gap={3}
-              paddingY={1}
-              height="100%"
-            >
-              <Text.Small color={palette.grey[500]}>
-                {formatDate(publishDate, lang)}
-              </Text.Small>
-              <H6
-                fontWeight={700}
-                color={hover ? palette.primary.main : palette.text.primary}
-                style={{
-                  transition: "250ms ease",
-                }}
-              >
-                {truncate(title, 8)}
-              </H6>
-              {!loading ? (
-                <Text.Small
-                  color={palette.primary.main}
-                  style={{ textDecoration: "underline" }}
-                >{`${readTime.readTimeMinutes} ${t.postType.min} ${t.postType.read}`}</Text.Small>
-              ) : (
-                <Skeleton variant="text" width="80px" />
-              )}
-            </FlexBox>
-          </Col>
-        </Row>
-      </FlexBox>
+        <Box data-slot="featured-article-media" className="overflow-hidden">
+          <CfImageCover
+            internalTitle={featuredImage.internalTitle}
+            image={featuredImage.image}
+            coverWidth="100%"
+            coverHeight="100%"
+            nested={true}
+            __typename={featuredImage.__typename}
+            id={featuredImage?.sys?.id || ""}
+            lang={lang}
+            preview={preview}
+          />
+        </Box>
+        <FlexBox
+          data-slot="featured-article-content"
+          className="h-full flex-col justify-center gap-3 py-1"
+        >
+          <Text.Small data-slot="featured-article-date" className="text-muted">
+            {formatDate(publishDate, lang)}
+          </Text.Small>
+          <H6 data-slot="featured-article-title">{truncate(title, 8)}</H6>
+          {!loading ? (
+            <Text.Small data-slot="featured-article-read-time">{`${readTime.readTimeMinutes} ${t.postType.min} ${t.postType.read}`}</Text.Small>
+          ) : (
+            <Skeleton variant="text" width="80px" />
+          )}
+        </FlexBox>
+      </Box>
     </LinkWrapper>
   );
 };

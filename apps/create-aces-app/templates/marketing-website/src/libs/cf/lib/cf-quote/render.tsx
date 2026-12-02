@@ -2,7 +2,6 @@ import { ContentfulLivePreview } from "@contentful/live-preview";
 
 import type { CfBaseComponent, CfImageProps, Nested } from "@aces/types";
 import { generateId } from "@aces/utils";
-import { componentSpacing } from "@aces/theme";
 import { Box, Container, FlexBox, Text } from "@aces/ui";
 
 import { CfImage } from "../cf-image/render";
@@ -23,33 +22,57 @@ export interface CfQuoteProps extends CfBaseComponent, Nested {
 }
 
 /** Who said it: photo, name, role (from the linked Person) and source. */
-const Attribution = ({ person, source, lang }: Pick<CfQuoteProps, "person" | "source" | "lang">) => {
+const Attribution = ({
+  person,
+  source,
+  lang,
+}: Pick<CfQuoteProps, "person" | "source" | "lang">) => {
   if (!person && !source) return null;
   const personId = person?.sys?.id;
   const live = (fieldId: string) =>
-    personId ? ContentfulLivePreview.getProps({ entryId: personId, fieldId, locale: lang }) : {};
+    personId
+      ? ContentfulLivePreview.getProps({
+          entryId: personId,
+          fieldId,
+          locale: lang,
+        })
+      : {};
 
   return (
-    <FlexBox component="figcaption" alignItems="center" paddingTop={5} gap={2}>
+    <FlexBox
+      component="figcaption"
+      data-slot="quote-attribution"
+      className="items-center gap-2 pt-5"
+    >
       {person?.profileImage?.image && (
-        <Box style={{ width: 56, height: 56, flexShrink: 0 }}>
+        <Box
+          data-slot="quote-avatar"
+          className="size-14 shrink-0 overflow-hidden [&_img]:size-14 [&_img]:object-cover"
+        >
           <CfImage
             {...person.profileImage}
             id={person.profileImage.sys?.id ?? ""}
             lang={lang}
             nested
-            style={{ borderRadius: "50%", width: 56, height: 56, objectFit: "cover" }}
           />
         </Box>
       )}
-      <FlexBox flexDirection="column">
+      <FlexBox className="flex-col">
         {person?.name && (
-          <Text fontWeight="700" {...live("name")}>
+          <Text data-slot="quote-name" {...live("name")}>
             {person.name}
           </Text>
         )}
-        {person?.role && <Text {...live("role")}>{person.role}</Text>}
-        {source && <Text color="text.secondary">{source}</Text>}
+        {person?.role && (
+          <Text data-slot="quote-role" {...live("role")}>
+            {person.role}
+          </Text>
+        )}
+        {source && (
+          <Text data-slot="quote-source" className="text-muted">
+            {source}
+          </Text>
+        )}
       </FlexBox>
     </FlexBox>
   );
@@ -66,19 +89,25 @@ export const CfQuote = ({
   id,
   lang,
 }: CfQuoteProps) => {
+  // Quote marks around the block variant come from the skin (::before/::after).
   const body = (
-    <FlexBox component="figure" flexDirection="column" style={{ margin: 0 }}>
+    <FlexBox
+      component="figure"
+      data-slot="quote"
+      data-variant={variant}
+      className="m-0 flex-col"
+    >
       <Text
         component="blockquote"
-        style={{
-          margin: 0,
-          whiteSpace: "pre-line",
-          fontSize: variant === "block" ? "1.5rem" : undefined,
-          lineHeight: variant === "block" ? 1.4 : undefined,
-        }}
-        {...ContentfulLivePreview.getProps({ entryId: id, fieldId: "quote", locale: lang })}
+        data-slot="quote-text"
+        className="m-0 whitespace-pre-line"
+        {...ContentfulLivePreview.getProps({
+          entryId: id,
+          fieldId: "quote",
+          locale: lang,
+        })}
       >
-        {variant === "block" ? `“${quote}”` : quote}
+        {quote}
       </Text>
       <Attribution person={person} source={source} lang={lang} />
     </FlexBox>
@@ -90,10 +119,8 @@ export const CfQuote = ({
     <Box
       id={generateId(internalTitle)}
       data-component={__typename}
-      marginY={{
-        xs: !nested ? componentSpacing.xs : 4,
-        md: !nested ? componentSpacing.md : 6,
-      }}
+      data-slot="quote-block"
+      className={nested ? "my-4 md:my-6" : "my-4 md:my-8"}
     >
       <Container nested={nested}>{body}</Container>
     </Box>

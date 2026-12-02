@@ -4,16 +4,16 @@ import { useState, useEffect } from "react";
 
 import { useUIState } from "@aces/store";
 import { Icon, IconButton } from "@aces/ui";
-import { palette } from "@aces/theme";
 
 export interface MobileNavigationsButtonProps {
-  color?: "primary" | "black" | "grey";
+  /** action: the action color; inherit: text color (default); muted. */
+  tone?: "action" | "inherit" | "muted";
   defaultState?: "Close" | "Menu";
   noToggle?: boolean;
 }
 
 export const MobileNavigationsButton = ({
-  color = "black",
+  tone = "inherit",
   defaultState = "Menu",
   noToggle = false,
 }: MobileNavigationsButtonProps) => {
@@ -44,16 +44,12 @@ export const MobileNavigationsButton = ({
 
   return (
     <IconButton
-      color={color === "primary" ? "primary" : "secondary"}
       variant="standard"
+      aria-expanded={mobileMenuOpen}
+      aria-label={icon === "Close" ? "close menu" : "open menu"}
+      tone={tone === "action" ? "action" : "inherit"}
+      className={tone === "muted" ? "text-muted" : undefined}
       onClick={handleDrawerToggle}
-      style={
-        color === "grey"
-          ? {
-              color: palette.grey[500],
-            }
-          : {}
-      }
     >
       <Icon icon={icon} />
     </IconButton>

@@ -2,28 +2,29 @@
 
 import React, { useState } from "react";
 
-import type { CustomCssProps, ResponsiveSpacing } from "@aces/types";
-
 import { Icon } from "./icons";
-import { cn, renderSx } from "./system";
+import { cn } from "./system";
 
-type PaginationColor = "primary" | "secondary" | "standard";
+/**
+ * tone action:  current page filled with the action color (default)
+ *      neutral: current page on a subtle tint
+ * Hooks: pagination (data-tone), pagination-list, pagination-item
+ * (aria-current="page" on the current one), pagination-ellipsis.
+ * Looks: skin/pagination.css.
+ */
+export type PaginationTone = "action" | "neutral";
 
 export interface PaginationProps {
-  color?: PaginationColor;
+  tone?: PaginationTone;
   count?: number;
   page?: number;
   defaultPage?: number;
   boundaryCount?: number;
   siblingCount?: number;
   onChange?: (event: React.ChangeEvent<unknown>, page: number) => void;
-  marginY?: ResponsiveSpacing;
-  marginX?: ResponsiveSpacing;
-  marginTop?: ResponsiveSpacing;
-  marginBottom?: ResponsiveSpacing;
-  marginRight?: ResponsiveSpacing;
-  marginLeft?: ResponsiveSpacing;
-  style?: CustomCssProps;
+  /** Spacing via classes (my-10). */
+  className?: string;
+  style?: React.CSSProperties;
 }
 
 type Item = number | "start-ellipsis" | "end-ellipsis";
@@ -68,39 +69,23 @@ const pageItems = (
   ];
 };
 
-const selectedColor: Record<PaginationColor, string> = {
-  primary:
-    "aria-[current=page]:bg-primary aria-[current=page]:text-primary-contrast aria-[current=page]:hover:bg-primary-dark",
-  secondary:
-    "aria-[current=page]:bg-secondary aria-[current=page]:text-secondary-contrast aria-[current=page]:hover:bg-secondary-dark",
-  standard: "aria-[current=page]:bg-black/[0.08]",
-};
-
+// Current page keeps a ring in Unstyled; the skin fills it.
 const itemClass =
-  "inline-flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-2xl bg-transparent px-1.5 text-sm text-black/[0.87] transition-colors duration-200 hover:bg-black/[0.04] disabled:cursor-default disabled:opacity-[0.38] disabled:hover:bg-transparent focus-visible:bg-black/[0.12] focus-visible:outline-none";
+  "mx-[3px] inline-flex h-8 min-w-8 cursor-pointer items-center justify-center px-1.5 text-sm disabled:cursor-default aria-[current=page]:border aria-[current=page]:border-border";
 
 export function Pagination({
-  color = "primary",
+  tone = "action",
   count = 1,
   page,
   defaultPage = 1,
   boundaryCount = 1,
   siblingCount = 1,
   onChange,
-  marginY,
-  marginX,
-  marginTop,
-  marginBottom,
-  marginRight,
-  marginLeft,
+  className,
   style,
 }: PaginationProps) {
   const [internal, setInternal] = useState(defaultPage);
   const current = page ?? internal;
-  const { className, styles } = renderSx([
-    { marginX, marginY, marginTop, marginBottom, marginRight, marginLeft },
-    style,
-  ]);
 
   const go = (event: React.MouseEvent<HTMLButtonElement>, next: number) => {
     if (next < 1 || next > count || next === current) return;
@@ -109,57 +94,72 @@ export function Pagination({
   };
 
   return (
-    <>
-      {styles}
-      <nav aria-label="pagination navigation" className={className}>
-        <ul className="m-0 flex list-none flex-wrap items-center p-0">
-          <li>
-            <button
-              type="button"
-              aria-label="Go to previous page"
-              className={cn(itemClass, "mx-[3px]")}
-              disabled={current <= 1}
-              onClick={(e) => go(e, current - 1)}
-            >
-              <Icon icon="ChevronLeft" size={20} />
-            </button>
-          </li>
-          {pageItems(count, current, boundaryCount, siblingCount).map(
-            (item, i) => (
-              <li key={`${item}-${i}`}>
-                {typeof item === "number" ? (
-                  <button
-                    type="button"
-                    aria-label={
-                      item === current ? `page ${item}` : `Go to page ${item}`
-                    }
-                    aria-current={item === current ? "page" : undefined}
-                    className={cn(itemClass, "mx-[3px]", selectedColor[color])}
-                    onClick={(e) => go(e, item)}
-                  >
-                    {item}
-                  </button>
-                ) : (
-                  <span className="mx-[3px] inline-flex h-8 min-w-8 items-center justify-center px-1.5 text-sm">
-                    …
-                  </span>
-                )}
-              </li>
-            ),
-          )}
-          <li>
-            <button
-              type="button"
-              aria-label="Go to next page"
-              className={cn(itemClass, "mx-[3px]")}
-              disabled={current >= count}
-              onClick={(e) => go(e, current + 1)}
-            >
-              <Icon icon="ChevronRight" size={20} />
-            </button>
-          </li>
-        </ul>
-      </nav>
-    </>
+    <nav
+      data-slot="pagination"
+      data-tone={tone}
+      aria-label="pagination navigation"
+      className={className}
+      style={style}
+    >
+      <ul
+        data-slot="pagination-list"
+        className="m-0 flex list-none flex-wrap items-center p-0"
+      >
+        <li>
+          <button
+            type="button"
+            data-slot="pagination-item"
+            data-variant="previous"
+            aria-label="Go to previous page"
+            className={itemClass}
+            disabled={current <= 1}
+            onClick={(e) => go(e, current - 1)}
+          >
+            <Icon icon="ChevronLeft" size={20} />
+          </button>
+        </li>
+        {pageItems(count, current, boundaryCount, siblingCount).map(
+          (item, i) => (
+            <li key={`${item}-${i}`}>
+              {typeof item === "number" ? (
+                <button
+                  type="button"
+                  data-slot="pagination-item"
+                  data-variant="page"
+                  aria-label={
+                    item === current ? `page ${item}` : `Go to page ${item}`
+                  }
+                  aria-current={item === current ? "page" : undefined}
+                  className={itemClass}
+                  onClick={(e) => go(e, item)}
+                >
+                  {item}
+                </button>
+              ) : (
+                <span
+                  data-slot="pagination-ellipsis"
+                  className="mx-[3px] inline-flex h-8 min-w-8 items-center justify-center px-1.5 text-sm"
+                >
+                  …
+                </span>
+              )}
+            </li>
+          ),
+        )}
+        <li>
+          <button
+            type="button"
+            data-slot="pagination-item"
+            data-variant="next"
+            aria-label="Go to next page"
+            className={itemClass}
+            disabled={current >= count}
+            onClick={(e) => go(e, current + 1)}
+          >
+            <Icon icon="ChevronRight" size={20} />
+          </button>
+        </li>
+      </ul>
+    </nav>
   );
 }

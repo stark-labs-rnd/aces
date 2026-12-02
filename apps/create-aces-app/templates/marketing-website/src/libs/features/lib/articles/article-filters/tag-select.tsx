@@ -39,18 +39,20 @@ export const TagSelect = ({ tags, lang = defaultLocale }: TagSelectProps) => {
   };
 
   return (
-    <Select
-      options={options}
-      label={
-        !loading ? (
-          t.postType.order.tag
-        ) : (
-          <Skeleton variant="text" width="80px" />
-        )
-      }
-      value={tagSelected}
-      onChange={handleTagChange}
-      onClear={handleClearTag}
-    />
+    <div data-slot="article-tag-select">
+      <Select
+        options={options}
+        label={
+          !loading ? (
+            t.postType.order.tag
+          ) : (
+            <Skeleton variant="text" width="80px" />
+          )
+        }
+        value={tagSelected}
+        onChange={handleTagChange}
+        onClear={handleClearTag}
+      />
+    </div>
   );
 };

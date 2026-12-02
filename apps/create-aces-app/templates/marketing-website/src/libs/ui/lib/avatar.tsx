@@ -3,19 +3,19 @@
 import React from "react";
 import { Avatar as BaseAvatar } from "@base-ui/react/avatar";
 
-import type { CustomCssProps } from "@aces/types";
-
-import { cn, renderSx } from "./system";
+import { cn } from "./system";
 
 interface AvatarProps {
   image?: string;
   alt?: string;
+  /** Diameter in px. */
   size?: number;
-  style?: CustomCssProps;
   className?: string;
+  style?: React.CSSProperties;
   children?: React.ReactNode;
 }
 
+/** Round image with an initial as fallback. Skin: [data-slot="avatar"]. */
 export function Avatar({
   image,
   alt,
@@ -24,28 +24,25 @@ export function Avatar({
   style,
   className,
 }: AvatarProps) {
-  const { className: sxClass, styles } = renderSx(style);
   return (
-    <>
-      {styles}
-      <BaseAvatar.Root
-        className={cn(
-          "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-grey-400 text-xl text-white select-none",
-          sxClass,
-          className,
-        )}
-        style={{ width: size, height: size }}
-      >
-        {image && (
-          <BaseAvatar.Image
-            src={image}
-            alt={alt}
-            className="size-full object-cover"
-          />
-        )}
-        <BaseAvatar.Fallback>{children ?? alt?.charAt(0)}</BaseAvatar.Fallback>
-      </BaseAvatar.Root>
-    </>
+    <BaseAvatar.Root
+      data-slot="avatar"
+      className={cn(
+        "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full text-xl select-none",
+        className,
+      )}
+      style={{ width: size, height: size, ...style }}
+    >
+      {image && (
+        <BaseAvatar.Image
+          src={image}
+          alt={alt}
+          className="size-full object-cover"
+        />
+      )}
+      <BaseAvatar.Fallback data-slot="avatar-fallback">
+        {children ?? alt?.charAt(0)}
+      </BaseAvatar.Fallback>
+    </BaseAvatar.Root>
   );
 }
-

@@ -2,10 +2,7 @@ import { ContentfulLivePreview } from "@contentful/live-preview";
 
 import { CfBaseComponent, Nested } from "@aces/types";
 import { generateId } from "@aces/utils";
-import { componentSpacing } from "@aces/theme";
 import { Box, Container } from "@aces/ui";
-
-import style from "./style.module.css";
 
 export interface CfCodeEmbedProps extends CfBaseComponent, Nested {
   embedCode: string;
@@ -23,14 +20,13 @@ export const CfCodeEmbed = ({
     <Box
       id={generateId(internalTitle)}
       data-component={__typename}
-      marginY={{
-        xs: !nested ? componentSpacing.xs : "",
-        md: !nested ? componentSpacing.md : "",
-      }}
+      data-slot="code-embed"
+      className={nested ? undefined : "my-4 md:my-8"}
     >
       <Container nested={nested}>
         <div
-          className={style.embed}
+          data-slot="code-embed-content"
+          className="[&_iframe]:max-w-full"
           dangerouslySetInnerHTML={{
             __html: embedCode,
           }}

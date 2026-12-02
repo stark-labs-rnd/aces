@@ -1,38 +1,36 @@
 import React from "react";
 import NextImage from "next/image";
 
-import { spacing } from "@aces/theme";
-import { Box } from "@aces/ui";
-import { ResponsiveSpacing } from "@aces/types";
+import { cn } from "./system";
 
 type ImageFormat = "jpg" | "png" | "webp" | "gif" | "avif";
+
+/** CSS length: px number or any CSS length string ("100%", "60vh"). */
+type Length = number | string;
 
 interface BaseImageProps {
   url: string;
   width: number;
   height: number;
-  maxWidth?: number;
-  maxHeight?: number;
   alt?: string;
   fill?: boolean;
   disableImageApi?: boolean;
   format?: ImageFormat;
   intrinsicWidth?: number;
-  marginY?: number;
-  marginX?: number;
-  responsive?: boolean;
-  style?: React.CSSProperties;
+  /** Classes for the <img> (spacing, object-position, radius via skin). */
+  className?: string;
+  [dataAttr: `data-${string}`]: unknown;
 }
 
+/** next/image + the Contentful Images API (format, width). */
 export const BaseImage = ({
   alt,
   url,
   format = "webp",
   disableImageApi = false,
   intrinsicWidth,
-  style,
   ...props
-}: BaseImageProps) => {
+}: BaseImageProps & { style?: React.CSSProperties }) => {
   const maxWidth = 1800;
   const widthParam = intrinsicWidth
     ? `w=${Math.min(intrinsicWidth, maxWidth)}`
@@ -46,12 +44,19 @@ export const BaseImage = ({
     <NextImage
       src={imageApiParams && !disableImageApi ? urlWithParams : url}
       alt={alt || ""}
-      style={style}
       {...props}
     />
   );
 };
 
+interface ImageProps extends BaseImageProps {
+  maxWidth?: Length;
+  maxHeight?: Length;
+  /** Full width of the container, height auto. */
+  responsive?: boolean;
+}
+
+/** Block image at its intrinsic size (capped at 100%), or responsive. */
 export const Image = ({
   url,
   alt,
@@ -60,42 +65,35 @@ export const Image = ({
   maxWidth,
   maxHeight,
   responsive,
-  marginY,
-  marginX,
-  style,
+  className,
   ...props
-}: BaseImageProps) => {
-  return (
-    <BaseImage
-      alt={alt ? alt : ""}
-      url={url}
-      format={format}
-      width={width}
-      intrinsicWidth={width}
-      style={{
-        display: "block",
-        maxWidth: maxWidth ? maxWidth : "100%",
-        maxHeight: maxHeight ? maxHeight : "none",
-        width: responsive ? "100%" : undefined,
-        height: responsive ? "auto" : undefined,
-        marginTop: marginY ? marginY * spacing : undefined,
-        marginBottom: marginY ? marginY * spacing : undefined,
-        marginRight: marginX ? marginX * spacing : undefined,
-        marginLeft: marginX ? marginX * spacing : undefined,
-        ...style,
-      }}
-      {...props}
-    />
-  );
-};
+}: ImageProps) => (
+  <BaseImage
+    data-slot="image"
+    alt={alt ? alt : ""}
+    url={url}
+    format={format}
+    width={width}
+    intrinsicWidth={width}
+    className={cn("block", responsive && "h-auto w-full", className)}
+    style={{
+      maxWidth: maxWidth ? maxWidth : "100%",
+      maxHeight: maxHeight ? maxHeight : "none",
+    }}
+    {...props}
+  />
+);
 
 interface ImageFillProps extends BaseImageProps {
-  containerMaxWidth?: ResponsiveSpacing;
-  containerHeight?: ResponsiveSpacing;
-  containerMinHeight?: ResponsiveSpacing;
-  containerMaxHeight?: ResponsiveSpacing;
+  containerMaxWidth?: Length;
+  containerHeight?: Length;
+  containerMinHeight?: Length;
+  containerMaxHeight?: Length;
+  /** Classes for the positioned wrapper (responsive heights, spacing). */
+  containerClassName?: string;
 }
 
+/** Absolutely positioned cover image filling its (positioned) parent. */
 export const ImageFill = ({
   format,
   width,
@@ -103,98 +101,64 @@ export const ImageFill = ({
   containerHeight,
   containerMinHeight,
   containerMaxHeight,
-  marginY,
-  marginX,
-  style,
+  containerClassName,
+  className,
   ...props
-}: ImageFillProps) => {
-  return (
-    <Box
-      style={{
-        position: "absolute",
-        width: "100%",
-        maxWidth: containerMaxWidth || "100%",
-        height: containerHeight || "100%",
-        minHeight: containerMinHeight && containerMinHeight,
-        maxHeight: containerMaxHeight && containerMaxHeight,
-        overflow: "hidden",
-        marginTop: marginY,
-        marginBottom: marginY,
-        marginRight: marginX,
-        marginLeft: marginX,
-      }}
-    >
-      <BaseImage
-        format={format}
-        width={width}
-        intrinsicWidth={width}
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          objectFit: "cover",
-          width: "100%",
-          height: "100%",
-          inset: "0px",
-          ...style,
-        }}
-        {...props}
-      />
-    </Box>
-  );
-};
+}: ImageFillProps) => (
+  <div
+    data-slot="image-fill"
+    className={cn("absolute w-full overflow-hidden", containerClassName)}
+    style={{
+      maxWidth: containerMaxWidth || "100%",
+      height: containerHeight || "100%",
+      minHeight: containerMinHeight,
+      maxHeight: containerMaxHeight,
+    }}
+  >
+    <BaseImage
+      format={format}
+      width={width}
+      intrinsicWidth={width}
+      className={cn("absolute inset-0 size-full object-cover", className)}
+      {...props}
+    />
+  </div>
+);
 
 interface ImageCoverProps extends BaseImageProps {
-  coverWidth: ResponsiveSpacing;
-  coverHeight: ResponsiveSpacing;
+  coverWidth?: Length;
+  coverHeight?: Length;
   objectFit?: "cover" | "contain";
-  borderRadius?: ResponsiveSpacing;
+  /** Classes for the wrapper (radius, spacing, responsive sizes). */
+  containerClassName?: string;
 }
 
+/** Fixed-size frame with the image covering (or contained in) it. */
 export const ImageCover = ({
   format,
   width,
-  marginY,
-  marginX,
   coverWidth = "100%",
   coverHeight = "380px",
   objectFit = "cover",
-  borderRadius,
-  style,
+  containerClassName,
+  className,
   ...props
-}: ImageCoverProps) => {
-  return (
-    <Box
-      style={{
-        position: "relative",
-        top: 0,
-        left: 0,
-        width: coverWidth,
-        height: coverHeight,
-        overflow: "hidden",
-        marginTop: marginY,
-        marginBottom: marginY,
-        marginRight: marginX,
-        marginLeft: marginX,
-        borderRadius: borderRadius,
-      }}
-    >
-      <BaseImage
-        format={format}
-        width={width}
-        intrinsicWidth={width}
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          objectFit: objectFit,
-          width: "100%",
-          height: "100%",
-          inset: "0px",
-          ...style,
-        }}
-        {...props}
-      />
-    </Box>
-  );
-};
+}: ImageCoverProps) => (
+  <div
+    data-slot="image-cover"
+    className={cn("relative top-0 left-0 overflow-hidden", containerClassName)}
+    style={{ width: coverWidth, height: coverHeight }}
+  >
+    <BaseImage
+      format={format}
+      width={width}
+      intrinsicWidth={width}
+      className={cn(
+        "absolute inset-0 size-full",
+        objectFit === "contain" ? "object-contain" : "object-cover",
+        className,
+      )}
+      {...props}
+    />
+  </div>
+);

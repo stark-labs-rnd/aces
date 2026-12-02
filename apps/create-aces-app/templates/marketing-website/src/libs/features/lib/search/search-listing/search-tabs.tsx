@@ -1,7 +1,7 @@
 "use client";
 
 import { useQueryParam } from "@aces/hooks";
-import { Tab, Tabs } from "@aces/ui";
+import { Box, Tab, Tabs } from "@aces/ui";
 
 import {
   SearchContentTypeQuery,
@@ -24,16 +24,18 @@ export const SearchTabs = () => {
   };
 
   return (
-    <Tabs value={tabValue} variant="standard" marginTop={6} showBorder={true}>
-      {Object.entries(SearchableContentTypes).map(([key, value]) => (
-        <Tab
-          key={value}
-          label={key}
-          value={value}
-          aria-label="Searchable content tabs"
-          onClick={() => handleTabClick(value)}
-        />
-      ))}
-    </Tabs>
+    <Box data-slot="search-tabs" data-variant={tabValue} className="mt-6">
+      <Tabs value={tabValue} variant="standard" showBorder={true}>
+        {Object.entries(SearchableContentTypes).map(([key, value]) => (
+          <Tab
+            key={value}
+            label={key}
+            value={value}
+            aria-label="Searchable content tabs"
+            onClick={() => handleTabClick(value)}
+          />
+        ))}
+      </Tabs>
+    </Box>
   );
 };

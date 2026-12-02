@@ -3,8 +3,8 @@
 import { useGetLocale } from "@aces/hooks";
 import { defaultLocale, Locale } from "@aces/i18n";
 import { articleListingDisplayTypes, useArticlesState } from "@aces/store";
-import { palette, shape, typography } from "@aces/theme";
 import {
+  Box,
   FlexBox,
   Icon,
   IconEnum,
@@ -17,6 +17,7 @@ interface ListingDisplayProps {
   lang: Locale;
 }
 
+/** Grid / list switch. Looks: skin [data-slot="article-display-toggle"]. */
 export const ListingDisplay = ({
   lang = defaultLocale,
 }: ListingDisplayProps) => {
@@ -35,22 +36,28 @@ export const ListingDisplay = ({
   };
 
   return (
-    <ToggleButtonGroup value={articleListingDisplay} marginLeft={5}>
-      <ListingToggleButton
-        value="grid"
-        label={loading ? "" : t.postType.listingDisplay.grid}
-        icon="Apps"
-        disabled={articleListingDisplay === "grid"}
-        onChange={handleDisplayChange}
-      />
-      <ListingToggleButton
-        value="list"
-        label={loading ? "" : t.postType.listingDisplay.list}
-        icon="FormatListBulleted"
-        disabled={articleListingDisplay === "list"}
-        onChange={handleDisplayChange}
-      />
-    </ToggleButtonGroup>
+    <Box
+      data-slot="article-display-toggle"
+      data-variant={articleListingDisplay}
+      className="ml-5"
+    >
+      <ToggleButtonGroup value={articleListingDisplay}>
+        <ListingToggleButton
+          value="grid"
+          label={loading ? "" : t.postType.listingDisplay.grid}
+          icon="Apps"
+          disabled={articleListingDisplay === "grid"}
+          onChange={handleDisplayChange}
+        />
+        <ListingToggleButton
+          value="list"
+          label={loading ? "" : t.postType.listingDisplay.list}
+          icon="FormatListBulleted"
+          disabled={articleListingDisplay === "list"}
+          onChange={handleDisplayChange}
+        />
+      </ToggleButtonGroup>
+    </Box>
   );
 };
 
@@ -73,34 +80,12 @@ const ListingToggleButton = ({
   onChange,
 }: ListingToggleButtonProps) => {
   return (
-    <ToggleButton
-      value={value}
-      disabled={disabled}
-      onChange={onChange}
-      style={{
-        borderRadius: shape.borderRadius,
-        border: `1px solid ${palette.border.default} !important`,
-        color: palette.text.primary,
-        textTransform: "capitalize",
-        fontSize: typography.caption2,
-        padding: 3,
-        whiteSpace: "nowrap",
-        width: "40px",
-        height: "40px",
-        "&[data-selected], &[data-selected]:hover": {
-          color: palette.primary.main,
-          background: palette.common.white,
-        },
-        "&:focus": {
-          outline: "1px solid -webkit-focus-ring-color",
-        },
-      }}
-    >
-      <FlexBox alignItems="center" flexDirection="column">
+    <ToggleButton value={value} disabled={disabled} onChange={onChange}>
+      <FlexBox className="flex-col items-center">
         <Text.SubtitleSmall
-          color={`${palette.text.primary} !important`}
-          style={{ fontSize: "7px", lineHeight: 1 }}
-          marginBottom={0.2}
+          data-slot="article-display-toggle-label"
+          component="span"
+          className="mb-px text-[7px] leading-none"
         >
           {label}
         </Text.SubtitleSmall>

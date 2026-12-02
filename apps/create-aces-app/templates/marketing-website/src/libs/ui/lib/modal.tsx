@@ -3,17 +3,16 @@
 import React from "react";
 import { Dialog } from "@base-ui/react/dialog";
 
-import type { CustomCssProps, Size } from "@aces/types";
+import type { Size } from "@aces/types";
 
-import { Box, FlexBox } from "./box";
 import { IconButton } from "./icon-button";
 import { Icon } from "./icons";
-import { cn, renderSx } from "./system";
+import { cn } from "./system";
 
-const maxWidthStyles: Record<Size, string> = {
-  small: "32rem",
-  medium: "56rem",
-  large: "68rem",
+const MAX_WIDTH: Record<Size, string> = {
+  small: "max-w-[32rem]",
+  medium: "max-w-[56rem]",
+  large: "max-w-[68rem]",
 };
 
 interface ModalProps {
@@ -23,100 +22,103 @@ interface ModalProps {
     reason?: string,
   ) => void;
   maxWidth?: Size;
-  style?: CustomCssProps;
+  /** Classes / styles for the dialog panel. */
+  className?: string;
+  style?: React.CSSProperties;
   children: React.ReactElement;
   setOpen: (open: boolean) => void;
 }
 
-/** Centered dialog on Base UI Dialog. Outside press / Esc / close button close it. */
+/**
+ * Centered dialog on Base UI Dialog. Outside press / Esc / close button
+ * close it. The panel is a page surface (data-surface="page"), so it reads
+ * the same whatever section opened it.
+ * Hooks: modal-backdrop, modal (data-size), modal-close, modal-header,
+ * modal-content. Looks: skin/overlays.css.
+ */
 export const Modal = ({
   open,
   maxWidth = "medium",
+  className,
   style,
   children,
   onClose,
   setOpen,
-}: ModalProps) => {
-  const { className: sxClass, styles } = renderSx(style);
-
-  return (
-    <Dialog.Root
-      open={open}
-      onOpenChange={(next, details) => {
-        if (!next) {
-          setOpen(false);
-          onClose?.(details.event, details.reason);
-        }
-      }}
-    >
-      <Dialog.Portal>
-        {styles}
-        <Dialog.Backdrop className="fixed inset-0 z-[1300] bg-black/30 transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0" />
-        <Dialog.Viewport
-          className={cn(
-            "fixed inset-0 z-[1300] overflow-y-auto transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0",
-            sxClass,
-          )}
-        >
-          <div className="flex min-h-full items-center justify-center p-4 md:p-0">
-            <Dialog.Popup
-              className="relative my-0 w-full overflow-hidden rounded-[0.5rem] bg-white outline-none md:my-8"
-              style={{ maxWidth: maxWidthStyles[maxWidth] }}
-            >
-              <FlexBox justifyContent="flex-end">
-                <IconButton
-                  color="primary"
-                  size="small"
-                  onClick={() => setOpen(false)}
-                  style={{
-                    marginTop: 4,
-                    marginRight: 4,
-                    "&:focus": {
-                      outline: "1px solid -webkit-focus-ring-color",
-                    },
-                  }}
-                >
-                  <Icon
-                    icon="Close"
-                    size={24}
-                    aria-label="close window"
-                    role="img"
-                    aria-hidden={false}
-                  />
-                </IconButton>
-              </FlexBox>
-              {children}
-            </Dialog.Popup>
-          </div>
-        </Dialog.Viewport>
-      </Dialog.Portal>
-    </Dialog.Root>
-  );
-};
+}: ModalProps) => (
+  <Dialog.Root
+    open={open}
+    onOpenChange={(next, details) => {
+      if (!next) {
+        setOpen(false);
+        onClose?.(details.event, details.reason);
+      }
+    }}
+  >
+    <Dialog.Portal>
+      <Dialog.Backdrop
+        data-slot="modal-backdrop"
+        className="fixed inset-0 z-[1300] transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0"
+      />
+      <Dialog.Viewport className="fixed inset-0 z-[1300] overflow-y-auto transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0">
+        <div className="flex min-h-full items-center justify-center p-4 md:p-0">
+          <Dialog.Popup
+            data-slot="modal"
+            data-size={maxWidth}
+            data-surface="page"
+            className={cn(
+              "relative my-0 w-full overflow-hidden md:my-8",
+              MAX_WIDTH[maxWidth],
+              className,
+            )}
+            style={style}
+          >
+            <div data-slot="modal-close" className="flex justify-end">
+              <IconButton
+                size="small"
+                aria-label="close window"
+                className="mt-1 mr-1"
+                onClick={() => setOpen(false)}
+              >
+                <Icon icon="Close" size={24} />
+              </IconButton>
+            </div>
+            {children}
+          </Dialog.Popup>
+        </div>
+      </Dialog.Viewport>
+    </Dialog.Portal>
+  </Dialog.Root>
+);
 
 Modal.displayName = "Modal";
 
 interface ModalContentProps {
+  className?: string;
   children: React.ReactElement;
 }
 
-export const ModalContent = ({ children }: ModalContentProps) => (
-  <Box padding="2rem" style={{ width: "100%" }}>
-    <Box>{children}</Box>
-  </Box>
+export const ModalContent = ({ className, children }: ModalContentProps) => (
+  <div data-slot="modal-content" className={cn("w-full p-8", className)}>
+    <div>{children}</div>
+  </div>
 );
 
 Modal.Content = ModalContent;
 
 interface ModalHeaderProps {
-  style?: CustomCssProps;
+  className?: string;
+  style?: React.CSSProperties;
   children: React.ReactElement;
 }
 
-export const ModalHeader = ({ style, children }: ModalHeaderProps) => (
-  <Box padding="2rem" style={style}>
+export const ModalHeader = ({
+  className,
+  style,
+  children,
+}: ModalHeaderProps) => (
+  <div data-slot="modal-header" className={cn("p-8", className)} style={style}>
     {children}
-  </Box>
+  </div>
 );
 
 Modal.Header = ModalHeader;

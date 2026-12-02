@@ -8,7 +8,12 @@ import { CfButton, CfButtonProps } from "@aces/cf/lib/cf-button/render";
 
 import { CfMenuItemType, isCfButton, isCfMenuItem, MenuLink } from "../menus";
 import { useOptimizedNestedList } from "@aces/optimization/nested";
-import { palette, typography } from "@aces/theme";
+
+const JUSTIFY = {
+  "flex-start": "justify-start",
+  center: "justify-center",
+  "flex-end": "justify-end",
+};
 
 interface SecondaryNavigationProps extends Pick<
   CfBaseComponent,
@@ -18,6 +23,10 @@ interface SecondaryNavigationProps extends Pick<
   align?: "flex-start" | "center" | "flex-end";
 }
 
+/**
+ * Desktop secondary (utility) navigation above the main navigation.
+ * Hooks: secondary-nav, secondary-nav-list, secondary-nav-button.
+ */
 export const SecondaryNavigation = ({
   data,
   align = "flex-end",
@@ -32,16 +41,13 @@ export const SecondaryNavigation = ({
 
   return (
     <FlexBox
-      justifyContent="flex-end"
-      style={{
-        borderBottom: `1px solid ${palette.border.light}`,
-        position: "relative",
-        width: "100%",
-        zIndex: 1000,
-      }}
+      data-slot="secondary-nav"
+      className="relative z-[1000] w-full justify-end"
     >
       <FlexBox
-        justifyContent={align}
+        component="ul"
+        data-slot="secondary-nav-list"
+        className={`m-0 list-none p-0 ${JUSTIFY[align]}`}
         {...ContentfulLivePreview.getProps({
           entryId: id,
           fieldId: "secondaryNavigation",
@@ -60,14 +66,7 @@ export const SecondaryNavigation = ({
                       link={item.link}
                       title={item.title}
                       lang={lang}
-                      fontSize={typography.caption.fontSize}
-                      style={{
-                        display: "block",
-                        paddingTop: "8px",
-                        paddingBottom: "8px",
-                        textTransform: "uppercase",
-                        letterSpacing: ".1rem",
-                      }}
+                      className="block py-2"
                     />
                   </MenuItem>
                 );
@@ -76,7 +75,12 @@ export const SecondaryNavigation = ({
             case "Button":
               if (isCfButton(item)) {
                 return (
-                  <Box key={index} marginY={2} paddingX={2}>
+                  <Box
+                    key={index}
+                    component="li"
+                    data-slot="secondary-nav-button"
+                    className="my-2 px-2"
+                  >
                     <CfButton
                       internalTitle={item.internalTitle}
                       ntExperiencesCollection={item.ntExperiencesCollection}

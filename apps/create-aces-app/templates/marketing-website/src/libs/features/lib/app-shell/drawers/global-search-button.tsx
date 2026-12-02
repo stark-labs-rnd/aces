@@ -4,12 +4,13 @@ import { useUIState } from "@aces/store";
 import { Icon, IconButton } from "@aces/ui";
 
 interface GlobalSearchButtonProps {
-  color?: "primary" | "secondary";
+  /** action: the action color; inherit: the surface's text color. */
+  tone?: "action" | "inherit";
   variant?: "standard" | "contained" | "outlined";
 }
 
 export const GlobalSearchButton = ({
-  color = "primary",
+  tone = "action",
   variant = "contained",
 }: GlobalSearchButtonProps) => {
   const { searchOpen, setSearchOpen } = useUIState();
@@ -20,21 +21,12 @@ export const GlobalSearchButton = ({
 
   return (
     <IconButton
-      color={color}
       variant={variant}
+      data-state={searchOpen ? "open" : "closed"}
+      tone={tone}
       onClick={handleDrawerToggle}
-      style={{
-        "&:focus": {
-          outline: "1px solid -webkit-focus-ring-color",
-        },
-      }}
     >
-      <Icon
-        icon="Search"
-        aria-label="open search"
-        aria-hidden={false}
-        role="img"
-      />
+      <Icon icon="Search" aria-label="open search" role="img" />
     </IconButton>
   );
 };

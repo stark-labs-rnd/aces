@@ -50,6 +50,9 @@ export default defineAcesConfig({
   },
 
   ui: {
+    // "base" = ACES Base skin (src/styles/skin/), "none" = Unstyled.
+    // Change with `pnpm aces skin add base` / `pnpm aces skin remove`.
+    skin: "base",
     stickyHeader: false,
     paginationParam: "page",
   },

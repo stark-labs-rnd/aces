@@ -5,22 +5,16 @@ import { NavigationSkeleton } from "../../navigations";
 export const HeaderSkeleton = () => {
   return (
     <>
-      <Box style={{ height: "80px" }} />
+      <Box className="h-20" />
       <FlexBox
         component="header"
-        alignItems="center"
-        justifyContent="center"
-        style={{
-          backgroundColor: "common.white",
-          position: "fixed",
-          top: 0,
-          height: "80px",
-          width: "100%",
-          zIndex: 1000,
-        }}
+        data-slot="site-header"
+        data-surface="page"
+        data-state="loading"
+        className="fixed top-0 z-[1000] h-20 w-full items-center justify-center"
       >
         <Container>
-          <FlexBox alignItems="center" justifyContent="space-between">
+          <FlexBox className="items-center justify-between">
             <Skeleton width={250} height={48} />
             <NavigationSkeleton />
           </FlexBox>

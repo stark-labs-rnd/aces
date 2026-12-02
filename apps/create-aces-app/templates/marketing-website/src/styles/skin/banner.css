@@ -1,0 +1,17 @@
+/* Banner: [data-slot="banner"] with data-theme primary|secondary|neutral, data-align left|right|center. */
+
+/* Primary: brand gradient behind the accent surface (light end toward the media). */
+[data-slot="banner"][data-surface="accent"] {
+  background: linear-gradient(
+    90deg,
+    var(--color-primary) 0%,
+    var(--color-primary-light) 100%
+  );
+}
+[data-slot="banner"][data-surface="accent"][data-align="right"] {
+  background: linear-gradient(
+    270deg,
+    var(--color-primary) 0%,
+    var(--color-primary-light) 100%
+  );
+}

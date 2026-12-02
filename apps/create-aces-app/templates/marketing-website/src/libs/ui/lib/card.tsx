@@ -1,136 +1,87 @@
-import React, { type CSSProperties } from "react";
+import React from "react";
 
-import type {
-  CustomCssProps,
-  ImageSize,
-  ResponsiveSpacing,
-  Spacing,
-} from "@aces/types";
+import type { ImageSize } from "@aces/types";
 
-import { Box } from "./box";
+import { Box, type BoxProps } from "./box";
 import { cn } from "./system";
 
-interface CardProps {
-  id?: string;
-  component?: React.ElementType;
+interface CardProps extends BoxProps {
+  /** Stronger elevation (skin: [data-variant="raised"]). */
   raised?: boolean;
-  borderRadius?: CSSProperties["borderRadius"];
   fullWidth?: boolean;
   fullHeight?: boolean;
-  style?: CustomCssProps;
-  className?: string;
-  children: React.ReactNode;
 }
 
 export const Card = ({
   raised = false,
-  borderRadius,
   fullWidth = true,
   fullHeight = false,
   className,
-  style,
   ...props
 }: CardProps) => (
   <Box
-    display="flex"
-    flexDirection="column"
+    data-slot="card"
+    data-variant={raised ? "raised" : "default"}
     className={cn(
-      "overflow-hidden rounded-[2.5px] bg-background text-text",
-      raised
-        ? "shadow-[0px_5px_5px_-3px_rgba(0,0,0,0.2),0px_8px_10px_1px_rgba(0,0,0,0.14),0px_3px_14px_2px_rgba(0,0,0,0.12)]"
-        : "shadow-[0px_2px_8px_0px_rgba(98,122,153,0.16)]",
+      "flex flex-col overflow-hidden",
       fullWidth ? "w-full" : "w-auto",
       fullHeight ? "h-full" : "h-auto",
       className,
     )}
-    style={[{ borderRadius }, style] as CustomCssProps}
     {...props}
   />
 );
 
 interface CardMediaProps {
-  component?: React.ElementType;
   alt?: string;
   image: string;
   imageSize?: ImageSize;
-  height?: ResponsiveSpacing;
-  style?: CustomCssProps;
+  className?: string;
 }
 
+/** Default height 260px; override with a class (h-48, aspect-video). */
 const CardMedia = ({
-  component = "img",
-  alt,
+  alt = "",
   image,
   imageSize = "fill",
-  height = "260px",
-  style,
+  className,
 }: CardMediaProps) => (
-  <Box
-    component={component}
+  // eslint-disable-next-line @next/next/no-img-element
+  <img
+    data-slot="card-media"
     alt={alt}
     src={image}
     className={cn(
       "block w-full",
-      imageSize === "native" ? "w-auto object-none" : "object-cover",
+      imageSize === "native"
+        ? "h-auto w-auto object-none"
+        : "h-[260px] object-cover",
+      className,
     )}
-    style={
-      [
-        style,
-        { height: imageSize !== "native" ? height : "auto" },
-      ] as CustomCssProps
-    }
   />
 );
 Card.Media = CardMedia;
 
-interface CardContentProps {
-  paddingX?: Spacing;
-  paddingY?: Spacing;
-  style?: CustomCssProps;
-  className?: string;
-  children?: React.ReactNode;
-}
-
-const CardContent = ({
-  style,
-  paddingX,
-  paddingY,
-  className,
-  children,
-}: CardContentProps) => (
+const CardContent = ({ className, ...props }: BoxProps) => (
   <Box
+    data-slot="card-content"
     className={cn("m-0 w-full flex-1 p-4 last:pb-6", className)}
-    paddingX={paddingX}
-    paddingY={paddingY}
-    style={style}
-  >
-    {children}
-  </Box>
+    {...props}
+  />
 );
 Card.Content = CardContent;
 
-interface CardActionsProps {
-  marginX?: Spacing;
-  marginY?: Spacing;
-  marginTop?: Spacing;
-  marginBottom?: Spacing;
-  style?: CustomCssProps;
-  className?: string;
-  children?: React.ReactNode;
-}
-
-const CardActions = ({ className, ...props }: CardActionsProps) => (
+const CardActions = ({ className, ...props }: BoxProps) => (
   <Box
-    display="flex"
-    alignItems="center"
-    className={cn("gap-2 p-2", className)}
+    data-slot="card-actions"
+    className={cn("flex items-center gap-2 p-2", className)}
     {...props}
   />
 );
 Card.Actions = CardActions;
 
 const CardActionArea = ({ children }: { children: React.ReactNode }) => (
-  <a className="block w-full cursor-pointer text-inherit hover:bg-black/[0.04]">
+  <a data-slot="card-action-area" className="block w-full cursor-pointer">
     {children}
   </a>
 );

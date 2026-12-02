@@ -6,7 +6,12 @@ import { VideoSkeleton } from "./skeleton";
 
 export interface CfVideoServerProps extends CfFetchById, Nested {}
 
-export const CfVideoServer = async ({ id, preview, lang, nested }: CfVideoServerProps) => {
+export const CfVideoServer = async ({
+  id,
+  preview,
+  lang,
+  nested,
+}: CfVideoServerProps) => {
   let data;
   try {
     data = await fetchVideoData(id, preview, lang);
@@ -16,5 +21,7 @@ export const CfVideoServer = async ({ id, preview, lang, nested }: CfVideoServer
   }
   if (!data) return <VideoSkeleton />;
 
-  return <CfVideo {...data} nested={nested} id={id} lang={lang} preview={preview} />;
+  return (
+    <CfVideo {...data} nested={nested} id={id} lang={lang} preview={preview} />
+  );
 };

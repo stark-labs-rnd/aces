@@ -1,19 +1,10 @@
 import React from "react";
 
-import type { CustomCssProps } from "@aces/types";
+import { cn } from "./system";
 
-import { cn, mergeSx, renderSx, splitSystemProps } from "./system";
-import type { SystemProps } from "./system";
-
-type ElementProps = Omit<
-  React.HTMLAttributes<HTMLElement>,
-  "style" | "color" | keyof SystemProps
->;
-
-export interface BoxProps extends SystemProps, ElementProps {
+export interface BoxProps extends React.HTMLAttributes<HTMLElement> {
+  /** Element or component to render (default div). */
   component?: React.ElementType;
-  /** sx-style object (responsive values, nested selectors, palette paths). */
-  style?: CustomCssProps;
   src?: string;
   alt?: string;
   href?: string;
@@ -24,43 +15,33 @@ export interface BoxProps extends SystemProps, ElementProps {
 }
 
 /**
- * Polymorphic layout primitive. Accepts MUI-style system props and an sx-style
- * `style` object for compatibility; new code should use `className`.
+ * Polymorphic element. Style it with Tailwind classes (`className`); layout
+ * classes only in framework code, looks belong to the skin.
  */
-export const Box = ({
-  component: Component = "div",
-  style,
-  className,
-  ...props
-}: BoxProps) => {
-  const [systemSx, rest] = splitSystemProps(props);
-  const { className: sxClass, styles } = renderSx(mergeSx(systemSx, style));
-  return (
-    <>
-      {styles}
-      <Component className={cn(sxClass, className)} {...rest} />
-    </>
-  );
-};
-
-export const FlexBox = ({ style, ...props }: BoxProps) => (
-  <Box display="flex" style={style} {...props} />
+export const Box = ({ component: Component = "div", ...props }: BoxProps) => (
+  <Component {...props} />
 );
 
-export const InlineBox = ({ component = "span", ...props }: BoxProps) => (
-  <Box display="inline-block" component={component} {...props} />
+export const FlexBox = ({ className, ...props }: BoxProps) => (
+  <Box className={cn("flex", className)} {...props} />
 );
 
-export const ScrollBox = ({
-  alignItems = "center",
+export const InlineBox = ({
+  component = "span",
   className,
   ...props
 }: BoxProps) => (
   <Box
-    display="flex"
-    alignItems={alignItems}
+    component={component}
+    className={cn("inline-block", className)}
+    {...props}
+  />
+);
+
+export const ScrollBox = ({ className, ...props }: BoxProps) => (
+  <Box
     className={cn(
-      "relative w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+      "relative flex w-full items-center overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
       className,
     )}
     {...props}

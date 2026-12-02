@@ -10,14 +10,21 @@ import {
 
 import { useEffect } from "react";
 
-interface PaginationProps extends Pick<UiPaginationProps, "color" | "count"> {
+const JUSTIFY = {
+  "flex-start": "justify-start",
+  center: "justify-center",
+  "flex-end": "justify-end",
+};
+
+interface PaginationProps extends Pick<UiPaginationProps, "tone" | "count"> {
   align?: "flex-start" | "center" | "flex-end";
   onChange?: () => void;
 }
 
+/** Query-param pagination. Hook: pagination-bar (wraps the @aces/ui Pagination). */
 export const Pagination = ({
   align = "center",
-  color,
+  tone,
   count,
   onChange,
 }: PaginationProps) => {
@@ -40,9 +47,12 @@ export const Pagination = ({
   }, []);
 
   return (
-    <FlexBox justifyContent={align} width={"100%"} marginY={10}>
+    <FlexBox
+      data-slot="pagination-bar"
+      className={`my-10 w-full ${JUSTIFY[align]}`}
+    >
       <UiPagination
-        color={color}
+        tone={tone}
         count={count}
         page={pageValue}
         onChange={handleOnChange}

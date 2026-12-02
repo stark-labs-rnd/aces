@@ -1,0 +1,21 @@
+/* Testimonials ([data-slot="testimonials"]) and Quote ([data-slot="quote"], data-variant card|block). */
+
+/* Block quote (page body / Single layout): larger type with quote marks. */
+[data-slot="quote"][data-variant="block"] [data-slot="quote-text"] {
+  font-size: 1.5rem;
+  line-height: 1.4;
+  &::before {
+    content: "\201C";
+  }
+  &::after {
+    content: "\201D";
+  }
+}
+
+[data-slot="quote-avatar"] {
+  border-radius: 50%;
+}
+
+[data-slot="quote-name"] {
+  font-weight: 700;
+}

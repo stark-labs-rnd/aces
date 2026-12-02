@@ -3,7 +3,6 @@
 import { ContentfulLivePreview } from "@contentful/live-preview";
 
 import { CfBaseComponent } from "@aces/types";
-import { typography } from "@aces/theme";
 import { Box, FlexBox } from "@aces/ui";
 
 import { CfMenuItemType, isCfMenuItem, MenuLink } from "../menus";
@@ -22,10 +21,9 @@ export const PrivacyNavigation = ({
   const items = useOptimizedNestedList(data);
   return (
     <FlexBox
-      alignItems="center"
-      justifyContent={{ xs: "center", md: "flex-end" }}
-      flexDirection={{ xs: "column", md: "row" }}
-      marginTop={{ xs: 1, md: 5 }}
+      component="ul"
+      data-slot="privacy-nav"
+      className="m-0 list-none flex-col items-center justify-center gap-2 md:gap-8 p-0 mt-1 md:mt-5 md:flex-row md:justify-end"
       {...ContentfulLivePreview.getProps({
         entryId: id,
         fieldId: "privacyNavigation",
@@ -43,18 +41,11 @@ export const PrivacyNavigation = ({
           case "Hyperlink":
             if (isCfMenuItem(item)) {
               return (
-                <Box
-                  key={index}
-                  style={{
-                    marginLeft: { xs: 0, md: index !== 0 ? 8 : 0 },
-                    marginTop: { xs: 2, md: 0 },
-                  }}
-                >
+                <Box key={index} component="li">
                   <MenuLink
                     link={item.link}
                     title={item.title}
                     lang={lang}
-                    fontSize={typography.caption2.fontSize}
                     hoverEffect
                   />
                 </Box>

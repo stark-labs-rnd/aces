@@ -44,17 +44,16 @@ export const MobileNavigationsDrawerHeader = ({
   }, [lang]);
 
   return (
-    <Box>
-      <FlexBox alignItems="center" justifyContent="space-between" paddingX={4}>
-        <FlexBox alignContent="center">
+    <Box data-slot="mobile-drawer-header">
+      <FlexBox className="items-center justify-between px-4">
+        <FlexBox className="content-center">
           {mobileMenuSlide && (
             <Button
-              color="secondary"
-              variant="text"
+              variant="ghost"
+              className="p-0"
               onClick={handleDrawerSlide}
-              style={{ padding: "0 !important" }}
+              startIcon={<Icon icon="ChevronLeft" />}
             >
-              <Icon icon="ChevronLeft" marginRight={1} />
               {t ? (
                 <H6 component="span">{t.back}</H6>
               ) : (
@@ -63,9 +62,9 @@ export const MobileNavigationsDrawerHeader = ({
             </Button>
           )}
         </FlexBox>
-        <MobileNavigationsButton defaultState="Close" noToggle color="grey" />
+        <MobileNavigationsButton defaultState="Close" noToggle tone="muted" />
       </FlexBox>
-      <Divider marginX={6} marginY={2} />
+      <Divider className="mx-6 my-2" />
     </Box>
   );
 };
@@ -77,11 +76,14 @@ interface MobileNavigationsDrawerProps {
 
 const drawerMaxWidth = 350;
 
+/**
+ * Mobile navigation drawer (right side sheet). Hooks: mobile-drawer
+ * (data-state="top" | "submenu"), mobile-drawer-header, mobile-drawer-track.
+ */
 export const MobileNavigationsDrawerSlide = ({
   children,
   lang = defaultLocale,
 }: MobileNavigationsDrawerProps) => {
-  const headerHeight = "0";
   const {
     mobileMenuOpen,
     mobileMenuSlide,
@@ -101,29 +103,27 @@ export const MobileNavigationsDrawerSlide = ({
       onClose={handleDrawerClose}
       minWidth={drawerMaxWidth}
       hideBackdrop
-      PaperProps={{
-        elevation: 0,
-        style: {
-          marginTop: headerHeight,
-          boxShadow: `-8px 4px 4px rgba(0,0,0,.08)`,
-        },
-      }}
-      presentationStyles={{
-        top: headerHeight,
-      }}
+      PaperProps={{ elevation: 0 }}
     >
-      <Box role="presentation">
-        <List style={{ overflow: "hidden" }}>
+      <Box
+        role="presentation"
+        data-slot="mobile-drawer"
+        data-surface="page"
+        data-state={mobileMenuSlide ? "submenu" : "top"}
+        className="min-h-full"
+      >
+        <List className="overflow-hidden">
           <MobileNavigationsDrawerHeader lang={lang} />
           <FlexBox
-            width="200%"
-            style={{
-              transform: mobileMenuSlide ? "translateX(-50%)" : "translateX(0)",
-              transition: "transform 0.3s ease-in-out",
-            }}
+            data-slot="mobile-drawer-track"
+            className={
+              mobileMenuSlide
+                ? "w-[200%] -translate-x-1/2"
+                : "w-[200%] translate-x-0"
+            }
           >
-            <Box flex={1}>{children}</Box>
-            <Box flex={1}>
+            <Box className="flex-1">{children}</Box>
+            <Box className="flex-1">
               {mobileMenuSlide && <MobileMenuSlideMenuItem lang={lang} />}
             </Box>
           </FlexBox>
