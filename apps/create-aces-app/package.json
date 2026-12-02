@@ -1,31 +1,49 @@
 {
   "name": "create-aces-app",
-  "version": "0.1.19",
+  "version": "1.0.0",
+  "description": "Create an ACES (Contentful + Next.js) project.",
+  "license": "UNLICENSED",
   "type": "module",
   "bin": {
-    "create-aces-app": "dist/index.js"
+    "create-aces-app": "./dist/index.js"
   },
+  "files": [
+    "dist",
+    "templates.json",
+    "templates",
+    "!templates/*/node_modules",
+    "!templates/*/.next",
+    "!templates/*/.turbo",
+    "!templates/*/.env",
+    "!templates/*/.env.local",
+    "!templates/*/.env.*.local",
+    "!templates/*/*.tsbuildinfo",
+    "!templates/*/storybook-static",
+    "!templates/*/contentful-*-error-log-*.json",
+    "!templates/*/next-env.d.ts"
+  ],
   "scripts": {
-    "build": "tsc",
-    "dev": "tsx src/index.ts",
-    "create-site": "create-site"
+    "build": "rm -rf dist && tsc -p tsconfig.json && node scripts/write-versions.mjs && chmod +x dist/index.js",
+    "dev": "tsc -p tsconfig.json --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@aces-core/contentful": "workspace:*",
-    "chalk": "^5.4.1",
-    "child_process": "^1.0.2",
-    "execa": "^7.1.1",
-    "fs-extra": "^11.3.0",
-    "inquirer": "^12.6.3",
-    "ora": "^8.2.0",
-    "path": "^0.12.7",
-    "ts-node": "^10.9.2",
-    "globby": "^14.1.0"
+    "@inquirer/prompts": "^8.8.1",
+    "commander": "^15.1.0",
+    "magicast": "^0.5.5",
+    "picocolors": "^1.1.1",
+    "@aces-core/core": "workspace:*"
   },
   "devDependencies": {
-    "@types/fs-extra": "^11.0.4",
-    "@types/node": "^22.15.30",
-    "tsx": "^4.20.3",
-    "typescript": "^5.8.3"
+    "@aces-core/cli": "workspace:*",
+    "@aces-core/contentful": "workspace:*",
+    "@types/node": "^22.20.7",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

@@ -1,0 +1,41 @@
+{
+  "name": "@aces-core/cli",
+  "version": "1.0.0",
+  "description": "ACES framework CLI: project setup, Contentful models/content/previews, component scaffolding, doctor.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "files": [
+    "dist",
+    "templates"
+  ],
+  "bin": {
+    "aces": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json && chmod +x dist/index.js",
+    "dev": "tsc -p tsconfig.json --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@aces-core/core": "workspace:*",
+    "@inquirer/prompts": "^8.8.1",
+    "commander": "^15.1.0",
+    "contentful-export": "^8.5.1",
+    "contentful-import": "^10.6.0",
+    "contentful-management": "^12.21.0",
+    "dotenv": "^18.0.10",
+    "jiti": "^2.7.0",
+    "magicast": "^0.5.5",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

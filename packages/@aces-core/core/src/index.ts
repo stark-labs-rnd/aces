@@ -1,7 +1,4 @@
-export * from "./libs/i18n";
-export * from "./libs/metadata";
-
-// TEST: This is a test function to ensure the package is working correctly.
-export const hello = (name: string = "ACES") => {
-  return `👋 Hello from ${name}!`;
-};
+export * from "./config/index.js";
+export * from "./i18n/index.js";
+export * from "./metadata/index.js";
+export * from "./utils/index.js";

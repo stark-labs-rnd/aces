@@ -1,0 +1,74 @@
+# ACES
+
+Framework for Contentful + Next.js sites.
+
+| Path | Package | Purpose |
+|---|---|---|
+| `apps/create-aces-app` | `create-aces-app` | Scaffolds a project from a template |
+| `apps/create-aces-app/templates/marketing-website` | — | The marketing website template (UI, components, features) |
+| `packages/@aces-core/core` | `@aces-core/core` | `defineAcesConfig`, locale proxy, metadata, utils |
+| `packages/@aces-core/contentful` | `@aces-core/contentful` | GraphQL client, draft/preview route handlers, Live Preview hooks |
+| `packages/@aces-core/cli` | `@aces-core/cli` | The `aces` command: setup, sync, models, content, previews, component/page-body/page add, doctor |
+
+The packages hold the engine (versioned, identical in every project). The
+template holds the skin (components and UI that each project owns and edits).
+Each project is driven by one `aces.config.ts`; see the template's
+[README](apps/create-aces-app/templates/marketing-website/README.md) for
+features and [AGENTS.md](apps/create-aces-app/templates/marketing-website/AGENTS.md)
+for architecture, conventions and recipes.
+
+## Create a project
+
+```bash
+npx create-aces-app my-site                     # or: pnpm create aces-app my-site
+npx create-aces-app my-site --yes --space <id> --delivery-token <cda> \
+  --preview-token <cpa> --management-token <cma>   # unattended
+```
+
+It asks for the template, which page components to include (`--components
+"Hero,Lockup"` or `all`), the App ID (`--app-id`, default: the folder name),
+and whether to import demo content
+(`--no-demo-content` imports only an Apps entry and an empty Home page). Then it
+installs with the package manager you ran it with (`--pm` to override) and runs
+`aces setup`. Image and Rich Text are always included; components that others
+depend on are added automatically.
+
+### `create-aces-app` options
+
+| Option | |
+|---|---|
+| `--template <name>` | Template (default: ask; today only `marketing-website`) |
+| `--components <list\|all>` | Page components to include (default: ask, all checked) |
+| `--app-id <id>` | App ID for the Apps entry (default: ask / the folder name) |
+| `--demo-content` / `--no-demo-content` | Demo pages and navigation, or a minimal starter |
+| `--optimization` / `--no-optimization` | Add Contentful Optimization (default: ask) |
+| `--optimization-components` | Components to optimize (keys or titles, `all` or `none`) |
+| `--pm <npm\|pnpm\|yarn\|bun>` | Package manager (default: the one that ran it) |
+| `--no-install` / `--no-git` / `--skip-setup` | Skip install, git init, or `aces setup` |
+| `--space` `--environment` `--delivery-token` `--preview-token` `--management-token` `--site-url` | Passed to `aces setup` |
+| `-y, --yes` | Never prompt (CI / harness) |
+| `--local <path>` | Use packages packed from a local ACES repo (framework testing) |
+
+Inside a project, the `aces` CLI does the rest (setup, sync, add/remove
+components, page bodies and page types, models, content, previews, doctor);
+see the template README's **Tooling** section.
+
+## Develop the framework
+
+```bash
+pnpm install
+pnpm build                       # packages, CLI and template
+pnpm dev                         # template dev server (packages from workspace)
+pnpm typecheck && pnpm lint
+
+# Test a scaffold against local, unpublished packages:
+node apps/create-aces-app/dist/index.js /tmp/test-site --local . --skip-setup
+```
+
+Requires Node 22+ and pnpm 12 (`packageManager` pins it; pnpm 10+ switches automatically).
+
+## Release
+
+Bump versions in `packages/@aces-core/*` and `apps/create-aces-app`, `pnpm build`,
+publish the packages before `create-aces-app` (it embeds their versions), and tag
+`vX.Y.Z`. Projects pin `@aces-core/*` versions in their package.json.

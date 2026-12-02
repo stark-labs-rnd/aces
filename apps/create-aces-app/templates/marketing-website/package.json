@@ -1,0 +1,67 @@
+{
+  "name": "marketing-website",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "aces sync && next dev",
+    "build": "aces sync && next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "aces": "aces",
+    "aces:setup": "aces setup",
+    "aces:doctor": "aces doctor",
+    "aces:sync": "aces sync"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@aces-core/contentful": "workspace:*",
+    "@aces-core/core": "workspace:*",
+    "@base-ui/react": "^1.9.0",
+    "@contentful/live-preview": "^4.10.28",
+    "@contentful/rich-text-react-renderer": "^16.2.2",
+    "@tailwindcss/postcss": "^4.3.5",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.84.0",
+    "next": "16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "swiper": "^14.5.0",
+    "tailwind-merge": "^3.7.1",
+    "tailwindcss": "^4.3.5",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@aces-core/cli": "workspace:*",
+    "@contentful/rich-text-types": "^17.0.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.16.0",
+    "eslint-config-next": "16.4.6",
+    "prettier": "^3.10.1",
+    "prettier-plugin-organize-imports": "^4.1.0",
+    "typescript": "^6.0.3"
+  },
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "description": "Marketing website: Next.js App Router + Contentful (Live Preview, page builder, articles, search).",
+  "overrides": {
+    "uuid": "^11.1.1",
+    "eslint-plugin-react": {
+      "eslint": "$eslint"
+    },
+    "eslint-plugin-import": {
+      "eslint": "$eslint"
+    },
+    "eslint-plugin-jsx-a11y": {
+      "eslint": "$eslint"
+    }
+  },
+  "resolutions": {
+    "uuid": "^11.1.1"
+  }
+}

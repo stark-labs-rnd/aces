@@ -1,0 +1,210 @@
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { join, relative } from "node:path";
+import { generateRegistry } from "@aces-core/core/codegen";
+import { LAYER_ICONS, RICH_TEXT_BODY, specialtyPagePaths } from "@aces-core/core/config";
+
+import type { Project } from "./project.js";
+
+export interface SyncResult {
+  /** Files written (or, with check, files that are out of date). */
+  changed: string[];
+  /** Problems that make the config and the code disagree. */
+  errors: string[];
+  warnings: string[];
+}
+
+/** src/app/[lang]<route>/page.tsx */
+export const routeFile = (project: Project, route: string) =>
+  join(project.root, "src/app/[lang]", route, "page.tsx");
+
+const exportsName = (file: string, name: string) =>
+  existsSync(file) && new RegExp(`export\\s+(const|function|async function)\\s+${name}\\b`).test(readFileSync(file, "utf8"));
+
+/**
+ * Layered Content Modeling: content type names in contentful/models.json
+ * start with their layer's icon. Page types must be 📄; components are 🔷,
+ * or 🌐 when a semantic type renders directly (Image, Video).
+ */
+export const layerWarnings = (project: Project): string[] => {
+  if (!existsSync(project.paths.models)) return [];
+  const models = JSON.parse(readFileSync(project.paths.models, "utf8")) as {
+    contentTypes?: { sys: { id: string }; name: string; description?: string }[];
+  };
+  const pageTypes = new Set(Object.values(project.config.pageTypes).map((pt) => pt.contentType));
+  const components = new Set(Object.values(project.config.components).map((c) => c.contentType));
+  const icons = Object.values(LAYER_ICONS) as string[];
+  const out: string[] = [];
+  for (const ct of models.contentTypes ?? []) {
+    const id = ct.sys.id;
+    if (pageTypes.has(id) && !ct.name.startsWith(LAYER_ICONS.page)) {
+      out.push(`content type "${ct.name}" (${id}) is a page type: name it "${LAYER_ICONS.page} …"`);
+    } else if (components.has(id) && ![LAYER_ICONS.component, LAYER_ICONS.global].some((i) => ct.name.startsWith(i))) {
+      out.push(`content type "${ct.name}" (${id}) is a component: name it "${LAYER_ICONS.component} …" (or "${LAYER_ICONS.global} …" if it is semantic content rendered directly)`);
+    } else if (!icons.some((i) => ct.name.startsWith(i))) {
+      out.push(`content type "${ct.name}" (${id}) has no layer icon (🌐 global, 🔷 component, 📄 page type)`);
+    }
+    if (!ct.description?.trim()) out.push(`content type "${ct.name}" (${id}) has no description: add a one-line description for editors`);
+  }
+  return out;
+};
+
+/** Check config against the code on disk. */
+export const validateProject = (project: Project): Pick<SyncResult, "errors" | "warnings"> => {
+  const { config } = project;
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  const barrel = existsSync(project.paths.cfIndex) ? readFileSync(project.paths.cfIndex, "utf8") : "";
+
+  for (const [key, c] of Object.entries(config.components)) {
+    const dir = join(project.paths.cfLib, "lib", c.dir);
+    if (c.nested) {
+      if (!existsSync(dir)) errors.push(`components.${key}: folder src/libs/cf/lib/${c.dir} does not exist`);
+      continue;
+    }
+    const stem = c.name ?? key;
+    if (!existsSync(dir)) {
+      errors.push(`components.${key}: folder src/libs/cf/lib/${c.dir} does not exist`);
+      continue;
+    }
+    if (!exportsName(join(dir, "index.tsx"), `Cf${stem}Server`)) {
+      errors.push(`components.${key}: ${c.dir}/index.tsx does not export Cf${stem}Server`);
+    }
+    if (!exportsName(join(dir, "client.tsx"), `Cf${stem}Client`)) {
+      errors.push(`components.${key}: ${c.dir}/client.tsx does not export Cf${stem}Client`);
+    }
+    if (!barrel.includes(`"./lib/${c.dir}"`) || !barrel.includes(`"./lib/${c.dir}/client"`)) {
+      errors.push(`components.${key}: not exported from src/libs/cf/index.ts`);
+    }
+  }
+
+  const used = new Set(Object.values(config.pageBodies).flatMap((b) => b.components));
+  for (const [key, c] of Object.entries(config.components)) {
+    if (c.nested) continue;
+    if (!used.has(key)) warnings.push(`components.${key} is not in any page body (only usable inside other components or rich text)`);
+  }
+
+  warnings.push(...layerWarnings(project));
+  if (!config.features.optimization.enabled) {
+    const flagged = Object.entries(config.components).filter(([, c]) => c.optimization).map(([k]) => k);
+    if (flagged.length) warnings.push(`components ${flagged.join(", ")} have optimization: true but Optimization is not installed (aces optimization add)`);
+  }
+
+  for (const [key, pt] of Object.entries(config.pageTypes)) {
+    if (!existsSync(routeFile(project, pt.route))) {
+      errors.push(`pageTypes.${key}: route ${pt.route} has no src/app/[lang]${pt.route}/page.tsx`);
+    }
+    if (pt.listing && !existsSync(routeFile(project, pt.listing))) {
+      errors.push(`pageTypes.${key}: listing ${pt.listing} has no src/app/[lang]${pt.listing}/page.tsx`);
+    }
+    if (pt.body !== RICH_TEXT_BODY && !config.pageBodies[pt.body]) {
+      errors.push(`pageTypes.${key}: unknown page body "${pt.body}"`);
+    }
+  }
+  return { errors, warnings };
+};
+
+/** Page.specialtyPage options: Homepage + every page type listing. */
+export const specialtyPageRule = (project: Project) => ({
+  contentType: "page",
+  field: "specialtyPage",
+  values: Object.keys(specialtyPagePaths(project.config)),
+});
+
+type ModelField = {
+  id: string;
+  type?: string;
+  validations?: Record<string, unknown>[];
+  items?: { validations?: Record<string, unknown>[] };
+};
+
+/** Replace the first validation that has `key` (or add one). */
+const setRule = (holder: { validations?: Record<string, unknown>[] }, key: string, value: unknown) => {
+  const validations = holder.validations ?? [];
+  const i = validations.findIndex((v) => Array.isArray(v[key]));
+  if (i === -1) validations.push({ [key]: value });
+  else validations[i] = { ...validations[i], [key]: value };
+  holder.validations = validations;
+};
+
+/**
+ * contentful/models.json with the rules that come from aces.config.ts:
+ * each page type's allowed body components, Internal Link targets and the
+ * Specialty Page options. Rules for content types not in the file are skipped.
+ */
+const modelsFromConfig = (project: Project): string | undefined => {
+  if (!existsSync(project.paths.models)) return undefined;
+  const models = JSON.parse(readFileSync(project.paths.models, "utf8")) as {
+    contentTypes?: { sys: { id: string }; fields: ModelField[] }[];
+  };
+  const ids = new Set((models.contentTypes ?? []).map((ct) => ct.sys.id));
+  const find = (contentType: string, field: string) =>
+    models.contentTypes?.find((ct) => ct.sys.id === contentType)?.fields.find((f) => f.id === field);
+
+  for (const rule of pageBodyRules(project)) {
+    const f = find(rule.contentType, rule.field);
+    if (f?.items) setRule(f.items, "linkContentType", rule.allowed.filter((id) => ids.has(id)));
+  }
+  const link = internalLinkRule(project);
+  const linkField = find(link.contentType, link.field);
+  if (linkField) setRule(linkField, "linkContentType", link.allowed.filter((id) => ids.has(id)));
+  const specialty = specialtyPageRule(project);
+  const specialtyField = find(specialty.contentType, specialty.field);
+  if (specialtyField) setRule(specialtyField, "in", specialty.values);
+
+  return `${JSON.stringify(models, null, 2)}\n`;
+};
+
+/** Generated files, from the config. */
+export const generatedFiles = (project: Project): Record<string, string> => {
+  // Optimized components resolve their own variants (OptimizedBlock in their
+  // index.tsx / client.tsx), so the registry is the same with or without it.
+  const registry = generateRegistry(
+    Object.entries(project.config.components)
+      .filter(([, c]) => !c.nested)
+      .map(([key, c]) => ({ key, name: c.name })),
+  );
+  const models = modelsFromConfig(project);
+  return {
+    [project.paths.registry.server]: registry.server,
+    [project.paths.registry.client]: registry.client,
+    ...(models ? { [project.paths.models]: models } : {}),
+  };
+};
+
+/**
+ * Regenerate code from aces.config.ts. With `check`, write nothing and
+ * report what is out of date instead.
+ */
+export const syncLocal = (project: Project, { check = false } = {}): SyncResult => {
+  const { errors, warnings } = validateProject(project);
+  const changed: string[] = [];
+  for (const [file, content] of Object.entries(generatedFiles(project))) {
+    const current = existsSync(file) ? readFileSync(file, "utf8") : "";
+    if (current === content) continue;
+    changed.push(relative(project.root, file));
+    if (!check) writeFileSync(file, content);
+  }
+  return { changed, errors, warnings };
+};
+
+/** Content types allowed in each page type's body field (page-body types only). */
+export const pageBodyRules = (project: Project) => {
+  const { config } = project;
+  return Object.entries(config.pageTypes)
+    .filter(([, pt]) => pt.body !== RICH_TEXT_BODY && config.pageBodies[pt.body])
+    .map(([key, pt]) => ({
+      pageType: key,
+      contentType: pt.contentType,
+      field: pt.bodyField,
+      allowed: config.pageBodies[pt.body]!.components
+        .map((c) => config.components[c]?.contentType)
+        .filter((c): c is string => Boolean(c)),
+    }));
+};
+
+/** Internal Link can point at every page type (plus PDF documents). */
+export const internalLinkRule = (project: Project) => ({
+  contentType: "internalLink",
+  field: "page",
+  allowed: [...new Set([...Object.values(project.config.pageTypes).map((pt) => pt.contentType), "pdfDocument"])],
+});

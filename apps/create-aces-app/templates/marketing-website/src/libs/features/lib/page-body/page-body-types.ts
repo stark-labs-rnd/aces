@@ -1,0 +1,14 @@
+import { CfBaseComponent } from "@aces/types";
+
+export interface PageBodyItem extends CfBaseComponent {}
+
+export type PageBodyItems = PageBodyItem[];
+
+export interface PageBodyProps extends Pick<
+  CfBaseComponent,
+  "preview" | "lang"
+> {
+  items: PageBodyItems;
+  /** aces.config.ts `pageBodies` key; limits which components render. */
+  body?: string;
+}

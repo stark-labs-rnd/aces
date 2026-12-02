@@ -41,3 +41,11 @@ temp/
 # Others
 *.local
 *.lock-wscript
+
+# Build output
+.next/
+storybook-static/
+next-env.d.ts
+
+# Contentful import/export error logs
+contentful-*-error-log-*.json

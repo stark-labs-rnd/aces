@@ -1,39 +1,53 @@
 {
   "name": "@aces-core/contentful",
-  "version": "0.1.7",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
-  "bin": {
-    "create-site": "./dist/.bin/create-site.js",
-    "import-models": "./dist/.bin/import-models.js"
+  "version": "1.0.0",
+  "description": "ACES framework Contentful layer: GraphQL client, draft/preview route handlers, Live Preview helpers.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./client": {
+      "types": "./dist/client/index.d.ts",
+      "import": "./dist/client/index.js"
+    },
+    "./draft": {
+      "types": "./dist/draft/index.d.ts",
+      "import": "./dist/draft/index.js"
+    },
+    "./preview": {
+      "types": "./dist/preview/index.d.ts",
+      "import": "./dist/preview/index.js"
+    }
   },
   "scripts": {
-    "clean": "rm -rf dist/bin",
-    "build": "npm run clean && tsc",
-    "dev": "tsc -w",
-    "create-site": "create-site"
+    "build": "rm -rf dist && tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "graphql": "^16.11.0",
+    "graphql-tag": "^2.12.6"
+  },
+  "peerDependencies": {
+    "@contentful/live-preview": ">=4",
+    "next": ">=16",
+    "react": ">=19"
+  },
+  "devDependencies": {
+    "@contentful/live-preview": "^4.10.28",
+    "@types/react": "^19.3.3",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "typescript": "^6.0.3"
   },
   "publishConfig": {
     "access": "public"
-  },
-  "dependencies": {
-    "chalk": "^4.1.2",
-    "child_process": "^1.0.2",
-    "dotenv": "^16.5.0",
-    "execa": "^7.1.1",
-    "fs-extra": "^11.3.0",
-    "inquirer": "^12.6.3",
-    "next": "^15.3.3",
-    "node-fetch": "^3.3.2",
-    "ora": "^8.2.0",
-    "path": "^0.12.7",
-    "react": "^19.1.0"
-  },
-  "devDependencies": {
-    "@types/fs-extra": "^11.0.4",
-    "@types/node": "^22.15.30",
-    "@types/react": "^19.1.8",
-    "copyfiles": "^2.4.1",
-    "globby": "^14.1.0"
   }
 }

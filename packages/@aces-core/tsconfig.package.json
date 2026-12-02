@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // Packages are consumed by Next's bundler (bare `next/*` specifiers must
+    // stay bare for Turbopack). Relative imports keep explicit .js extensions
+    // so the emitted ESM also runs in plain Node (the CLI).
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "noEmit": false
+  }
+}
