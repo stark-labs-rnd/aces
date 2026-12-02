@@ -182,7 +182,7 @@ export const AcesConfigSchema = z
          * `aces skin add base` / `aces skin remove`, which also add/remove
          * the files; `aces doctor` checks they agree.
          */
-        skin: z.enum(["base", "none"]).default("base"),
+        skin: z.enum(["base", "none"]).default("none"),
         /** Query param used by paginated listings. */
         paginationParam: z.string().default("page"),
       })

@@ -318,26 +318,27 @@ async function main(dirArg: string | undefined, opts: Options) {
       : toPackageName(target));
   if (!APP_ID.test(appId)) throw new UserError(`Invalid app ID "${appId}" (lowercase letters, numbers and dashes).`);
 
-  // Styling: --skin base|none, otherwise ask (default Base skin).
+  // Styling: --skin base|none, otherwise ask (default Unstyled).
   const skin =
     opts.skin ??
     (interactive
       ? await select({
           message: "Styling?",
+          default: "none",
           choices: [
-            {
-              value: "base",
-              name: "Base skin",
-              description: "A styled starter site (ACES look). Restyle it through tokens and src/styles/skin/.",
-            },
             {
               value: "none",
               name: "Unstyled",
               description: "Same components and layout, no look: neutral tokens, system fonts. Bring your own design.",
             },
+            {
+              value: "base",
+              name: "Base skin",
+              description: "A styled starter site (ACES look). Restyle it through tokens and src/styles/skin/.",
+            },
           ],
         })
-      : "base");
+      : "none");
   if (skin !== "base" && skin !== "none") throw new UserError(`Unknown --skin "${skin}" (base or none).`);
 
   // Demo content: --demo-content / --no-demo-content, otherwise ask (default yes).
@@ -488,7 +489,7 @@ const program = new Command()
   .option("--optimization", "add Contentful Optimization (default: ask)")
   .option("--no-optimization", "don't add Contentful Optimization")
   .option("--optimization-components <list>", "components to optimize (keys or titles, \"all\" or \"none\")")
-  .option("--skin <name>", "styling: base (ACES Base skin) or none (Unstyled) (default: ask / base)")
+  .option("--skin <name>", "styling: none (Unstyled) or base (ACES Base skin) (default: ask / none)")
   .option("--app-id <id>", "App ID for the Apps entry (default: ask / the folder name)")
   .option("--local <path>", "install @aces-core packages packed from a local ACES repo (testing)")
   .option("--space <id>", "Contentful space ID (or CONTENTFUL_SPACE_ID; passed to aces setup)")

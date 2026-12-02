@@ -7,7 +7,7 @@ showed projects rebuilding header, buttons, accordions and rich text next to
 ACES instead of restyling them, because the look was baked into the markup.
 
 ### Added
-- **Choose a look at creation:** `create-aces-app` asks **Base skin** (the ACES look) or **Unstyled** (same components and layout, neutral tokens, system fonts). `--skin base|none`. Recorded as `ui.skin` in `aces.config.ts`.
+- **Choose a look at creation:** `create-aces-app` asks **Unstyled** (the default: same components and layout, neutral tokens, system fonts) or **Base skin** (the ACES look). `--skin none|base`; `--yes` without `--skin` creates an Unstyled project. Recorded as `ui.skin` in `aces.config.ts`.
 - **`aces skin add base` / `aces skin remove` / `aces skin eject <name>`** switch later or take ownership of one component's CSS (`src/styles/custom/`). `--tokens` also swaps token values. `aces doctor` checks config and files agree.
 - **Semantic, cascading tokens** (`src/styles/tokens.css`): `surface`/`on-surface`, `action`, `link`, `muted`, `border`, `radius-control`/`radius-card`, `font-heading`/`font-body`. Sections set `data-surface="page|alt|inverse|accent|overlay"` and everything inside (text, rich text, buttons, links, borders) follows. No more `color` props for dark/light sections.
 - **`data-slot` hooks** on every primitive, cf component and feature (`[data-slot="hero-title"]`, `[data-slot="button"][data-variant="primary"]`) for the skin and project CSS.

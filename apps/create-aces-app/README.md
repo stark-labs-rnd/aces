@@ -34,7 +34,7 @@ cd my-site
 pnpm dev                           # http://localhost:3000
 ```
 
-The CLI asks which template and page components to use, the styling (**Base skin** or **Unstyled**), the App ID, whether to import demo content, and whether to add Contentful Optimization. Next it installs dependencies with the package manager you ran it with. Then it runs `aces setup`, which asks for the space ID and tokens and does the Contentful setup.
+The CLI asks which template and page components to use, the styling (**Unstyled**, the default, or the **Base skin**), the App ID, whether to import demo content, and whether to add Contentful Optimization. Next it installs dependencies with the package manager you ran it with. Then it runs `aces setup`, which asks for the space ID and tokens and does the Contentful setup.
 
 ### Unattended (CI, scripts, agents)
 
@@ -43,7 +43,7 @@ Add `--yes`: nothing prompts, and a missing value fails the run. Put the space a
 ```bash
 export CONTENTFUL_SPACE_ID=<space-id> CONTENTFUL_DELIVERY_TOKEN=<cda> \
   CONTENTFUL_PREVIEW_TOKEN=<cpa> CONTENTFUL_MANAGEMENT_TOKEN=<cma>
-npx create-aces-app my-site --yes --skin base --components all --app-id my-site --no-optimization
+npx create-aces-app my-site --yes --components all --app-id my-site --no-optimization
 ```
 
 The flags (`--space`, `--delivery-token`, `--preview-token`, `--management-token`, `--environment`) still work and win over the environment.
@@ -53,7 +53,7 @@ The flags (`--space`, `--delivery-token`, `--preview-token`, `--management-token
 | Option | |
 |---|---|
 | `-t, --template <name>` | Template to copy. Default: ask (today only `marketing-website`). |
-| `--skin <base\|none>` | Styling. `base`: the ACES Base skin (a styled starter). `none`: Unstyled, the same components and layout with neutral tokens and system fonts. Default: ask (`base` with `--yes`). Switch later with `aces skin add base` / `aces skin remove`. |
+| `--skin <base\|none>` | Styling. `base`: the ACES Base skin (a styled starter). `none`: Unstyled, the same components and layout with neutral tokens and system fonts. Default: ask (`none` with `--yes`). Switch later with `aces skin add base` / `aces skin remove`. |
 | `--components <list\|all>` | Page components to include, by key or title. Image and Rich Text are always included, and components others depend on are added for you. |
 | `--app-id <id>` | App ID of the site's Apps entry in Contentful (navigation, logo, footer). Default: the folder name. |
 | `--demo-content` / `--no-demo-content` | Demo pages and navigation, or a minimal starter (an Apps entry and an empty Home page). |

@@ -52,7 +52,7 @@ export const runChecks = async (project: Project): Promise<Check[]> => {
       : { name: "Layered Content Modeling", status: "ok" },
   );
 
-  const skin = skinProblems(project.root, config.ui.skin ?? "base");
+  const skin = skinProblems(project.root, config.ui.skin ?? "none");
   checks.push(
     skin.length
       ? { name: "Skin", status: "warn", detail: skin.join("; ") }
