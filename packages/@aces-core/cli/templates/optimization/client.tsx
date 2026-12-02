@@ -2,7 +2,7 @@
 
 import { bindNextjsAppRouterClientOptimization } from "@contentful/optimization-nextjs/app-router/client";
 
-import { consentGranted, optimizationSettings } from "./config";
+import { consentGranted, optimizationApi, optimizationSettings } from "./config";
 
 /**
  * Client binding, used in Draft Mode only (Live Preview + preview panel):
@@ -12,6 +12,7 @@ import { consentGranted, optimizationSettings } from "./config";
  */
 export const previewOptimization = bindNextjsAppRouterClientOptimization({
   ...optimizationSettings,
+  ...optimizationApi,
   // Same consent as the live site, so previews select variants like visitors get them.
   consent: { clientDefaults: { consent: consentGranted, persistenceConsent: consentGranted } },
   liveUpdates: true,

@@ -7,6 +7,7 @@ import { BLOCKS, INLINES, Node } from "@contentful/rich-text-types";
 import type { CfAlignment, CfBaseComponent } from "@aces/types";
 import { FlexBox } from "@aces/ui";
 import { CfImageClient } from "@aces/cf/lib/cf-image/client";
+import { DynamicTagClient } from "@aces/optimization/dynamic-tag-client";
 import { cfClientComponents } from "@aces/cf/registry/client";
 
 import { CfButton } from "../cf-button/render";
@@ -103,6 +104,11 @@ const RichTextEmbedInline = ({
       })
       .catch((err) => console.error("Inline embed lookup failed:", err));
   }, [id, preview, lang]);
+
+  // Contentful Personalization Dynamic Tag: the visitor value or its fallback.
+  if (typename === "NtMergetag") {
+    return <DynamicTagClient id={id} preview={preview} lang={lang} />;
+  }
 
   if (!typename || !data) return null;
 

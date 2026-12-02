@@ -168,6 +168,14 @@ export const AcesConfigSchema = z
             enabled: z.boolean(),
             consent: z.enum(["granted", "required"]).default("granted"),
             previewPanel: z.boolean().default(true),
+            /**
+             * Where a visitor's location comes from. "ip": the Experience API
+             * geolocates the caller (the SDK default). "profile": never from
+             * the IP; only what the site sends (events, a location picker).
+             * Server-rendered pages call the API from the server, so on a host
+             * like Vercel "ip" locates the server, not the visitor.
+             */
+            location: z.enum(["ip", "profile"]).default("ip"),
           }),
           false,
         ),

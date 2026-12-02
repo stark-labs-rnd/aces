@@ -74,3 +74,14 @@ export const componentKeyOf = (resolved: any): string | undefined => {
   const contentType = resolved?.sys?.contentType?.sys?.id;
   return Object.entries(acesConfig.components).find(([, c]) => c.contentType === contentType)?.[0];
 };
+
+/** A Dynamic Tag's GraphQL data -> the nt_mergetag entry the SDK resolves. */
+export const toMergeTagEntry = (
+  id: string,
+  tag: { ntName?: string | null; ntMergetagId: string; ntFallback?: string | null },
+): any =>
+  entry(id, "nt_mergetag", {
+    nt_name: tag.ntName ?? "",
+    nt_mergetag_id: tag.ntMergetagId,
+    ...(tag.ntFallback ? { nt_fallback: tag.ntFallback } : {}),
+  });

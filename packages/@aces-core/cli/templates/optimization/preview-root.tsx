@@ -6,6 +6,7 @@ import { useOptimizationActions } from "@contentful/optimization-nextjs/client";
 
 import { previewPanelEnabled } from "./config";
 import { previewOptimization } from "./client";
+import { SingleSdkGuard } from "./sdk-guard";
 import { previewClient } from "./contentful";
 
 /** True inside the Draft Mode Optimization root (client wrappers check it). */
@@ -113,6 +114,7 @@ export const OptimizationPreviewRoot = ({ children }: { children: ReactNode }) =
       routeKey={pathname}
       buildPagePayload={() => ({ properties: { route: pathname } })}
     >
+      <SingleSdkGuard />
       {/* Sends the page event, so the preview gets real selections (audiences, splits). */}
       <Suspense fallback={null}>
         <previewOptimization.NextAppAutoPageTracker />

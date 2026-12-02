@@ -1,6 +1,6 @@
 import { bindNextjsAppRouterServerOptimization } from "@contentful/optimization-nextjs/app-router/server";
 
-import { CONSENT_COOKIE, consentGranted, optimizationSettings } from "./config";
+import { CONSENT_COOKIE, consentGranted, optimizationApi, optimizationSettings } from "./config";
 
 /**
  * Server binding (live site). Variants are resolved on the server and the
@@ -10,6 +10,7 @@ import { CONSENT_COOKIE, consentGranted, optimizationSettings } from "./config";
  */
 export const optimization = bindNextjsAppRouterServerOptimization({
   ...optimizationSettings,
+  ...optimizationApi,
   consent: consentGranted
     ? {
         server: { events: true, persistence: true },

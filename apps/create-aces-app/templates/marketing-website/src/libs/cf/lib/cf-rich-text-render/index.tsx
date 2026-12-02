@@ -11,6 +11,7 @@ import { cfServerComponents } from "@aces/cf/registry/server";
 import { CfButtonServer } from "@aces/cf/lib/cf-button";
 import { CfHyperlinkServer } from "@aces/cf/lib/cf-hyperlink";
 import { CfImageServer } from "@aces/cf/lib/cf-image";
+import { DynamicTag } from "@aces/optimization/dynamic-tag";
 
 import { fetchRichTextEmbedEntry } from "./services";
 import {
@@ -41,6 +42,9 @@ const RichTextEmbed = async ({ kind, id, preview = false, lang = defaultLocale, 
     switch (typename) {
       case "Button":
         return <CfButtonServer id={id} preview={preview} lang={lang} />;
+      // Contentful Personalization Dynamic Tag: the visitor value or its fallback.
+      case "NtMergetag":
+        return <DynamicTag id={id} preview={preview} lang={lang} />;
       case "Hyperlink":
         return <CfHyperlinkServer id={id} preview={preview} lang={lang} alignment={mapAlignment(alignment)} />;
       default:
