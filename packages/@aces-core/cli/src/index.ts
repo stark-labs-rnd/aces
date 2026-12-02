@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { readFileSync } from "node:fs";
+
 import { Command } from "commander";
 
 import { componentAddCommand } from "./commands/component.js";
@@ -17,10 +19,12 @@ import { setupCommand } from "./commands/setup.js";
 import { syncCommand } from "./commands/sync.js";
 import { CliError, log } from "./lib/log.js";
 
+const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { version: string };
+
 const program = new Command()
   .name("aces")
   .description("ACES framework CLI")
-  .version("0.2.0");
+  .version(version);
 
 program
   .command("setup")
@@ -85,7 +89,7 @@ component
   .action(componentAddCommand);
 component
   .command("add-optimization <names...>")
-  .description("Optimize existing components (config flag + registry wrapper + nt_experiences field)")
+  .description("Optimize existing components (config flag, the component's query and render, nt_experiences field)")
   .option("--no-model", "Don't add the nt_experiences field in Contentful")
   .action(componentAddOptimizationCommand);
 component

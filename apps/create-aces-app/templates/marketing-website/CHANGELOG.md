@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.0.1] - 2026-12-02
+
+### Added
+- READMEs for `create-aces-app`, `@aces-core/core`, `@aces-core/contentful` and `@aces-core/cli`, so their npm pages describe them.
+
+### Fixed
+- `aces --version` printed 0.2.0; it now prints the installed version.
+- `aces component add-optimization --help` described the old registry wrapper; it now says it edits the component's query and render.
+
 ## [1.0.0] - 2026-12-01
 
 ### Fixed
