@@ -34,23 +34,26 @@ cd my-site
 pnpm dev                           # http://localhost:3000
 ```
 
-The CLI asks which template and page components to use, the App ID, whether to import demo content, and whether to add Contentful Optimization. Next it installs dependencies with the package manager you ran it with. Then it runs `aces setup`, which asks for the space ID and tokens and does the Contentful setup.
+The CLI asks which template and page components to use, the styling (**Base skin** or **Unstyled**), the App ID, whether to import demo content, and whether to add Contentful Optimization. Next it installs dependencies with the package manager you ran it with. Then it runs `aces setup`, which asks for the space ID and tokens and does the Contentful setup.
 
 ### Unattended (CI, scripts, agents)
 
-Pass every value as a flag and add `--yes`. Nothing prompts, and a missing value fails the run.
+Add `--yes`: nothing prompts, and a missing value fails the run. Put the space and tokens in the environment rather than in flags, so they don't show up in `ps` or shell history:
 
 ```bash
-npx create-aces-app my-site --yes \
-  --space <space-id> --delivery-token <cda> --preview-token <cpa> --management-token <cma> \
-  --components all --app-id my-site --no-optimization
+export CONTENTFUL_SPACE_ID=<space-id> CONTENTFUL_DELIVERY_TOKEN=<cda> \
+  CONTENTFUL_PREVIEW_TOKEN=<cpa> CONTENTFUL_MANAGEMENT_TOKEN=<cma>
+npx create-aces-app my-site --yes --skin base --components all --app-id my-site --no-optimization
 ```
+
+The flags (`--space`, `--delivery-token`, `--preview-token`, `--management-token`, `--environment`) still work and win over the environment.
 
 ## Options
 
 | Option | |
 |---|---|
 | `-t, --template <name>` | Template to copy. Default: ask (today only `marketing-website`). |
+| `--skin <base\|none>` | Styling. `base`: the ACES Base skin (a styled starter). `none`: Unstyled, the same components and layout with neutral tokens and system fonts. Default: ask (`base` with `--yes`). Switch later with `aces skin add base` / `aces skin remove`. |
 | `--components <list\|all>` | Page components to include, by key or title. Image and Rich Text are always included, and components others depend on are added for you. |
 | `--app-id <id>` | App ID of the site's Apps entry in Contentful (navigation, logo, footer). Default: the folder name. |
 | `--demo-content` / `--no-demo-content` | Demo pages and navigation, or a minimal starter (an Apps entry and an empty Home page). |
@@ -60,7 +63,7 @@ npx create-aces-app my-site --yes \
 | `--no-install` | Don't install dependencies. This also skips setup. |
 | `--no-git` | Don't run `git init`. |
 | `--skip-setup` | Don't run `aces setup`. Run `pnpm aces:setup` later. |
-| `--space` `--environment` `--delivery-token` `--preview-token` `--management-token` `--site-url` | Passed to `aces setup`. |
+| `--space` `--environment` `--delivery-token` `--preview-token` `--management-token` `--site-url` | Passed to `aces setup`. Or set `CONTENTFUL_SPACE_ID`, `CONTENTFUL_ENVIRONMENT`, `CONTENTFUL_DELIVERY_TOKEN`, `CONTENTFUL_PREVIEW_TOKEN`, `CONTENTFUL_MANAGEMENT_TOKEN`. |
 | `-y, --yes` | Never prompt. |
 
 The management token is used only by the CLI. It's written to `.env.local`, which the project's `.gitignore` excludes; don't add it to your host's environment.
@@ -74,7 +77,7 @@ A Next.js 16 (App Router) project with:
 - **Live Preview and Draft Mode** for every page type and component.
 - **Articles:** search, localization and SEO metadata.
 - **Contentful Optimization (optional).** Variants are resolved on the server, so they're in the first HTML and the baseline never flashes.
-- **UI:** Tailwind 4 tokens and Base UI primitives.
+- **UI that gets out of the way:** components carry structure and `data-slot` hooks; the look is semantic tokens (`src/styles/tokens.css`) plus an optional, editable skin (`src/styles/skin/`). Restyle a brand through tokens and the skin instead of rebuilding components. Tailwind 4 and Base UI primitives.
 - **One config file**, `aces.config.ts`. The `aces` CLI scaffolds components and page types, keeps the config and the Contentful model in sync, and checks the project with `aces doctor`.
 
 ## After creating a project
@@ -83,6 +86,8 @@ A Next.js 16 (App Router) project with:
 pnpm aces component add "Logo Wall"            # a new component: code, config and content type
 pnpm aces page add "Case Study" --listing      # a new routable page type
 pnpm aces optimization add                     # add Contentful Optimization later
+pnpm aces skin add base | remove               # switch between the Base skin and Unstyled
+pnpm aces skin eject hero                      # take ownership of one component's skin CSS
 pnpm aces doctor                               # check env, tokens and the Contentful space
 pnpm aces --help                               # every command
 ```

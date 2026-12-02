@@ -21,7 +21,7 @@ config file and a CLI that scaffolds components and page types.
 - **Optimization (optional):** Contentful Personalization through the
   Optimization SDK, flicker-free (variants resolved on the server), with the
   preview panel in Live Preview.
-- **UI:** Tailwind 4 tokens + Base UI primitives in `@aces/ui`.
+- **UI:** structure-only components (`data-slot` hooks) styled by tokens and an optional skin; Tailwind 4 + Base UI primitives in `@aces/ui`. See *Restyling* in `AGENTS.md`.
 
 Working on this codebase (or pointing an AI agent at it)? Read
 [`AGENTS.md`](./AGENTS.md): architecture, conventions and step-by-step
@@ -49,8 +49,10 @@ pnpm exec aces setup --yes --space <id> --delivery-token <cda> \
 | Path | What |
 |---|---|
 | `aces.config.ts` | **The one config:** site, locales, features (articles, search…), UI options, and the registries for components, page bodies and page types |
-| `src/app/styles.css` | Brand tokens (`@theme`): colors, fonts, spacing, type scale |
-| `src/libs/theme/lib/config.ts` | The two Google fonts |
+| `src/styles/tokens.css` | Brand + semantic tokens: surfaces, action/link colors, radii, fonts, type scale. **Rebrand here first** |
+| `src/styles/skin/` | The Base skin: how each component looks, keyed on `data-slot` hooks. Edit, eject (`aces skin eject <name>`) or remove (`aces skin remove`) |
+| `src/styles/base.css` | Surfaces (`data-surface`), reset, type scale classes (always on) |
+| `src/libs/theme/lib/fonts.ts` | The fonts |
 | `src/libs/cf/lib/cf-*` | Contentful components (`index` server, `client` preview, `render`, `services`, `skeleton`) |
 | `src/libs/cf/registry` | `server.ts` / `client.ts` are generated from `aces.config.ts` by `aces sync`; don't edit them |
 | `src/libs/ui` | UI primitives (`@aces/ui`, Tailwind + Base UI). Import UI from here only |
