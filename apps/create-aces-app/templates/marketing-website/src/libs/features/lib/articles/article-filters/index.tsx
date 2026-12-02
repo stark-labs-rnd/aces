@@ -12,7 +12,6 @@ import { ArticleTagWithCount } from "../article-types";
 
 import { ListingDisplay } from "./listing-display";
 
-
 interface ArticleListingFiltersProps {
   tags: ArticleTagWithCount[];
   total: number;
@@ -27,9 +26,9 @@ export const ArticleListingFilters = ({
   const { t, loading } = useGetLocale(lang, "common");
 
   return (
-    <Box>
+    <Box data-slot="article-filters">
       {acesConfig.features.articles.listingTitle && (
-        <Box marginBottom={4}>
+        <Box data-slot="article-filters-title" className="mb-4">
           {loading ? (
             <Skeleton variant="text" width={100} />
           ) : (
@@ -37,13 +36,8 @@ export const ArticleListingFilters = ({
           )}
         </Box>
       )}
-      <FlexBox
-        alignItems={{ xs: "flex-start", md: "center" }}
-        flexDirection={{ xs: "column", sm: "row" }}
-        justifyContent="space-between"
-        width={"100%"}
-      >
-        <Box width={"100%"}>
+      <FlexBox className="w-full flex-col items-start justify-between sm:flex-row md:items-center">
+        <Box data-slot="article-filters-tags" className="w-full">
           {acesConfig.features.articles.filters === "select" ? (
             <TagSelect tags={tags} lang={lang} />
           ) : acesConfig.features.articles.filters === "toggle" ? (
@@ -51,18 +45,16 @@ export const ArticleListingFilters = ({
           ) : null}
         </Box>
         <FlexBox
-          alignItems={"center"}
-          flexDirection={{ xs: "row" }}
-          justifyContent={{ xs: "flex-end" }}
-          width={{ xs: "100%", md: "auto" }}
+          data-slot="article-filters-controls"
+          className="w-full flex-row items-center justify-end md:w-auto"
         >
           {acesConfig.features.articles.sort && (
-            <Box marginTop={{ xs: 5, md: 0 }}>
+            <Box className="mt-5 md:mt-0">
               <ArticlesSort lang={lang} />
             </Box>
           )}
           {acesConfig.features.articles.displayTypes && (
-            <Box display={{ xs: "none", md: "block" }}>
+            <Box className="hidden md:block">
               <ListingDisplay lang={lang} />
             </Box>
           )}

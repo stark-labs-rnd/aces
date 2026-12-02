@@ -1,4 +1,5 @@
 import { Suspense, type ReactNode } from "react";
+import Script from "next/script";
 
 import { optimizationEnabled, optimizationSettings } from "./config";
 import { OptimizationPreviewRoot } from "./preview-root";
@@ -23,7 +24,14 @@ import { RequestNextAppAutoPageTracker, RequestOptimizationRoot } from "./server
 const ForgetForeignVisitor = () => {
   const scope = `${optimizationSettings.spaceId}/${optimizationSettings.environment}`;
   const code = `try{var k="aces-opt-scope",v=${JSON.stringify(scope)};if(localStorage.getItem(k)!==v){for(var i=localStorage.length-1;i>=0;i--){var n=localStorage.key(i);if(n&&/^__(ctfl_opt|nt)_/.test(n))localStorage.removeItem(n)}document.cookie="ctfl-opt-aid=; Max-Age=0; path=/";localStorage.setItem(k,v)}}catch(e){}`;
-  return <script dangerouslySetInnerHTML={{ __html: code }} />;
+  // next/script (not a raw <script>): React warns about raw script tags when a
+  // page renders on the client (e.g. not-found). beforeInteractive runs it
+  // before the SDK starts; it is rendered from the root layout.
+  return (
+    <Script id="aces-forget-foreign-visitor" strategy="beforeInteractive">
+      {code}
+    </Script>
+  );
 };
 
 export const OptimizationRoot = ({

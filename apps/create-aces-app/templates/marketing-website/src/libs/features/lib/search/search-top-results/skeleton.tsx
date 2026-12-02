@@ -1,5 +1,4 @@
-import { palette } from "@aces/theme";
-import { Box, Col, Container, Row, Skeleton } from "@aces/ui";
+import { Box, Container, Skeleton } from "@aces/ui";
 import { SearchableContentTypes, SearchConfig } from "../config";
 import { ResultsCardSkeleton } from "../search-results/skeleton";
 
@@ -9,23 +8,20 @@ export const TopSearchResultsSkeleton = () => {
     Object.values(SearchableContentTypes).length;
   return (
     <Box
-      style={{ background: palette.grey[50] }}
-      paddingTop={6}
-      paddingBottom={8}
+      data-slot="search-top-results"
+      data-state="loading"
+      data-surface="alt"
+      className="pb-8 pt-6"
     >
       <Container>
-        <Skeleton variant="text" width={80} style={{ marginBottom: 4 }} />
-        <Row columnSpacing={4} rowSpacing={4} alignItems={"stretch"}>
+        <Skeleton variant="text" width={80} className="mb-4" />
+        <Box className="grid grid-cols-12 items-stretch gap-4">
           {Array.from({ length: resultsCount }).map((_, index) => (
-            <Col
-              key={index}
-              size={{ xs: 12, md: 6 }}
-              style={{ display: "flex", width: "100%" }}
-            >
+            <Box key={index} className="col-span-12 flex md:col-span-6">
               <ResultsCardSkeleton />
-            </Col>
+            </Box>
           ))}
-        </Row>
+        </Box>
       </Container>
     </Box>
   );

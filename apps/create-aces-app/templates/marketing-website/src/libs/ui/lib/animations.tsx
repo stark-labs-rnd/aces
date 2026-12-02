@@ -2,9 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 
-import type { CustomCssProps } from "@aces/types";
-
-import { cn, renderSx } from "./system";
+import { cn } from "./system";
 
 /*
  * CSS-transition replacements for MUI Fade / Grow / Slide / Zoom.
@@ -20,7 +18,7 @@ interface TransitionBaseProps {
   unmountOnExit?: boolean;
   appear?: boolean;
   className?: string;
-  style?: CustomCssProps | React.CSSProperties;
+  style?: React.CSSProperties;
   children?: React.ReactNode;
 }
 
@@ -72,8 +70,6 @@ const useTransitionPhase = (
   return { phase, mounted, visible };
 };
 
-const styleProps = (style: TransitionBaseProps["style"]) => renderSx(style);
-
 /** Generic opacity/transform transition wrapper. */
 const makeTransition = (
   name: string,
@@ -97,23 +93,23 @@ const makeTransition = (
       mountOnEnter,
       unmountOnExit,
     );
-    const { className: sxClass, styles } = styleProps(style);
     if (!mounted) return null;
     const ms = duration(timeout, visible ? "enter" : "exit");
     return (
-      <>
-        {styles}
-        <div
-          className={cn(sxClass, className)}
-          style={{
-            transition: `opacity ${ms}ms ease, transform ${ms}ms cubic-bezier(0, 0, 0.2, 1)`,
-            ...(visible ? {} : hidden({ direction })),
-            visibility: phase === "exited" && !inProp ? "hidden" : undefined,
-          }}
-        >
-          {children}
-        </div>
-      </>
+      <div
+        data-slot="transition"
+        data-state={visible ? "open" : "closed"}
+        className={cn(className)}
+        style={{
+          ...style,
+          // Computed per phase, so inline (not a look).
+          transition: `opacity ${ms}ms ease, transform ${ms}ms cubic-bezier(0, 0, 0.2, 1)`,
+          ...(visible ? {} : hidden({ direction })),
+          visibility: phase === "exited" && !inProp ? "hidden" : undefined,
+        }}
+      >
+        {children}
+      </div>
     );
   };
   Component.displayName = name;
@@ -139,4 +135,3 @@ const slideOffset: Record<string, string> = {
 export const Slide = makeTransition("Slide", ({ direction = "up" }) => ({
   transform: slideOffset[direction] ?? slideOffset.up,
 }));
-

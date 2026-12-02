@@ -13,6 +13,7 @@ interface LoadMoreProps {
   lang: Locale;
 }
 
+/** "You viewed x of y" + load more button. Hooks: load-more, load-more-progress. */
 export const LoadMore = ({
   handleLoadMore,
   currentNumber = 0,
@@ -25,9 +26,9 @@ export const LoadMore = ({
   const value = (currentNumber / total) * 100;
 
   return (
-    <FlexBox flexDirection="column" alignItems={"center"} marginY={12}>
+    <FlexBox data-slot="load-more" className="my-12 flex-col items-center">
       {showProgression && (
-        <Box>
+        <Box data-slot="load-more-progress">
           {loading ? (
             <Skeleton variant="text" width={120} />
           ) : (
@@ -36,16 +37,16 @@ export const LoadMore = ({
             </Text>
           )}
           <LinearProgress
-            color="success"
+            tone="success"
             value={value}
             maxWidth={250}
-            marginY={5}
+            className="my-5"
           />
         </Box>
       )}
       <Button
         onClick={handleLoadMore}
-        variant="outlined"
+        variant="outline"
         disabled={value === 100}
       >
         {loading ? (

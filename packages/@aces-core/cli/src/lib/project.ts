@@ -125,10 +125,11 @@ export interface CfCredentials {
 export const requireCma = (env: Record<string, string>): CfCredentials => {
   const spaceId = env.NEXT_PUBLIC_CF_SPACE;
   const environmentId = env.NEXT_PUBLIC_CF_ENVIRONMENT || "master";
-  const managementToken = env.NEXT_CF_MANAGEMENT_TOKEN;
+  // .env.local first; the shell's CONTENTFUL_MANAGEMENT_TOKEN as a fallback.
+  const managementToken = env.NEXT_CF_MANAGEMENT_TOKEN || process.env.CONTENTFUL_MANAGEMENT_TOKEN;
   const missing = [
     !spaceId && "NEXT_PUBLIC_CF_SPACE",
-    !managementToken && "NEXT_CF_MANAGEMENT_TOKEN",
+    !managementToken && "NEXT_CF_MANAGEMENT_TOKEN (or CONTENTFUL_MANAGEMENT_TOKEN)",
   ].filter(Boolean);
   if (missing.length) {
     throw new CliError(`Missing ${missing.join(", ")} (set in .env.local or run \`aces setup\`).`);

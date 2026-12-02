@@ -1,6 +1,6 @@
 {
   "name": "@aces-core/core",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "ACES framework core: project config, i18n proxy, metadata and utilities.",
   "keywords": [
     "aces",
@@ -45,6 +45,10 @@
     "./model": {
       "types": "./dist/model/index.d.ts",
       "import": "./dist/model/index.js"
+    },
+    "./skin": {
+      "types": "./dist/skin/index.d.ts",
+      "import": "./dist/skin/index.js"
     }
   },
   "scripts": {

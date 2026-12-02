@@ -1,0 +1,53 @@
+/* Rich text (CfRichTextRender, [data-slot="prose"]): Base skin look. */
+[data-slot="prose"] :is(ul, ol) {
+  margin: 0 0 2rem;
+  padding: 0;
+}
+[data-slot="prose"] ul {
+  list-style: none;
+}
+[data-slot="prose"] ol {
+  /* Markers outside: items hold a block <p>, an inside marker would sit on its own line. */
+  padding-left: 1.25rem;
+}
+[data-slot="prose"] li {
+  position: relative;
+  margin-bottom: 8px;
+  padding-left: 16px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 26px;
+}
+[data-slot="prose"] ol > li {
+  padding-left: 0;
+}
+[data-slot="prose"] ul > li::before {
+  content: "";
+  position: absolute;
+  top: 0.7em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  /* #a3a3a3 on white; follows the surface on dark sections. */
+  background-color: color-mix(
+    in srgb,
+    var(--color-on-surface) 36%,
+    transparent
+  );
+  transform: translateY(-50%);
+}
+
+[data-slot="prose"] blockquote {
+  margin: 0 0 20px;
+  padding: 10px 20px;
+  font-size: 18px;
+  border-left: 5px solid
+    color-mix(in srgb, var(--color-on-surface) 7%, transparent);
+}
+
+/* 1.0.1: links in body copy are the text color, underlined. */
+[data-slot="prose"] a:not([data-slot="cf-link"]) {
+  color: inherit;
+  text-decoration: underline;
+}

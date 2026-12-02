@@ -1,0 +1,68 @@
+/*
+ * Rich text readable defaults (always on, Base skin or Unstyled).
+ * Scoped to [data-slot="prose"] (CfRichTextRender). Colors come from the
+ * current surface tokens; the Base skin look is skin/prose.css.
+ * Paragraph/heading spacing is on the elements (utility classes).
+ */
+@layer base {
+  [data-slot="prose"] {
+    line-height: 1.75;
+  }
+
+  [data-slot="prose"] :is(ul, ol) {
+    margin: 0 0 1.5rem;
+    padding-left: 1.5rem;
+  }
+  [data-slot="prose"] ul {
+    list-style: disc;
+  }
+  [data-slot="prose"] ol {
+    list-style: decimal;
+  }
+  [data-slot="prose"] :is(ul, ol) :is(ul, ol) {
+    margin-bottom: 0;
+  }
+  [data-slot="prose"] li {
+    margin-bottom: 0.5rem;
+  }
+  [data-slot="prose"] p + :is(ul, ol) {
+    margin-top: -0.75rem;
+  }
+
+  [data-slot="prose"] blockquote {
+    margin: 0 0 1.25rem;
+    padding: 0.625rem 1.25rem;
+    border-left: 4px solid var(--color-border);
+  }
+  [data-slot="prose"] blockquote > :last-child {
+    margin-bottom: 0;
+  }
+
+  [data-slot="prose"] table {
+    width: 100%;
+    margin: 0 0 1.5rem;
+    border-collapse: collapse;
+  }
+  [data-slot="prose"] :is(th, td) {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--color-border);
+    text-align: left;
+    vertical-align: top;
+  }
+  [data-slot="prose"] th {
+    font-weight: 700;
+  }
+
+  [data-slot="prose"] hr {
+    margin: 2rem 0;
+    border: 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  /* Inline hyperlinks (not embedded Hyperlink/Button entries). */
+  [data-slot="prose"] a:not([data-slot="cf-link"]) {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}

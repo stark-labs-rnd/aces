@@ -31,18 +31,27 @@ export interface SetupOptions {
 
 const APP_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
+/**
+ * `env`: shell environment variables read when there is no flag and no
+ * .env.local value, so tokens don't have to be passed as flags (which show
+ * up in `ps` and shell history). First match wins.
+ */
 const FIELDS = [
-  { key: "NEXT_PUBLIC_CF_SPACE", opt: "space", label: "Contentful space ID", secret: false },
-  { key: "NEXT_PUBLIC_CF_ENVIRONMENT", opt: "environment", label: "Environment", secret: false, fallback: "master" },
-  { key: "NEXT_PUBLIC_CF_ACCESS_TOKEN", opt: "deliveryToken", label: "Content Delivery API token", secret: true },
-  { key: "NEXT_PUBLIC_CF_PREVIEW_ACCESS_TOKEN", opt: "previewToken", label: "Content Preview API token", secret: true },
-  { key: "NEXT_CF_MANAGEMENT_TOKEN", opt: "managementToken", label: "Content Management API token", secret: true },
+  { key: "NEXT_PUBLIC_CF_SPACE", opt: "space", label: "Contentful space ID", secret: false, env: ["CONTENTFUL_SPACE_ID", "CONTENTFUL_SPACE"] },
+  { key: "NEXT_PUBLIC_CF_ENVIRONMENT", opt: "environment", label: "Environment", secret: false, fallback: "master", env: ["CONTENTFUL_ENVIRONMENT", "CONTENTFUL_ENVIRONMENT_ID"] },
+  { key: "NEXT_PUBLIC_CF_ACCESS_TOKEN", opt: "deliveryToken", label: "Content Delivery API token", secret: true, env: ["CONTENTFUL_DELIVERY_TOKEN", "CONTENTFUL_ACCESS_TOKEN", "CONTENTFUL_DELIVERY_API_TOKEN"] },
+  { key: "NEXT_PUBLIC_CF_PREVIEW_ACCESS_TOKEN", opt: "previewToken", label: "Content Preview API token", secret: true, env: ["CONTENTFUL_PREVIEW_TOKEN", "CONTENTFUL_PREVIEW_ACCESS_TOKEN", "CONTENTFUL_PREVIEW_API_TOKEN"] },
+  { key: "NEXT_CF_MANAGEMENT_TOKEN", opt: "managementToken", label: "Content Management API token", secret: true, env: ["CONTENTFUL_MANAGEMENT_TOKEN", "CONTENTFUL_CMA_TOKEN"] },
 ] as const;
+
+const fromShellEnv = (names: readonly string[]) => names.map((n) => process.env[n]).find((v) => v?.trim());
 
 /**
  * One-shot project setup: write .env.local, import the content model and
  * seed content, create Live Preview URLs, then run doctor.
- * Values come from flags, then existing env, then prompts (unless --yes).
+ * Values come from flags, then .env.local, then the shell environment
+ * (CONTENTFUL_SPACE_ID, CONTENTFUL_MANAGEMENT_TOKEN, ...), then prompts
+ * (unless --yes).
  */
 export async function setupCommand(opts: SetupOptions) {
   let project = await loadProject();
@@ -69,7 +78,7 @@ export async function setupCommand(opts: SetupOptions) {
 
   for (const f of FIELDS) {
     const fromFlag = opts[f.opt as keyof SetupOptions] as string | undefined;
-    let value = fromFlag || project.env[f.key] || "";
+    let value = fromFlag || project.env[f.key] || fromShellEnv(f.env) || "";
     if (!value && !opts.yes) {
       value = f.secret
         ? await password({ message: f.label, mask: "*" })
@@ -83,7 +92,10 @@ export async function setupCommand(opts: SetupOptions) {
   values.CF_PREVIEW_SECRET = previewSecret(project.env) || generateSecret();
 
   const missing = FIELDS.filter((f) => !values[f.key]).map((f) => `--${f.opt.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`);
-  if (missing.length) throw new CliError(`Missing values: ${missing.join(", ")}`);
+  if (missing.length)
+    throw new CliError(
+      `Missing values: ${missing.join(", ")} (or set ${FIELDS.filter((f) => !values[f.key]).map((f) => f.env[0]).join(", ")} in the environment)`,
+    );
 
   writeEnv(project.envFile, values);
   log.ok("Wrote .env.local");

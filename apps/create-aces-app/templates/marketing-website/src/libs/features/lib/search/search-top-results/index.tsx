@@ -5,8 +5,7 @@ import { useEffect, useState } from "react";
 import { Locale } from "@aces/i18n";
 import { generateId } from "@aces/utils";
 import { useGetLocale } from "@aces/hooks";
-import { palette } from "@aces/theme";
-import { Box, Col, Container, Row, Text, Skeleton } from "@aces/ui";
+import { Box, Container, Text, Skeleton } from "@aces/ui";
 
 import { fetchTopResults } from "../services";
 import { ResultsCard } from "../search-results";
@@ -55,25 +54,30 @@ export const TopSearchResults = ({
 
   return (
     <Box
-      style={{ background: palette.grey[50] }}
-      paddingTop={6}
-      paddingBottom={8}
+      data-slot="search-top-results"
+      data-surface="alt"
+      className="pb-8 pt-6"
     >
       <Container>
         {loading ? (
           <Skeleton variant="text" width={60} />
         ) : (
-          <Text.SubtitleSmall marginBottom={4}>
+          <Text.SubtitleSmall
+            data-slot="search-top-results-title"
+            className="mb-4"
+          >
             {t.search.topResultsHeader}
           </Text.SubtitleSmall>
         )}
         {topResults.length ? (
-          <Row columnSpacing={4} rowSpacing={4} alignItems={"stretch"}>
+          <Box
+            data-slot="search-top-results-items"
+            className="grid grid-cols-12 items-stretch gap-4"
+          >
             {topResults.map((item) => (
-              <Col
+              <Box
                 key={generateId(item.slug)}
-                size={{ xs: 12, md: 6 }}
-                style={{ display: "flex", width: "100%" }}
+                className="col-span-12 flex w-full md:col-span-6"
               >
                 <ResultsCard
                   title={item.title}
@@ -81,12 +85,14 @@ export const TopSearchResults = ({
                   excerpt={item.excerpt}
                   keywords={item.seo?.keywords ?? undefined}
                   __typename={item.__typename}
+                  parentPage={item.parentPage}
+                  specialtyPage={item.specialtyPage}
                 />
-              </Col>
+              </Box>
             ))}
-          </Row>
+          </Box>
         ) : (
-          <Text marginTop={2} marginBottom={4}>
+          <Text data-slot="search-top-results-empty" className="mb-4 mt-2">
             <em>{loading ? "" : t.search.noResults}</em>
           </Text>
         )}

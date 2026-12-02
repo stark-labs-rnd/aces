@@ -11,7 +11,12 @@ import { VideoSkeleton } from "./skeleton";
 
 export interface CfVideoClientProps extends CfFetchById, Nested {}
 
-export const CfVideoClient = ({ id, preview, lang, nested }: CfVideoClientProps) => {
+export const CfVideoClient = ({
+  id,
+  preview,
+  lang,
+  nested,
+}: CfVideoClientProps) => {
   const [data, setData] = useState<CfVideoProps | null>(null);
 
   useEffect(() => {
@@ -23,5 +28,13 @@ export const CfVideoClient = ({ id, preview, lang, nested }: CfVideoClientProps)
   const updatedData = useContentfulLiveUpdates(data);
   if (!updatedData) return <VideoSkeleton />;
 
-  return <CfVideo {...updatedData} nested={nested} id={id} lang={lang} preview={preview} />;
+  return (
+    <CfVideo
+      {...updatedData}
+      nested={nested}
+      id={id}
+      lang={lang}
+      preview={preview}
+    />
+  );
 };

@@ -1,2 +1,2 @@
-export * from "./lib/config";
-export * from "./lib/theme";
+export * from "./lib/breakpoints";
+export * from "./lib/fonts";

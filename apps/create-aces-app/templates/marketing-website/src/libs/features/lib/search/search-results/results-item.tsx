@@ -1,81 +1,52 @@
 import { generateId, truncate } from "@aces/utils";
-import { PageLinkTypes } from "@aces/types";
-import { fontWeights, palette, typography } from "@aces/theme";
-import { Box, Skeleton, Text } from "@aces/ui";
-import { CfLink } from "@aces/cf";
+import { Box, Link, Skeleton, Text } from "@aces/ui";
 
+import { searchResultPath } from "./result-path";
 import { SearchResultsProps } from "./types";
 
+/** Listing row. Looks: skin [data-slot="search-result"]. */
 export const ResultsItem = ({
   title,
   slug,
   excerpt,
   __typename,
+  parentPage,
+  specialtyPage,
 }: SearchResultsProps) => {
+  const href = searchResultPath({
+    slug,
+    __typename,
+    parentPage,
+    specialtyPage,
+  });
+
   return (
-    <Box id={generateId(slug)}>
-      <CfLink
-        link={{
-          __typename: "InternalLink",
-          page: {
-            slug: slug,
-            __typename: __typename as PageLinkTypes,
-          },
-        }}
-        style={{
-          display: "flex",
-          width: "100%",
-        }}
-      >
-        <Text
+    <Box id={generateId(slug)} data-slot="search-result" data-type={__typename}>
+      <Link href={href} variant="inherit" className="flex w-full">
+        <Text.Subtitle
+          data-slot="search-result-title"
           component="p"
-          fontWeight={fontWeights.bold}
-          marginTop={3}
-          marginBottom={3}
-          color={palette.text.primary}
-          style={{
-            fontSize: "18px",
-            display: "inline-block",
-            transition: "color 80ms ease",
-            "&:hover": {
-              color: typography.link.color,
-            },
-          }}
+          className="my-3 inline-block"
         >
           {title}
-        </Text>
-      </CfLink>
+        </Text.Subtitle>
+      </Link>
       {excerpt ? (
-        <Text>{truncate(excerpt, 20)}</Text>
+        <Text data-slot="search-result-excerpt">{truncate(excerpt, 20)}</Text>
       ) : (
         <Box>
-          <Skeleton variant="text" width={"80%"} style={{ marginBottom: 1 }} />
-          <Skeleton variant="text" width={"60%"} style={{ marginBottom: 1 }} />
+          <Skeleton variant="text" width={"80%"} className="mb-1" />
+          <Skeleton variant="text" width={"60%"} className="mb-1" />
         </Box>
       )}
-      <CfLink
-        link={{
-          __typename: "InternalLink",
-          page: {
-            slug: slug,
-            __typename: __typename as PageLinkTypes,
-          },
-        }}
-        style={{
-          display: "flex",
-          width: "100%",
-        }}
+      <Link
+        href={href}
+        tone="link"
+        data-slot="search-result-more"
+        className="mt-3 flex w-full"
       >
-        <Text
-          marginTop={3}
-          color={typography.link.color}
-          style={{
-            display: "inline-block",
-          }}
-        >
-          Learn More
-        </Text>
-      </CfLink>
+        Learn More
+      </Link>
     </Box>
   );
 };

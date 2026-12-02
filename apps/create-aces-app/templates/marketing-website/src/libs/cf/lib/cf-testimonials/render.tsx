@@ -1,7 +1,6 @@
 import type { CfBaseComponent } from "@aces/types";
 import { generateId } from "@aces/utils";
-import { componentSpacing } from "@aces/theme";
-import { Box, Col, Container, FlexBox, H2, Row, Slider, SliderBtn } from "@aces/ui";
+import { Box, Container, FlexBox, H2, Slider, SliderBtn } from "@aces/ui";
 
 import { CfQuote, type CfQuoteProps } from "../cf-quote/render";
 
@@ -28,7 +27,14 @@ export const CfTestimonials = ({
   const items = quotes.filter(Boolean);
   const mode: TestimonialsLayout = layout ?? "Carousel";
   const card = (q: CfQuoteProps, variant: "card" | "block" = "card") => (
-    <CfQuote {...q} variant={variant} nested id={q.sys?.id ?? ""} lang={lang} preview={preview} />
+    <CfQuote
+      {...q}
+      variant={variant}
+      nested
+      id={q.sys?.id ?? ""}
+      lang={lang}
+      preview={preview}
+    />
   );
 
   return (
@@ -36,13 +42,22 @@ export const CfTestimonials = ({
       id={generateId(internalTitle)}
       data-component={__typename}
       data-entry={id}
-      marginY={{ xs: componentSpacing.xs, md: componentSpacing.md }}
+      data-slot="testimonials"
+      data-variant={mode.toLowerCase()}
+      className="my-4 md:my-8"
     >
       <Container>
-        <FlexBox justifyContent={"space-between"} alignItems={"center"} paddingBottom={5}>
-          {headline && <H2>{headline}</H2>}
+        <FlexBox
+          data-slot="testimonials-header"
+          className="items-center justify-between gap-4 pb-5"
+        >
+          {headline && (
+            <H2 data-slot="testimonials-title" className="min-w-0">
+              {headline}
+            </H2>
+          )}
           {mode === "Carousel" && items.length > 1 && (
-            <FlexBox>
+            <FlexBox data-slot="testimonials-controls" className="shrink-0">
               <SliderBtn id={sliderId} direction="prev" />
               <SliderBtn id={sliderId} direction="next" />
             </FlexBox>
@@ -52,19 +67,33 @@ export const CfTestimonials = ({
         {mode === "Single" && items[0] && card(items[0], "block")}
 
         {mode === "Grid" && (
-          <Row spacing={4}>
+          <Box
+            data-slot="testimonials-grid"
+            className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
+          >
             {items.map((q, i) => (
-              <Col key={q.sys?.id ?? i} size={{ xs: 12, md: 6, lg: 4 }}>
+              <Box
+                key={q.sys?.id ?? i}
+                data-slot="testimonials-item"
+                className="min-w-0"
+              >
                 {card(q)}
-              </Col>
+              </Box>
             ))}
-          </Row>
+          </Box>
         )}
 
         {mode === "Carousel" && (
-          <Slider id={sliderId} slidesPerView={{ xs: 1, sm: 1, md: 3, lg: 3, xl: 3 }} loop offsetSlideBoxShadow>
+          <Slider
+            id={sliderId}
+            slidesPerView={{ xs: 1, sm: 1, md: 3, lg: 3, xl: 3 }}
+            loop
+            offsetSlideBoxShadow
+          >
             {items.map((q, i) => (
-              <Box key={q.sys?.id ?? i}>{card(q)}</Box>
+              <Box key={q.sys?.id ?? i} data-slot="testimonials-item">
+                {card(q)}
+              </Box>
             ))}
           </Slider>
         )}

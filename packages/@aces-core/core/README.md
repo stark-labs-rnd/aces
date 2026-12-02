@@ -18,6 +18,7 @@ npx create-aces-app my-site
 | `@aces-core/core/utils` | Shared helpers |
 | `@aces-core/core/codegen` | Generates the component registry (used by `aces sync`) |
 | `@aces-core/core/model` | Content model helpers (used by the CLI) |
+| `@aces-core/core/skin` | Add, remove and eject the project's skin (used by `create-aces-app` and `aces skin`) |
 
 ```ts
 // aces.config.ts

@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { Select as BaseSelect } from "@base-ui/react/select";
 
-import type { CustomCssProps, SelectOption, Size } from "@aces/types";
+import type { SelectOption, Size } from "@aces/types";
 
 import { Checkbox } from "./checkbox";
 import { FormControl } from "./form";
@@ -33,7 +33,9 @@ interface SelectProps {
   itemsMaxHeight?: number | "auto";
   showCheckbox?: boolean;
   prependIcon?: React.ReactNode;
-  style?: CustomCssProps;
+  /** Classes / styles for the wrapping form control. */
+  className?: string;
+  style?: React.CSSProperties;
   renderValue?: (value: unknown) => React.ReactNode;
   onChange?: (event: SelectChangeEvent, child?: React.ReactNode) => void;
   onClear?: () => void;
@@ -42,6 +44,12 @@ interface SelectProps {
 const hasValue = (v: unknown) =>
   Array.isArray(v) ? v.length > 0 : v !== undefined && v !== null && v !== "";
 
+/*
+ * Hooks: select (data-variant), select-label (data-state floating|resting),
+ * select-trigger (data-popup-open), select-icon, select-clear,
+ * select-popup (a page surface), select-item (data-highlighted,
+ * data-selected). Looks: skin/form-controls.css.
+ */
 export const Select = ({
   id,
   label,
@@ -54,6 +62,7 @@ export const Select = ({
   size,
   showCheckbox = false,
   prependIcon,
+  className,
   style,
   renderValue,
   onChange,
@@ -86,7 +95,8 @@ export const Select = ({
       variant={variant}
       size={size}
       fullWidth={fullWidth}
-      style={{ minWidth: "200px", ...(style as object) }}
+      className={cn("min-w-[200px]", className)}
+      style={style}
     >
       <BaseSelect.Root
         id={id}
@@ -103,46 +113,56 @@ export const Select = ({
         open={open}
         onOpenChange={setOpen}
       >
-        <div className="relative w-full">
+        <div
+          data-slot="select"
+          data-variant={variant}
+          className="relative w-full"
+        >
           {label && (
             <label
               id={labelId}
+              data-slot="select-label"
+              data-state={floating ? "floating" : "resting"}
               className={cn(
-                "pointer-events-none absolute left-0 top-0 z-[1] max-w-[calc(100%-24px)] origin-top-left truncate text-text transition-transform duration-200",
+                "pointer-events-none absolute top-0 left-0 z-[1] max-w-[calc(100%-24px)] origin-top-left truncate transition-transform duration-200",
                 floating
-                  ? "translate-x-[14px] -translate-y-[9px] scale-75 bg-white px-1"
-                  : "translate-x-[14px] translate-y-[11px] scale-100",
-                outlined ? "" : "!translate-x-0",
+                  ? "-translate-y-[9px] scale-75 px-1"
+                  : "translate-y-[11px] scale-100",
+                outlined ? "translate-x-[14px]" : "translate-x-0",
               )}
             >
               {label}
             </label>
           )}
           <BaseSelect.Trigger
+            data-slot="select-trigger"
             aria-labelledby={label ? labelId : undefined}
             className={cn(
-              "group flex min-h-[44px] w-full cursor-pointer items-center gap-2 bg-transparent pl-[14px] text-left text-base text-text outline-none",
-              outlined
-                ? "rounded-[2.5px] border border-black/[0.23] hover:border-black focus-visible:border-2 focus-visible:border-primary data-[popup-open]:border-2 data-[popup-open]:border-primary"
-                : "border-b border-black/[0.42] focus-visible:border-b-2 focus-visible:border-primary",
+              "group flex min-h-[44px] w-full cursor-pointer items-center gap-2 pl-[14px] text-left text-base",
+              // Width only; the skin colors it (--color-border).
+              outlined ? "border border-border" : "border-b border-border",
               showClear ? "pr-10" : "pr-8",
             )}
           >
             {prependIcon && (
-              <span className="flex max-h-8 items-center text-black/[0.54]">
+              <span className="flex max-h-8 items-center text-muted">
                 {prependIcon}
               </span>
             )}
             <span className="min-w-0 flex-1 truncate">{display ?? "​"}</span>
-            <BaseSelect.Icon className="pointer-events-none absolute right-[7px] top-1/2 flex -translate-y-1/2 text-black/[0.54] transition-transform group-data-[popup-open]:rotate-180">
+            <BaseSelect.Icon
+              data-slot="select-icon"
+              className="pointer-events-none absolute top-1/2 right-[7px] flex -translate-y-1/2 text-muted transition-transform group-data-[popup-open]:rotate-180"
+            >
               <Icon icon="ArrowDropDown" size={24} />
             </BaseSelect.Icon>
           </BaseSelect.Trigger>
           {showClear && (
             <button
               type="button"
+              data-slot="select-clear"
               aria-label="clear selection"
-              className="absolute right-7 top-1/2 flex -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-transparent p-[5px] text-black/[0.54] hover:bg-black/[0.04]"
+              className="absolute top-1/2 right-7 flex -translate-y-1/2 cursor-pointer items-center justify-center rounded-full p-[5px] text-muted"
               onPointerDown={(e) => e.stopPropagation()}
               onClick={(e) => {
                 e.stopPropagation();
@@ -160,7 +180,9 @@ export const Select = ({
             className="z-[1300] outline-none"
           >
             <BaseSelect.Popup
-              className="min-w-[var(--anchor-width)] overflow-y-auto rounded-[0.5rem] bg-white py-2 shadow-[0px_1px_12px_rgba(0,0,0,0.15)] outline-none transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0"
+              data-slot="select-popup"
+              data-surface="page"
+              className="min-w-[var(--anchor-width)] overflow-y-auto border border-border py-2 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0"
               style={{
                 maxHeight:
                   itemsMaxHeight === "auto" ? undefined : itemsMaxHeight,
@@ -175,7 +197,8 @@ export const Select = ({
                     <BaseSelect.Item
                       key={option.value}
                       value={option.value}
-                      className="flex min-h-12 cursor-pointer select-none items-center px-[0.625rem] py-1.5 text-base outline-none data-[highlighted]:bg-black/[0.04] data-[selected]:bg-primary/[0.08] data-[selected]:data-[highlighted]:bg-primary/[0.12]"
+                      data-slot="select-item"
+                      className="flex min-h-12 cursor-pointer items-center px-[0.625rem] py-1.5 text-base select-none data-[highlighted]:bg-subtle"
                     >
                       {showCheckbox && (
                         <Checkbox checked={checked} size={size} />

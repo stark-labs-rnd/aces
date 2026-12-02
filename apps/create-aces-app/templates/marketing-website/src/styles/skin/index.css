@@ -1,0 +1,44 @@
+/*
+ * ACES Base skin: how every component looks. Imported by src/app/styles.css
+ * into layer(aces-skin), under Tailwind's utilities, so classes and your own
+ * CSS win. Each file targets [data-slot] hooks and uses tokens only.
+ * Edit freely, eject one file (`aces skin eject <name>`), or remove the whole
+ * folder (`aces skin remove`) for Unstyled.
+ */
+
+/* UI primitives (src/libs/ui) */
+@import "./button.css";
+@import "./icon-button.css";
+@import "./card.css";
+@import "./chip.css";
+@import "./accordion.css";
+@import "./form-controls.css";
+@import "./menu.css";
+@import "./overlays.css";
+@import "./tabs.css";
+@import "./toggle-button.css";
+@import "./tooltip.css";
+@import "./pagination.css";
+@import "./skeleton.css";
+@import "./slider.css";
+@import "./display.css";
+
+/* Contentful components (src/libs/cf) */
+@import "./hero.css";
+@import "./banner.css";
+@import "./lockup.css";
+@import "./grid.css";
+@import "./testimonials.css";
+@import "./rich-text-section.css";
+@import "./prose.css";
+@import "./media.css";
+@import "./hyperlink.css";
+
+/* Features (src/libs/features, src/app) */
+@import "./site-header.css";
+@import "./site-footer.css";
+@import "./navigation.css";
+@import "./articles.css";
+@import "./search.css";
+@import "./pages.css";
+@import "./draft-mode.css";

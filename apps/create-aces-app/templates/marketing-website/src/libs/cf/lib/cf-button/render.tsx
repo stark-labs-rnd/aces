@@ -3,15 +3,9 @@
 import { ContentfulLivePreview } from "@contentful/live-preview";
 
 import { useUIState } from "@aces/store";
-import {
-  CfBaseComponent,
-  CfLinkProps,
-  CustomCssProps,
-  isCfLink,
-} from "@aces/types";
+import { CfBaseComponent, CfLinkProps, isCfLink } from "@aces/types";
 import { generateId } from "@aces/utils";
-import { palette } from "@aces/theme";
-import { Button, Icon, IconEnum } from "@aces/ui";
+import { Button, ButtonVariant, Icon, IconEnum } from "@aces/ui";
 import { buttonStyles, ButtonStyleType } from "@aces/cf/lib/cf-button/index";
 import { CfLink } from "@aces/cf/lib/cf-link/render";
 import { CfModalClient } from "@aces/cf/lib/cf-modal/index";
@@ -25,25 +19,26 @@ export interface CfButtonProps extends CfBaseComponent {
   rightIcon?: IconEnum;
   fullWidth?: boolean;
   fullWidthMobile?: boolean;
-  customStyles?: CustomCssProps;
+  /** Layout classes for the button (e.g. `justify-between`). */
+  className?: string;
 }
 
 export interface CfButtonUiProps extends CfBaseComponent {
   title: string;
-  style: {
-    color: any;
-    variant: any;
-  };
+  variant: ButtonVariant;
   rightIcon?: IconEnum;
   fullWidth?: boolean;
   fullWidthMobile?: boolean;
-  customStyles?: CustomCssProps;
+  className?: string;
   onClick?: () => void;
 }
 
 export const CfButton = (baseline: CfButtonProps) => {
   // Optimization: the visitor's variant of this Button (no-op when not optimized).
-  const resolved = useOptimizedNested({ ...baseline, sys: { id: baseline.id } });
+  const resolved = useOptimizedNested({
+    ...baseline,
+    sys: { id: baseline.id },
+  });
   // Empty variant: render nothing (checked after the other hooks).
   const hidden = !resolved;
   const current = resolved ?? baseline;
@@ -55,13 +50,16 @@ export const CfButton = (baseline: CfButtonProps) => {
     rightIcon,
     fullWidth,
     fullWidthMobile,
-    customStyles,
+    className,
     __typename,
     lang,
     preview,
   } = current === baseline ? baseline : { ...baseline, ...current };
-  const id = current === baseline ? baseline.id : ((current as { sys?: { id: string } }).sys?.id ?? baseline.id);
-  const style = buttonStyles[buttonStyle];
+  const id =
+    current === baseline
+      ? baseline.id
+      : ((current as { sys?: { id: string } }).sys?.id ?? baseline.id);
+  const variant = buttonStyles[buttonStyle];
 
   const { setActiveModal } = useUIState();
 
@@ -69,25 +67,23 @@ export const CfButton = (baseline: CfButtonProps) => {
     return !!link && "internalTitle" in link;
   };
 
-  if (hidden || !Button || !style) return null;
+  if (hidden || !Button || !variant) return null;
 
   if (isCfLink(link)) {
     return (
       <CfLink
         link={link}
         lang={lang}
-        style={{
-          width: fullWidth ? "100%" : "auto",
-        }}
+        className={fullWidth ? "w-full" : undefined}
       >
         <CfButtonUi
           internalTitle={internalTitle}
           title={title}
-          style={style}
+          variant={variant}
           rightIcon={rightIcon}
           fullWidth={fullWidth}
           fullWidthMobile={fullWidthMobile}
-          customStyles={customStyles}
+          className={className}
           __typename={__typename}
           id={id}
           lang={lang}
@@ -103,11 +99,11 @@ export const CfButton = (baseline: CfButtonProps) => {
         <CfButtonUi
           internalTitle={internalTitle}
           title={title}
-          style={style}
+          variant={variant}
           rightIcon={rightIcon}
           fullWidth={fullWidth}
           fullWidthMobile={fullWidthMobile}
-          customStyles={customStyles}
+          className={className}
           onClick={() => setActiveModal(generateId(link.internalTitle))}
           __typename={__typename}
           id={id}
@@ -123,11 +119,11 @@ export const CfButton = (baseline: CfButtonProps) => {
 const CfButtonUi = ({
   internalTitle,
   title,
-  style,
+  variant,
   rightIcon,
   fullWidth,
   fullWidthMobile,
-  customStyles,
+  className,
   onClick,
   __typename,
   id,
@@ -137,26 +133,22 @@ const CfButtonUi = ({
     <Button
       id={generateId(internalTitle)}
       data-component={__typename}
-      color={style.color}
-      variant={style.variant}
+      variant={variant}
       fullWidth={fullWidth}
       fullWidthMobile={fullWidthMobile}
       onClick={onClick}
+      className={className}
       endIcon={
         rightIcon && (
+          // Color comes from the skin ([data-slot="button-icon"]).
           <Icon
             icon={rightIcon as IconEnum}
-            color={palette.primary.main}
-            marginLeft={4}
-            style={
-              rightIcon === "ArrowForward"
-                ? { transform: "rotate(-45deg)" }
-                : {}
+            className={
+              rightIcon === "ArrowForward" ? "ml-2 -rotate-45" : "ml-2"
             }
           />
         )
       }
-      style={customStyles}
       {...ContentfulLivePreview.getProps({
         entryId: id,
         fieldId: "title",
@@ -167,4 +159,3 @@ const CfButtonUi = ({
     </Button>
   );
 };
-

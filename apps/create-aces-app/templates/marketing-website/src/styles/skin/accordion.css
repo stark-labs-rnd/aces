@@ -1,0 +1,22 @@
+/* Accordion: bordered rows; +/- icon in the action color. */
+[data-slot="accordion-trigger"] {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  &[data-panel-open] {
+    border-bottom: none;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  &:focus-visible {
+    outline: none;
+    background: color-mix(in srgb, var(--color-on-surface) 12%, transparent);
+  }
+}
+[data-slot="accordion-icon"] {
+  color: var(--color-action);
+}
+[data-slot="accordion-content"] {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: none;
+}

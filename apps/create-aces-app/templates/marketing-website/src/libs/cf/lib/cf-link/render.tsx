@@ -12,19 +12,18 @@ export interface BaseLinkProps {
   /** Direct href (code-built links); ignored when `link` is set. */
   href?: string;
   className?: string;
+  /** Plain inline style for truly dynamic values; use className for looks. */
   style?: React.CSSProperties;
   lang?: string;
   onMouseEnter?: () => void;
   onMouseLeave?: () => void;
 }
 
-const inherit: React.CSSProperties = {
-  fontSize: "inherit",
-  color: "inherit",
-  textDecoration: "inherit",
-};
-
-/** Link for a Contentful Internal/External Link entry (or a plain href). */
+/**
+ * Link for a Contentful Internal/External Link entry (or a plain href).
+ * Color and decoration inherit (base.css `a` reset); looks come from the
+ * caller's className or the skin.
+ */
 export const CfLink = ({
   link,
   href,
@@ -38,12 +37,13 @@ export const CfLink = ({
   const resolved = link ? resolveLink(link) : { href: href ?? "#" };
   return (
     <NextLink
+      data-slot="cf-link"
       href={resolved.href}
       hrefLang={lang}
       target={"target" in resolved ? resolved.target : undefined}
       rel={"rel" in resolved ? resolved.rel : undefined}
       className={className}
-      style={{ ...inherit, ...style }}
+      style={style}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
     >
@@ -51,4 +51,3 @@ export const CfLink = ({
     </NextLink>
   );
 };
-

@@ -81,6 +81,17 @@ export const checkModelFile = (contentFile: string): string[] => {
 };
 /* eslint-enable @typescript-eslint/no-explicit-any */
 
+/** An editor layout group or field (Contentful editorLayout). */
+interface EditorLayoutItem {
+  groupId?: string;
+  name?: string;
+  fieldId?: string;
+  items?: EditorLayoutItem[];
+}
+
+const layoutFieldIds = (items: EditorLayoutItem[]): string[] =>
+  items.flatMap((i) => (i.fieldId ? [i.fieldId] : layoutFieldIds(i.items ?? [])));
+
 /**
  * Write a temp copy of the import file when it needs adjusting:
  * - contentful-import can create tags but not update them, so drop tags that
@@ -97,7 +108,18 @@ export const prepareImportFile = async (
   const data = JSON.parse(readFileSync(contentFile, "utf8")) as {
     tags?: { sys: { id: string } }[];
     contentTypes?: { sys: { id: string; publishedVersion?: number }; fields: { id: string }[] }[];
-    editorInterfaces?: { sys: { contentType: { sys: { id: string } } }; controls?: { fieldId: string }[] }[];
+    editorInterfaces?: {
+      sys: { contentType: { sys: { id: string } } };
+      controls?: { fieldId: string }[];
+      editorLayout?: EditorLayoutItem[];
+    }[];
+    locales?: {
+      sys?: { id?: string };
+      code?: string;
+      name?: string;
+      fallbackCode?: string | null;
+      optional?: boolean;
+    }[];
     entries?: { sys: { contentType: { sys: { id: string } } }; fields: Record<string, Record<string, unknown>> }[];
   };
   let changed = false;
@@ -159,6 +181,52 @@ export const prepareImportFile = async (
     }
     if (kept.length) {
       log.info(`Keeping ${kept.length} field(s) the space has but ${basename(contentFile)} doesn't: ${kept.join(", ")}. Run \`aces models export\` to save them.`);
+      changed = true;
+    }
+  }
+
+  // Locales: contentful-import needs full locale objects (with sys) and
+  // crashes on hand-written ones. Create missing locales through the CMA
+  // instead and leave them out of the import.
+  if (mode === "models" && data.locales?.length) {
+    const client = cmaClient(creds);
+    const params = { spaceId: creds.spaceId, environmentId: creds.environmentId };
+    if (data.locales.some((l) => !l.code?.trim())) {
+      throw new CliError(
+        `${basename(contentFile)}: every entry in "locales" needs a "code" (e.g. { "code": "es-ES", "name": "Spanish (Spain)" }); nothing was imported.`,
+      );
+    }
+    const existing = new Set(
+      (await client.locale.getMany({ ...params, query: { limit: 1000 } })).items.map((l) => l.code),
+    );
+    for (const l of data.locales) {
+      if (existing.has(l.code!)) continue;
+      await client.locale.create(params, {
+        code: l.code!,
+        name: l.name ?? l.code!,
+        fallbackCode: l.fallbackCode ?? undefined,
+        optional: l.optional ?? false,
+      } as never);
+      log.ok(`Created locale ${l.code}`);
+    }
+    data.locales = undefined;
+    changed = true;
+  }
+
+  // editorLayout must list every field: a field added to models.json (or kept
+  // above) but not placed in the layout fails the import. Append those to the
+  // layout's first group.
+  if (mode === "models") {
+    for (const ei of data.editorInterfaces ?? []) {
+      if (!ei.editorLayout?.length) continue;
+      const ct = data.contentTypes?.find((c) => c.sys.id === ei.sys.contentType.sys.id);
+      if (!ct) continue;
+      const placed = new Set(layoutFieldIds(ei.editorLayout));
+      const missing = ct.fields.map((field) => field.id).filter((id) => !placed.has(id));
+      if (!missing.length) continue;
+      const group = ei.editorLayout[0];
+      group.items = [...(group.items ?? []), ...missing.map((fieldId) => ({ fieldId }))];
+      log.info(`${ct.sys.id}: added ${missing.join(", ")} to the editor layout (group "${group.name ?? group.groupId}")`);
       changed = true;
     }
   }

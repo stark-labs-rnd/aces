@@ -1,45 +1,28 @@
-import { componentSpacing, palette } from "@aces/theme";
 import { Box, Container, FlexBox, Skeleton } from "@aces/ui";
 
 export const BannerSkeleton = () => {
   return (
     <Container>
       <FlexBox
-        style={{ position: "relative", height: "275px" }}
-        marginY={{ xs: componentSpacing.xs, md: componentSpacing.md }}
+        data-slot="banner-skeleton"
+        className="relative my-4 h-[275px] md:my-8"
       >
-        <Skeleton
-          height="100%"
-          width="100%"
-          style={{
-            position: "absolute",
-          }}
-        />
-        <FlexBox
-          alignItems="center"
-          justifyContent="space-between"
-          paddingY={4}
-          paddingX={10}
-          width={"100%"}
-        >
+        <Skeleton height="100%" width="100%" className="absolute inset-0" />
+        <FlexBox className="relative w-full items-center justify-between px-10 py-4">
           <Box>
             <Skeleton
               variant="text"
               width="400px"
-              style={{ background: palette.grey[50], marginBottom: 2 }}
+              className="mb-2 bg-surface"
             />
             <Skeleton
               variant="text"
               width="300px"
-              style={{ background: palette.grey[50], marginBottom: 2 }}
+              className="mb-2 bg-surface"
             />
           </Box>
           <Box>
-            <Skeleton
-              width={120}
-              height={40}
-              style={{ background: palette.grey[50] }}
-            />
+            <Skeleton width={120} height={40} className="bg-surface" />
           </Box>
         </FlexBox>
       </FlexBox>

@@ -1,21 +1,21 @@
 import React from "react";
 
-import type { CustomCssProps, PaletteMode } from "@aces/types";
-
 import { Box } from "./box";
 import { cn } from "./system";
 
 interface BackdropProps {
-  mode?: PaletteMode;
+  /** dark: dim scrim; light: frosted (skin: data-variant). */
+  mode?: "light" | "dark";
   component?: React.ElementType;
   open: boolean;
   onClick?: React.MouseEventHandler<HTMLElement>;
   invisible?: boolean;
   className?: string;
-  style?: CustomCssProps;
+  style?: React.CSSProperties;
   children?: React.ReactNode;
 }
 
+/** Full-screen layer. data-state open|closed; colors in skin/overlays.css. */
 export const Backdrop = ({
   mode = "dark",
   component = "div",
@@ -28,17 +28,15 @@ export const Backdrop = ({
 }: BackdropProps) => (
   <Box
     component={component}
+    data-slot="backdrop"
+    data-variant={invisible ? "invisible" : mode}
+    data-state={open ? "open" : "closed"}
+    data-open={open ? "" : undefined}
     aria-hidden
     onClick={onClick}
-    data-open={open ? "" : undefined}
     className={cn(
       "fixed inset-0 -z-1 flex items-center justify-center transition-opacity duration-200 [-webkit-tap-highlight-color:transparent]",
       open ? "opacity-100" : "pointer-events-none invisible opacity-0",
-      invisible
-        ? "bg-transparent"
-        : mode === "light"
-          ? "bg-white/30 backdrop-blur-[20px]"
-          : "bg-black/30",
       className,
     )}
     style={style}

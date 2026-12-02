@@ -110,6 +110,7 @@
           "validations": [
             {
               "in": [
+                "Primary",
                 "Primary Outline",
                 "Knockout",
                 "Knockout Outline"

@@ -3,9 +3,7 @@
 import React from "react";
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 
-import type { CustomCssProps } from "@aces/types";
-
-import { cn, renderSx } from "./system";
+import { cn } from "./system";
 
 type Placement =
   | "top"
@@ -24,16 +22,25 @@ type Placement =
 interface TooltipProps {
   title: React.ReactNode;
   placement?: Placement;
+  /** px number or "none" (default). */
   maxWidth?: number | "none";
-  style?: CustomCssProps;
+  /** Classes / styles for the popup. */
+  className?: string;
+  style?: React.CSSProperties;
   /** A single element that receives the trigger props. */
   children: React.ReactElement;
 }
 
+/**
+ * Hover/focus label. The popup is an inverse surface (dark chip, light
+ * text), so it reads the same anywhere. Hook: [data-slot="tooltip"]
+ * (data-side). Looks: skin/tooltip.css.
+ */
 export function Tooltip({
   title,
   placement = "bottom",
   maxWidth = "none",
+  className,
   style,
   children,
 }: TooltipProps) {
@@ -41,7 +48,6 @@ export function Tooltip({
     "top" | "bottom" | "left" | "right",
     "start" | "end" | undefined,
   ];
-  const { className, styles } = renderSx([{ maxWidth }, style]);
 
   if (!title) return children;
 
@@ -51,7 +57,6 @@ export function Tooltip({
         render={children as React.ReactElement<Record<string, unknown>>}
       />
       <BaseTooltip.Portal>
-        {styles}
         <BaseTooltip.Positioner
           side={side}
           align={align ?? "center"}
@@ -59,10 +64,13 @@ export function Tooltip({
           className="z-[1500]"
         >
           <BaseTooltip.Popup
+            data-slot="tooltip"
+            data-surface="inverse"
             className={cn(
-              "max-w-[300px] rounded-[4px] bg-black px-2 py-1 text-[0.6875rem] font-medium leading-[1.4em] text-white transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0",
+              "px-2 py-1 text-[0.6875rem] leading-[1.4em] transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0",
               className,
             )}
+            style={{ maxWidth, ...style }}
           >
             {title}
           </BaseTooltip.Popup>

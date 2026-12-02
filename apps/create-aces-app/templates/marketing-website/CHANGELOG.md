@@ -1,5 +1,43 @@
 # Changelog
 
+## [1.1.0] - 2026-12-02
+
+Theme: the ACES UI gets out of the way. Feedback from the Spotify Ads Help build
+showed projects rebuilding header, buttons, accordions and rich text next to
+ACES instead of restyling them, because the look was baked into the markup.
+
+### Added
+- **Choose a look at creation:** `create-aces-app` asks **Unstyled** (the default: same components and layout, neutral tokens, system fonts) or **Base skin** (the ACES look). `--skin none|base`; `--yes` without `--skin` creates an Unstyled project. Recorded as `ui.skin` in `aces.config.ts`.
+- **`aces skin add base` / `aces skin remove` / `aces skin eject <name>`** switch later or take ownership of one component's CSS (`src/styles/custom/`). `--tokens` also swaps token values. `aces doctor` checks config and files agree.
+- **Semantic, cascading tokens** (`src/styles/tokens.css`): `surface`/`on-surface`, `action`, `link`, `muted`, `border`, `radius-control`/`radius-card`, `font-heading`/`font-body`. Sections set `data-surface="page|alt|inverse|accent|overlay"` and everything inside (text, rich text, buttons, links, borders) follows. No more `color` props for dark/light sections.
+- **`data-slot` hooks** on every primitive, cf component and feature (`[data-slot="hero-title"]`, `[data-slot="button"][data-variant="primary"]`) for the skin and project CSS.
+- **Custom chrome without re-querying:** `getAppShell(appId, preview, lang)` returns the Apps entry data (logos, navigations, socials, copyright); `HeaderServer`/`FooterServer` take `render={(shell) => …}` and `surface`.
+- `--color-accent-soft` (gradient/hover tint, follows `--color-accent`) and `--color-surface-solid`, so skin gradients and tints follow a rebrand.
+- 🔷 Button **Primary** (filled) style. Button variants: `primary`, `secondary`, `outline`, `ghost`, `link`.
+- Any `locale/<code>/<name>.json` is a translation namespace (`getLocale(lang, "help")`).
+- `aces setup` / `create-aces-app` read `CONTENTFUL_SPACE_ID`, `CONTENTFUL_ENVIRONMENT`, `CONTENTFUL_DELIVERY_TOKEN`, `CONTENTFUL_PREVIEW_TOKEN` and `CONTENTFUL_MANAGEMENT_TOKEN` from the environment, so tokens don't have to be flags (visible in `ps` and shell history). Other CLI commands fall back to `CONTENTFUL_MANAGEMENT_TOKEN`.
+- ESLint warns on hex/arbitrary colors, brand palette classes and inline colors in markup.
+- AGENTS.md: a **Restyling** section (tokens → surfaces → skin → render.tsx → chrome render → new component).
+
+### Changed
+- Styles are split into `src/styles/tokens.css`, `base.css`, `prose-base.css` (always on) and `skin/` (Base skin), layered `theme, base, aces-skin, components, utilities`: any Tailwind class or project CSS beats the skin without `!important`.
+- Components carry structure only (layout classes); colors, radii, shadows, fonts and hover looks moved to the skin. Inline styles went from ~240 to a handful of dynamic sizes.
+- `@aces/theme` exports only `fontVariables` and `breakpoints`; `palette`, `shape`, `typography`, `alpha` etc. are gone (use token utilities). Fonts moved to `src/libs/theme/lib/fonts.ts`.
+- Primitive APIs: `Box`/`FlexBox` take `className` instead of MUI-style system props; `Container` takes `width="page|text|full"`; text components take no `color`; `Link` takes `tone`; `Icon` takes `className`; `Row`/`Col` are replaced by CSS grid classes.
+- Search results and article links resolve through `pagePath()` (custom page type routes link correctly).
+
+### Fixed
+- `CfRichTextRender` forced `palette.text.primary` inline, so rich text on a light panel in a dark site needed a `color` prop; text now inherits the section's color.
+- The `sx` compiler emitted unlayered CSS that beat every Tailwind class; it is removed.
+- `models import` crashed on `locales` without `sys`; it now creates missing locales through the CMA (clear error when `code` is missing).
+- `models import` failed with `Field "x" not found in "editorLayout"` for new fields on types with an editor layout; unknown fields are appended to the first group.
+- `aces sync`/`doctor` no longer warn about the Personalization app's `nt_*` types missing layer icons.
+- The locale proxy no longer catches `robots.txt`, `sitemap.xml`, `llms.txt` or `manifest.webmanifest`, and unknown first segments 404 (`app/[lang]/layout.tsx`) instead of failing a Contentful query.
+- Optimization root: the foreign-visitor reset uses `next/script` (no React "script tag" warning on client-rendered pages such as not-found).
+
+### Upgrading a 1.0 project
+Template code is copied into projects, so 1.1 is not a drop-in package update for the UI layer. New projects get it from `create-aces-app`. For an existing project, take the framework fixes (`@aces-core/*` 1.1) and port the template changes selectively; `aces models import` adds the Button **Primary** style to the space.
+
 ## [1.0.1] - 2026-12-02
 
 ### Added

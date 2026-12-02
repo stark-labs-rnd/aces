@@ -1,0 +1,83 @@
+/* Button: [data-slot="button"] with data-variant + data-size. */
+[data-slot="button"] {
+  font-family: var(--font-heading);
+  line-height: 1;
+  text-align: left;
+  white-space: normal;
+  border: 2px solid transparent;
+  border-radius: var(--radius-control);
+  transition:
+    background-color 200ms,
+    border-color 200ms,
+    color 200ms;
+  @variant md {
+    text-align: center;
+  }
+}
+
+[data-slot="button"][data-size="small"] {
+  padding: calc(var(--spacing) * 5) calc(var(--spacing) * 6);
+  font-size: var(--text-body1);
+}
+[data-slot="button"][data-size="medium"] {
+  padding: calc(var(--spacing) * 6) calc(var(--spacing) * 8);
+  font-size: var(--text-body2);
+}
+[data-slot="button"][data-size="large"] {
+  padding: calc(var(--spacing) * 7) calc(var(--spacing) * 10);
+  font-size: var(--text-body2);
+}
+
+[data-slot="button"][data-variant="primary"] {
+  background: var(--color-action);
+  border-color: var(--color-action);
+  color: var(--color-on-action);
+  &:hover {
+    background: var(--color-action-hover);
+    border-color: var(--color-action-hover);
+  }
+}
+
+[data-slot="button"][data-variant="secondary"] {
+  background: var(--color-on-surface);
+  border-color: var(--color-on-surface);
+  color: var(--color-surface-solid);
+  &:hover {
+    background: color-mix(
+      in srgb,
+      var(--color-on-surface) 88%,
+      var(--color-surface)
+    );
+  }
+}
+[data-slot="button"][data-variant="outline"] {
+  background: transparent;
+  border-color: var(--color-action);
+  color: var(--color-on-surface);
+  & [data-slot="button-icon"] {
+    color: var(--color-action);
+  }
+  &:hover {
+    background: color-mix(in srgb, var(--color-action) 15%, transparent);
+  }
+}
+
+[data-slot="button"][data-variant="ghost"] {
+  background: transparent;
+  border-width: 0;
+  border-radius: var(--radius-base);
+  padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 3);
+  color: inherit;
+  &:hover {
+    background: var(--color-subtle);
+  }
+}
+
+[data-slot="button"][data-variant="link"] {
+  background: transparent;
+  border-width: 0;
+  padding: 0;
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

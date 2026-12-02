@@ -1,9 +1,9 @@
 "use client";
 
-import { CSSProperties, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useContentfulLiveUpdates } from "@contentful/live-preview/react";
 
-import type { CfFetchById, Nested, ResponsiveSpacing } from "@aces/types";
+import type { CfFetchById, Nested } from "@aces/types";
 
 import { CfImage, CfImageCover } from "./render";
 import { fetchImageData } from "./services";
@@ -11,7 +11,8 @@ import { ImageSkeleton } from "./skeleton";
 
 export interface CfImageClientProps extends CfFetchById, Nested {
   responsive?: boolean;
-  style?: CSSProperties;
+  /** Classes for the <img>. */
+  className?: string;
 }
 
 export const CfImageClient = ({
@@ -20,7 +21,7 @@ export const CfImageClient = ({
   lang,
   nested,
   responsive,
-  style,
+  className,
 }: CfImageClientProps) => {
   const [data, setData] = useState<any>(null);
 
@@ -44,7 +45,7 @@ export const CfImageClient = ({
       __typename={updatedData.__typename}
       nested={nested}
       responsive={responsive}
-      style={style}
+      className={className}
       id={id}
       lang={lang}
       preview={preview}
@@ -53,21 +54,25 @@ export const CfImageClient = ({
 };
 
 export interface CfImageCoverClientProps extends CfFetchById, Nested {
-  coverWidth?: ResponsiveSpacing;
-  coverHeight: ResponsiveSpacing;
-  borderRadius?: ResponsiveSpacing;
-  style?: CSSProperties;
+  /** Plain CSS width (default 100%). */
+  coverWidth?: number | string;
+  /** Plain CSS height; for responsive heights use className. */
+  coverHeight?: number | string;
+  /** Sizing classes for the cover box (e.g. "h-[320px] md:h-[580px]"). */
+  className?: string;
+  /** Classes for the <img>. */
+  imageClassName?: string;
 }
 
 export const CfImageCoverClient = ({
   id,
   preview,
   lang,
-  borderRadius,
   coverWidth = "100%",
-  coverHeight = "380px",
+  coverHeight,
   nested,
-  style,
+  className,
+  imageClassName,
 }: CfImageCoverClientProps) => {
   const [data, setData] = useState<any>(null);
 
@@ -87,11 +92,11 @@ export const CfImageCoverClient = ({
     <CfImageCover
       internalTitle={updatedData.internalTitle}
       image={updatedData.image}
-      borderRadius={borderRadius}
       coverWidth={coverWidth}
       coverHeight={coverHeight}
       nested={nested}
-      style={style}
+      className={className}
+      imageClassName={imageClassName}
       __typename={updatedData.__typename}
       id={id}
       lang={lang}

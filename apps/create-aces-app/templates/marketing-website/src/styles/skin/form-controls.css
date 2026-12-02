@@ -1,0 +1,142 @@
+/* Form controls: checkbox, switch, input, select. Borders are tokens retuned here. */
+
+/* ── Checkbox ─────────────────────────────────────────────────────────── */
+[data-slot="checkbox"] {
+  --color-border: color-mix(in srgb, var(--color-on-surface) 36%, transparent);
+  border-radius: 0.125rem;
+  background: var(--color-surface);
+  color: var(--color-action);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.05),
+    inset 1px 1px 3px 1px rgb(0 0 0 / 0.05);
+  transition: border-color 150ms ease-in-out;
+  &:hover,
+  label:hover &,
+  &[data-checked] {
+    --color-border: var(--color-action);
+  }
+  &:focus-visible {
+    outline: 1px solid var(--color-focus);
+    outline-offset: 4px;
+  }
+}
+
+/* ── Switch ───────────────────────────────────────────────────────────── */
+[data-slot="switch"] {
+  --color-border: transparent;
+  background: color-mix(in srgb, var(--color-on-surface) 38%, transparent);
+  transition: background-color 150ms;
+  &[data-checked][data-tone="action"] {
+    background: color-mix(in srgb, var(--color-action) 50%, transparent);
+  }
+  &[data-checked][data-tone="neutral"] {
+    background: color-mix(in srgb, var(--color-on-surface) 40%, transparent);
+  }
+}
+[data-slot="switch-thumb"] {
+  --switch-thumb: var(--color-surface);
+  box-shadow:
+    0 2px 1px -1px rgb(0 0 0 / 0.2),
+    0 1px 1px 0 rgb(0 0 0 / 0.14),
+    0 1px 3px 0 rgb(0 0 0 / 0.12);
+}
+[data-slot="switch"][data-tone="action"]
+  [data-slot="switch-thumb"][data-checked] {
+  --switch-thumb: var(--color-action);
+}
+
+/* ── Input (underlined) ───────────────────────────────────────────────── */
+[data-slot="input"] {
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+}
+[data-slot="input"][data-feedback] {
+  --color-border: color-mix(in srgb, var(--color-on-surface) 42%, transparent);
+  &:hover {
+    --color-border: color-mix(
+      in srgb,
+      var(--color-on-surface) 87%,
+      transparent
+    );
+    box-shadow: inset 0 -1px 0 var(--color-border);
+  }
+  /* Focus bar grows from the center. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    border-bottom: 2px solid var(--color-focus);
+    transform: scaleX(0);
+    transition: transform 200ms;
+    pointer-events: none;
+  }
+  &:focus-within::after {
+    transform: scaleX(1);
+  }
+  &[data-invalid] {
+    --color-border: var(--color-danger);
+    &::after {
+      border-color: var(--color-danger);
+    }
+  }
+}
+[data-slot="input-field"]:focus-visible {
+  outline: none;
+}
+
+/* ── Select ───────────────────────────────────────────────────────────── */
+[data-slot="select-label"] {
+  color: var(--color-on-surface);
+  &[data-state="floating"] {
+    background: var(--color-surface);
+  }
+}
+[data-slot="select-trigger"] {
+  color: var(--color-on-surface);
+  &:focus-visible {
+    outline: none;
+  }
+}
+[data-slot="select"][data-variant="outlined"] [data-slot="select-trigger"] {
+  --color-border: color-mix(in srgb, var(--color-on-surface) 23%, transparent);
+  border-radius: var(--radius-base);
+  &:hover {
+    --color-border: var(--color-on-surface);
+  }
+  &:focus-visible,
+  &[data-popup-open] {
+    --color-border: var(--color-action);
+    box-shadow: inset 0 0 0 1px var(--color-action);
+  }
+}
+[data-slot="select"]:not([data-variant="outlined"])
+  [data-slot="select-trigger"] {
+  --color-border: color-mix(in srgb, var(--color-on-surface) 42%, transparent);
+  &:focus-visible,
+  &[data-popup-open] {
+    --color-border: var(--color-action);
+    box-shadow: inset 0 -1px 0 var(--color-action);
+  }
+}
+[data-slot="select-clear"]:hover {
+  background: color-mix(in srgb, var(--color-on-surface) 4%, transparent);
+}
+[data-slot="select-popup"] {
+  --color-border: transparent;
+  border-radius: var(--radius-card);
+  box-shadow: 0 1px 12px rgb(0 0 0 / 0.15);
+  &:focus-visible {
+    outline: none;
+  }
+}
+[data-slot="select-item"] {
+  --color-subtle: color-mix(in srgb, var(--color-on-surface) 4%, transparent);
+  &:focus-visible {
+    outline: none;
+  }
+  &[data-selected] {
+    --color-subtle: color-mix(in srgb, var(--color-action) 12%, transparent);
+    background: color-mix(in srgb, var(--color-action) 8%, transparent);
+  }
+}

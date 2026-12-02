@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 
 import { defaultLocale, Locale } from "@aces/i18n";
 import { useGetLocale, useQueryParam } from "@aces/hooks";
-import { Col, Container, Row, Text } from "@aces/ui";
+import { Box, Container, Text } from "@aces/ui";
 
 import { Pagination } from "../../pagination";
 import {
@@ -125,42 +125,49 @@ export const SearchListing = ({
   }, [getQueryParam(acesConfig.ui.paginationParam)]);
 
   return (
-    <Container>
+    <Container data-slot="search-results">
       <SearchTabs />
-      <Row columnSpacing={5} rowSpacing={7} marginTop={8}>
+      <Box
+        data-slot="search-results-items"
+        className="mt-8 grid grid-cols-12 gap-x-5 gap-y-7"
+      >
         {isLoading ? (
           <>
             {Array.from({ length: SearchConfig.ListingLimit }).map(
               (_, index) => (
-                <Col key={index} size={{ xs: 12 }}>
+                <Box key={index} className="col-span-12">
                   <ResultsItemSkeleton />
-                </Col>
+                </Box>
               ),
             )}
           </>
         ) : !isLoading && results.length > 0 ? (
           <>
             {results.map((item: any) => (
-              <Col key={item.slug} size={{ xs: 12 }}>
+              <Box key={item.slug} className="col-span-12">
                 <ResultsItem
                   title={item.title}
                   slug={item.slug}
                   excerpt={item.excerpt}
                   keywords={item.seo?.keywords ?? undefined}
                   __typename={item.__typename}
+                  parentPage={item.parentPage}
+                  specialtyPage={item.specialtyPage}
                 />
-              </Col>
+              </Box>
             ))}
           </>
         ) : (
-          <Text marginBottom={4}>
+          <Text data-slot="search-results-empty" className="col-span-12 mb-4">
             <em>{loading ? "" : t.search.noResults}</em>
           </Text>
         )}
         {results.length > 0 && (
-          <Pagination count={Math.ceil(total / SearchConfig.ListingLimit)} />
+          <Box className="col-span-12">
+            <Pagination count={Math.ceil(total / SearchConfig.ListingLimit)} />
+          </Box>
         )}
-      </Row>
+      </Box>
     </Container>
   );
 };

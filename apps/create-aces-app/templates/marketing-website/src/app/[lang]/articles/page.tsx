@@ -100,7 +100,7 @@ export default async function ArticlesPage({
   const articleTags = await fetchArticleTags(excludedSlugs, isEnabled, lang);
 
   return (
-    <Box marginY={8}>
+    <Box data-slot="articles-page" className="my-8">
       <Container>
         <ArticlesPageBreadcrumbs lang={lang} />
         {excludedSlugs && (

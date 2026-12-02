@@ -1,0 +1,94 @@
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { confirm } from "@inquirer/prompts";
+
+import { addSkin, ejectSkinFile, removeSkin, skinPaths, skinState } from "@aces-core/core/skin";
+
+import { editConfig, section } from "../lib/config-edit.js";
+import { CliError, log } from "../lib/log.js";
+import { loadProject } from "../lib/project.js";
+
+/** Skins shipped with the CLI (copied from the marketing-website template at build time). */
+const TEMPLATES = join(dirname(fileURLToPath(import.meta.url)), "../../templates/skin");
+
+const tokenFiles = (variant: "base" | "unstyled") => {
+  const dir = join(TEMPLATES, variant);
+  return {
+    css: readFileSync(join(dir, "tokens.css"), "utf8"),
+    fonts: readFileSync(join(dir, "fonts.ts"), "utf8"),
+  };
+};
+
+const setConfigSkin = async (root: string, skin: "base" | "none") => {
+  await editConfig(root, (config) => {
+    section(config, "ui").skin = skin;
+  });
+  log.ok(`aces.config.ts: ui.skin = "${skin}"`);
+};
+
+export interface SkinAddOptions {
+  tokens?: boolean;
+  overwrite?: boolean;
+}
+
+/** `aces skin add base`: copy the Base skin into src/styles/skin/ and import it. */
+export async function skinAddCommand(name: string, opts: SkinAddOptions) {
+  if (name !== "base") throw new CliError(`Unknown skin "${name}". Available: base`);
+  const project = await loadProject();
+  const source = join(TEMPLATES, "base", "skin");
+  if (!existsSync(source)) throw new CliError(`Skin files missing from @aces-core/cli (${source}).`);
+  const written = addSkin(project.root, source, {
+    overwrite: opts.overwrite,
+    tokens: opts.tokens ? tokenFiles("base") : undefined,
+  });
+  log.ok(
+    written.length
+      ? `src/styles/skin/: ${written.length} file(s) added`
+      : "src/styles/skin/ already has every file (use --overwrite to replace them)",
+  );
+  log.ok("src/app/styles.css imports the skin");
+  if (opts.tokens) log.ok("Base tokens written to src/styles/tokens.css and fonts to src/libs/theme/lib/fonts.ts");
+  else log.info("Tokens unchanged. `aces skin add base --tokens` also applies the ACES Base colors and fonts.");
+  await setConfigSkin(project.root, "base");
+}
+
+export interface SkinRemoveOptions {
+  tokens?: boolean;
+  yes?: boolean;
+}
+
+/** `aces skin remove`: go Unstyled (delete src/styles/skin/ and its import). */
+export async function skinRemoveCommand(opts: SkinRemoveOptions) {
+  const project = await loadProject();
+  const p = skinPaths(project.root);
+  const state = skinState(project.root);
+  if (state.files) {
+    const files = readdirSync(p.dir);
+    if (!opts.yes) {
+      const ok = await confirm({
+        message: `Delete src/styles/skin/ (${files.length} files)? Edits you made there are lost; eject files you want to keep first (\`aces skin eject <name>\`).`,
+        default: false,
+      });
+      if (!ok) throw new CliError("Cancelled");
+    }
+  }
+  removeSkin(project.root, { tokens: opts.tokens ? tokenFiles("unstyled") : undefined });
+  log.ok("Removed src/styles/skin/ and its import (src/styles/custom/ is kept)");
+  if (opts.tokens) log.ok("Unstyled tokens written to src/styles/tokens.css and fonts to src/libs/theme/lib/fonts.ts");
+  await setConfigSkin(project.root, "none");
+}
+
+/** `aces skin eject <name>`: move one skin file to src/styles/custom/ (project-owned). */
+export async function skinEjectCommand(name: string) {
+  const project = await loadProject();
+  try {
+    const to = ejectSkinFile(project.root, name);
+    log.ok(`Moved to ${to.slice(project.root.length + 1)}; it's yours now (skin add/remove leave it alone)`);
+  } catch (error) {
+    const available = existsSync(skinPaths(project.root).dir)
+      ? readdirSync(skinPaths(project.root).dir).filter((f) => f !== "index.css").map((f) => f.replace(/\.css$/, ""))
+      : [];
+    throw new CliError(`${(error as Error).message}${available.length ? `. Skin files: ${available.join(", ")}` : ""}`);
+  }
+}

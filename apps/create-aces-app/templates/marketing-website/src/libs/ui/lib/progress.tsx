@@ -3,89 +3,57 @@
 import React from "react";
 import { Progress } from "@base-ui/react/progress";
 
-import type { CustomCssProps, ResponsiveSpacing } from "@aces/types";
+import { cn } from "./system";
 
-import { cn, mergeSx, renderSx } from "./system";
+/**
+ * tone action (default) | success | danger | inherit (current text color).
+ * Hooks: progress (data-tone, data-variant), progress-track,
+ * progress-indicator. Colors and radius: skin/display.css.
+ */
+export type ProgressTone = "action" | "success" | "danger" | "inherit";
 
 interface LinearProgressProps {
   variant?: "determinate" | "indeterminate";
   value?: number;
-  color?: "primary" | "secondary" | "success" | "error" | "inherit";
-  borderRadius?: ResponsiveSpacing;
-  margin?: ResponsiveSpacing;
-  marginY?: ResponsiveSpacing;
-  marginX?: ResponsiveSpacing;
-  height?: ResponsiveSpacing;
-  maxWidth?: ResponsiveSpacing;
-  style?: CustomCssProps;
+  tone?: ProgressTone;
+  /** Bar height: px number or CSS length. */
+  height?: number | string;
+  /** px number or CSS length. */
+  maxWidth?: number | string;
+  /** Spacing via classes (my-4). */
   className?: string;
+  style?: React.CSSProperties;
 }
-
-const BAR: Record<string, string> = {
-  primary: "bg-primary",
-  secondary: "bg-secondary",
-  success: "bg-success",
-  error: "bg-error",
-  inherit: "bg-current",
-};
-
-const TRACK: Record<string, string> = {
-  primary: "bg-primary-light",
-  secondary: "bg-secondary-light",
-  success: "bg-success-light",
-  error: "bg-error-light",
-  inherit: "bg-current/20",
-};
 
 export const LinearProgress = ({
   variant = "determinate",
   value = 0,
-  color = "primary",
-  borderRadius = "999px",
-  margin,
-  marginX,
-  marginY,
+  tone = "action",
   height = "10px",
   maxWidth,
-  style,
   className,
-}: LinearProgressProps) => {
-  const { className: sxClass, styles } = renderSx(
-    mergeSx(
-      {
-        borderRadius,
-        margin,
-        marginX,
-        marginY,
-        height,
-        maxWidth,
-        width: "100%",
-      },
-      style,
-    ),
-  );
-  return (
-    <>
-      {styles}
-      <Progress.Root
-        value={variant === "indeterminate" ? null : value}
-        className={cn("block", sxClass, className)}
-      >
-        <Progress.Track
-          className={cn(
-            "relative block h-full w-full overflow-hidden rounded-[inherit]",
-            TRACK[color],
-          )}
-        >
-          <Progress.Indicator
-            className={cn(
-              "block h-full rounded-[inherit] transition-[width] duration-300",
-              BAR[color],
-              variant === "indeterminate" && "w-1/3 animate-pulse",
-            )}
-          />
-        </Progress.Track>
-      </Progress.Root>
-    </>
-  );
-};
+  style,
+}: LinearProgressProps) => (
+  <Progress.Root
+    data-slot="progress"
+    data-tone={tone}
+    data-variant={variant}
+    value={variant === "indeterminate" ? null : value}
+    className={cn("block w-full", className)}
+    style={{ height, maxWidth, ...style }}
+  >
+    <Progress.Track
+      data-slot="progress-track"
+      className="relative block h-full w-full overflow-hidden rounded-[inherit] bg-[var(--progress-track,var(--color-subtle))]"
+    >
+      <Progress.Indicator
+        data-slot="progress-indicator"
+        className={cn(
+          // Component tokens (set by the skin); currentColor in Unstyled.
+          "block h-full rounded-[inherit] bg-[var(--progress-bar,currentColor)] transition-[width] duration-300",
+          variant === "indeterminate" && "w-1/3 animate-pulse",
+        )}
+      />
+    </Progress.Track>
+  </Progress.Root>
+);

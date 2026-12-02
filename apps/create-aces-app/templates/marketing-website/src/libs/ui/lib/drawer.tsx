@@ -3,9 +3,6 @@
 import React from "react";
 import { Dialog } from "@base-ui/react/dialog";
 
-import type { CustomCssProps, ResponsiveSpacing } from "@aces/types";
-
-import { Box } from "./box";
 import { cn } from "./system";
 
 type Anchor = "left" | "right" | "top" | "bottom";
@@ -18,16 +15,18 @@ interface DrawerProps {
     reason?: string,
   ) => void;
   hideBackdrop?: boolean;
-  /** Styles for the sliding panel (legacy MUI PaperProps). */
+  /** The sliding panel. elevation 0 = no shadow (data-variant="flat"). */
   PaperProps?: {
     elevation?: number;
     style?: React.CSSProperties;
     className?: string;
   };
-  /** Styles for the fixed layer (legacy MUI root `style`). */
+  /** Inline styles for the fixed layers (e.g. top offset under a header). */
   presentationStyles?: React.CSSProperties;
-  style?: CustomCssProps;
-  minWidth?: ResponsiveSpacing;
+  /** Content width: px number or CSS length. */
+  minWidth?: number | string;
+  className?: string;
+  style?: React.CSSProperties;
   enterSpeed?: number;
   exitSpeed?: number;
   children?: React.ReactNode;
@@ -42,7 +41,11 @@ const panelPosition: Record<Anchor, string> = {
     "bottom-0 left-0 right-0 data-starting-style:translate-y-full data-ending-style:translate-y-full",
 };
 
-/** Side sheet built on Base UI Dialog (replaces MUI Drawer). */
+/**
+ * Side sheet on Base UI Dialog. The panel is a page surface
+ * (data-surface="page"), so it reads the same inside any section.
+ * Hooks: drawer-backdrop, drawer (data-anchor, data-variant), drawer-content.
+ */
 export function Drawer({
   anchor = "left",
   open,
@@ -54,8 +57,10 @@ export function Drawer({
   hideBackdrop,
   PaperProps,
   presentationStyles = {},
+  className,
   style,
 }: DrawerProps) {
+  const transitionDuration = `${open ? enterSpeed : exitSpeed}ms`;
   return (
     <Dialog.Root
       open={open}
@@ -66,31 +71,34 @@ export function Drawer({
       <Dialog.Portal>
         {!hideBackdrop && (
           <Dialog.Backdrop
-            className="fixed inset-0 z-[1200] bg-black/30 transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0"
-            style={{
-              ...presentationStyles,
-              transitionDuration: `${open ? enterSpeed : exitSpeed}ms`,
-            }}
+            data-slot="drawer-backdrop"
+            className="fixed inset-0 z-[1200] transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0"
+            style={{ ...presentationStyles, transitionDuration }}
           />
         )}
         <Dialog.Popup
+          data-slot="drawer"
+          data-anchor={anchor}
+          data-variant={PaperProps?.elevation === 0 ? "flat" : "raised"}
+          data-surface="page"
           className={cn(
-            "drawer fixed z-[1200] flex flex-col overflow-y-auto bg-white outline-none transition-transform ease-out",
-            PaperProps?.elevation === 0
-              ? ""
-              : "shadow-[0px_8px_10px_-5px_rgba(0,0,0,0.2),0px_16px_24px_2px_rgba(0,0,0,0.14),0px_6px_30px_5px_rgba(0,0,0,0.12)]",
+            "drawer fixed z-[1200] flex flex-col overflow-y-auto transition-transform ease-out",
             panelPosition[anchor],
             PaperProps?.className,
           )}
           style={{
             ...presentationStyles,
             ...PaperProps?.style,
-            transitionDuration: `${open ? enterSpeed : exitSpeed}ms`,
+            transitionDuration,
           }}
         >
-          <Box style={{ width: minWidth, ...(style as object) }}>
+          <div
+            data-slot="drawer-content"
+            className={className}
+            style={{ width: minWidth, ...style }}
+          >
             {children}
-          </Box>
+          </div>
         </Dialog.Popup>
       </Dialog.Portal>
     </Dialog.Root>

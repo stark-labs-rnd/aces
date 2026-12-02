@@ -1,0 +1,141 @@
+/* Articles: cards, listing filters, featured, article page. */
+
+/* Cards (grid + list) and featured cards: image zoom + title color on hover. */
+[data-slot="article-card-media"],
+[data-slot="featured-article-media"] {
+  border-radius: calc(var(--radius-base) * 4);
+  & img {
+    transition: transform 250ms ease;
+  }
+}
+[data-slot="article-card"]:hover [data-slot="article-card-media"] img,
+[data-slot="featured-article"]:hover [data-slot="featured-article-media"] img {
+  transform: scale(1.05);
+}
+[data-slot="article-card-title"] {
+  font-weight: 700;
+  transition: color 250ms ease;
+}
+[data-slot="featured-article-title"] {
+  transition: color 250ms ease;
+}
+[data-slot="featured-article"][data-variant="secondary"]
+  [data-slot="featured-article-title"] {
+  font-weight: 700;
+}
+[data-slot="article-card"]:hover [data-slot="article-card-title"],
+[data-slot="featured-article"]:hover [data-slot="featured-article-title"] {
+  color: var(--color-link);
+}
+[data-slot="article-card-read-time"],
+[data-slot="featured-article-read-time"] {
+  color: var(--color-link);
+  text-decoration: underline;
+}
+
+/* Primary featured card: white panel over the image + round arrow. */
+[data-slot="featured-article-content"][data-surface] {
+  border-radius: calc(var(--radius-base) * 4);
+}
+[data-slot="featured-article-arrow"] {
+  border: 2px solid var(--color-action);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  transition: background-color 200ms;
+}
+[data-slot="featured-article"]:hover [data-slot="featured-article-arrow"] {
+  background: var(--color-accent-soft);
+}
+
+/* Skeletons */
+[data-slot="article-card-skeleton"] {
+  border-radius: calc(var(--radius-base) * 4);
+  background: color-mix(
+    in srgb,
+    var(--color-on-surface) 2%,
+    var(--color-surface-solid)
+  );
+}
+[data-slot="featured-article-skeleton"] {
+  border-radius: calc(var(--radius-base) * 4);
+}
+[data-slot="featured-article-skeleton-media"] {
+  background: color-mix(
+    in srgb,
+    var(--color-on-surface) 6%,
+    var(--color-surface-solid)
+  );
+}
+[data-slot="featured-article-skeleton-content"] {
+  border-radius: calc(var(--radius-base) * 4);
+  background: color-mix(
+    in srgb,
+    var(--color-on-surface) 2%,
+    var(--color-surface-solid)
+  );
+}
+
+/* Listing filters: tag pills. */
+[data-slot="article-tag-toggle"] button {
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius-base) * 4);
+  color: var(--color-on-surface);
+  background: transparent;
+  font-size: var(--text-caption2);
+  text-transform: capitalize;
+  white-space: nowrap;
+  padding: calc(var(--spacing) * 2.5);
+  &[data-selected],
+  &[data-selected]:hover {
+    /* The primitive fills/borders with token utilities (bg-subtle,
+       border-border); retarget the tokens rather than fight the utilities. */
+    --color-subtle: var(--color-action);
+    --color-border: var(--color-action);
+    background: var(--color-action);
+    color: var(--color-on-action);
+  }
+}
+
+/* Grid / list switch. */
+[data-slot="article-display-toggle"] button {
+  width: 40px;
+  height: 40px;
+  padding: calc(var(--spacing) * 3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  color: var(--color-on-surface);
+  text-transform: capitalize;
+  white-space: nowrap;
+  &[data-selected],
+  &[data-selected]:hover {
+    color: var(--color-link);
+    background: var(--color-surface);
+  }
+}
+[data-slot="article-display-toggle-label"] {
+  color: var(--color-on-surface);
+}
+
+/* Article page */
+[data-slot="article-hero"] {
+  border-radius: calc(var(--radius-base) * 4);
+}
+[data-slot="article-back-link"] {
+  color: var(--color-link);
+}
+
+/* Social share: round outlined buttons. */
+[data-slot="social-share-link"] {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  color: var(--color-on-surface);
+  transition: background-color 200ms;
+  &:hover {
+    background: color-mix(
+      in srgb,
+      var(--color-on-surface) 5%,
+      var(--color-surface-solid)
+    );
+  }
+}

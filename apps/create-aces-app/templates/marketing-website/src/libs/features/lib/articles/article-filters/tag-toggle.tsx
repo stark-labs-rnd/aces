@@ -4,8 +4,14 @@ import { useState } from "react";
 
 import { defaultLocale, Locale } from "@aces/i18n";
 import { useGetLocale, useQueryParam } from "@aces/hooks";
-import { palette, shape, spacing, typography } from "@aces/theme";
-import { ScrollBox, Skeleton, ToggleButton, ToggleButtonGroup } from "@aces/ui";
+import {
+  Box,
+  InlineBox,
+  ScrollBox,
+  Skeleton,
+  ToggleButton,
+  ToggleButtonGroup,
+} from "@aces/ui";
 
 import { ArticleTagWithCount } from "../article-types";
 import { getTagParam, Query } from "../config";
@@ -16,9 +22,10 @@ interface TagToggleProps {
   lang: Locale;
 }
 
-const buttonToggleSpacing = 2.5;
-
-/** Tag filter as a row of toggle buttons ("All" + one per tag). */
+/**
+ * Tag filter as a row of toggle buttons ("All" + one per tag).
+ * Looks: skin [data-slot="article-tag-toggle"].
+ */
 export const TagToggle = ({
   tags,
   total,
@@ -52,57 +59,55 @@ export const TagToggle = ({
   }
 
   return (
-    <ScrollBox>
-      <ToggleButtonGroup
-        value={tagSelected}
-        style={{
-          marginX: -buttonToggleSpacing,
-        }}
-      >
-        <TagToggleButton
-          value={allValue}
-          disabled={tagSelected === allValue}
-          onChange={handleTagChange}
-        >
-          {!loading ? (
-            <span
-              dangerouslySetInnerHTML={{
-                __html: `${t.postType.allTags} <strong style="margin-left: 6px;">${total}</strong>`,
-              }}
-            />
-          ) : (
-            <Skeleton variant="text" width="25px" />
-          )}
-        </TagToggleButton>
-        {tags.map((tag) => (
+    <ScrollBox data-slot="article-tag-toggle">
+      <Box className="-mx-2.5">
+        <ToggleButtonGroup value={tagSelected}>
           <TagToggleButton
-            key={tag.id}
-            value={tag.id}
-            disabled={tag.id === tagSelected}
+            value={allValue}
+            disabled={tagSelected === allValue}
             onChange={handleTagChange}
           >
-            {tag.name}{" "}
-            <strong style={{ marginLeft: "6px" }}>{tag.total}</strong>
+            {!loading ? (
+              <span
+                dangerouslySetInnerHTML={{
+                  __html: `${t.postType.allTags} <strong class="ml-1.5">${total}</strong>`,
+                }}
+              />
+            ) : (
+              <Skeleton variant="text" width="25px" />
+            )}
           </TagToggleButton>
-        ))}
-      </ToggleButtonGroup>
+          {tags.map((tag) => (
+            <TagToggleButton
+              key={tag.id}
+              value={tag.id}
+              disabled={tag.id === tagSelected}
+              onChange={handleTagChange}
+            >
+              {tag.name} <strong className="ml-1.5">{tag.total}</strong>
+            </TagToggleButton>
+          ))}
+        </ToggleButtonGroup>
+      </Box>
     </ScrollBox>
   );
 };
 
 const TagToggleSkeleton = ({ tags }: { tags: ArticleTagWithCount[] }) => {
   return (
-    <ScrollBox>
-      <ToggleButtonGroup value="" style={{ marginX: -buttonToggleSpacing }}>
-        <TagToggleButton value={""} disabled>
-          <Skeleton variant="text" width="25px" />
-        </TagToggleButton>
-        {tags.map((tag) => (
-          <TagToggleButton key={tag.id} value={tag.id} disabled>
-            <Skeleton variant="text" width="80px" />
+    <ScrollBox data-slot="article-tag-toggle" data-state="loading">
+      <Box className="-mx-2.5">
+        <ToggleButtonGroup value="">
+          <TagToggleButton value={""} disabled>
+            <Skeleton variant="text" width="25px" />
           </TagToggleButton>
-        ))}
-      </ToggleButtonGroup>
+          {tags.map((tag) => (
+            <TagToggleButton key={tag.id} value={tag.id} disabled>
+              <Skeleton variant="text" width="80px" />
+            </TagToggleButton>
+          ))}
+        </ToggleButtonGroup>
+      </Box>
     </ScrollBox>
   );
 };
@@ -117,6 +122,10 @@ interface TagToggleButtonProps {
   ) => void;
 }
 
+/**
+ * Each button sits in its own spacer so the group renders separate pills
+ * (the group joins adjacent buttons otherwise).
+ */
 const TagToggleButton = ({
   value,
   disabled,
@@ -124,30 +133,13 @@ const TagToggleButton = ({
   onChange,
 }: TagToggleButtonProps) => {
   return (
-    <ToggleButton
-      value={value}
-      disabled={disabled}
-      onChange={onChange}
-      style={{
-        borderRadius: `${shape.borderRadius * spacing}px !important`,
-        border: `1px solid ${palette.border.default} !important`,
-        color: palette.text.primary,
-        marginX: buttonToggleSpacing,
-        textTransform: "capitalize",
-        fontSize: typography.caption2,
-        padding: 2.5,
-        whiteSpace: "nowrap",
-        "&[data-selected], &[data-selected]:hover": {
-          background: palette.primary.main,
-          borderColor: `${palette.primary.main} !important`,
-          color: palette.primary.contrastText,
-        },
-        "&:focus": {
-          outline: "1px solid -webkit-focus-ring-color",
-        },
-      }}
+    <InlineBox
+      data-slot="article-tag-toggle-item"
+      className="mx-2.5 shrink-0 whitespace-nowrap"
     >
-      {children}
-    </ToggleButton>
+      <ToggleButton value={value} disabled={disabled} onChange={onChange}>
+        {children}
+      </ToggleButton>
+    </InlineBox>
   );
 };

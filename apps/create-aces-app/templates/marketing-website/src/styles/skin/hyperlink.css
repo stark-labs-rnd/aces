@@ -1,0 +1,12 @@
+/* Hyperlink (cf-hyperlink): text in the surface color, underlined; link color on hover; icon in the link color. */
+[data-slot="hyperlink"] {
+  color: var(--color-link);
+}
+[data-slot="hyperlink-label"] {
+  color: var(--color-on-surface);
+  text-decoration: underline;
+  transition: color 200ms;
+}
+[data-slot="hyperlink"]:hover [data-slot="hyperlink-label"] {
+  color: var(--color-link);
+}

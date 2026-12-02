@@ -1,5 +1,6 @@
 "use client";
 import { ContentfulLivePreview } from "@contentful/live-preview";
+import { clsx } from "clsx";
 
 import {
   CfAlignment,
@@ -8,9 +9,7 @@ import {
   CfRichText,
 } from "@aces/types";
 import { generateId } from "@aces/utils";
-import { useMediaQuery } from "@aces/hooks";
-import { componentSpacing, palette } from "@aces/theme";
-import { Box, Container, H3, Row, Col, FlexBox } from "@aces/ui";
+import { Box, Container, FlexBox, H3 } from "@aces/ui";
 
 import { CfButton, CfButtonProps } from "../cf-button/render";
 import { CfImage } from "../cf-image/render";
@@ -28,6 +27,20 @@ export interface CfBannerProps extends CfBaseComponent {
   theme: string;
 }
 
+/** Banner theme → section surface (the skin adds the Primary gradient). */
+const SURFACE = {
+  Neutral: "page",
+  Secondary: "alt",
+  Primary: "accent",
+} as const;
+
+/** Row direction per media alignment (mobile: media above the text). */
+const ROW = {
+  Right: "md:flex-row",
+  Left: "md:flex-row-reverse",
+  Center: "md:flex-col-reverse",
+};
+
 export const CfBanner = ({
   internalTitle,
   headline,
@@ -42,56 +55,43 @@ export const CfBanner = ({
   lang,
   preview,
 }: CfBannerProps) => {
-  const color = theme === "Primary" ? "common.white" : "text.primary";
-  const isMobile = useMediaQuery().isSmallerThanMd;
-  const align = mediaAlignment === "Center" ? "center" : "left";
-  const textAlign = mediaAlignment === "Center" ? "Center" : "Left";
+  const isCenter = mediaAlignment === "Center";
+  const align = isCenter ? "center" : "left";
+  const textAlign = isCenter ? "Center" : "Left";
+  const surface = SURFACE[theme as keyof typeof SURFACE] ?? "accent";
 
   return (
     <Box
       id={generateId(internalTitle)}
       data-component={__typename}
-      paddingY={{ xs: componentSpacing.lg, md: componentSpacing.xl }}
-      style={{
-        background:
-          theme === "Neutral"
-            ? palette.common.white
-            : theme === "Secondary"
-              ? palette.tertiary.grayblue
-              : mediaAlignment === "Right"
-                ? palette.gradient.primaryMainLight270
-                : palette.gradient.primaryMainLight90,
-      }}
+      data-slot="banner"
+      data-surface={surface}
+      data-theme={theme?.toLowerCase()}
+      data-align={mediaAlignment?.toLowerCase()}
+      className="py-12 md:py-24"
     >
       <Container>
-        <Row
-          alignItems={"center"}
-          flexDirection={{
-            xs: "column-reverse",
-            md:
-              mediaAlignment === "Right"
-                ? "row"
-                : mediaAlignment === "Left"
-                  ? "row-reverse"
-                  : "column-reverse",
-          }}
-          rowSpacing={8}
+        <FlexBox
+          className={clsx(
+            "flex-col-reverse items-center gap-y-8",
+            ROW[mediaAlignment] ?? ROW.Center,
+          )}
         >
           {(headline || bodyCopy || button) && (
-            <Col size={{ xs: 12, md: mediaAlignment === "Center" ? 8 : 6 }}>
+            <Box className={clsx("w-full", isCenter ? "md:w-2/3" : "md:w-1/2")}>
               <FlexBox
-                maxWidth={mediaAlignment === "Center" ? "none" : "500px"}
-                flexDirection={"column"}
-                alignItems={align}
-                marginLeft={mediaAlignment === "Left" ? "auto" : "0px"}
-                height={"100%"}
-                gap={6}
+                data-slot="banner-content"
+                className={clsx(
+                  "h-full flex-col gap-6",
+                  isCenter ? "items-center" : "max-w-[500px] items-start",
+                  mediaAlignment === "Left" && "ml-auto",
+                )}
               >
                 {headline && (
                   <H3
+                    data-slot="banner-title"
                     align={align}
-                    color={color}
-                    marginBottom={2}
+                    className="mb-2"
                     {...ContentfulLivePreview.getProps({
                       entryId: id,
                       fieldId: "headline",
@@ -104,7 +104,6 @@ export const CfBanner = ({
                 {bodyCopy && (
                   <CfRichTextRenderClient
                     alignment={textAlign}
-                    color={color}
                     richTextDocument={bodyCopy.json}
                     lang={lang}
                     preview={preview}
@@ -117,30 +116,24 @@ export const CfBanner = ({
                 )}
                 {buttonsCollection && buttonsCollection.items.length ? (
                   <FlexBox
-                    gap={5}
-                    flexDirection={{ xs: "column", md: "row" }}
-                    flexWrap={"wrap"}
-                    alignItems={"center"}
-                    width={isMobile ? "100%" : {}}
+                    data-slot="banner-actions"
+                    className="w-full flex-col flex-wrap items-center gap-5 md:w-auto md:flex-row"
                   >
                     {buttonsCollection.items.map((item) => {
                       return (
                         <FlexBox
                           key={generateId(item.internalTitle)}
-                          style={{ flex: 1, width: "100%" }}
+                          className="w-full flex-1 [&_[data-slot=button]]:w-full [&_[data-slot=button]]:justify-between [&_[data-slot=button]]:whitespace-nowrap"
                         >
                           <CfButton
                             key={generateId(item.internalTitle)}
                             internalTitle={item.internalTitle}
-                            ntExperiencesCollection={item.ntExperiencesCollection}
+                            ntExperiencesCollection={
+                              item.ntExperiencesCollection
+                            }
                             title={item.title}
                             link={item.link}
                             buttonStyle={item.buttonStyle}
-                            customStyles={{
-                              width: isMobile ? "100%" : {},
-                              justifyContent: "space-between",
-                              whiteSpace: "nowrap",
-                            }}
                             rightIcon={item.rightIcon}
                             fullWidth={true}
                             fullWidthMobile={true}
@@ -157,25 +150,29 @@ export const CfBanner = ({
                   <></>
                 )}
               </FlexBox>
-            </Col>
+            </Box>
           )}
           {media && (
-            <Col size={{ xs: 12, md: mediaAlignment === "Center" ? 9 : 6 }}>
-              <FlexBox flexDirection={"column"}>
-                <CfImage
-                  internalTitle={media.internalTitle}
-                  image={media.image}
-                  altText={media.altText}
-                  nested={true}
-                  __typename={media.__typename}
-                  id={id}
-                  lang={lang}
-                  preview={preview}
-                />
-              </FlexBox>
-            </Col>
+            <FlexBox
+              data-slot="banner-media"
+              className={clsx(
+                "w-full flex-col",
+                isCenter ? "md:w-3/4" : "md:w-1/2",
+              )}
+            >
+              <CfImage
+                internalTitle={media.internalTitle}
+                image={media.image}
+                altText={media.altText}
+                nested={true}
+                __typename={media.__typename}
+                id={id}
+                lang={lang}
+                preview={preview}
+              />
+            </FlexBox>
           )}
-        </Row>
+        </FlexBox>
       </Container>
     </Box>
   );

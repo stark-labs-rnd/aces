@@ -1,0 +1,30 @@
+/* Pagination: round items; current page filled (tone action) or tinted (tone neutral). */
+[data-slot="pagination-item"] {
+  border-radius: 1rem;
+  color: color-mix(in srgb, var(--color-on-surface) 87%, transparent);
+  transition: background-color 200ms;
+  &:hover {
+    background: color-mix(in srgb, var(--color-on-surface) 4%, transparent);
+  }
+  &:focus-visible {
+    outline: none;
+    background: color-mix(in srgb, var(--color-on-surface) 12%, transparent);
+  }
+  &:disabled {
+    opacity: 0.38;
+    background: transparent;
+  }
+}
+[data-slot="pagination"][data-tone="action"] [aria-current="page"] {
+  --color-border: var(--color-action);
+  background: var(--color-action);
+  color: var(--color-on-action);
+  &:hover {
+    --color-border: var(--color-action-hover);
+    background: var(--color-action-hover);
+  }
+}
+[data-slot="pagination"][data-tone="neutral"] [aria-current="page"] {
+  --color-border: transparent;
+  background: color-mix(in srgb, var(--color-on-surface) 8%, transparent);
+}

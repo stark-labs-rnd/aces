@@ -90,11 +90,8 @@ export const ArticlesSort = ({ lang = defaultLocale }: ArticlesSortProps) => {
   };
 
   return (
-    <FlexBox alignItems={"center"} marginLeft={{ xs: 0, sm: 5 }}>
-      <IconButton
-        onClick={handleOrderByChange}
-        style={{ width: "48px", height: "48px", marginRight: 2 }}
-      >
+    <FlexBox data-slot="article-sort" className="items-center sm:ml-5">
+      <IconButton onClick={handleOrderByChange} className="mr-2 size-12">
         <Icon icon={orderBy === "DESC" ? "South" : "North"} />
       </IconButton>
       <Select

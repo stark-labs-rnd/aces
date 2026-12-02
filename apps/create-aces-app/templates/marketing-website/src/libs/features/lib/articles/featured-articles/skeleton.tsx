@@ -1,28 +1,22 @@
-import { shape } from "@aces/theme";
-import { Box, Col, Divider, FlexBox, Skeleton, Row } from "@aces/ui";
+import { Box, Divider, FlexBox, Skeleton } from "@aces/ui";
 
 export const FeaturedArticlesSkeleton = () => {
   return (
-    <Box marginY={8}>
-      <Skeleton variant="text" width={"240px"} style={{ marginBottom: 4 }} />
-      <Row columnSpacing={4} rowSpacing={7} marginBottom={10}>
-        <Col size={{ xs: 12, md: 8 }}>
+    <Box data-slot="featured-articles-skeleton" className="my-8">
+      <Skeleton variant="text" width={"240px"} className="mb-4" />
+      <Box className="mb-10 grid grid-cols-12 gap-x-4 gap-y-7">
+        <Box className="col-span-12 md:col-span-8">
           <PrimaryFeaturedArticlesCardSkeleton />
-        </Col>
-        <Col size={{ xs: 12, md: 4 }}>
-          <FlexBox
-            flexDirection={"column"}
-            gap={5}
-            justifyContent={"space-between"}
-            height={"100%"}
-          >
+        </Box>
+        <Box className="col-span-12 md:col-span-4">
+          <FlexBox className="h-full flex-col justify-between gap-5">
             <FeaturedArticlsCardSkeleton />
             <FeaturedArticlsCardSkeleton />
             <FeaturedArticlsCardSkeleton />
             <FeaturedArticlsCardSkeleton />
           </FlexBox>
-        </Col>
-      </Row>
+        </Box>
+      </Box>
       <Divider />
     </Box>
   );
@@ -31,42 +25,23 @@ export const FeaturedArticlesSkeleton = () => {
 export const PrimaryFeaturedArticlesCardSkeleton = () => {
   return (
     <FlexBox
-      justifyContent={"center"}
-      borderRadius={shape.borderRadius}
-      flexDirection="column"
-      position={"relative"}
-      style={{
-        height: "100%",
-        overflow: "hidden",
-        maxHeight: "580px",
-      }}
+      data-slot="featured-article-skeleton"
+      data-variant="primary"
+      className="relative h-full max-h-[580px] flex-col justify-center overflow-hidden"
     >
       <Box
-        position={"absolute"}
-        height={"100%"}
-        width={"100%"}
-        style={{
-          backgroundColor: "grey.200",
-        }}
+        data-slot="featured-article-skeleton-media"
+        className="absolute h-full w-full"
       />
       <Box
-        borderRadius={shape.borderRadius}
-        position={"relative"}
-        margin={8}
-        padding={4}
-        width={"50%"}
-        height={"100%"}
-        style={{
-          backgroundColor: "grey.50",
-          minWidth: "450px",
-          zIndex: 2,
-        }}
+        data-slot="featured-article-skeleton-content"
+        className="relative z-[2] m-8 h-full w-1/2 min-w-[450px] p-4"
       >
-        <Skeleton variant="text" width="30%" style={{ marginBottom: 8 }} />
+        <Skeleton variant="text" width="30%" className="mb-8" />
         <Skeleton variant="text" height={"40px"} width="90%" />
         <Skeleton variant="text" height={"40px"} width="80%" />
         <Skeleton variant="text" height={"40px"} width="85%" />
-        <Skeleton variant="text" width="100%" style={{ marginTop: 6 }} />
+        <Skeleton variant="text" width="100%" className="mt-6" />
         <Skeleton variant="text" width="90%" />
         <Skeleton variant="text" width="95%" />
         <Skeleton variant="text" width="92%" />
@@ -77,39 +52,26 @@ export const PrimaryFeaturedArticlesCardSkeleton = () => {
 
 export const FeaturedArticlsCardSkeleton = () => {
   return (
-    <FlexBox flex={1}>
-      <Row columnSpacing={4} rowSpacing={4}>
-        <Col size={{ xs: 6 }}>
+    <FlexBox className="flex-1">
+      <Box className="grid w-full grid-cols-2 gap-4">
+        <Skeleton variant="rounded" height={"100%"} className="min-h-[130px]" />
+        <FlexBox className="h-full flex-col justify-center py-1">
           <Skeleton
-            variant="rounded"
-            height={"100%"}
-            style={{ minHeight: "130px" }}
+            variant="text"
+            height={"12px"}
+            width="45%"
+            className="mb-2"
           />
-        </Col>
-        <Col size={{ xs: 6 }}>
-          <FlexBox
-            flexDirection="column"
-            justifyContent="center"
-            paddingY={1}
-            height="100%"
-          >
-            <Skeleton
-              variant="text"
-              height={"12px"}
-              width="45%"
-              style={{ marginBottom: 2 }}
-            />
-            <Skeleton variant="text" height={"20px"} width="90%" />
-            <Skeleton variant="text" height={"20px"} width="95%" />
-            <Skeleton
-              variant="text"
-              height={"12px"}
-              width="30%"
-              style={{ marginTop: 2 }}
-            />
-          </FlexBox>
-        </Col>
-      </Row>
+          <Skeleton variant="text" height={"20px"} width="90%" />
+          <Skeleton variant="text" height={"20px"} width="95%" />
+          <Skeleton
+            variant="text"
+            height={"12px"}
+            width="30%"
+            className="mt-2"
+          />
+        </FlexBox>
+      </Box>
     </FlexBox>
   );
 };

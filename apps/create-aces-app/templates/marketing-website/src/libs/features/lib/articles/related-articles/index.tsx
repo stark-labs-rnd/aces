@@ -1,5 +1,5 @@
 import { Locale } from "@aces/i18n";
-import { Box, Col, Divider, Row, Text } from "@aces/ui";
+import { Box, Divider, Text } from "@aces/ui";
 
 import { ArticleCard, ArticleCardProps } from "../article-card";
 
@@ -45,17 +45,24 @@ export const RelatedArticlesServer = async ({
 
   if (data.length) {
     return (
-      <Box>
-        <Divider marginY={10} />
+      <Box data-slot="related-articles">
+        <Divider className="my-10" />
         {title ? (
-          <Text.SubtitleSmall marginBottom={5}>{title}</Text.SubtitleSmall>
+          <Text.SubtitleSmall
+            data-slot="related-articles-title"
+            className="mb-5"
+          >
+            {title}
+          </Text.SubtitleSmall>
         ) : null}
-        <Row columnSpacing={5} rowSpacing={7}>
+        <Box
+          data-slot="related-articles-items"
+          className="grid grid-cols-12 gap-x-5 gap-y-7"
+        >
           {data.map((item: ArticleCardProps) => (
-            <Col
+            <Box
               key={item.slug}
-              size={{ xs: 12, sm: 6, lg: 3 }}
-              style={{ display: "flex" }}
+              className="col-span-12 flex sm:col-span-6 lg:col-span-3"
             >
               <ArticleCard
                 featuredImage={item.featuredImage}
@@ -67,9 +74,9 @@ export const RelatedArticlesServer = async ({
                 lang={lang}
                 preview={preview}
               />
-            </Col>
+            </Box>
           ))}
-        </Row>
+        </Box>
       </Box>
     );
   }

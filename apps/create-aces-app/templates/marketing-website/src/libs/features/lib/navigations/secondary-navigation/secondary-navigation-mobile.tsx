@@ -11,10 +11,8 @@ import {
   isCfButton,
   isCfMenuItem,
   MobileMenuItem,
-  mobileMenuPaddingStyle,
 } from "../menus";
 import { useOptimizedNestedList } from "@aces/optimization/nested";
-import { typography } from "@aces/theme";
 
 interface SecondaryNavigationMobileProps extends Pick<
   CfBaseComponent,
@@ -23,6 +21,7 @@ interface SecondaryNavigationMobileProps extends Pick<
   data: (CfMenuItemType | CfButtonProps)[];
 }
 
+/** Secondary navigation, mobile drawer. Hook: mobile-secondary-nav. */
 export const SecondaryNavigationMobile = ({
   data,
   id,
@@ -32,13 +31,14 @@ export const SecondaryNavigationMobile = ({
   const items = useOptimizedNestedList(data);
   return (
     <List
+      data-slot="mobile-secondary-nav"
       {...ContentfulLivePreview.getProps({
         entryId: id,
         fieldId: "secondaryNavigation",
         locale: lang,
       })}
     >
-      <Divider margin={mobileMenuPaddingStyle} />
+      <Divider className="mx-6 my-4" />
 
       {items.map((item, index) => {
         const typename = item.__typename;
@@ -55,11 +55,7 @@ export const SecondaryNavigationMobile = ({
                   key={index}
                   item={item}
                   lang={lang}
-                  fontSize={typography.caption2.fontSize}
-                  style={{
-                    textTransform: "uppercase",
-                    letterSpacing: ".1rem",
-                  }}
+                  variant="secondary"
                 />
               );
             }
@@ -67,7 +63,7 @@ export const SecondaryNavigationMobile = ({
           case "Button":
             if (isCfButton(item)) {
               return (
-                <Box key={index} marginY={2} paddingX={6}>
+                <Box key={index} className="my-2 px-6">
                   <CfButton
                     internalTitle={item.internalTitle}
                     ntExperiencesCollection={item.ntExperiencesCollection}

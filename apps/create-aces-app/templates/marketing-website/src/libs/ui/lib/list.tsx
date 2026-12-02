@@ -1,16 +1,16 @@
 import React from "react";
 
-import type { CustomCssProps } from "@aces/types";
-
 import { Box } from "./box";
 import { cn } from "./system";
+
+/* Hooks: list, list-item, list-item-button (data-state="active" when selected). */
 
 interface ListItemButtonProps {
   alignItems?: "flex-start" | "center";
   selected?: boolean;
   onClick?: React.MouseEventHandler<HTMLElement>;
-  style?: CustomCssProps;
   className?: string;
+  style?: React.CSSProperties;
   children?: React.ReactNode;
 }
 
@@ -26,6 +26,8 @@ export const ListItemButton = ({
     component="div"
     role="button"
     tabIndex={0}
+    data-slot="list-item-button"
+    data-state={selected ? "active" : undefined}
     data-selected={selected ? "" : undefined}
     aria-selected={selected}
     onClick={onClick}
@@ -35,10 +37,9 @@ export const ListItemButton = ({
         (e.currentTarget as HTMLElement).click();
       }
     }}
-    display="flex"
-    alignItems={alignItems}
     className={cn(
-      "relative w-full cursor-pointer px-4 py-2 text-left transition-colors hover:bg-black/[0.04] focus-visible:bg-black/[0.08] focus-visible:outline-none data-[selected]:bg-primary/[0.08]",
+      "relative flex w-full cursor-pointer px-4 py-2 text-left",
+      alignItems === "center" ? "items-center" : "items-start",
       className,
     )}
     style={style}
@@ -53,8 +54,8 @@ interface ListItemProps {
   onClick?: React.MouseEventHandler<HTMLElement>;
   onMouseEnter?: React.MouseEventHandler<HTMLElement>;
   onMouseLeave?: React.MouseEventHandler<HTMLElement>;
-  style?: CustomCssProps;
   className?: string;
+  style?: React.CSSProperties;
   children?: React.ReactNode;
 }
 
@@ -66,10 +67,9 @@ export const ListItem = ({
 }: ListItemProps) => (
   <Box
     component={component}
-    display="flex"
-    alignItems="center"
+    data-slot="list-item"
     className={cn(
-      "relative w-full justify-start text-left",
+      "relative flex w-full items-center justify-start text-left",
       !disablePadding && "px-4 py-2",
       className,
     )}
@@ -79,14 +79,15 @@ export const ListItem = ({
 
 interface ListProps {
   component?: React.ElementType;
-  style?: CustomCssProps;
   className?: string;
+  style?: React.CSSProperties;
   children?: React.ReactNode;
 }
 
 export const List = ({ component = "ul", className, ...rest }: ListProps) => (
   <Box
     component={component}
+    data-slot="list"
     className={cn("relative m-0 list-none py-2 pl-0", className)}
     {...rest}
   />

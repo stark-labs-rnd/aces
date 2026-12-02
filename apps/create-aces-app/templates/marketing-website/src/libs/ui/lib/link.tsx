@@ -1,26 +1,20 @@
-import React, { type CSSProperties } from "react";
+import React from "react";
 import NextLink from "next/link";
 
-import type { CustomCssProps } from "@aces/types";
-
-import { cn, renderSx } from "./system";
-
-type LinkColor =
-  | "inherit"
-  | "primary"
-  | "secondary"
-  | "textPrimary"
-  | "textSecondary"
-  | string;
+import { cn } from "./system";
 
 export interface LinkProps {
   href: string;
   passHref?: boolean;
+  /** Stretch the click target over the nearest positioned ancestor (cards). */
   stretch?: boolean;
   endIcon?: React.ReactNode;
-  /** Kept for API compatibility; NextLink is always used. */
-  linkComponent?: React.ElementType;
-  color?: LinkColor;
+  /**
+   * inherit: the surrounding text color (default)
+   * link:    the link color (--color-link)
+   * muted:   secondary text
+   */
+  tone?: "inherit" | "link" | "muted";
   variant?:
     | "body1"
     | "body2"
@@ -34,23 +28,19 @@ export interface LinkProps {
   target?: string;
   rel?: string;
   className?: string;
-  style?: CustomCssProps;
+  style?: React.CSSProperties;
   children: React.ReactNode;
   ref?: React.Ref<HTMLAnchorElement>;
-  onMouseEnter?: (
-    event: React.MouseEvent<HTMLAnchorElement, MouseEvent>,
-  ) => void;
-  onMouseLeave?: (
-    event: React.MouseEvent<HTMLAnchorElement, MouseEvent>,
-  ) => void;
+  onClick?: (event: React.MouseEvent<HTMLAnchorElement>) => void;
+  onMouseEnter?: (event: React.MouseEvent<HTMLAnchorElement>) => void;
+  onMouseLeave?: (event: React.MouseEvent<HTMLAnchorElement>) => void;
+  [dataAttr: `data-${string}`]: unknown;
 }
 
-const COLORS: Record<string, string> = {
+const TONE = {
   inherit: "text-inherit",
-  primary: "text-primary",
-  secondary: "text-secondary",
-  textPrimary: "text-text",
-  textSecondary: "text-text-secondary",
+  link: "text-link",
+  muted: "text-muted",
 };
 
 const UNDERLINE = {
@@ -63,51 +53,39 @@ export const Link = ({
   href,
   target,
   stretch,
-  color = "inherit",
+  tone = "inherit",
   variant = "body1",
   underline = "none",
   endIcon,
   className,
-  style,
   children,
   rel,
-  ref,
-  "aria-label": ariaLabel,
-  onMouseEnter,
-  onMouseLeave,
-}: LinkProps) => {
-  const { className: sxClass, styles } = renderSx(
-    COLORS[color] ? style : [{ color }, style],
-  );
-  return (
-    <>
-      {styles}
-      <NextLink
-        ref={ref}
-        href={href}
-        target={target}
-        rel={rel ?? (target === "_blank" ? "noopener noreferrer" : undefined)}
-        aria-label={ariaLabel}
-        className={cn(
-          "inline-flex items-center gap-2",
-          stretch ? "static" : "relative",
-          variant !== "inherit" && `typo-${variant}`,
-          COLORS[color],
-          UNDERLINE[underline],
-          sxClass,
-          className,
-        )}
-        onMouseEnter={onMouseEnter}
-        onMouseLeave={onMouseLeave}
-      >
-        <span className="absolute inset-0 z-[1]" />
-        {children}
-        {endIcon && <span className="inline-flex items-center">{endIcon}</span>}
-      </NextLink>
-    </>
-  );
-};
+  passHref: _passHref,
+  ...props
+}: LinkProps) => (
+  <NextLink
+    data-slot="link"
+    data-variant={tone}
+    href={href}
+    target={target}
+    rel={rel ?? (target === "_blank" ? "noopener noreferrer" : undefined)}
+    className={cn(
+      "inline-flex items-center gap-2",
+      stretch ? "static" : "relative",
+      variant !== "inherit" && `typo-${variant}`,
+      TONE[tone],
+      UNDERLINE[underline],
+      className,
+    )}
+    {...props}
+  >
+    {stretch && <span className="absolute inset-0 z-[1]" />}
+    {children}
+    {endIcon && <span className="inline-flex items-center">{endIcon}</span>}
+  </NextLink>
+);
 
+/** Plain NextLink wrapper (no styling) for wrapping custom content. */
 export const LinkWrapper = ({
   href,
   passHref,
@@ -125,7 +103,7 @@ export const LinkWrapper = ({
     target={target}
     rel={rel}
     className={className}
-    style={style as CSSProperties}
+    style={style}
   >
     {children}
   </NextLink>

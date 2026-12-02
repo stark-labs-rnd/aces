@@ -5,20 +5,14 @@ import { NavigationSkeleton } from "../../navigations";
 export const FooterSkeleton = () => {
   return (
     <FlexBox
-      component="header"
-      alignItems="center"
-      justifyContent="center"
-      style={{
-        backgroundColor: "common.white",
-        position: "fixed",
-        top: 0,
-        height: "80px",
-        width: "100%",
-        zIndex: 1000,
-      }}
+      component="footer"
+      data-slot="site-footer"
+      data-surface="page"
+      data-state="loading"
+      className="min-h-20 w-full items-center justify-center py-8 md:py-10"
     >
       <Container>
-        <FlexBox alignItems="center" justifyContent="space-between">
+        <FlexBox className="items-center justify-between">
           <Skeleton width={250} height={48} />
           <NavigationSkeleton />
         </FlexBox>

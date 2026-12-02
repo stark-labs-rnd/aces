@@ -16,6 +16,7 @@ import {
 } from "./commands/optimization.js";
 import { pageAddCommand } from "./commands/page.js";
 import { setupCommand } from "./commands/setup.js";
+import { skinAddCommand, skinEjectCommand, skinRemoveCommand } from "./commands/skin.js";
 import { syncCommand } from "./commands/sync.js";
 import { CliError, log } from "./lib/log.js";
 
@@ -31,9 +32,9 @@ program
   .description("Write .env.local, import the model and seed content, create Live Preview URLs, run doctor")
   .option("--space <id>", "Contentful space ID")
   .option("--environment <id>", "Contentful environment", undefined)
-  .option("--delivery-token <token>", "Content Delivery API token")
-  .option("--preview-token <token>", "Content Preview API token")
-  .option("--management-token <token>", "Content Management API token")
+  .option("--delivery-token <token>", "Content Delivery API token (or CONTENTFUL_DELIVERY_TOKEN)")
+  .option("--preview-token <token>", "Content Preview API token (or CONTENTFUL_PREVIEW_TOKEN)")
+  .option("--management-token <token>", "Content Management API token (or CONTENTFUL_MANAGEMENT_TOKEN; avoids ps/history)")
   .option("--site-url <url>", "Deployed site URL for Live Preview (default: aces.config.ts site.url or http://localhost:3000)")
   .option("--app-id <id>", "App ID: the Apps entry this site reads (aces.config.ts site.appId)")
   .option("-y, --yes", "Never prompt; fail if a value is missing")
@@ -156,6 +157,26 @@ page
   .option("--force", "Allow removing the built-in Article page type")
   .option("-y, --yes", "Don't ask for confirmation")
   .action(pageRemoveCommand);
+
+const skin = program
+  .command("skin")
+  .description("The project's look: the ACES Base skin (src/styles/skin/) or Unstyled");
+skin
+  .command("add <name>")
+  .description("Add a skin (\"base\"): copy its CSS into src/styles/skin/ and import it")
+  .option("--tokens", "also write the skin's token values (colors, fonts) over src/styles/tokens.css and fonts.ts")
+  .option("--overwrite", "replace skin files the project already has")
+  .action(skinAddCommand);
+skin
+  .command("remove")
+  .description("Go Unstyled: delete src/styles/skin/ and its import (src/styles/custom/ is kept)")
+  .option("--tokens", "also reset src/styles/tokens.css and fonts.ts to the neutral Unstyled values")
+  .option("-y, --yes", "don't ask before deleting")
+  .action(skinRemoveCommand);
+skin
+  .command("eject <name>")
+  .description("Move one skin file (e.g. hero) to src/styles/custom/ so it is yours")
+  .action(skinEjectCommand);
 
 program
   .command("doctor")

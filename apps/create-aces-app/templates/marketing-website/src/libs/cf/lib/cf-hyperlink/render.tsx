@@ -1,10 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import { ContentfulLivePreview } from "@contentful/live-preview";
 
 import { CfBaseComponent, CfLinkProps } from "@aces/types";
-import { palette, typography } from "@aces/theme";
 import { FlexBox, Icon, InlineBox } from "@aces/ui";
 
 import { CfLink } from "../cf-link/render";
@@ -17,54 +15,50 @@ export interface CfHyperlinkProps extends CfBaseComponent {
   alignment?: string;
 }
 
+const JUSTIFY: Record<string, string> = {
+  center: "justify-center",
+  right: "justify-end",
+};
+
 export const CfTextLink = (baseline: CfHyperlinkProps) => {
   // Optimization: the visitor's variant of this Hyperlink (no-op when not optimized).
-  const resolved = useOptimizedNested({ ...baseline, sys: { id: baseline.id } });
+  const resolved = useOptimizedNested({
+    ...baseline,
+    sys: { id: baseline.id },
+  });
   // Empty variant: render nothing (checked after the other hooks).
   const hidden = !resolved;
   const current = resolved ?? baseline;
-  const { link, title, alignment, lang } = current === baseline ? baseline : { ...baseline, ...current };
-  const id = current === baseline ? baseline.id : ((current as { sys?: { id: string } }).sys?.id ?? baseline.id);
-  const [hover, setHover] = useState(false);
-  const flexAlignment =
-    alignment === "center"
-      ? "center"
-      : alignment === "right"
-        ? "flex-end"
-        : "flex-start";
+  const { link, title, alignment, lang } =
+    current === baseline ? baseline : { ...baseline, ...current };
+  const id =
+    current === baseline
+      ? baseline.id
+      : ((current as { sys?: { id: string } }).sys?.id ?? baseline.id);
+  const justify = (alignment && JUSTIFY[alignment]) || "justify-start";
 
-  const handleHover = (hover: boolean) => {
-    setHover(hover);
-  };
-
+  // Colors (label, hover, icon) come from the skin: skin/hyperlink.css.
   const content = (
     <FlexBox
-      alignItems="center"
-      justifyContent={flexAlignment}
+      data-slot="hyperlink"
+      data-align={alignment}
       component="span"
-      style={typography.link}
+      className={`items-center ${justify}`}
       {...ContentfulLivePreview.getProps({
         entryId: id,
         fieldId: "title",
         locale: lang,
       })}
     >
-      <InlineBox
-        style={{
-          color: hover ? typography.link.color : palette.text.primary,
-          textDecoration: "underline",
-        }}
-      >
+      <InlineBox data-slot="hyperlink-label" className="underline">
         {title}
       </InlineBox>
       {showsExternalIcon(link) && (
         <Icon
           icon="OpenInNew"
           size={16}
-          marginLeft={2}
-          color={hover ? typography.link.color : "inherit"}
+          className="ml-2"
           aria-label="opens in new window"
-          aria-hidden={false}
           role="img"
         />
       )}
@@ -76,13 +70,7 @@ export const CfTextLink = (baseline: CfHyperlinkProps) => {
   if (hidden) return null;
 
   return (
-    <CfLink
-      link={link}
-      lang={lang}
-      onMouseEnter={() => handleHover(true)}
-      onMouseLeave={() => handleHover(false)}
-      style={{ display: "inline-block" }}
-    >
+    <CfLink link={link} lang={lang} className="inline-block">
       {content}
     </CfLink>
   );

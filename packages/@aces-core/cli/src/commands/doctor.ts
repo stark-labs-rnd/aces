@@ -1,4 +1,5 @@
 import pc from "picocolors";
+import { skinProblems } from "@aces-core/core/skin";
 
 import { cmaClient } from "../lib/contentful.js";
 import { loadProject, type Project } from "../lib/project.js";
@@ -49,6 +50,13 @@ export const runChecks = async (project: Project): Promise<Check[]> => {
     layers.length
       ? { name: "Layered Content Modeling", status: "warn", detail: layers.join("; ") }
       : { name: "Layered Content Modeling", status: "ok" },
+  );
+
+  const skin = skinProblems(project.root, config.ui.skin ?? "none");
+  checks.push(
+    skin.length
+      ? { name: "Skin", status: "warn", detail: skin.join("; ") }
+      : { name: "Skin", status: "ok", detail: config.ui.skin === "none" ? "Unstyled" : "Base" },
   );
 
   const required = [

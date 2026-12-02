@@ -16,12 +16,12 @@ import {
   MenuLink,
 } from "../menus";
 import { useOptimizedNestedList } from "@aces/optimization/nested";
-import { headerFont, typography } from "@aces/theme";
 
 interface MainNavigationProps extends Pick<CfBaseComponent, "id" | "lang"> {
   data: (CfMenuItemType | CfDropDownMenuType | CfButtonProps)[];
 }
 
+/** Desktop main navigation. Hooks: main-nav, main-nav-button. */
 export const MainNavigation = ({ data, id, lang }: MainNavigationProps) => {
   // Optimization: nested Hyperlink / Button variants (no-op when not optimized).
   const items = useOptimizedNestedList(data);
@@ -31,7 +31,9 @@ export const MainNavigation = ({ data, id, lang }: MainNavigationProps) => {
 
   return (
     <FlexBox
-      alignItems="center"
+      component="ul"
+      data-slot="main-nav"
+      className="m-0 list-none items-center p-0"
       {...ContentfulLivePreview.getProps({
         entryId: id,
         fieldId: "mainNavigation",
@@ -50,12 +52,7 @@ export const MainNavigation = ({ data, id, lang }: MainNavigationProps) => {
                     link={item.link}
                     title={item.title}
                     lang={lang}
-                    fontSize={typography.subtitle2.fontSize}
-                    fontFamily={headerFont.style.fontFamily}
-                    style={{
-                      display: "block",
-                      padding: "1.5rem .25rem",
-                    }}
+                    className="block px-1 py-6"
                   />
                 </MenuItem>
               );
@@ -76,7 +73,12 @@ export const MainNavigation = ({ data, id, lang }: MainNavigationProps) => {
           case "Button":
             if (isCfButton(item)) {
               return (
-                <Box key={index} marginY={2} paddingX={2}>
+                <Box
+                  key={index}
+                  component="li"
+                  data-slot="main-nav-button"
+                  className="my-2 px-2"
+                >
                   <CfButton
                     internalTitle={item.internalTitle}
                     ntExperiencesCollection={item.ntExperiencesCollection}

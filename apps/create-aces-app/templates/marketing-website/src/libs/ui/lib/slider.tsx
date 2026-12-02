@@ -4,17 +4,18 @@ import { useEffect, useRef, useState } from "react";
 import { Swiper as ReactSwiper, SwiperSlide, SwiperClass } from "swiper/react";
 import { Autoplay, Pagination, Navigation, Thumbs } from "swiper/modules";
 
-import { ResponsiveSpacing } from "@aces/types";
 import { useMediaQuery } from "@aces/hooks";
-import { alpha, breakpoints, palette } from "@aces/theme";
+import { breakpoints } from "@aces/theme";
 
-import { Box } from "./box";
-import { IconButtonProps, IconButton } from "./icon-button";
+import { IconButton, type IconButtonProps } from "./icon-button";
 import { Icon } from "./icons";
+import { cn } from "./system";
 
-type IconButtonColor = IconButtonProps["color"];
-type IconButtonShape = IconButtonProps["shape"];
-type IconButtonSize = IconButtonProps["size"];
+/*
+ * Swiper carousel. Hooks: slider, slider-button (data-direction).
+ * Swiper's own CSS is unlayered, so the skin styles the bullets through
+ * Swiper's custom properties (--swiper-pagination-*) on [data-slot="slider"].
+ */
 
 interface SliderProps {
   id: string;
@@ -30,15 +31,16 @@ interface SliderProps {
     xl?: number;
   };
   spaceBetween?: number;
-  marginTop?: ResponsiveSpacing;
-  marginBottom?: ResponsiveSpacing;
+  /** Spacing via classes (mt-6, mb-10). */
+  className?: string;
   offsetSlideBoxShadow?: boolean;
-  buttonShape?: IconButtonShape;
+  buttonShape?: IconButtonProps["shape"];
   freeMode?: boolean;
   watchSlidesProgress?: boolean;
   setSlideHeightEqual?: boolean;
   slideHeightOffset?: number;
   thumbsSwiper?: SwiperClass;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   setThumbsSwiper?: (swiper: any) => void;
   children: React.ReactNode[];
 }
@@ -46,10 +48,11 @@ interface SliderProps {
 interface SliderBtnProps {
   id: string;
   direction: "next" | "prev";
-  buttonShape?: IconButtonShape;
-  size?: IconButtonSize;
-  color?: IconButtonColor;
-  style?: object;
+  buttonShape?: IconButtonProps["shape"];
+  size?: IconButtonProps["size"];
+  tone?: IconButtonProps["tone"];
+  variant?: IconButtonProps["variant"];
+  className?: string;
 }
 
 const slidesPerViewDefault = {
@@ -60,38 +63,10 @@ const slidesPerViewDefault = {
   xl: 3,
 };
 
-const bulletStyle = {
-  background: palette.primary.main,
-  "border-radius": 0,
-  display: "inline-block",
-  width: "10%",
-  height: "4px",
-  margin: "0 4px",
-};
-
-const activeBulletStyle = {
-  ...bulletStyle,
-  background: alpha(palette.common.white, 0.75),
-};
-
-const bulletStyleString = Object.entries(bulletStyle)
-  .map(([key, value]) => `${key}:${value}`)
-  .join(";");
-
-const activeBulletStyleString = Object.entries(activeBulletStyle)
-  .map(([key, value]) => `${key}:${value}`)
-  .join(";");
-
 const paginationUI = {
   clickable: true,
-  renderBullet: function (index: number, className: any) {
-    const styleString = className
-      .toString()
-      .includes("swiper-pagination-bullet-active")
-      ? activeBulletStyleString
-      : bulletStyleString;
-    return `<span class="${className}" style="${styleString}"></span>`;
-  },
+  renderBullet: (_index: number, className: string) =>
+    `<span class="${className}" data-slot="slider-bullet"></span>`,
 };
 
 export const Slider = ({
@@ -102,8 +77,7 @@ export const Slider = ({
   loop = false,
   slidesPerView = slidesPerViewDefault,
   spaceBetween = 24,
-  marginTop = { xs: 0 },
-  marginBottom = { xs: 0 },
+  className,
   offsetSlideBoxShadow = false,
   freeMode = false,
   watchSlidesProgress = false,
@@ -112,10 +86,12 @@ export const Slider = ({
   thumbsSwiper,
   setThumbsSwiper,
   children,
+  buttonShape: _buttonShape,
   ...props
 }: SliderProps) => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const sliderRef = useRef<any>(null);
-  const [slideHeight, setSlideHeight] = useState();
+  const [slideHeight, setSlideHeight] = useState<number>();
   const { isSmallerThanMd } = useMediaQuery();
 
   useEffect(() => {
@@ -126,7 +102,7 @@ export const Slider = ({
   }, [sliderRef, isSmallerThanMd]);
 
   return (
-    <Box style={{ marginTop, marginBottom }}>
+    <div data-slot="slider" className={className}>
       <ReactSwiper
         thumbs={{ swiper: thumbsSwiper }}
         modules={[Pagination, Autoplay, Navigation, Thumbs]}
@@ -166,6 +142,7 @@ export const Slider = ({
             spaceBetween: spaceBetween,
           },
         }}
+        // Inline on purpose: Swiper's unlayered CSS sets padding: 0.
         style={{
           padding: offsetSlideBoxShadow ? "0.25rem" : 0,
           paddingBottom: pagination ? "4rem" : "0.5rem",
@@ -183,6 +160,7 @@ export const Slider = ({
         {children.map((child, index) => (
           <SwiperSlide
             key={index}
+            // Inline on purpose: overrides Swiper's height: 100%; min-height is measured.
             style={{
               height: "auto",
               minHeight: slideHeight
@@ -194,7 +172,7 @@ export const Slider = ({
           </SwiperSlide>
         ))}
       </ReactSwiper>
-    </Box>
+    </div>
   );
 };
 
@@ -203,25 +181,25 @@ export const SliderBtn = ({
   direction,
   buttonShape,
   size,
-  color,
-  style,
-}: SliderBtnProps) => {
-  return (
-    <Box>
-      <IconButton
-        id={`${id}-${direction}`}
-        shape={buttonShape}
-        aria-label={direction === "next" ? "next" : "previous"}
-        size={size}
-        color={color}
-        style={style}
-      >
-        {direction === "next" ? (
-          <Icon icon="ChevronRight" />
-        ) : (
-          <Icon icon="ChevronLeft" />
-        )}
-      </IconButton>
-    </Box>
-  );
-};
+  tone,
+  variant,
+  className,
+}: SliderBtnProps) => (
+  <div data-slot="slider-button" data-direction={direction}>
+    <IconButton
+      id={`${id}-${direction}`}
+      shape={buttonShape}
+      aria-label={direction === "next" ? "next" : "previous"}
+      size={size}
+      tone={tone}
+      variant={variant}
+      className={cn(className)}
+    >
+      {direction === "next" ? (
+        <Icon icon="ChevronRight" />
+      ) : (
+        <Icon icon="ChevronLeft" />
+      )}
+    </IconButton>
+  </div>
+);

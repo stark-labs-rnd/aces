@@ -24,6 +24,7 @@ interface MainNavigationMobileSlideTopLevelProps extends Pick<
   data: (CfMenuItemType | CfDropDownMenuType | CfButtonProps)[];
 }
 
+/** Main navigation, mobile drawer. Hook: mobile-main-nav. */
 export const MainNavigationMobileSlideTopLevel = ({
   data,
   id,
@@ -33,6 +34,7 @@ export const MainNavigationMobileSlideTopLevel = ({
   const items = useOptimizedNestedList(data);
   return (
     <Box
+      data-slot="mobile-main-nav"
       {...ContentfulLivePreview.getProps({
         entryId: id,
         fieldId: "mainNavigation",
@@ -60,7 +62,7 @@ export const MainNavigationMobileSlideTopLevel = ({
           case "Button":
             if (isCfButton(item)) {
               return (
-                <Box key={index} marginY={2} paddingX={6}>
+                <Box key={index} className="my-2 px-6">
                   <CfButton
                     internalTitle={item.internalTitle}
                     ntExperiencesCollection={item.ntExperiencesCollection}
@@ -85,4 +87,3 @@ export const MainNavigationMobileSlideTopLevel = ({
     </Box>
   );
 };
-

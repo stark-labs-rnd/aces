@@ -103,8 +103,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-import { CustomCssProps, ResponsiveSpacing } from "@aces/types";
-
 import { InlineBox } from "./box";
 import { cn } from "./system";
 
@@ -454,31 +452,20 @@ enum IconTypeEnum {
 export type IconSize = number | string;
 
 interface IconProps {
+  /** Size and spacing via classes (mr-2, text-xl); color is inherited. */
   className?: string;
-  color?: string;
   icon: keyof typeof IconEnum;
+  /** px number or CSS length; sets font-size (icons are 1em). Default 28. */
   size?: IconSize;
-  marginTop?: ResponsiveSpacing;
-  marginBottom?: ResponsiveSpacing;
-  marginRight?: ResponsiveSpacing;
-  marginLeft?: ResponsiveSpacing;
-  marginY?: ResponsiveSpacing;
-  marginX?: ResponsiveSpacing;
-  style?: CustomCssProps | React.CSSProperties;
+  style?: React.CSSProperties;
   role?: string;
+  "aria-label"?: string;
 }
 
 export const Icon = ({
   className,
-  color,
   icon,
   size,
-  marginTop,
-  marginBottom,
-  marginRight,
-  marginLeft,
-  marginY,
-  marginX,
   style,
   role,
   ...rest
@@ -1128,23 +1115,12 @@ export const Icon = ({
   }
 
   const wrapperProps = {
+    "data-slot": "icon",
     className: cn(
       "inline-flex shrink-0 items-center justify-center leading-none pointer-events-none [&>svg]:h-[1em] [&>svg]:w-[1em]",
       className,
     ),
-    marginTop,
-    marginBottom,
-    marginRight,
-    marginLeft,
-    marginY,
-    marginX,
-    style: [
-      {
-        color: color || "inherit",
-        fontSize: iconSize,
-      },
-      style as CustomCssProps,
-    ] as CustomCssProps,
+    style: { fontSize: iconSize, ...style },
     role,
   };
 

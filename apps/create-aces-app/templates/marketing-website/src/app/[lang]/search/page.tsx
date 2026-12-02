@@ -76,11 +76,11 @@ export default async function SearchPage({
   return (
     <SearchParams queryParam={GlobalSearchQuery}>
       <Container>
-        <Box marginY={8}>
+        <Box className="my-8">
           <SearchPageBreadcrumbs lang={lang} />
         </Box>
       </Container>
-      <Box marginY={10}>
+      <Box data-slot="search-page-bar" className="my-10">
         <Container>
           <SearchBar lang={lang} />
         </Container>

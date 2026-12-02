@@ -3,7 +3,6 @@
 import { useUIState } from "@aces/store";
 
 import { defaultLocale, Locale } from "@aces/i18n";
-import { CustomCssProps } from "@aces/types";
 import { Text, List, ListItem, ListItemButton, Icon, FlexBox } from "@aces/ui";
 import { CfLink } from "@aces/cf/lib/cf-link/render";
 
@@ -11,20 +10,24 @@ import { CfDropDownMenuType, CfMenuItemType } from ".";
 import { useOptimizedNested } from "@aces/optimization/nested";
 import { showsExternalIcon } from "@aces/cf/lib/cf-link/resolve";
 
-export const mobileMenuPaddingStyle = "1rem 1.5rem";
+/** Padding of a mobile menu row ("1rem 1.5rem"). */
+export const mobileMenuPaddingClass = "px-6 py-4";
 
 interface MobileMenuItemProps {
   item: CfMenuItemType;
   lang: Locale;
-  fontSize?: string;
-  style?: CustomCssProps;
+  /**
+   * Skin hook (data-variant on mobile-menu-item): "secondary" is the small
+   * uppercase style of the secondary navigation.
+   */
+  variant?: "default" | "secondary";
 }
 
+/** Mobile drawer link row. Hooks: mobile-menu-item (data-variant). */
 export const MobileMenuItem = ({
   item: baseline,
   lang = defaultLocale,
-  fontSize,
-  style,
+  variant = "default",
 }: MobileMenuItemProps) => {
   // Optimization: the visitor's variant of this Hyperlink (no-op when not optimized).
   const item = useOptimizedNested(baseline);
@@ -37,34 +40,25 @@ export const MobileMenuItem = ({
   if (!item) return null;
 
   return (
-    <CfLink
-      link={item.link}
-      lang={lang}
-      style={{
-        display: "block",
-      }}
-    >
+    <CfLink link={item.link} lang={lang} className="block">
       <ListItem disablePadding>
         <ListItemButton
           onClick={handleDrawerClose}
-          style={{ padding: mobileMenuPaddingStyle, ...style }}
+          className={mobileMenuPaddingClass}
         >
-          <FlexBox alignItems="center">
-            <Text
-              style={{
-                fontSize: fontSize,
-              }}
-            >
-              {item.title}
-            </Text>
+          <FlexBox
+            data-slot="mobile-menu-item"
+            data-variant={variant}
+            className="items-center"
+          >
+            <span data-slot="mobile-menu-item-text">{item.title}</span>
             {showsExternalIcon(item.link) && (
               <Icon
                 icon="OpenInNew"
                 size={16}
-                marginLeft={4}
+                className="ml-4"
                 aria-label="opens in new window"
                 role="img"
-                aria-hidden={false}
               />
             )}
           </FlexBox>
@@ -78,6 +72,7 @@ interface MobileMenuSlideItemProps {
   item: CfDropDownMenuType;
 }
 
+/** Mobile row that opens a dropdown's submenu. Hook: mobile-menu-item. */
 export const MobileMenuSlideItem = ({ item }: MobileMenuSlideItemProps) => {
   const { setMobileMenuSlide, setActiveMenuSlide } = useUIState();
 
@@ -90,14 +85,15 @@ export const MobileMenuSlideItem = ({ item }: MobileMenuSlideItemProps) => {
     <ListItem disablePadding>
       <ListItemButton
         onClick={handleDrawerSlide}
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          padding: mobileMenuPaddingStyle,
-        }}
+        className={`flex items-center justify-between ${mobileMenuPaddingClass}`}
       >
-        <Text>{item.title}</Text>
+        <span
+          data-slot="mobile-menu-item"
+          data-variant="submenu"
+          className="flex-1"
+        >
+          <span data-slot="mobile-menu-item-text">{item.title}</span>
+        </span>
         <Icon icon="ChevronRight" />
       </ListItemButton>
     </ListItem>
@@ -108,20 +104,19 @@ interface MobileMenuSlideMenuItemProps {
   lang: Locale;
 }
 
+/** The open submenu (second panel of the mobile drawer). */
 export const MobileMenuSlideMenuItem = ({
   lang = defaultLocale,
 }: MobileMenuSlideMenuItemProps) => {
   const { activeMenuSlide } = useUIState();
 
   return (
-    <ListItem disablePadding style={{ width: "100%" }}>
-      <List style={{ width: "100%" }}>
-        <ListItem
-          style={{
-            padding: mobileMenuPaddingStyle,
-          }}
-        >
-          <Text.SubtitleSmall>{activeMenuSlide.title}</Text.SubtitleSmall>
+    <ListItem disablePadding className="w-full">
+      <List className="w-full">
+        <ListItem className={mobileMenuPaddingClass}>
+          <Text.SubtitleSmall data-slot="mobile-submenu-title">
+            {activeMenuSlide.title}
+          </Text.SubtitleSmall>
         </ListItem>
         {activeMenuSlide &&
           activeMenuSlide.menuItemsCollection.items.map(

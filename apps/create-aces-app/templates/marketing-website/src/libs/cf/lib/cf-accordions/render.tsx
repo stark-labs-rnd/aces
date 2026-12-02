@@ -4,7 +4,6 @@ import { ContentfulLivePreview } from "@contentful/live-preview";
 
 import { CfBaseComponent, CfImageProps, CfRichText, Nested } from "@aces/types";
 import { generateId } from "@aces/utils";
-import { componentSpacing, palette } from "@aces/theme";
 import {
   Accordion,
   AccordionItem,
@@ -47,9 +46,9 @@ export const CfAccordions = ({
     <Box
       id={generateId(internalTitle)}
       data-component={__typename}
+      data-slot="accordions"
       // "Hide on desktop" via CSS, so the server HTML already matches.
-      display={hideOnDesktop ? { xs: "block", md: "none" } : undefined}
-      marginY={{ xs: componentSpacing.md, md: componentSpacing.lg }}
+      className={`my-8 md:my-12${hideOnDesktop ? " block md:hidden" : ""}`}
     >
       <Container nested={nested}>
         <Accordion
@@ -60,53 +59,41 @@ export const CfAccordions = ({
           })}
         >
           {accordionsCollection.items.map((item) => (
-            <AccordionItem
+            <div
               key={generateId(item.internalTitle)}
-              defaultExpanded={defaultOpen}
-              style={{ marginBottom: 4 }}
+              data-slot="accordions-item"
+              className="mb-4"
             >
-              <AccordionItemTrigger
-                expandIconPosition="end"
-                disableGutters={true}
-                style={{
-                  borderTop: `1px solid ${palette.border.light}`,
-                  borderLeft: `1px solid ${palette.border.light}`,
-                  borderRight: `1px solid ${palette.border.light}`,
-                  borderBottom: `1px solid ${palette.border.default}`,
-                  padding: 4,
-                }}
-              >
-                <FlexBox alignItems={"center"} gap={8}>
-                  {item.icon && (
-                    <CfImage
-                      __typename={item.icon.__typename}
-                      id={item.icon.id}
-                      image={item.icon.image}
-                      altText={item.icon.altText}
-                      internalTitle={item.icon.internalTitle}
-                      nativeImageSize={true}
+              <AccordionItem defaultExpanded={defaultOpen}>
+                <AccordionItemTrigger expandIconPosition="end">
+                  <FlexBox className="items-center gap-8">
+                    {item.icon && (
+                      <CfImage
+                        __typename={item.icon.__typename}
+                        id={item.icon.id}
+                        image={item.icon.image}
+                        altText={item.icon.altText}
+                        internalTitle={item.icon.internalTitle}
+                        nativeImageSize={true}
+                        lang={lang}
+                        preview={preview}
+                        nested
+                      />
+                    )}
+                    {item.headline}
+                  </FlexBox>
+                </AccordionItemTrigger>
+                <AccordionItemContent>
+                  <Box data-slot="accordions-panel" className="py-2">
+                    <CfRichTextRenderClient
+                      richTextDocument={item.bodyCopy.json}
                       lang={lang}
                       preview={preview}
-                      nested
                     />
-                  )}
-                  {item.headline}
-                </FlexBox>
-              </AccordionItemTrigger>
-              <AccordionItemContent
-                style={{
-                  background: palette.grey[200],
-                  paddingY: 6,
-                  paddingX: 4,
-                }}
-              >
-                <CfRichTextRenderClient
-                  richTextDocument={item.bodyCopy.json}
-                  lang={lang}
-                  preview={preview}
-                />
-              </AccordionItemContent>
-            </AccordionItem>
+                  </Box>
+                </AccordionItemContent>
+              </AccordionItem>
+            </div>
           ))}
         </Accordion>
       </Container>

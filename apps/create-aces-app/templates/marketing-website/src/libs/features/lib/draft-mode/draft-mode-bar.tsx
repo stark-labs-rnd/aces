@@ -1,44 +1,26 @@
 import { Box, Button, Container, Text } from "@aces/ui";
 
+/**
+ * Floating "Draft Mode" notice with an exit button.
+ * Hooks: draft-mode-bar, draft-mode-bar-label.
+ */
 export const DraftModeBar = () => {
   return (
-    <Box
-      style={{
-        position: "fixed",
-        bottom: 20,
-        left: "50%",
-        transform: "translateX(-50%)",
-      }}
-    >
+    <Box className="fixed bottom-5 left-1/2 z-[1100] -translate-x-1/2">
       <Container>
         <Box
-          style={{
-            alignItems: "center",
-            backgroundColor: "grey.200",
-            boxShadow: "0 4px 8px rgba(0, 0, 0, 0.25)",
-            borderRadius: "0.25rem",
-            display: "flex",
-            paddingY: 3,
-            paddingLeft: 5,
-          }}
+          data-slot="draft-mode-bar"
+          data-surface="alt"
+          className="flex items-center py-3 pl-5"
         >
-          <Text.Small
-            style={{
-              borderRight: "1px solid",
-              borderColor: "grey.400",
-              paddingRight: 2,
-            }}
-          >
+          <Text.Small data-slot="draft-mode-bar-label" className="pr-2">
             <strong>Draft Mode</strong>
           </Text.Small>
           {/* A full page load, not a client-side link: the route clears the
               Draft Mode cookie and the whole page must re-render without it. */}
-          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- needs a full page load */}
-          <a href="/api/disable-draft">
-            <Button>
-              <Text.Small>Exit Draft Mode</Text.Small>
-            </Button>
-          </a>
+          <Button component="a" href="/api/disable-draft">
+            <Text.Small component="span">Exit Draft Mode</Text.Small>
+          </Button>
         </Box>
       </Container>
     </Box>

@@ -12,16 +12,13 @@ export const ArticleTags = ({ tags }: ArticleTagsProps) => {
   if (!acesConfig.features.articles.tags || !tags?.length) return null;
 
   return (
-    <FlexBox flexWrap="wrap" marginY={6}>
+    <FlexBox data-slot="article-tags" className="my-6 flex-wrap">
       {tags.map((tag) => (
         <Chip
           key={tag.id}
           label={tag.name}
           uppercase={false}
-          style={{
-            marginRight: "16px",
-            marginBottom: { xs: "16px", sm: 0 },
-          }}
+          className="mb-4 mr-4 sm:mb-0"
         />
       ))}
     </FlexBox>

@@ -2,8 +2,7 @@ import React from "react";
 import { draftMode, headers } from "next/headers";
 
 import { LocaleHeader, resolveLocale } from "@aces-core/core/i18n";
-import { headerFont, primaryFont } from "@aces/theme";
-import { FlexBox } from "@aces/ui";
+import { fontVariables } from "@aces/theme";
 import { DraftModeBar, HeaderServer, FooterServer } from "@aces/features";
 
 import { OptimizationRoot } from "@aces/optimization/root";
@@ -40,11 +39,8 @@ export default async function RootLayout({
   const appId = acesConfig.site.appId;
 
   return (
-    <html
-      lang={lang}
-      className={`${headerFont.variable} ${primaryFont.variable}`}
-    >
-      <body className="bg-background" suppressHydrationWarning>
+    <html lang={lang} className={fontVariables}>
+      <body data-surface="page" suppressHydrationWarning>
         {/* Contentful Optimization (a pass-through until installed). It wraps
             header and footer too, so navigation links can be optimized. */}
         <OptimizationRoot preview={isEnabled} lang={lang}>
@@ -54,9 +50,7 @@ export default async function RootLayout({
             preview={isEnabled}
             lang={lang}
           />
-          <FlexBox component="main" flexDirection={"column"} flex={1}>
-            {children}
-          </FlexBox>
+          <main className="flex flex-1 flex-col">{children}</main>
           <FooterServer appId={appId} preview={isEnabled} lang={lang} />
         </OptimizationRoot>
         {isEnabled && <DraftModeBar />}

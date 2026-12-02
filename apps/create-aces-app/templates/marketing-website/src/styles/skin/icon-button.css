@@ -1,0 +1,77 @@
+/* Icon button: icon is currentColor; data-tone picks it, data-variant the fill/ring. */
+[data-slot="icon-button"] {
+  color: var(--color-action);
+  background: transparent;
+  transition:
+    background-color 200ms,
+    border-color 200ms,
+    color 200ms;
+  &[data-tone="inherit"] {
+    color: inherit;
+  }
+  &:focus-visible {
+    outline: 1px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  /* Shape */
+  &[data-shape="circular"] {
+    border-radius: 9999px;
+  }
+  &[data-shape="rounded"] {
+    border-radius: var(--radius-card);
+  }
+  &[data-shape="square"],
+  &[data-shape="rectangular"] {
+    border-radius: 0;
+  }
+
+  /* standard: icon only, tint on hover */
+  &[data-variant="standard"]:hover {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+
+  /* contained: tinted fill */
+  &[data-variant="contained"] {
+    background: color-mix(
+      in srgb,
+      var(--color-action) 33%,
+      var(--color-surface)
+    );
+    &:hover {
+      background: color-mix(
+        in srgb,
+        var(--color-action) 40%,
+        var(--color-surface)
+      );
+    }
+  }
+  &[data-variant="contained"][data-tone="inherit"] {
+    background: var(--color-subtle);
+    &:hover {
+      background: color-mix(in srgb, var(--color-on-surface) 10%, transparent);
+    }
+  }
+
+  /* outlined: ring in the action color, icon in the surface text color */
+  &[data-variant="outlined"] {
+    border: 2px solid var(--color-action);
+    background: var(--color-surface);
+    color: var(--color-on-surface);
+    &:hover {
+      background: color-mix(
+        in srgb,
+        var(--color-action) 33%,
+        var(--color-surface)
+      );
+    }
+  }
+  &[data-variant="outlined"][data-tone="inherit"] {
+    border: 1px solid var(--color-border);
+    background: transparent;
+    color: inherit;
+    &:hover {
+      background: color-mix(in srgb, var(--color-on-surface) 4%, transparent);
+    }
+  }
+}

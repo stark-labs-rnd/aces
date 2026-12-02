@@ -1,6 +1,7 @@
 "use client";
 
 import { ContentfulLivePreview } from "@contentful/live-preview";
+import { clsx } from "clsx";
 
 import {
   CfBaseComponent,
@@ -12,13 +13,7 @@ import {
   WithMock,
 } from "@aces/types";
 import { generateId } from "@aces/utils";
-import {
-  componentSpacing,
-  containerPadding,
-  shape,
-  spacing,
-} from "@aces/theme";
-import { Box, Col, Container, FlexBox, H3, Row, Text } from "@aces/ui";
+import { Box, Container, FlexBox, H3, Text } from "@aces/ui";
 
 import { CfButton, CfButtonProps } from "../cf-button/render";
 import { CfImage } from "../cf-image/render";
@@ -45,6 +40,13 @@ export interface CfLockupProps extends CfBaseComponent, Nested, WithMock {
   mediaBleed?: boolean;
 }
 
+/** Column spans (of 12) per media size, from lg up. */
+const COL_SPAN = {
+  Wide: { content: "lg:col-span-5", media: "lg:col-span-7" },
+  Narrow: { content: "lg:col-span-8", media: "lg:col-span-4" },
+  Default: { content: "lg:col-span-6", media: "lg:col-span-6" },
+};
+
 export const CfLockup = ({
   internalTitle,
   headline,
@@ -63,10 +65,8 @@ export const CfLockup = ({
   mock,
   mockData,
 }: CfLockupProps) => {
-  const colSize = {
-    content: mediaSize === "Wide" ? 5 : mediaSize === "Narrow" ? 8 : 6,
-    media: mediaSize === "Wide" ? 7 : mediaSize === "Narrow" ? 4 : 6,
-  };
+  const colSpan = COL_SPAN[mediaSize] ?? COL_SPAN.Default;
+  const mediaLeft = mediaAlignment === "Left";
 
   if (nested) mediaBleed = false;
 
@@ -74,7 +74,10 @@ export const CfLockup = ({
     <Box
       id={generateId(internalTitle)}
       data-component={__typename}
-      marginY={{ xs: componentSpacing.lg, md: componentSpacing.xxl }}
+      data-slot="lockup"
+      data-align={mediaAlignment?.toLowerCase()}
+      data-size={mediaSize?.toLowerCase()}
+      className="my-12 md:my-34"
       {...ContentfulLivePreview.getProps({
         entryId: id,
         fieldId: "internalTitle",
@@ -82,14 +85,8 @@ export const CfLockup = ({
       })}
     >
       <Container nested={nested}>
-        <Row
-          alignItems="center"
-          columnSpacing={12}
-          flexDirection={{
-            xs: mediaBleed ? "column" : "column-reverse",
-            lg: mediaAlignment === "Left" ? "row-reverse" : "row",
-          }}
-          rowSpacing={4}
+        <Box
+          className="grid grid-cols-12 items-center gap-y-4 lg:gap-x-12"
           {...ContentfulLivePreview.getProps({
             entryId: id,
             fieldId: "mediaAlignment",
@@ -100,19 +97,25 @@ export const CfLockup = ({
             subhead ||
             bodyCopy ||
             (buttonsCollection && buttonsCollection?.items.length > 0)) && (
-            <Col
-              paddingRight={mediaAlignment === "Right" ? { xs: 0, lg: 20 } : {}}
-              paddingLeft={mediaAlignment === "Left" ? { xs: 0, lg: 20 } : {}}
-              size={{ xs: 12, lg: colSize.content }}
+            <Box
+              data-slot="lockup-content"
+              className={clsx(
+                "col-span-12 min-w-0",
+                colSpan.content,
+                // Mobile: text under the media (above it when the media bleeds).
+                mediaBleed ? "order-1" : "order-2",
+                mediaLeft ? "lg:order-2 lg:pl-20" : "lg:order-1 lg:pr-20",
+              )}
             >
               {subhead && (
-                <Text.SubtitleSmall marginBottom={4}>
+                <Text.SubtitleSmall data-slot="lockup-eyebrow" className="mb-4">
                   {subhead}
                 </Text.SubtitleSmall>
               )}
               {headline && (
                 <H3
-                  marginBottom={8}
+                  data-slot="lockup-title"
+                  className="mb-8"
                   {...ContentfulLivePreview.getProps({
                     entryId: id,
                     fieldId: "headline",
@@ -137,10 +140,12 @@ export const CfLockup = ({
               )}
               {buttonsCollection && (
                 <FlexBox
-                  flexDirection={{ xs: "column", lg: "row" }}
-                  flexWrap="wrap"
-                  gap={5}
-                  marginTop={bodyCopy ? 8 : 0}
+                  data-slot="lockup-actions"
+                  className={clsx(
+                    "flex-col flex-wrap gap-5 lg:flex-row",
+                    "[&_[data-slot=button]]:w-full [&_[data-slot=button]]:justify-between",
+                    bodyCopy ? "mt-8" : "mt-0",
+                  )}
                 >
                   {buttonsCollection.items.map((button, index) => {
                     const isCfButton = (
@@ -154,7 +159,9 @@ export const CfLockup = ({
                         <CfButton
                           key={index}
                           internalTitle={button.internalTitle}
-                          ntExperiencesCollection={button.ntExperiencesCollection}
+                          ntExperiencesCollection={
+                            button.ntExperiencesCollection
+                          }
                           title={button.title}
                           link={button.link}
                           buttonStyle={button.buttonStyle}
@@ -163,10 +170,6 @@ export const CfLockup = ({
                           id={button?.sys?.id || ""}
                           preview={preview}
                           lang={lang}
-                          customStyles={{
-                            width: "100%",
-                            justifyContent: "space-between",
-                          }}
                         />
                       );
                     }
@@ -175,38 +178,29 @@ export const CfLockup = ({
                   })}
                 </FlexBox>
               )}
-            </Col>
+            </Box>
           )}
-          <Col size={{ xs: 12, lg: colSize.media }}>
+          <Box
+            className={clsx(
+              "col-span-12 min-w-0",
+              colSpan.media,
+              mediaBleed ? "order-2" : "order-1",
+              mediaLeft ? "lg:order-1" : "lg:order-2",
+            )}
+          >
             {!mock ? (
               <Box
-                style={
+                data-slot="lockup-media"
+                data-variant={mediaBleed ? "bleed" : "default"}
+                className={
                   mediaBleed
-                    ? {
-                        width: {
-                          xs: `calc(100% + ${containerPadding.xs * spacing}px)`,
-                          sm: `calc(100% + ${containerPadding.sm * spacing}px)`,
-                          md: `calc(100% + ${containerPadding.md * spacing}px)`,
-                          lg: `calc(100% + ${containerPadding.lg * spacing}px)`,
-                          xl: `calc(100% + ${containerPadding.xl * spacing}px)`,
-                        },
-                        marginLeft:
-                          mediaAlignment === "Left"
-                            ? {
-                                xs: `-${containerPadding.xs * spacing}px`,
-                                sm: `-${containerPadding.sm * spacing}px`,
-                                md: `-${containerPadding.md * spacing}px`,
-                                lg: `-${containerPadding.lg * spacing}px`,
-                                xl: `-${containerPadding.xl * spacing}px`,
-                              }
-                            : {},
-                      }
-                    : {
-                        borderRadius: shape.borderRadius,
-                        overflow: "hidden",
-                      }
+                    ? // Bleed into the container gutter (see container-page).
+                      clsx(
+                        "w-[calc(100%+20px)] sm:w-[calc(100%+32px)] md:w-[calc(100%+60px)]",
+                        mediaLeft && "-ml-5 sm:-ml-8 md:-ml-15",
+                      )
+                    : "w-full overflow-hidden"
                 }
-                width="100%"
               >
                 {media?.__typename === "Image" && isCfImage(media) && (
                   <CfImage
@@ -220,23 +214,22 @@ export const CfLockup = ({
                     preview={preview}
                   />
                 )}
-                {media?.__typename === "Video" &&
-                  isCfVideo(media) && (
-                    <CfVideo
-                      {...media}
-                      nested={nested}
-                      __typename={media.__typename}
-                      id={media?.sys?.id || ""}
-                      lang={lang}
-                      preview={preview}
-                    />
-                  )}
+                {media?.__typename === "Video" && isCfVideo(media) && (
+                  <CfVideo
+                    {...media}
+                    nested={nested}
+                    __typename={media.__typename}
+                    id={media?.sys?.id || ""}
+                    lang={lang}
+                    preview={preview}
+                  />
+                )}
               </Box>
             ) : (
               <>{mockData}</>
             )}
-          </Col>
-        </Row>
+          </Box>
+        </Box>
       </Container>
     </Box>
   );

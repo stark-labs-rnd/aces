@@ -6,10 +6,11 @@ import { useGetLocale, useQueryParam } from "@aces/hooks";
 import { useArticlesState } from "@aces/store";
 import { defaultLocale, Locale } from "@aces/i18n";
 import { toSingleValueArray } from "@aces/utils";
-import { Box, Col, Row, Text } from "@aces/ui";
+import { Box, Text } from "@aces/ui";
 
 import { fetchArticles } from "./services";
 import { ArticleListingSkeleton } from "./skeleton";
+import { ARTICLE_LISTING_COL, ARTICLE_LISTING_GRID } from "./layout";
 
 import {
   ArticleCard,
@@ -132,60 +133,65 @@ export const ArticleListing = ({
   };
 
   return (
-    <Box marginY={8}>
+    <Box
+      data-slot="article-listing"
+      data-variant={articleListingDisplay}
+      className="my-8"
+    >
       <ArticleListingFilters tags={tags} total={allArticlesTotal} lang={lang} />
-      <Row columnSpacing={5} rowSpacing={7} marginTop={8}>
+      <Box className="mt-8">
         {isLoading ? (
           <ArticleListingSkeleton limit={4} />
+        ) : articles.length ? (
+          <Box
+            data-slot="article-listing-items"
+            className={ARTICLE_LISTING_GRID}
+          >
+            {articles.map((item: ArticleCardProps) => (
+              <Box
+                key={item.slug}
+                className={`flex ${ARTICLE_LISTING_COL[articleListingDisplay]}`}
+              >
+                {articleListingDisplay === "grid" ? (
+                  <ArticleCard
+                    featuredImage={item.featuredImage}
+                    title={item.title}
+                    excerpt={item.excerpt}
+                    bodyCopy={item.bodyCopy}
+                    publishDate={item.publishDate}
+                    slug={item.slug}
+                    lang={lang}
+                    preview={preview}
+                  />
+                ) : (
+                  <ArticleListCard
+                    featuredImage={item.featuredImage}
+                    title={item.title}
+                    excerpt={item.excerpt}
+                    bodyCopy={item.bodyCopy}
+                    publishDate={item.publishDate}
+                    slug={item.slug}
+                    lang={lang}
+                    preview={preview}
+                  />
+                )}
+              </Box>
+            ))}
+          </Box>
         ) : (
-          <>
-            {articles.length ? (
-              <>
-                {articles.map((item: ArticleCardProps) => (
-                  <Col
-                    key={item.slug}
-                    size={
-                      articleListingDisplay === "grid"
-                        ? { xs: 12, sm: 6, md: 4, lg: 3 }
-                        : { xs: 12 }
-                    }
-                    style={{ display: "flex" }}
-                  >
-                    {articleListingDisplay === "grid" ? (
-                      <ArticleCard
-                        featuredImage={item.featuredImage}
-                        title={item.title}
-                        excerpt={item.excerpt}
-                        bodyCopy={item.bodyCopy}
-                        publishDate={item.publishDate}
-                        slug={item.slug}
-                        lang={lang}
-                        preview={preview}
-                      />
-                    ) : (
-                      <ArticleListCard
-                        featuredImage={item.featuredImage}
-                        title={item.title}
-                        excerpt={item.excerpt}
-                        bodyCopy={item.bodyCopy}
-                        publishDate={item.publishDate}
-                        slug={item.slug}
-                        lang={lang}
-                        preview={preview}
-                      />
-                    )}
-                  </Col>
-                ))}
-              </>
-            ) : (
-              <Text.Subtitle marginTop={8} marginBottom={4}>
-                {!loading ? t.postType.noResults : ""}
-              </Text.Subtitle>
-            )}
-          </>
+          <Text.Subtitle
+            data-slot="article-listing-empty"
+            className="mb-4 mt-8"
+          >
+            {!loading ? t.postType.noResults : ""}
+          </Text.Subtitle>
         )}
-      </Row>
-      {isLoadingMore && <ArticleListingSkeleton limit={4} />}
+      </Box>
+      {isLoadingMore && (
+        <Box className="mt-7">
+          <ArticleListingSkeleton limit={4} />
+        </Box>
+      )}
       {total > ArticleListingConfig.ArticlesLimit && (
         <LoadMore
           handleLoadMore={loadMoreArticles}

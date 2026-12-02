@@ -1,34 +1,32 @@
 "use client";
 
 import { useArticlesState } from "@aces/store";
-import { Col, Row } from "@aces/ui";
+import { Box } from "@aces/ui";
 
 import {
   ArticleCardSkeleton,
   ArticleListCardSkeleton,
 } from "../article-card/skeleton";
+import { ARTICLE_LISTING_COL, ARTICLE_LISTING_GRID } from "./layout";
 
 export const ArticleListingSkeleton = ({ limit }: { limit: number }) => {
   const { articleListingDisplay } = useArticlesState();
 
   return (
-    <Row columnSpacing={5} rowSpacing={7}>
+    <Box
+      data-slot="article-listing-skeleton"
+      data-variant={articleListingDisplay}
+      className={ARTICLE_LISTING_GRID}
+    >
       {[...Array(limit)].map((_, index) => (
-        <Col
-          key={index}
-          size={
-            articleListingDisplay === "grid"
-              ? { xs: 12, sm: 6, md: 4, lg: 3 }
-              : { xs: 12 }
-          }
-        >
+        <Box key={index} className={ARTICLE_LISTING_COL[articleListingDisplay]}>
           {articleListingDisplay === "grid" ? (
             <ArticleCardSkeleton />
           ) : (
             <ArticleListCardSkeleton />
           )}
-        </Col>
+        </Box>
       ))}
-    </Row>
+    </Box>
   );
 };
