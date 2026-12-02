@@ -7,7 +7,13 @@
     "dev": "turbo run dev --filter=marketing-website",
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
-    "lint": "turbo run lint"
+    "lint": "turbo run lint",
+    "build:packages": "pnpm -r --filter \"./packages/**\" --filter create-aces-app build",
+    "publish:core": "pnpm --filter @aces-core/core build && pnpm --filter @aces-core/core publish --access public --no-git-checks",
+    "publish:contentful": "pnpm --filter @aces-core/contentful build && pnpm --filter @aces-core/contentful publish --access public --no-git-checks",
+    "publish:cli": "pnpm --filter \"@aces-core/cli...\" build && pnpm --filter @aces-core/cli publish --access public --no-git-checks",
+    "publish:create-aces-app": "pnpm --filter \"create-aces-app...\" build && pnpm --filter create-aces-app publish --access public --no-git-checks",
+    "publish:all": "pnpm build:packages && pnpm -r --filter \"./packages/**\" --filter create-aces-app publish --access public --no-git-checks"
   },
   "devDependencies": {
     "tsx": "^4.20.3",
