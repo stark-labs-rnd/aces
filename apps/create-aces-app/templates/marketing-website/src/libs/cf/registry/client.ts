@@ -3,20 +3,18 @@
 
 import type { ComponentType } from "react";
 
-import {
-  CfAccordionsClient,
-  CfBannerClient,
-  CfCodeEmbedClient,
-  CfGridClient,
-  CfHeaderClient,
-  CfHeroClient,
-  CfImageClient,
-  CfLockupClient,
-  CfQuoteClient,
-  CfRichTextSectionClient,
-  CfTestimonialsClient,
-  CfVideoClient,
-} from "../index";
+import { CfAccordionsClient } from "../lib/cf-accordions/client";
+import { CfBannerClient } from "../lib/cf-banner/client";
+import { CfCodeEmbedClient } from "../lib/cf-code-embed/client";
+import { CfGridClient } from "../lib/cf-grid/client";
+import { CfHeaderClient } from "../lib/cf-header/client";
+import { CfHeroClient } from "../lib/cf-hero/client";
+import { CfImageClient } from "../lib/cf-image/client";
+import { CfLockupClient } from "../lib/cf-lockup/client";
+import { CfQuoteClient } from "../lib/cf-quote/client";
+import { CfRichTextSectionClient } from "../lib/cf-rich-text-section/client";
+import { CfTestimonialsClient } from "../lib/cf-testimonials/client";
+import { CfVideoClient } from "../lib/cf-video/client";
 import type { CfRegistryProps } from "./types";
 
 type Registry = Record<string, ComponentType<CfRegistryProps>>;

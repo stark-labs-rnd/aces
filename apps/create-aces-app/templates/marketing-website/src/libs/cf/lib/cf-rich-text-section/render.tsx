@@ -1,3 +1,4 @@
+import type { ComponentType } from "react";
 import { ContentfulLivePreview } from "@contentful/live-preview";
 
 import {
@@ -12,7 +13,9 @@ import {
 } from "@aces/types";
 import { generateId } from "@aces/utils";
 import { Box, Container, FlexBox } from "@aces/ui";
-import { CfRichTextRender } from "@aces/cf";
+
+import { CfRichTextRenderClient } from "../cf-rich-text-render/client";
+import type { CfRichTextRenderBaseProps } from "../cf-rich-text-render/shared";
 
 export interface CfRichTextSectionProps
   extends CfBaseComponent, Nested, SmallPadding {
@@ -22,6 +25,11 @@ export interface CfRichTextSectionProps
   backgroundColor: "None" | "Neutral" | "Primary" | null;
   bodyCopy: CfRichText;
   border: CfBorderSelector;
+  /**
+   * Rich text renderer. The server component (index.tsx) passes the server
+   * one, so embeds render in the first HTML; Draft Mode uses the client one.
+   */
+  RichText?: ComponentType<CfRichTextRenderBaseProps>;
 }
 
 /** Contentful background → section surface (colors follow automatically). */
@@ -68,6 +76,7 @@ export const CfRichTextSection = ({
   id,
   lang,
   preview,
+  RichText = CfRichTextRenderClient,
 }: CfRichTextSectionProps) => {
   const isNarrow = containerWidth === "Narrow";
   const surface = backgroundColor ? SURFACE[backgroundColor] : undefined;
@@ -102,7 +111,7 @@ export const CfRichTextSection = ({
         <FlexBox
           className={`mx-auto flex-col${isNarrow ? " max-w-[700px]" : ""}`}
         >
-          <CfRichTextRender
+          <RichText
             richTextDocument={bodyCopy.json}
             alignment={alignment}
             lang={lang}

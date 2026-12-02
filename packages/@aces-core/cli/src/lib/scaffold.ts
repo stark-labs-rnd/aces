@@ -38,7 +38,9 @@ export const componentNames = (input: string): ComponentNames => {
 };
 
 const files = (n: ComponentNames): Record<string, string> => ({
-  "index.tsx": `import type { CfFetchById } from "@aces/types";
+  "index.tsx": `import "server-only";
+
+import type { CfFetchById } from "@aces/types";
 
 import { Cf${n.pascal} } from "./render";
 import { fetch${n.pascal}Data } from "./services";
@@ -310,9 +312,9 @@ import {
   useContentfulLiveUpdates,
 } from "@contentful/live-preview/react";
 
-${o.richText ? `import { CfRichTextRenderClient } from "@aces/cf";
+${o.richText ? `import { CfRichTextRenderClient } from "@aces/cf/lib/cf-rich-text-render/client";
 import { Container, H1 } from "@aces/ui";` : `import acesConfig from "@aces/config";
-import { PreviewPageBody } from "@aces/features";`}
+import { PreviewPageBody } from "@aces/features/lib/page-body/page-body-preview";`}
 
 import { fetch${n.pascal}Page } from "./services";
 

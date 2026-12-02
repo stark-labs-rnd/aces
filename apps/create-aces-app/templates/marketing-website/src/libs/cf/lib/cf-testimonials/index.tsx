@@ -1,3 +1,5 @@
+import "server-only";
+
 import type { CfFetchById } from "@aces/types";
 
 import { CfTestimonials } from "./render";

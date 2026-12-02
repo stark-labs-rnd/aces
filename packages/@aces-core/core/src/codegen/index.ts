@@ -8,6 +8,8 @@ export interface RegistryComponent {
   key: string;
   /** Export stem: Cf<name>Server / Cf<name>Client. */
   name?: string;
+  /** Folder under src/libs/cf/lib (e.g. cf-hero). */
+  dir: string;
 }
 
 export const GENERATED_HEADER = (what: string) =>
@@ -16,13 +18,17 @@ export const GENERATED_HEADER = (what: string) =>
 const registryFile = (components: RegistryComponent[], kind: "Server" | "Client") => {
   const sorted = [...components].sort((a, b) => a.key.localeCompare(b.key));
   const exportName = (c: RegistryComponent) => `Cf${c.name ?? c.key}${kind}`;
-  const imports = [...new Set(sorted.map(exportName))].sort();
+  // Import each component by path, never from the @aces/cf barrel: the
+  // barrel re-exports every server component, which would pull server-only
+  // code (next/headers, cookies) into the client graph.
+  const from = (c: RegistryComponent) => (kind === "Server" ? `../lib/${c.dir}` : `../lib/${c.dir}/client`);
+  const imports = [...new Map(sorted.map((c) => [exportName(c), from(c)])).entries()].sort(([a], [b]) => a.localeCompare(b));
   const fn = kind === "Server" ? "cfServerComponents" : "cfClientComponents";
   const purpose = kind === "Server" ? "server components (live site)" : "client components (Draft Mode / Live Preview)";
   return `${GENERATED_HEADER("components")}
 import type { ComponentType } from "react";
 
-${imports.length ? `import {\n${imports.map((i) => `  ${i},`).join("\n")}\n} from "../index";\n` : ""}import type { CfRegistryProps } from "./types";
+${imports.map(([name, path]) => `import { ${name} } from "${path}";\n`).join("")}import type { CfRegistryProps } from "./types";
 
 type Registry = Record<string, ComponentType<CfRegistryProps>>;
 let registry: Registry | undefined;

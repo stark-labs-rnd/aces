@@ -1,4 +1,4 @@
-import { CfButtonProps } from "@aces/cf";
+import type { CfButtonProps } from "@aces/cf/lib/cf-button/render";
 import { CfLinkProps } from "@aces/types";
 
 export type CfMenuItemType = {

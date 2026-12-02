@@ -1,3 +1,5 @@
+import "server-only";
+
 import type { CfFetchById, Nested } from "@aces/types";
 
 import { CfQuote } from "./render";

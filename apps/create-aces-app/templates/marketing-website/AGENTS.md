@@ -31,9 +31,12 @@ The human-facing overview is `README.md`.
    version-matched docs in `node_modules/next/dist/docs/`.
 8. **Model in layers.** Follow Layered Content Modeling (below) for every
    content type you add or change.
-9. **`"use client"` files import cf components by path** (`@aces/cf/lib/cf-image/render`),
-   never from the `@aces/cf` barrel: the barrel includes server components and
-   the server registry, which must not reach the browser bundle.
+9. **`"use client"` files import by path** (`@aces/cf/lib/cf-image/render`,
+   `@aces/features/lib/page-body/page-body-preview`), never from the
+   `@aces/cf` or `@aces/features` barrels: they include server components,
+   which must not reach the browser bundle. Each cf `index.tsx` starts with
+   `import "server-only"`, so a leak fails the build. Server components may
+   then use `cookies()` / `headers()` freely.
 10. **Responsive layout uses CSS breakpoints**, not `useMediaQuery`: the hook is
    `false` on the server, so anything it hides or swaps renders wrong in the
    first HTML and jumps after load. Render both and toggle with responsive

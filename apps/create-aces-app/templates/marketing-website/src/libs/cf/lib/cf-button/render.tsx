@@ -6,11 +6,25 @@ import { useUIState } from "@aces/store";
 import { CfBaseComponent, CfLinkProps, isCfLink } from "@aces/types";
 import { generateId } from "@aces/utils";
 import { Button, ButtonVariant, Icon, IconEnum } from "@aces/ui";
-import { buttonStyles, ButtonStyleType } from "@aces/cf/lib/cf-button/index";
 import { CfLink } from "@aces/cf/lib/cf-link/render";
 import { CfModalClient } from "@aces/cf/lib/cf-modal/index";
 import { useOptimizedNested } from "@aces/optimization/nested";
 import { CfModalProps } from "@aces/cf/lib/cf-modal/render";
+
+export enum ButtonStyleType {
+  Primary = "Primary",
+  PrimaryOutline = "Primary Outline",
+  Knockout = "Knockout",
+  KnockoutOutline = "Knockout Outline",
+}
+
+/** Contentful `buttonStyle` → Button variant (looks come from the skin). */
+export const buttonStyles: Record<ButtonStyleType, ButtonVariant> = {
+  [ButtonStyleType.Primary]: "primary",
+  [ButtonStyleType.PrimaryOutline]: "outline",
+  [ButtonStyleType.Knockout]: "secondary",
+  [ButtonStyleType.KnockoutOutline]: "outline",
+};
 
 export interface CfButtonProps extends CfBaseComponent {
   title: string;
