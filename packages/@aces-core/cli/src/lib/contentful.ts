@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { LAYER_ICONS } from "@aces-core/core/config";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, relative } from "node:path";
@@ -255,6 +255,42 @@ export const prepareImportFile = async (
 export const cmaClient = (creds: CfCredentials) =>
   createClient({ accessToken: creds.managementToken }, { type: "plain" });
 
+type AssetFile = { url?: string; upload?: string; uploadFrom?: unknown };
+
+/**
+ * Upload the bundled asset files ourselves, from memory, and point each asset
+ * at its upload. contentful-import's own upload sends a file stream, and when
+ * Contentful rate-limits the request (429) the SDK retries with the already
+ * consumed stream: an empty body, "Content-Length must be greater than 0".
+ * Bytes in memory are re-sent intact. Files missing locally keep their URL, which
+ * Contentful fetches itself.
+ */
+const uploadLocalAssets = async (creds: CfCredentials, importFile: string, assetsDirectory: string) => {
+  const data = JSON.parse(readFileSync(importFile, "utf8")) as {
+    assets?: { fields?: { file?: Record<string, AssetFile> } }[];
+  };
+  const client = cmaClient(creds);
+  const files = (data.assets ?? []).flatMap((a) => Object.values(a.fields?.file ?? {}));
+  let uploaded = 0;
+  for (const file of files) {
+    const url = file.url ?? file.upload;
+    if (!url || file.uploadFrom) continue;
+    const path = join(assetsDirectory, url.replace(/^(https?:)?\/\//, ""));
+    if (!existsSync(path)) continue;
+    const bytes = readFileSync(path);
+    const upload = await client.upload.create(
+      { spaceId: creds.spaceId, environmentId: creds.environmentId },
+      { file: bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer },
+    );
+    // Keep `url`: the import validates it, and uses uploadFrom when both are set.
+    delete file.upload;
+    file.uploadFrom = { sys: { type: "Link", linkType: "Upload", id: upload.sys.id } };
+    uploaded++;
+  }
+  writeFileSync(importFile, JSON.stringify(data));
+  if (uploaded) log.info(`Uploaded ${uploaded} asset file${uploaded === 1 ? "" : "s"}`);
+};
+
 export const importFile = async (
   creds: CfCredentials,
   contentFile: string,
@@ -272,6 +308,7 @@ export const importFile = async (
     }
   }
   const file = await prepareImportFile(creds, contentFile, mode, appId);
+  if (mode === "content" && assetsDirectory) await uploadLocalAssets(creds, file, assetsDirectory);
   await withReadableErrors(`${mode} import`, () => contentfulImport({
     spaceId: creds.spaceId,
     environmentId: creds.environmentId,
@@ -279,12 +316,9 @@ export const importFile = async (
     contentFile: file,
     ...(mode === "models"
       ? { contentModelOnly: true }
-      : {
-          skipContentModel: true,
-          // Upload bundled asset files instead of having Contentful fetch the
-          // source URLs (some CDNs block Contentful's fetcher).
-          ...(assetsDirectory ? { uploadAssets: true, assetsDirectory } : {}),
-        }),
+      : // Bundled asset files are already uploaded (uploadLocalAssets), so
+        // Contentful doesn't fetch the source URLs (some CDNs block it).
+        { skipContentModel: true }),
   }));
 };
 

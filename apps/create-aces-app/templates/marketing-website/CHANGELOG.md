@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.2.1] - 2026-12-02
+
+### Fixed
+- **Content import: "The Content-Length header must be greater than 0" and "AssetProcessingTimeout".** When Contentful rate-limited an asset upload (429), the SDK retried with the file stream contentful-import had already read, so the retry was empty and the asset never processed. Setup now uploads the bundled asset files itself from memory (a retry re-sends the bytes) and imports the assets with those uploads. Intermittent, more likely on a busy space; re-running `aces setup` (or `aces content import`) after 1.2.0 usually also gets past it.
+
 ## [1.2.0] - 2026-12-02
 
 Fixes from building a personalization demo on 1.1.
