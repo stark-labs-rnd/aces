@@ -1,6 +1,6 @@
 {
   "name": "@aces-core/core",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "ACES framework core: project config, i18n proxy, metadata and utilities.",
   "keywords": [
     "aces",
