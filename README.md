@@ -21,8 +21,8 @@ for architecture, conventions and recipes.
 
 ```bash
 npx create-aces-app my-site                     # or: pnpm create aces-app my-site
-npx create-aces-app my-site --yes --space <id> --delivery-token <cda> \
-  --preview-token <cpa> --management-token <cma>   # unattended
+CONTENTFUL_SPACE_ID=<id> CONTENTFUL_DELIVERY_TOKEN=<cda> CONTENTFUL_PREVIEW_TOKEN=<cpa> \
+  CONTENTFUL_MANAGEMENT_TOKEN=<cma> npx create-aces-app my-site --yes   # unattended
 ```
 
 It asks for the template, which page components to include (`--components
@@ -45,7 +45,8 @@ depend on are added automatically.
 | `--optimization-components` | Components to optimize (keys or titles, `all` or `none`) |
 | `--pm <npm\|pnpm\|yarn\|bun>` | Package manager (default: the one that ran it) |
 | `--no-install` / `--no-git` / `--skip-setup` | Skip install, git init, or `aces setup` |
-| `--space` `--environment` `--delivery-token` `--preview-token` `--management-token` `--site-url` | Passed to `aces setup` |
+| `--skin <none\|base>` | Unstyled (default) or the ACES Base skin; switch later with `aces skin` |
+| `--space` `--environment` `--delivery-token` `--preview-token` `--management-token` `--site-url` | Passed to `aces setup` (or `CONTENTFUL_*` env vars) |
 | `-y, --yes` | Never prompt (CI / harness) |
 | `--local <path>` | Use packages packed from a local ACES repo (framework testing) |
 
