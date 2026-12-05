@@ -1,46 +1,42 @@
-"use client";
+import "server-only";
 
-import { useEffect, useState } from "react";
+import type { ComponentProps } from "react";
 
-import type { CfFetchById } from "@aces/types";
+import type { CfRenderProps } from "@aces/types";
 
-import { CfModal } from "./render";
-import { fetchModalData } from "./services";
+import { CfModalClient } from "./client";
+import { CfModalServer } from "./server";
+import { ModalSkeleton } from "./skeleton";
+import { CfModalUI } from "./ui";
 
-export interface CfModalClientProps extends CfFetchById {}
+export type CfModalProps = CfRenderProps<
+  ComponentProps<typeof CfModalServer>,
+  ComponentProps<typeof CfModalClient>,
+  ComponentProps<typeof CfModalUI>
+>;
 
-export const CfModalClient = ({ id, preview, lang }: CfModalClientProps) => {
-  const [data, setData] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const result = await fetchModalData(id, preview, lang);
-        setData(result);
-      } catch (error) {
-        console.error("Failed to fetch data:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchData();
-  }, [id, preview, lang]);
-
-  if (loading || !data) {
-    return null;
+/**
+ * Modal: the one import for this component. `render` picks the strategy:
+ * "server" (default; fetch on the server, live site), "client" (fetch in the
+ * browser with Live Preview, Draft Mode), "ui" (render data you already have)
+ * or "skeleton". This file is server-only: from a "use client" file import
+ * ./client or ./ui instead.
+ */
+export const CfModal = (props: CfModalProps) => {
+  switch (props.render) {
+    case "client": {
+      const { render, ...rest } = props;
+      return <CfModalClient {...rest} />;
+    }
+    case "ui": {
+      const { render, ...rest } = props;
+      return <CfModalUI {...rest} />;
+    }
+    case "skeleton":
+      return <ModalSkeleton />;
+    default: {
+      const { render, ...rest } = props;
+      return <CfModalServer {...rest} />;
+    }
   }
-
-  return (
-    <CfModal
-      internalTitle={data.internalTitle}
-      modalHeader={data.modalHeader}
-      modalBodyCollection={data.modalBodyCollection}
-      __typename={data.__typename}
-      id={id}
-      lang={lang}
-      preview={preview}
-    />
-  );
 };

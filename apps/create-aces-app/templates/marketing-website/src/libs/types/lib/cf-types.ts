@@ -15,6 +15,25 @@ export interface CfFetchById {
   lang: string;
 }
 
+/**
+ * How a cf component's entry point (its index.tsx) renders:
+ *  - server: fetch on the server, render HTML (live site; the default)
+ *  - client: fetch in the browser with Live Preview updates (Draft Mode)
+ *  - ui: render data you already have, no fetch
+ *  - skeleton: the loading placeholder
+ */
+export type CfRenderMode = "server" | "client" | "ui" | "skeleton";
+
+/**
+ * Props of a cf component entry point: `render` picks the strategy and the
+ * rest of the props follow it (an id to fetch, or the data itself for ui).
+ */
+export type CfRenderProps<Server, Client, UI> =
+  | ({ render?: "server" } & Server)
+  | ({ render: "client" } & Client)
+  | ({ render: "ui" } & UI)
+  | { render: "skeleton" };
+
 export interface CfBaseComponent extends CfTypeName {
   id: string;
   internalTitle: string;

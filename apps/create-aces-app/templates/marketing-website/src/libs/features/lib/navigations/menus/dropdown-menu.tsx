@@ -3,7 +3,7 @@
 import { type Locale } from "@aces/i18n";
 import { CfBaseComponent, Size } from "@aces/types";
 import { DropDownMenu, MenuItem, SubMenu } from "@aces/ui";
-import { CfLink } from "@aces/cf/lib/cf-link/render";
+import { CfLink } from "@aces/cf/lib/cf-link/ui";
 
 import { CfDropDownMenuType, CfMenuItemType } from ".";
 import { useOptimizedNestedList } from "@aces/optimization/nested";

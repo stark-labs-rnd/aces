@@ -5,7 +5,7 @@ import { useContentfulLiveUpdates } from "@contentful/live-preview/react";
 
 import type { CfFetchById, Nested } from "@aces/types";
 
-import { CfGridClientRender } from "./render-client";
+import { CfGridClientUI } from "./ui-client";
 import { fetchGridData } from "./services";
 import { GridSkeleton } from "./skeleton";
 
@@ -32,7 +32,7 @@ export const CfGridClient = ({
   if (!updatedData) return <GridSkeleton />;
 
   return (
-    <CfGridClientRender
+    <CfGridClientUI
       internalTitle={updatedData.internalTitle}
       showDividers={updatedData.showDividers}
       gridColumnCount={updatedData.gridColumnCount}

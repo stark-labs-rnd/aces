@@ -5,7 +5,7 @@ import { useContentfulLiveUpdates } from "@contentful/live-preview/react";
 
 import type { CfFetchById, Nested } from "@aces/types";
 
-import { CfCodeEmbed } from "./render";
+import { CfCodeEmbedUI } from "./ui";
 import { fetchCodeEmbedData } from "./services";
 import { CodeEmbedSkeleton } from "./skeleton";
 
@@ -32,7 +32,7 @@ export const CfCodeEmbedClient = ({
   if (!updatedData) return <CodeEmbedSkeleton />;
 
   return (
-    <CfCodeEmbed
+    <CfCodeEmbedUI
       internalTitle={updatedData.internalTitle}
       embedCode={updatedData.embedCode}
       nested={nested}

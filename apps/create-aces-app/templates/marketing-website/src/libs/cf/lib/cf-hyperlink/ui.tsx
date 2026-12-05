@@ -5,11 +5,11 @@ import { ContentfulLivePreview } from "@contentful/live-preview";
 import { CfBaseComponent, CfLinkProps } from "@aces/types";
 import { FlexBox, Icon, InlineBox } from "@aces/ui";
 
-import { CfLink } from "../cf-link/render";
+import { CfLink } from "../cf-link/ui";
 import { useOptimizedNested } from "@aces/optimization/nested";
 import { showsExternalIcon } from "../cf-link/resolve";
 
-export interface CfHyperlinkProps extends CfBaseComponent {
+export interface CfHyperlinkUIProps extends CfBaseComponent {
   link: CfLinkProps;
   title: string;
   alignment?: string;
@@ -20,7 +20,7 @@ const JUSTIFY: Record<string, string> = {
   right: "justify-end",
 };
 
-export const CfTextLink = (baseline: CfHyperlinkProps) => {
+export const CfHyperlinkUI = (baseline: CfHyperlinkUIProps) => {
   // Optimization: the visitor's variant of this Hyperlink (no-op when not optimized).
   const resolved = useOptimizedNested({
     ...baseline,

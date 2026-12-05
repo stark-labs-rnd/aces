@@ -15,7 +15,7 @@ import {
   Skeleton,
   Text,
 } from "@aces/ui";
-import { CfImageCover, CfImageFill } from "@aces/cf/lib/cf-image/render";
+import { CfImageCover, CfImageFill } from "@aces/cf/lib/cf-image/ui";
 import { pagePath } from "@aces/cf/lib/cf-link/resolve";
 
 export interface FeaturedArticlesCardProps {

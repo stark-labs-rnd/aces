@@ -15,9 +15,9 @@ import {
 } from "@aces/ui";
 
 import { CfRichTextRenderClient } from "../cf-rich-text-render/client";
-import { CfImage } from "../cf-image/render";
+import { CfImageUI } from "../cf-image/ui";
 
-export interface CfAccordionsProps extends CfBaseComponent, Nested {
+export interface CfAccordionsUIProps extends CfBaseComponent, Nested {
   hideOnDesktop: boolean;
   defaultOpen: boolean;
   accordionsCollection: {
@@ -31,7 +31,7 @@ export interface CfAccordionsProps extends CfBaseComponent, Nested {
   };
 }
 
-export const CfAccordions = ({
+export const CfAccordionsUI = ({
   internalTitle,
   hideOnDesktop = false,
   defaultOpen = false,
@@ -41,7 +41,7 @@ export const CfAccordions = ({
   id,
   preview,
   lang,
-}: CfAccordionsProps) => {
+}: CfAccordionsUIProps) => {
   return (
     <Box
       id={generateId(internalTitle)}
@@ -68,7 +68,7 @@ export const CfAccordions = ({
                 <AccordionItemTrigger expandIconPosition="end">
                   <FlexBox className="items-center gap-8">
                     {item.icon && (
-                      <CfImage
+                      <CfImageUI
                         __typename={item.icon.__typename}
                         id={item.icon.id}
                         image={item.icon.image}

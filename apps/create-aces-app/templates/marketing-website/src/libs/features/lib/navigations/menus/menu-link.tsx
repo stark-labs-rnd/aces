@@ -6,7 +6,7 @@ import { defaultLocale } from "@aces/i18n";
 import { CfLinkProps } from "@aces/types";
 import { FlexBox, Icon } from "@aces/ui";
 import { showsExternalIcon } from "@aces/cf/lib/cf-link/resolve";
-import { CfLink } from "@aces/cf/lib/cf-link/render";
+import { CfLink } from "@aces/cf/lib/cf-link/ui";
 
 interface MenuLinkProps {
   link: CfLinkProps;

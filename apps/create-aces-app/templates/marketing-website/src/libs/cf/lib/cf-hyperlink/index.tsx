@@ -1,45 +1,42 @@
 import "server-only";
 
-import type { CfFetchById } from "@aces/types";
+import type { ComponentProps } from "react";
 
-import { CfTextLink } from "./render";
-import { fetchHyperlinkData } from "./services";
+import type { CfRenderProps } from "@aces/types";
+
+import { CfHyperlinkClient } from "./client";
+import { CfHyperlinkServer } from "./server";
 import { HyperlinkSkeleton } from "./skeleton";
+import { CfHyperlinkUI } from "./ui";
 
-export interface CfHyperlinkServerProps extends CfFetchById {
-  alignment?: string;
-}
+export type CfHyperlinkProps = CfRenderProps<
+  ComponentProps<typeof CfHyperlinkServer>,
+  ComponentProps<typeof CfHyperlinkClient>,
+  ComponentProps<typeof CfHyperlinkUI>
+>;
 
-export const CfHyperlinkServer = async ({
-  id,
-  preview,
-  lang,
-  alignment,
-}: CfHyperlinkServerProps) => {
-  let data;
-
-  try {
-    data = await fetchHyperlinkData(id, preview, lang);
-  } catch (error) {
-    console.error("Failed to fetch data:", error);
-    return <HyperlinkSkeleton />;
+/**
+ * Hyperlink: the one import for this component. `render` picks the strategy:
+ * "server" (default; fetch on the server, live site), "client" (fetch in the
+ * browser with Live Preview, Draft Mode), "ui" (render data you already have)
+ * or "skeleton". This file is server-only: from a "use client" file import
+ * ./client or ./ui instead.
+ */
+export const CfHyperlink = (props: CfHyperlinkProps) => {
+  switch (props.render) {
+    case "client": {
+      const { render, ...rest } = props;
+      return <CfHyperlinkClient {...rest} />;
+    }
+    case "ui": {
+      const { render, ...rest } = props;
+      return <CfHyperlinkUI {...rest} />;
+    }
+    case "skeleton":
+      return <HyperlinkSkeleton />;
+    default: {
+      const { render, ...rest } = props;
+      return <CfHyperlinkServer {...rest} />;
+    }
   }
-
-  if (!data) {
-    return <HyperlinkSkeleton />;
-  }
-
-  return (
-    <CfTextLink
-      internalTitle={data.internalTitle}
-      ntExperiencesCollection={data.ntExperiencesCollection}
-      link={data.link}
-      title={data.title}
-      __typename={data.__typename}
-      alignment={alignment}
-      id={data.sys.id}
-      lang={lang}
-      preview={preview}
-    />
-  );
 };

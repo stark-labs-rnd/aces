@@ -10,9 +10,9 @@ import {
 import { generateId } from "@aces/utils";
 import { Box, Container } from "@aces/ui";
 
-import { CfRichTextSectionProps } from "../cf-rich-text-section/render";
-import { CfRichTextSectionServer } from "../cf-rich-text-section";
-import { CfImageServer } from "../cf-image";
+import { CfRichTextSectionUIProps } from "../cf-rich-text-section/ui";
+import { CfRichTextSectionServer } from "../cf-rich-text-section/server";
+import { CfImageServer } from "../cf-image/server";
 import {
   cardSurface,
   gridItemProps,
@@ -20,15 +20,15 @@ import {
   gridVariant,
 } from "./layout";
 
-export interface CfGridProps extends CfBaseComponent, Nested {
+export interface CfGridUIProps extends CfBaseComponent, Nested {
   showDividers: boolean;
   gridColumnCount: number;
   gridItemsStyle: CfGridItemsStyleTypes;
   verticalAlignment: CfVerticalAlignment;
-  listItems: (CfImageProps | CfRichTextSectionProps)[];
+  listItems: (CfImageProps | CfRichTextSectionUIProps)[];
 }
 
-export const CfGrid = ({
+export const CfGridUI = ({
   internalTitle,
   showDividers,
   gridColumnCount,
@@ -40,7 +40,7 @@ export const CfGrid = ({
   id,
   lang,
   preview,
-}: CfGridProps) => {
+}: CfGridUIProps) => {
   return (
     <Box
       id={generateId(internalTitle)}
@@ -62,7 +62,7 @@ export const CfGrid = ({
 
             const isCfRichText = (
               item: any,
-            ): item is CfRichTextSectionProps => {
+            ): item is CfRichTextSectionUIProps => {
               return "backgroundColor" in item;
             };
 

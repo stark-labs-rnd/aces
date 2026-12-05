@@ -7,7 +7,7 @@ files with the real implementation; don't rename them, they are imported by:
 
 - `src/app/layout.tsx` → `OptimizationRoot`
 - `src/proxy.ts` → `withOptimization`
-- `CfButton`, `CfTextLink` and the navigation lists → `useOptimizedNested` / `useOptimizedNestedList` (`nested.tsx`)
+- `CfButtonUI`, `CfHyperlinkUI` and the navigation lists → `useOptimizedNested` / `useOptimizedNestedList` (`nested.tsx`)
 - the rich text renderers → `DynamicTag` / `DynamicTagClient` (`dynamic-tag.tsx`, `dynamic-tag-client.tsx`): the tag's fallback text until installed
 
 Optimized components import `OptimizedBlock` / `OptimizedBlockClient` and

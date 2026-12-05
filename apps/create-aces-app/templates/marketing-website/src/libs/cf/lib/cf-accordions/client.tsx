@@ -5,7 +5,7 @@ import { useContentfulLiveUpdates } from "@contentful/live-preview/react";
 
 import type { CfFetchById, Nested } from "@aces/types";
 
-import { CfAccordions } from "./render";
+import { CfAccordionsUI } from "./ui";
 import { fetchAccordionsData } from "./services";
 import { AccordionsSkeleton } from "./skeleton";
 
@@ -32,7 +32,7 @@ export const CfAccordionsClient = ({
   if (!updatedData) return <AccordionsSkeleton />;
 
   return (
-    <CfAccordions
+    <CfAccordionsUI
       internalTitle={updatedData.internalTitle}
       hideOnDesktop={updatedData.hideOnDesktop}
       defaultOpen={updatedData.defaultOpen}

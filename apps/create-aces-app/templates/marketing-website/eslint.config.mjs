@@ -20,6 +20,8 @@ export default defineConfig([
       // rules; keep them visible as warnings until fetching is reworked.
       "react-hooks/set-state-in-effect": "warn",
       "react-hooks/refs": "warn",
+      // cf entry points drop `render` with `const { render, ...rest } = props`.
+      "@typescript-eslint/no-unused-vars": ["warn", { ignoreRestSiblings: true }],
     },
   },
   {

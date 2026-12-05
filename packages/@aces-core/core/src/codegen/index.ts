@@ -10,6 +10,12 @@ export interface RegistryComponent {
   name?: string;
   /** Folder under src/libs/cf/lib (e.g. cf-hero). */
   dir: string;
+  /**
+   * Pre-1.4 layout: the server component is the folder's index.tsx (there is
+   * no server.tsx). Since 1.4 index.tsx is the entry point with a `render`
+   * prop and the server component lives in server.tsx.
+   */
+  legacy?: boolean;
 }
 
 export const GENERATED_HEADER = (what: string) =>
@@ -21,7 +27,8 @@ const registryFile = (components: RegistryComponent[], kind: "Server" | "Client"
   // Import each component by path, never from the @aces/cf barrel: the
   // barrel re-exports every server component, which would pull server-only
   // code (next/headers, cookies) into the client graph.
-  const from = (c: RegistryComponent) => (kind === "Server" ? `../lib/${c.dir}` : `../lib/${c.dir}/client`);
+  const from = (c: RegistryComponent) =>
+    kind === "Client" ? `../lib/${c.dir}/client` : c.legacy ? `../lib/${c.dir}` : `../lib/${c.dir}/server`;
   const imports = [...new Map(sorted.map((c) => [exportName(c), from(c)])).entries()].sort(([a], [b]) => a.localeCompare(b));
   const fn = kind === "Server" ? "cfServerComponents" : "cfClientComponents";
   const purpose = kind === "Server" ? "server components (live site)" : "client components (Draft Mode / Live Preview)";

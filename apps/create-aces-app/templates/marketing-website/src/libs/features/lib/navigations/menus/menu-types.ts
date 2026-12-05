@@ -1,4 +1,4 @@
-import type { CfButtonProps } from "@aces/cf/lib/cf-button/render";
+import type { CfButtonUIProps } from "@aces/cf/lib/cf-button/ui";
 import { CfLinkProps } from "@aces/types";
 
 export type CfMenuItemType = {
@@ -26,6 +26,6 @@ export const isCfDropDownMenu = (item: any): item is CfDropDownMenuType => {
   return "menuItemsCollection" in item;
 };
 
-export const isCfButton = (item: any): item is CfButtonProps => {
+export const isCfButton = (item: any): item is CfButtonUIProps => {
   return "buttonStyle" in item;
 };

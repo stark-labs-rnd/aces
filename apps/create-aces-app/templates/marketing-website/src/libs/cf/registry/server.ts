@@ -3,18 +3,18 @@
 
 import type { ComponentType } from "react";
 
-import { CfAccordionsServer } from "../lib/cf-accordions";
-import { CfBannerServer } from "../lib/cf-banner";
-import { CfCodeEmbedServer } from "../lib/cf-code-embed";
-import { CfGridServer } from "../lib/cf-grid";
-import { CfHeaderServer } from "../lib/cf-header";
-import { CfHeroServer } from "../lib/cf-hero";
-import { CfImageServer } from "../lib/cf-image";
-import { CfLockupServer } from "../lib/cf-lockup";
-import { CfQuoteServer } from "../lib/cf-quote";
-import { CfRichTextSectionServer } from "../lib/cf-rich-text-section";
-import { CfTestimonialsServer } from "../lib/cf-testimonials";
-import { CfVideoServer } from "../lib/cf-video";
+import { CfAccordionsServer } from "../lib/cf-accordions/server";
+import { CfBannerServer } from "../lib/cf-banner/server";
+import { CfCodeEmbedServer } from "../lib/cf-code-embed/server";
+import { CfGridServer } from "../lib/cf-grid/server";
+import { CfHeaderServer } from "../lib/cf-header/server";
+import { CfHeroServer } from "../lib/cf-hero/server";
+import { CfImageServer } from "../lib/cf-image/server";
+import { CfLockupServer } from "../lib/cf-lockup/server";
+import { CfQuoteServer } from "../lib/cf-quote/server";
+import { CfRichTextSectionServer } from "../lib/cf-rich-text-section/server";
+import { CfTestimonialsServer } from "../lib/cf-testimonials/server";
+import { CfVideoServer } from "../lib/cf-video/server";
 import type { CfRegistryProps } from "./types";
 
 type Registry = Record<string, ComponentType<CfRegistryProps>>;

@@ -1,23 +1,42 @@
 import "server-only";
 
-import type { CfFetchById, Nested } from "@aces/types";
+import type { ComponentProps } from "react";
 
-import { CfQuote } from "./render";
-import { fetchQuoteData } from "./services";
+import type { CfRenderProps } from "@aces/types";
+
+import { CfQuoteClient } from "./client";
+import { CfQuoteServer } from "./server";
 import { QuoteSkeleton } from "./skeleton";
+import { CfQuoteUI } from "./ui";
 
-export interface CfQuoteServerProps extends CfFetchById, Nested {}
+export type CfQuoteProps = CfRenderProps<
+  ComponentProps<typeof CfQuoteServer>,
+  ComponentProps<typeof CfQuoteClient>,
+  ComponentProps<typeof CfQuoteUI>
+>;
 
-/** A Quote as a page body block or a pull quote in rich text. */
-export const CfQuoteServer = async ({ id, preview, lang, nested }: CfQuoteServerProps) => {
-  let data;
-  try {
-    data = await fetchQuoteData(id, preview, lang);
-  } catch (error) {
-    console.error("Failed to fetch data:", error);
-    return <QuoteSkeleton />;
+/**
+ * Quote: the one import for this component. `render` picks the strategy:
+ * "server" (default; fetch on the server, live site), "client" (fetch in the
+ * browser with Live Preview, Draft Mode), "ui" (render data you already have)
+ * or "skeleton". This file is server-only: from a "use client" file import
+ * ./client or ./ui instead.
+ */
+export const CfQuote = (props: CfQuoteProps) => {
+  switch (props.render) {
+    case "client": {
+      const { render, ...rest } = props;
+      return <CfQuoteClient {...rest} />;
+    }
+    case "ui": {
+      const { render, ...rest } = props;
+      return <CfQuoteUI {...rest} />;
+    }
+    case "skeleton":
+      return <QuoteSkeleton />;
+    default: {
+      const { render, ...rest } = props;
+      return <CfQuoteServer {...rest} />;
+    }
   }
-  if (!data) return <QuoteSkeleton />;
-
-  return <CfQuote {...data} nested={nested} id={id} lang={lang} preview={preview} />;
 };

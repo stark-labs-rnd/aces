@@ -7,7 +7,7 @@ import {
   fetchHeaderNavigationsData,
 } from "../navigations/services";
 import type { CfMenuItemType, CfDropDownMenuType } from "../navigations/menus";
-import type { CfButtonProps } from "@aces/cf/lib/cf-button/render";
+import type { CfButtonUIProps } from "@aces/cf/lib/cf-button/ui";
 
 import { fetchHeaderData } from "./header/services";
 import { fetchFooterData } from "./footer/services";
@@ -15,8 +15,8 @@ import type { SocialsProps } from "./socials/render";
 
 /** Items of the Apps entry's navigation collections. */
 export type AppShellMainNavigationItem =
-  CfMenuItemType | CfDropDownMenuType | CfButtonProps;
-export type AppShellSecondaryNavigationItem = CfMenuItemType | CfButtonProps;
+  CfMenuItemType | CfDropDownMenuType | CfButtonUIProps;
+export type AppShellSecondaryNavigationItem = CfMenuItemType | CfButtonUIProps;
 
 /**
  * Everything the site chrome (header + footer) shows, from the Apps entry.

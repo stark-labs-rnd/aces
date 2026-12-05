@@ -5,7 +5,7 @@ import { useContentfulLiveUpdates } from "@contentful/live-preview/react";
 
 import type { CfAlignment, CfFetchById, Nested } from "@aces/types";
 
-import { CfHeader } from "./render";
+import { CfHeaderUI } from "./ui";
 import { fetchHeaderData } from "./services";
 import { HeaderSkeleton } from "./skeleton";
 
@@ -35,7 +35,7 @@ export const CfHeaderClient = ({
   if (!updatedData) return <HeaderSkeleton />;
 
   return (
-    <CfHeader
+    <CfHeaderUI
       internalTitle={updatedData.internalTitle}
       headline={updatedData.headline}
       headerType={updatedData.headerType}

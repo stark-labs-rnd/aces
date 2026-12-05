@@ -5,7 +5,7 @@ import { useContentfulLiveUpdates } from "@contentful/live-preview/react";
 
 import type { CfFetchById, Nested, SmallPadding } from "@aces/types";
 
-import { CfRichTextSection } from "./render";
+import { CfRichTextSectionUI } from "./ui";
 import { fetchRichTextSectionData } from "./services";
 import { RichTextSectionSkeleton } from "./skeleton";
 
@@ -34,7 +34,7 @@ export const CfRichTextSectionClient = ({
   if (!updatedData) return <RichTextSectionSkeleton />;
 
   return (
-    <CfRichTextSection
+    <CfRichTextSectionUI
       internalTitle={updatedData.internalTitle}
       alignment={updatedData.alignment}
       containerWidth={updatedData.containerWidth}

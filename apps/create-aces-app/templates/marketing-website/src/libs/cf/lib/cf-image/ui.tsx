@@ -11,7 +11,7 @@ import { ImageSkeleton } from "./skeleton";
 const join = (...classes: (string | false | null | undefined)[]) =>
   classes.filter(Boolean).join(" ") || undefined;
 
-export const CfImage = ({
+export const CfImageUI = ({
   internalTitle,
   image,
   altText = "",

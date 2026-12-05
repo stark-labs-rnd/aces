@@ -8,9 +8,9 @@ import type { CfAlignment } from "@aces/types";
 import { defaultLocale } from "@aces/i18n";
 import { FlexBox } from "@aces/ui";
 import { cfServerComponents } from "@aces/cf/registry/server";
-import { CfButtonServer } from "@aces/cf/lib/cf-button";
-import { CfHyperlinkServer } from "@aces/cf/lib/cf-hyperlink";
-import { CfImageServer } from "@aces/cf/lib/cf-image";
+import { CfButtonServer } from "@aces/cf/lib/cf-button/server";
+import { CfHyperlinkServer } from "@aces/cf/lib/cf-hyperlink/server";
+import { CfImageServer } from "@aces/cf/lib/cf-image/server";
 import { DynamicTag } from "@aces/optimization/dynamic-tag";
 
 import { fetchRichTextEmbedEntry } from "./services";

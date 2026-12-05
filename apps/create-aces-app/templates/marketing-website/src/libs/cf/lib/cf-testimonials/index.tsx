@@ -1,41 +1,42 @@
 import "server-only";
 
-import type { CfFetchById } from "@aces/types";
+import type { ComponentProps } from "react";
 
-import { CfTestimonials } from "./render";
-import { fetchTestimonialsData } from "./services";
+import type { CfRenderProps } from "@aces/types";
+
+import { CfTestimonialsClient } from "./client";
+import { CfTestimonialsServer } from "./server";
 import { TestimonialsSkeleton } from "./skeleton";
+import { CfTestimonialsUI } from "./ui";
 
-export interface CfTestimonialsServerProps extends CfFetchById {}
+export type CfTestimonialsProps = CfRenderProps<
+  ComponentProps<typeof CfTestimonialsServer>,
+  ComponentProps<typeof CfTestimonialsClient>,
+  ComponentProps<typeof CfTestimonialsUI>
+>;
 
-export const CfTestimonialsServer = async ({
-  id,
-  preview,
-  lang,
-}: CfTestimonialsServerProps) => {
-  let data;
-
-  try {
-    data = await fetchTestimonialsData(id, preview, lang);
-  } catch (error) {
-    console.error("Failed to fetch data:", error);
-    return <TestimonialsSkeleton />;
+/**
+ * Testimonials: the one import for this component. `render` picks the strategy:
+ * "server" (default; fetch on the server, live site), "client" (fetch in the
+ * browser with Live Preview, Draft Mode), "ui" (render data you already have)
+ * or "skeleton". This file is server-only: from a "use client" file import
+ * ./client or ./ui instead.
+ */
+export const CfTestimonials = (props: CfTestimonialsProps) => {
+  switch (props.render) {
+    case "client": {
+      const { render, ...rest } = props;
+      return <CfTestimonialsClient {...rest} />;
+    }
+    case "ui": {
+      const { render, ...rest } = props;
+      return <CfTestimonialsUI {...rest} />;
+    }
+    case "skeleton":
+      return <TestimonialsSkeleton />;
+    default: {
+      const { render, ...rest } = props;
+      return <CfTestimonialsServer {...rest} />;
+    }
   }
-
-  if (!data) {
-    return <TestimonialsSkeleton />;
-  }
-
-  return (
-    <CfTestimonials
-      internalTitle={data.internalTitle}
-      headline={data.headline}
-      quotes={data.quotesCollection?.items ?? []}
-      layout={data.layout}
-      __typename={data.__typename}
-      id={id}
-      lang={lang}
-      preview={preview}
-    />
-  );
 };

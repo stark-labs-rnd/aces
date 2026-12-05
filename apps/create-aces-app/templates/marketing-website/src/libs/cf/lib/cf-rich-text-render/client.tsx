@@ -10,9 +10,9 @@ import { CfImageClient } from "@aces/cf/lib/cf-image/client";
 import { DynamicTagClient } from "@aces/optimization/dynamic-tag-client";
 import { cfClientComponents } from "@aces/cf/registry/client";
 
-import { CfButton } from "../cf-button/render";
+import { CfButtonUI } from "../cf-button/ui";
 import { fetchButton } from "../cf-button/services";
-import { CfTextLink } from "../cf-hyperlink/render";
+import { CfHyperlinkUI } from "../cf-hyperlink/ui";
 import { fetchHyperlinkData } from "../cf-hyperlink/services";
 
 import { fetchRichTextEmbedEntry } from "./services";
@@ -115,7 +115,7 @@ const RichTextEmbedInline = ({
   switch (typename) {
     case "Button":
       return (
-        <CfButton
+        <CfButtonUI
           internalTitle={data.internalTitle}
           ntExperiencesCollection={data.ntExperiencesCollection}
           title={data.title}
@@ -131,7 +131,7 @@ const RichTextEmbedInline = ({
       );
     case "Hyperlink":
       return (
-        <CfTextLink
+        <CfHyperlinkUI
           internalTitle={data.internalTitle}
           ntExperiencesCollection={data.ntExperiencesCollection}
           link={data.link}

@@ -15,26 +15,26 @@ import {
 import { generateId } from "@aces/utils";
 import { Box, Container, FlexBox, H3, Text } from "@aces/ui";
 
-import { CfButton, CfButtonProps } from "../cf-button/render";
-import { CfImage } from "../cf-image/render";
+import { CfButtonUI, CfButtonUIProps } from "../cf-button/ui";
+import { CfImageUI } from "../cf-image/ui";
 import { CfRichTextRenderClient } from "../cf-rich-text-render/client";
-import { CfVideo, CfVideoProps } from "../cf-video/render";
+import { CfVideoUI, CfVideoUIProps } from "../cf-video/ui";
 
 const isCfImage = (media: any): media is CfImageProps => {
   return "image" in media;
 };
 
-const isCfVideo = (media: any): media is CfVideoProps => {
+const isCfVideo = (media: any): media is CfVideoUIProps => {
   return "url" in media || "file" in media;
 };
-export interface CfLockupProps extends CfBaseComponent, Nested, WithMock {
+export interface CfLockupUIProps extends CfBaseComponent, Nested, WithMock {
   headline?: string;
   subhead?: string;
   bodyCopy?: CfRichText;
   buttonsCollection?: {
-    items: CfButtonProps[];
+    items: CfButtonUIProps[];
   };
-  media: CfImageProps | CfVideoProps;
+  media: CfImageProps | CfVideoUIProps;
   mediaSize: CfMediaSize;
   mediaAlignment: CfMediaAlignment;
   mediaBleed?: boolean;
@@ -47,7 +47,7 @@ const COL_SPAN = {
   Default: { content: "lg:col-span-6", media: "lg:col-span-6" },
 };
 
-export const CfLockup = ({
+export const CfLockupUI = ({
   internalTitle,
   headline,
   subhead,
@@ -64,7 +64,7 @@ export const CfLockup = ({
   nested,
   mock,
   mockData,
-}: CfLockupProps) => {
+}: CfLockupUIProps) => {
   const colSpan = COL_SPAN[mediaSize] ?? COL_SPAN.Default;
   const mediaLeft = mediaAlignment === "Left";
 
@@ -150,13 +150,13 @@ export const CfLockup = ({
                   {buttonsCollection.items.map((button, index) => {
                     const isCfButton = (
                       button: any,
-                    ): button is CfButtonProps => {
+                    ): button is CfButtonUIProps => {
                       return "title" in button;
                     };
 
                     if (isCfButton(button) && button.__typename === "Button") {
                       return (
-                        <CfButton
+                        <CfButtonUI
                           key={index}
                           internalTitle={button.internalTitle}
                           ntExperiencesCollection={
@@ -203,7 +203,7 @@ export const CfLockup = ({
                 }
               >
                 {media?.__typename === "Image" && isCfImage(media) && (
-                  <CfImage
+                  <CfImageUI
                     internalTitle={media.internalTitle}
                     image={media.image}
                     altText={media.altText}
@@ -215,7 +215,7 @@ export const CfLockup = ({
                   />
                 )}
                 {media?.__typename === "Video" && isCfVideo(media) && (
-                  <CfVideo
+                  <CfVideoUI
                     {...media}
                     nested={nested}
                     __typename={media.__typename}

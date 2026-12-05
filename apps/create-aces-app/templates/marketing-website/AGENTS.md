@@ -33,11 +33,11 @@ The human-facing overview is `README.md`.
    version-matched docs in `node_modules/next/dist/docs/`.
 8. **Model in layers.** Follow Layered Content Modeling (below) for every
    content type you add or change.
-9. **`"use client"` files import by path** (`@aces/cf/lib/cf-image/render`,
+9. **`"use client"` files import by path** (`@aces/cf/lib/cf-image/ui`,
    `@aces/features/lib/page-body/page-body-preview`), never from the
    `@aces/cf` or `@aces/features` barrels: they include server components,
-   which must not reach the browser bundle. Each cf `index.tsx` starts with
-   `import "server-only"`, so a leak fails the build. Server components may
+   which must not reach the browser bundle. Each cf `index.tsx` (the entry point) and
+   `server.tsx` start with `import "server-only"`, so a leak fails the build. Server components may
    then use `cookies()` / `headers()` freely.
 10. **Responsive layout uses CSS breakpoints**, not `useMediaQuery`: the hook is
    `false` on the server, so anything it hides or swaps renders wrong in the
@@ -112,7 +112,7 @@ experiences**; editors (or a harness) do that in Contentful.
 - **App-owned, per component:** an optimized component fetches its own
   experiences in its own GraphQL query
   (`ntExperiencesCollection { ...NtExperience }` in `services.ts`) and wraps
-  its render in `<OptimizedBlock data={data} …>` (`index.tsx`) /
+  its render in `<OptimizedBlock data={data} …>` (`server.tsx`) /
   `<OptimizedBlockClient …>` (`client.tsx`). The SDK picks the visitor's
   variant from that data (`baselineEntry`); a variant renders through its own
   component by entry ID (variants may be another content type). One query per
@@ -174,7 +174,7 @@ experiences**; editors (or a harness) do that in Contentful.
   Hyperlink`): their shared fragment (`Button` / `Hyperlink` in
   `component-queries.tsx`) then selects the experiences with the variants'
   fields inline (`...ButtonFields`), so every query that spreads it (blocks,
-  navigation) carries them, and `CfButton`, `CfTextLink` and the navigation
+  navigation) carries them, and `CfButtonUI`, `CfHyperlinkUI` and the navigation
   lists swap in the variant with `useOptimizedNested` during render (first
   HTML, no request). Parents pass `ntExperiencesCollection` along with the other
   fields. Limits are 2 experiences × 3 variants: Contentful caps GraphQL query
@@ -219,9 +219,24 @@ Framework packages (versioned, don't copy their code in):
 Every component fetches its own data by entry ID. A page query returns only
 the body's `__typename` + `sys.id` list; the page body renderer looks each
 `__typename` up in the registry and renders that component with the ID. Live
-site uses server components (`index.tsx`); Draft Mode uses client components
+site uses server components (`server.tsx`); Draft Mode uses client components
 (`client.tsx`) with `useContentfulLiveUpdates`, so edits show instantly in
-Contentful's Live Preview.
+Contentful's Live Preview. Both fetch, then render the same `ui.tsx`.
+
+Outside the registry, use a component through its entry point and pick the
+strategy with `render` (default `"server"`):
+
+```tsx
+import { CfHero } from "@aces/cf";
+
+<CfHero id={id} preview={false} lang={lang} />                       // server
+<CfHero render="client" id={id} preview lang={lang} />               // client
+<CfHero render="ui" {...data} id={id} preview={false} lang={lang} /> // no fetch
+<CfHero render="skeleton" />
+```
+
+The entry point is server-only; `"use client"` files import `./client` or
+`./ui` by path (rule 9).
 
 The **App ID** (`site.appId`) selects the **Apps** entry that holds the
 navigation, logo, socials and footer. `create-aces-app` / `aces setup`
@@ -249,7 +264,7 @@ StatStrip: {
   description: "Row of numbers",
   contentType: "statStrip",     // Contentful content type id
   dir: "cf-stat-strip",         // src/libs/cf/lib/<dir>
-  name: "StatStrip",            // optional export stem if ≠ key (CfStatStripServer/Client)
+  name: "StatStrip",            // optional export stem if ≠ key (CfStatStrip, CfStatStripServer/Client/UI)
   owns: ["stat"],               // optional child content types removed with it
   requires: ["Image"],          // optional components it renders
   core: false,                  // true = always installed
@@ -319,9 +334,10 @@ Then fill in the generated files in `src/libs/cf/lib/cf-stat-strip/`:
 | File | Role |
 |---|---|
 | `services.ts` | GraphQL fragment + query by ID (`fetch<Name>Data`). Add fields here |
-| `render.tsx` | `"use client"` presentational component. Add `ContentfulLivePreview.getProps({ entryId, fieldId, locale })` to editable elements |
-| `index.tsx` | Server component: fetch, then render (live site) |
-| `client.tsx` | Client component: fetch + `useContentfulLiveUpdates` (Draft Mode) |
+| `ui.tsx` | `"use client"` presentational component (`Cf<Name>UI`); never fetches. Add `ContentfulLivePreview.getProps({ entryId, fieldId, locale })` to editable elements |
+| `server.tsx` | Server component (`Cf<Name>Server`): fetch, then render the UI (live site) |
+| `client.tsx` | Client component (`Cf<Name>Client`): fetch + `useContentfulLiveUpdates` (Draft Mode) |
+| `index.tsx` | Entry point (`Cf<Name>`): `render="server" \| "client" \| "ui" \| "skeleton"` picks one of the above. Don't edit |
 | `skeleton.tsx` | Loading/fallback state |
 
 Add the same fields to the content type in Contentful (or in
@@ -437,8 +453,8 @@ follow without color props. A light article panel on a dark site is just
    `src/styles/custom/<component>.css` (import it from `src/app/styles.css`
    into `layer(aces-skin)`). The structure already makes every component
    work; you only add the look. Leave `src/styles/structure/` alone.
-4. **Markup**: edit the component's `render.tsx` (the project owns it). Keep
-   `services.ts`, `index.tsx` and `client.tsx` (data, Live Preview,
+4. **Markup**: edit the component's `ui.tsx` (the project owns it). Keep
+   `services.ts`, `index.tsx`, `server.tsx` and `client.tsx` (data, Live Preview,
    Optimization) as they are.
 5. **Chrome**: a different header/footer layout takes `render` on
    `HeaderServer` / `FooterServer` in `src/app/layout.tsx`, which gets the
