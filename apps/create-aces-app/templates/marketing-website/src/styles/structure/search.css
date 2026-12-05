@@ -1,0 +1,34 @@
+/* Search: bar, result cards and rows (hover states). */
+
+[data-slot="search-bar"] [data-slot="input"] {
+  background: color-mix(
+    in srgb,
+    var(--color-on-surface) 5%,
+    var(--color-surface-solid)
+  );
+  border-radius: var(--radius-control);
+  padding-left: var(--spacing);
+}
+
+[data-slot="search-result-card"] {
+  & [data-slot="card"] {
+    border-radius: var(--radius-base);
+    transition: background-color 80ms ease;
+  }
+  &:hover [data-slot="card"] {
+    background: color-mix(
+      in srgb,
+      var(--color-on-surface) 5%,
+      var(--color-surface-solid)
+    );
+  }
+  & [data-slot="search-result-title"] {
+    transition: color 80ms ease;
+  }
+  &:hover [data-slot="search-result-title"] {
+    color: var(--color-link);
+  }
+}
+[data-slot="search-result"] a:hover [data-slot="search-result-title"] {
+  color: var(--color-link);
+}

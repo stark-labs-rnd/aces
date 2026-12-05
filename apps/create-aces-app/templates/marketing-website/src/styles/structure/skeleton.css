@@ -3,6 +3,6 @@
   --color-subtle: color-mix(in srgb, var(--color-on-surface) 11%, transparent);
   &[data-variant="rounded"],
   &[data-variant="text"] {
-    border-radius: 4px;
+    border-radius: var(--radius-base);
   }
 }

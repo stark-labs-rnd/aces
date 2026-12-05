@@ -1,16 +1,8 @@
-/* Card */
+/* Card (Base look): a hairline panel; raised cards get the docs' long soft shadow. */
 [data-slot="card"] {
-  background: var(--color-surface);
-  color: var(--color-on-surface);
-  border-radius: var(--radius-base);
-  box-shadow: 0 2px 8px 0 rgb(98 122 153 / 0.16);
+  border: 1px solid var(--color-border);
 }
 [data-slot="card"][data-variant="raised"] {
-  box-shadow:
-    0 5px 5px -3px rgb(0 0 0 / 0.2),
-    0 8px 10px 1px rgb(0 0 0 / 0.14),
-    0 3px 14px 2px rgb(0 0 0 / 0.12);
-}
-[data-slot="card-action-area"]:hover {
-  background: var(--color-subtle);
+  border-color: transparent;
+  box-shadow: 0 30px 80px -30px rgb(15 18 32 / 0.45);
 }

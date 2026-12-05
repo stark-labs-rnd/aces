@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { confirm } from "@inquirer/prompts";
 
-import { addSkin, ejectSkinFile, removeSkin, skinPaths, skinState } from "@aces-core/core/skin";
+import { addSkin, addStructure, ejectSkinFile, removeSkin, skinPaths, skinState, structureState } from "@aces-core/core/skin";
 
 import { editConfig, section } from "../lib/config-edit.js";
 import { CliError, log } from "../lib/log.js";
@@ -32,10 +32,31 @@ export interface SkinAddOptions {
   overwrite?: boolean;
 }
 
-/** `aces skin add base`: copy the Base skin into src/styles/skin/ and import it. */
+/** The structure layer every project has (1.3+); `add base` and `add structure` make sure it's there. */
+const ensureStructure = (root: string, overwrite?: boolean) => {
+  const source = join(TEMPLATES, "structure");
+  if (!existsSync(source)) throw new CliError(`Structure files missing from @aces-core/cli (${source}).`);
+  const before = structureState(root);
+  const written = addStructure(root, source, { overwrite });
+  if (written.length) log.ok(`src/styles/structure/: ${written.length} file(s) added`);
+  if (!before.imported) log.ok("src/app/styles.css imports the structure (layer aces-structure)");
+  return written;
+};
+
+/**
+ * `aces skin add base`: copy the Base skin (the ACES look) into src/styles/skin/ and import it.
+ * `aces skin add structure`: add the structure layer (how components work) to a project from before 1.3.
+ */
 export async function skinAddCommand(name: string, opts: SkinAddOptions) {
-  if (name !== "base") throw new CliError(`Unknown skin "${name}". Available: base`);
+  if (name !== "base" && name !== "structure") throw new CliError(`Unknown skin "${name}". Available: base, structure`);
   const project = await loadProject();
+  if (name === "structure") {
+    const written = ensureStructure(project.root, opts.overwrite);
+    if (!written.length && structureState(project.root).imported)
+      log.ok("src/styles/structure/ already has every file (use --overwrite to replace them)");
+    return;
+  }
+  ensureStructure(project.root);
   const source = join(TEMPLATES, "base", "skin");
   if (!existsSync(source)) throw new CliError(`Skin files missing from @aces-core/cli (${source}).`);
   const written = addSkin(project.root, source, {
@@ -58,7 +79,7 @@ export interface SkinRemoveOptions {
   yes?: boolean;
 }
 
-/** `aces skin remove`: go Unstyled (delete src/styles/skin/ and its import). */
+/** `aces skin remove`: go Unstyled (delete src/styles/skin/ and its import; the structure stays). */
 export async function skinRemoveCommand(opts: SkinRemoveOptions) {
   const project = await loadProject();
   const p = skinPaths(project.root);
@@ -74,7 +95,7 @@ export async function skinRemoveCommand(opts: SkinRemoveOptions) {
     }
   }
   removeSkin(project.root, { tokens: opts.tokens ? tokenFiles("unstyled") : undefined });
-  log.ok("Removed src/styles/skin/ and its import (src/styles/custom/ is kept)");
+  log.ok("Removed src/styles/skin/ and its import (src/styles/structure/ and src/styles/custom/ are kept)");
   if (opts.tokens) log.ok("Unstyled tokens written to src/styles/tokens.css and fonts to src/libs/theme/lib/fonts.ts");
   await setConfigSkin(project.root, "none");
 }

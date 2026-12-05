@@ -1,0 +1,43 @@
+/*
+ * ACES structure: how every component works, in every project (Base skin or
+ * Unstyled). Fills, borders, spacing, hover/focus/selected states, scrims and
+ * elevation for floating panels, all from tokens, with no look of its own:
+ * radii come from --radius-*, colors from the surface/action tokens, fonts
+ * from --font-*. Imported by src/app/styles.css into layer(aces-structure),
+ * under the skin (aces-skin) and Tailwind, so the skin, custom/ and classes
+ * all win. The project owns these files; restyle in the skin or custom/.
+ */
+
+/* UI primitives (src/libs/ui) */
+@import "./button.css";
+@import "./icon-button.css";
+@import "./card.css";
+@import "./chip.css";
+@import "./accordion.css";
+@import "./form-controls.css";
+@import "./menu.css";
+@import "./overlays.css";
+@import "./tabs.css";
+@import "./toggle-button.css";
+@import "./tooltip.css";
+@import "./pagination.css";
+@import "./skeleton.css";
+@import "./slider.css";
+@import "./display.css";
+
+/* Contentful components (src/libs/cf) */
+@import "./hero.css";
+@import "./lockup.css";
+@import "./grid.css";
+@import "./rich-text-section.css";
+@import "./prose.css";
+@import "./media.css";
+@import "./hyperlink.css";
+
+/* Features (src/libs/features, src/app) */
+@import "./site-header.css";
+@import "./site-footer.css";
+@import "./navigation.css";
+@import "./articles.css";
+@import "./search.css";
+@import "./draft-mode.css";

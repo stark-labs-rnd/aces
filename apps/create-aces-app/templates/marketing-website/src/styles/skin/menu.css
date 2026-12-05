@@ -1,31 +1,11 @@
-/* Navigation menus: hover tint, heading font on dropdown labels, dropdown panel. */
-[data-slot="menu-item"] {
-  &:hover {
-    background: color-mix(in srgb, var(--color-on-surface) 4%, transparent);
-  }
-  &:focus-visible {
-    outline: none;
-    background: color-mix(in srgb, var(--color-on-surface) 12%, transparent);
-  }
-  &[data-variant="dropdown"]:hover {
-    text-decoration: none;
-  }
-  &[data-hover="underline"]:hover {
-    background: transparent;
-    text-decoration: underline;
-  }
-}
+/* Navigation menus (Base look): heading font on dropdown labels; the dropdown floats softly. */
 [data-slot="menu-item-label"] {
   font-weight: 400;
 }
 [data-slot="menu-item-label"][data-variant="header"] {
   font-family: var(--font-heading);
+  font-weight: 500;
 }
-
-[data-slot="submenu"] {
-  border: 1px solid color-mix(in srgb, var(--color-on-surface) 6%, transparent);
-  border-radius: 10px;
-  &[data-shadow] {
-    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.25);
-  }
+[data-slot="submenu"][data-shadow] {
+  box-shadow: 0 12px 32px -12px rgb(15 18 32 / 0.25);
 }

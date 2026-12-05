@@ -1,20 +1,24 @@
 /*
- * Stylesheet entry. Layer order (lowest first): the ACES skin sits under
- * Tailwind's components/utilities, so any class or CSS a project adds wins
- * without !important.
+ * Stylesheet entry. Layer order (lowest first): structure, then the ACES
+ * skin, both under Tailwind's components/utilities, so any class or CSS a
+ * project adds wins without !important.
  *
  *   tokens.css   brand + semantic tokens (rebrand here first)
  *   base.css     surfaces, reset, type scale (always present)
  *   prose-base.css readable rich text defaults (always present)
- *   skin/        the Base skin: how every component looks. Optional:
+ *   structure/   how every component works: fills, borders, states, scrims,
+ *                elevation, all from tokens (always present, Base or Unstyled)
+ *   skin/        the Base skin: the ACES look on top (rounded corners,
+ *                gradients, shadows, uppercase labels). Optional:
  *                `aces skin remove` deletes it (Unstyled), `aces skin add base`
  *                brings it back. Edit its files freely, or eject one with
  *                `aces skin eject <component>`.
  */
-@layer theme, base, aces-skin, components, utilities;
+@layer theme, base, aces-structure, aces-skin, components, utilities;
 
 @import "tailwindcss";
 @import "../styles/tokens.css";
 @import "../styles/base.css";
 @import "../styles/prose-base.css";
+@import "../styles/structure/index.css" layer(aces-structure); /* aces:structure */
 @import "../styles/skin/index.css" layer(aces-skin); /* aces:skin */

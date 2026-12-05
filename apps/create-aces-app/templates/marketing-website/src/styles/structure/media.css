@@ -6,8 +6,6 @@
 [data-slot="video-transcript"] {
   font-size: 0.875rem;
 }
-
-/* Article heroes and article cards: rounded image frames. */
 [data-slot="cf-image-cover"] [data-slot="image-cover"] {
-  border-radius: var(--radius-base);
+  border-radius: var(--radius-card);
 }

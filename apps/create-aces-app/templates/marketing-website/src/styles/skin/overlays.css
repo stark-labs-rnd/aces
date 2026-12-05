@@ -1,29 +1,4 @@
-/* Backdrop, modal, drawer. Panels are data-surface="page"; here: scrims, radius, shadow. */
-[data-slot="backdrop"][data-variant="dark"],
-[data-slot="modal-backdrop"],
-[data-slot="drawer-backdrop"] {
-  background: rgb(0 0 0 / 0.3);
-}
+/* Overlays (Base look): frosted light backdrop. */
 [data-slot="backdrop"][data-variant="light"] {
-  background: rgb(255 255 255 / 0.3);
   backdrop-filter: blur(20px);
-}
-
-[data-slot="modal"] {
-  border-radius: var(--radius-card);
-}
-[data-slot="modal"]:focus-visible {
-  outline: none;
-}
-
-[data-slot="drawer"] {
-  &:focus-visible {
-    outline: none;
-  }
-  &[data-variant="raised"] {
-    box-shadow:
-      0 8px 10px -5px rgb(0 0 0 / 0.2),
-      0 16px 24px 2px rgb(0 0 0 / 0.14),
-      0 6px 30px 5px rgb(0 0 0 / 0.12);
-  }
 }

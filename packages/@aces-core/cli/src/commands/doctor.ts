@@ -56,7 +56,7 @@ export const runChecks = async (project: Project): Promise<Check[]> => {
   checks.push(
     skin.length
       ? { name: "Skin", status: "warn", detail: skin.join("; ") }
-      : { name: "Skin", status: "ok", detail: config.ui.skin === "none" ? "Unstyled" : "Base" },
+      : { name: "Skin", status: "ok", detail: config.ui.skin === "none" ? "Unstyled (structure only)" : "Base (structure + ACES look)" },
   );
 
   const required = [

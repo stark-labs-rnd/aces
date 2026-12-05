@@ -1,5 +1,5 @@
-// Copies the Base skin + Base/Unstyled tokens and fonts from the
-// marketing-website template into templates/skin/, for `aces skin add/remove`.
+// Copies the structure layer, the Base skin and Base/Unstyled tokens and fonts
+// from the marketing-website template into templates/skin/, for `aces skin add/remove`.
 // The template is the single source of truth; this runs on every build.
 import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -19,6 +19,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, "base"), { recursive: true });
 mkdirSync(join(out, "unstyled"), { recursive: true });
 cpSync(join(template, "src/styles/skin"), join(out, "base/skin"), { recursive: true });
+cpSync(join(template, "src/styles/structure"), join(out, "structure"), { recursive: true });
 cpSync(join(template, "src/styles/tokens.css"), join(out, "base/tokens.css"));
 cpSync(join(template, "src/libs/theme/lib/fonts.ts"), join(out, "base/fonts.ts"));
 cpSync(join(template, "src/styles/tokens.unstyled.css"), join(out, "unstyled/tokens.css"));

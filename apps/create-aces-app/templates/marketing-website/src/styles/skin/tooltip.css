@@ -1,6 +1,5 @@
-/* Tooltip: black chip (inverse surface), small medium-weight text. */
+/* Tooltip (Base look): ink chip, medium weight. */
 [data-slot="tooltip"] {
-  background: var(--color-black);
-  border-radius: 4px;
+  background: var(--color-inverse);
   font-weight: 500;
 }

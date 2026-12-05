@@ -1,6 +1,6 @@
-/* Pagination: round items; current page filled (tone action) or tinted (tone neutral). */
+/* Pagination: current page filled (tone action) or tinted (tone neutral); hover, focus, disabled. */
 [data-slot="pagination-item"] {
-  border-radius: 1rem;
+  border-radius: var(--radius-control);
   color: color-mix(in srgb, var(--color-on-surface) 87%, transparent);
   transition: background-color 200ms;
   &:hover {

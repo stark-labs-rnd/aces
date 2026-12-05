@@ -100,10 +100,10 @@ export interface Cf${n.pascal}Props extends CfBaseComponent {
 }
 
 /**
- * Markup + layout only. Give parts data-slot hooks and put the look
- * (colors, borders, radii, fonts) in src/styles/skin/${n.kebab}.css, using
- * tokens; a section with its own background sets data-surface. See
- * "Restyling" in AGENTS.md.
+ * Markup + layout only. Give parts data-slot hooks; how they work (borders,
+ * states) goes in src/styles/structure/${n.kebab}.css and the look (colors,
+ * radii, fonts) in the skin or src/styles/custom/, all with tokens; a section
+ * with its own background sets data-surface. See "Restyling" in AGENTS.md.
  */
 export const Cf${n.pascal} = ({ internalTitle, __typename, id, lang }: Cf${n.pascal}Props) => (
   <section

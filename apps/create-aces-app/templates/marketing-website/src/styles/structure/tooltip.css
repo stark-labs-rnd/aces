@@ -1,0 +1,5 @@
+/* Tooltip: a dark chip. */
+[data-slot="tooltip"] {
+  background: var(--color-black);
+  border-radius: var(--radius-base);
+}
