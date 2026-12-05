@@ -6,25 +6,25 @@ import { generateId } from "@aces/utils";
 import { H4, Modal, ModalContent, ModalHeader } from "@aces/ui";
 
 import {
-  CfRichTextSection,
-  CfRichTextSectionProps,
-} from "../cf-rich-text-section/render";
+  CfRichTextSectionUI,
+  CfRichTextSectionUIProps,
+} from "../cf-rich-text-section/ui";
 
-export interface CfModalProps extends CfBaseComponent {
+export interface CfModalUIProps extends CfBaseComponent {
   modalHeader?: string;
   modalBodyCollection: {
-    items: CfRichTextSectionProps[];
+    items: CfRichTextSectionUIProps[];
   };
 }
 
-export const CfModal = ({
+export const CfModalUI = ({
   internalTitle,
   modalHeader,
   modalBodyCollection,
   id,
   lang,
   preview,
-}: CfModalProps) => {
+}: CfModalUIProps) => {
   const { activeModal, setActiveModal } = useUIState();
 
   const modalId = generateId(internalTitle);
@@ -54,7 +54,7 @@ export const CfModal = ({
 
               const isCfRichText = (
                 item: any,
-              ): item is CfRichTextSectionProps => {
+              ): item is CfRichTextSectionUIProps => {
                 return "bodyCopy" in item;
               };
 
@@ -62,7 +62,7 @@ export const CfModal = ({
                 case "RichTextSection":
                   if (isCfRichText(item)) {
                     return (
-                      <CfRichTextSection
+                      <CfRichTextSectionUI
                         key={generateId(item.internalTitle)}
                         internalTitle={item.internalTitle}
                         alignment={item.alignment}

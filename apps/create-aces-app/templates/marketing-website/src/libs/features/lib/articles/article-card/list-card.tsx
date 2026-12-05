@@ -3,7 +3,7 @@
 import { estimateReadTime, formatDate, truncate } from "@aces/utils";
 import { useGetLocale } from "@aces/hooks";
 import { Box, FlexBox, H6, LinkWrapper, Skeleton, Text } from "@aces/ui";
-import { CfImageCover } from "@aces/cf/lib/cf-image/render";
+import { CfImageCover } from "@aces/cf/lib/cf-image/ui";
 import { pagePath } from "@aces/cf/lib/cf-link/resolve";
 
 import { ArticleCardProps } from "./types";

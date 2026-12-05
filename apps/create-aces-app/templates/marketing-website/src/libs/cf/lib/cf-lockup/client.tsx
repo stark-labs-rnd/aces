@@ -5,7 +5,7 @@ import { useContentfulLiveUpdates } from "@contentful/live-preview/react";
 
 import type { CfFetchById, Nested } from "@aces/types";
 
-import { CfLockup } from "./render";
+import { CfLockupUI } from "./ui";
 import { fetchLockup } from "./services";
 import { LockupSkeleton } from "./skeleton";
 
@@ -32,7 +32,7 @@ export const CfLockupClient = ({
   if (!updatedData) return <LockupSkeleton />;
 
   return (
-    <CfLockup
+    <CfLockupUI
       internalTitle={updatedData.internalTitle}
       headline={updatedData.headline}
       subhead={updatedData.subhead}

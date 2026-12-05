@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.4.0] - 2026-12-05
+
+One import per component; pick how it renders with `render`.
+
+### Changed
+- **New cf component layout.** Every component folder now has:
+  - `index.tsx`: the entry point `Cf<Name>`. Its `render` prop picks the strategy: `"server"` (the default; fetch on the server, live site), `"client"` (fetch in the browser with Live Preview, Draft Mode), `"ui"` (render data you already have, no fetch) or `"skeleton"`. The props follow the mode (`CfRenderProps` in `@aces/types`), so `render="ui"` asks for the data and the other modes ask for `{ id, preview, lang }`.
+  - `server.tsx`: the server component `Cf<Name>Server` (was `index.tsx`).
+  - `client.tsx`: the client component `Cf<Name>Client` (unchanged).
+  - `ui.tsx`: the markup, `Cf<Name>UI` / `Cf<Name>UIProps` (was `render.tsx`, `Cf<Name>` / `Cf<Name>Props`). It never fetches.
+  - `services.ts` and `skeleton.tsx` are unchanged.
+- The entry point imports the server component, so it is server-only. A `"use client"` file still imports `./client` or `./ui` by path, and the generated registry does too.
+- `aces component add` scaffolds the new layout. All 15 template components moved to it. Button and Hyperlink gained a `client.tsx`; Modal gained `server.tsx` and `skeleton.tsx`.
+- Renames: `CfTextLink` is now `CfHyperlinkUI` and Grid's `CfGridClientRender` is now `CfGridClientUI` (`ui-client.tsx`). `cf-link/render.tsx` is now `cf-link/ui.tsx`. `cf-rich-text-render` renders a document rather than an entry by ID, so it keeps its own shape.
+- The registry imports server components from `<dir>/server`. `aces sync` checks for `server.tsx`, `client.tsx` and the `Cf<Name>` entry point. Optimization wraps the render in `server.tsx`.
+
+### Upgrading
+- Existing projects keep working: the 1.4 CLI detects the old layout per folder (no `server.tsx` means `index.tsx` is the server component), so `aces sync`, Optimization and `aces component remove` handle both layouts. New components scaffold in the new layout. If `@aces/types` lacks `CfRenderProps`, the scaffold adds it to `src/libs/types/lib/cf-types.ts`. A project can mix both layouts.
+- To move an existing component: rename `index.tsx` to `server.tsx` and `render.tsx` to `ui.tsx`, rename `Cf<Name>` / `Cf<Name>Props` to `Cf<Name>UI` / `Cf<Name>UIProps`, add an `index.tsx` entry like the one `aces component add` writes, and export `./server` and `./ui` from `src/libs/cf/index.ts`. Then run `pnpm aces sync`.
+
 ## [1.3.0] - 2026-12-05
 
 Unstyled is now naked, not broken, and Base matches the ACES docs.

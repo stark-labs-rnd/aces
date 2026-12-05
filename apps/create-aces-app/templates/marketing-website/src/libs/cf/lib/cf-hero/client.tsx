@@ -5,7 +5,7 @@ import { useContentfulLiveUpdates } from "@contentful/live-preview/react";
 
 import type { CfFetchById } from "@aces/types";
 
-import { CfHero } from "./render";
+import { CfHeroUI } from "./ui";
 import { fetchHero } from "./services";
 import { HeroSkeleton } from "./skeleton";
 
@@ -25,7 +25,7 @@ export const CfHeroClient = ({ id, preview, lang }: CfFetchById) => {
   if (!updatedData) return <HeroSkeleton />;
 
   return (
-    <CfHero
+    <CfHeroUI
       internalTitle={updatedData.internalTitle}
       headline={updatedData.headline}
       subhead={updatedData.subhead}

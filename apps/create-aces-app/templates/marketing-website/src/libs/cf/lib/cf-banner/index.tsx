@@ -1,39 +1,42 @@
 import "server-only";
 
-import type { CfFetchById } from "@aces/types";
+import type { ComponentProps } from "react";
 
-import { CfBanner } from "./render";
-import { fetchBannerData } from "./services";
+import type { CfRenderProps } from "@aces/types";
+
+import { CfBannerClient } from "./client";
+import { CfBannerServer } from "./server";
 import { BannerSkeleton } from "./skeleton";
+import { CfBannerUI } from "./ui";
 
-export const CfBannerServer = async ({ id, preview, lang }: CfFetchById) => {
-  let data;
+export type CfBannerProps = CfRenderProps<
+  ComponentProps<typeof CfBannerServer>,
+  ComponentProps<typeof CfBannerClient>,
+  ComponentProps<typeof CfBannerUI>
+>;
 
-  try {
-    data = await fetchBannerData(id, preview);
-  } catch (error) {
-    console.error("Failed to fetch data:", error);
-    return <BannerSkeleton />;
+/**
+ * Banner: the one import for this component. `render` picks the strategy:
+ * "server" (default; fetch on the server, live site), "client" (fetch in the
+ * browser with Live Preview, Draft Mode), "ui" (render data you already have)
+ * or "skeleton". This file is server-only: from a "use client" file import
+ * ./client or ./ui instead.
+ */
+export const CfBanner = (props: CfBannerProps) => {
+  switch (props.render) {
+    case "client": {
+      const { render, ...rest } = props;
+      return <CfBannerClient {...rest} />;
+    }
+    case "ui": {
+      const { render, ...rest } = props;
+      return <CfBannerUI {...rest} />;
+    }
+    case "skeleton":
+      return <BannerSkeleton />;
+    default: {
+      const { render, ...rest } = props;
+      return <CfBannerServer {...rest} />;
+    }
   }
-
-  if (!data) {
-    return <BannerSkeleton />;
-  }
-
-  return (
-    <CfBanner
-      internalTitle={data.internalTitle}
-      headline={data.headline}
-      bodyCopy={data.bodyCopy}
-      button={data.button}
-      buttonsCollection={data.buttonsCollection}
-      theme={data.theme}
-      media={data.media}
-      mediaAlignment={data.mediaAlignment}
-      __typename={data.__typename}
-      id={id}
-      lang={lang}
-      preview={preview}
-    />
-  );
 };

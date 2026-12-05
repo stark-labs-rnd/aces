@@ -11,16 +11,16 @@ import {
 import { generateId } from "@aces/utils";
 import { Box, Container, FlexBox, H3 } from "@aces/ui";
 
-import { CfButton, CfButtonProps } from "../cf-button/render";
-import { CfImage } from "../cf-image/render";
+import { CfButtonUI, CfButtonUIProps } from "../cf-button/ui";
+import { CfImageUI } from "../cf-image/ui";
 import { CfRichTextRenderClient } from "../cf-rich-text-render/client";
 
-export interface CfBannerProps extends CfBaseComponent {
+export interface CfBannerUIProps extends CfBaseComponent {
   headline?: string;
   bodyCopy?: CfRichText;
-  button?: CfButtonProps;
+  button?: CfButtonUIProps;
   buttonsCollection?: {
-    items: CfButtonProps[];
+    items: CfButtonUIProps[];
   };
   media: CfImageProps;
   mediaAlignment: CfAlignment;
@@ -41,7 +41,7 @@ const ROW = {
   Center: "md:flex-col-reverse",
 };
 
-export const CfBanner = ({
+export const CfBannerUI = ({
   internalTitle,
   headline,
   bodyCopy,
@@ -54,7 +54,7 @@ export const CfBanner = ({
   id,
   lang,
   preview,
-}: CfBannerProps) => {
+}: CfBannerUIProps) => {
   const isCenter = mediaAlignment === "Center";
   const align = isCenter ? "center" : "left";
   const textAlign = isCenter ? "Center" : "Left";
@@ -125,7 +125,7 @@ export const CfBanner = ({
                           key={generateId(item.internalTitle)}
                           className="w-full flex-1 [&_[data-slot=button]]:w-full [&_[data-slot=button]]:justify-between [&_[data-slot=button]]:whitespace-nowrap"
                         >
-                          <CfButton
+                          <CfButtonUI
                             key={generateId(item.internalTitle)}
                             internalTitle={item.internalTitle}
                             ntExperiencesCollection={
@@ -160,7 +160,7 @@ export const CfBanner = ({
                 isCenter ? "md:w-3/4" : "md:w-1/2",
               )}
             >
-              <CfImage
+              <CfImageUI
                 internalTitle={media.internalTitle}
                 image={media.image}
                 altText={media.altText}

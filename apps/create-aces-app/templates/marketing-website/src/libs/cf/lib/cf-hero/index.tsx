@@ -1,38 +1,42 @@
 import "server-only";
 
-import type { CfFetchById } from "@aces/types";
+import type { ComponentProps } from "react";
 
-import { fetchHero } from "./services";
-import { CfHero } from "./render";
+import type { CfRenderProps } from "@aces/types";
+
+import { CfHeroClient } from "./client";
+import { CfHeroServer } from "./server";
 import { HeroSkeleton } from "./skeleton";
+import { CfHeroUI } from "./ui";
 
-export const CfHeroServer = async ({ id, preview, lang }: CfFetchById) => {
-  let data;
+export type CfHeroProps = CfRenderProps<
+  ComponentProps<typeof CfHeroServer>,
+  ComponentProps<typeof CfHeroClient>,
+  ComponentProps<typeof CfHeroUI>
+>;
 
-  try {
-    data = await fetchHero(id, preview, lang);
-  } catch (error) {
-    console.error("Failed to fetch data:", error);
-    return <HeroSkeleton />;
+/**
+ * Hero: the one import for this component. `render` picks the strategy:
+ * "server" (default; fetch on the server, live site), "client" (fetch in the
+ * browser with Live Preview, Draft Mode), "ui" (render data you already have)
+ * or "skeleton". This file is server-only: from a "use client" file import
+ * ./client or ./ui instead.
+ */
+export const CfHero = (props: CfHeroProps) => {
+  switch (props.render) {
+    case "client": {
+      const { render, ...rest } = props;
+      return <CfHeroClient {...rest} />;
+    }
+    case "ui": {
+      const { render, ...rest } = props;
+      return <CfHeroUI {...rest} />;
+    }
+    case "skeleton":
+      return <HeroSkeleton />;
+    default: {
+      const { render, ...rest } = props;
+      return <CfHeroServer {...rest} />;
+    }
   }
-
-  if (!data) {
-    return <HeroSkeleton />;
-  }
-
-  return (
-    <CfHero
-      internalTitle={data.internalTitle}
-      headline={data.headline}
-      subhead={data.subhead}
-      buttonsCollection={data.buttonsCollection}
-      image={data.image}
-      fullOverlay={data.fullOverlay}
-      slim={data.slim}
-      __typename={data.__typename}
-      id={id}
-      lang={lang}
-      preview={preview}
-    />
-  );
 };

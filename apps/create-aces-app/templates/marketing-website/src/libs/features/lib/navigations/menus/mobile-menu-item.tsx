@@ -4,7 +4,7 @@ import { useUIState } from "@aces/store";
 
 import { defaultLocale, Locale } from "@aces/i18n";
 import { Text, List, ListItem, ListItemButton, Icon, FlexBox } from "@aces/ui";
-import { CfLink } from "@aces/cf/lib/cf-link/render";
+import { CfLink } from "@aces/cf/lib/cf-link/ui";
 
 import { CfDropDownMenuType, CfMenuItemType } from ".";
 import { useOptimizedNested } from "@aces/optimization/nested";

@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
 
 type Surface = "page" | "alt" | "accent";
 
-/** Shared markup props for CfGrid (server) and CfGridClientRender. */
+/** Shared markup props for CfGridUI (server) and CfGridClientUI. */
 
 const ITEM_VARIANT = {
   "No Style": "none",

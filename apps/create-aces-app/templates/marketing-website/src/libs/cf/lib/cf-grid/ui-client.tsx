@@ -12,7 +12,7 @@ import {
 import { generateId } from "@aces/utils";
 import { Box, Container } from "@aces/ui";
 
-import { CfRichTextSectionProps } from "../cf-rich-text-section/render";
+import { CfRichTextSectionUIProps } from "../cf-rich-text-section/ui";
 import { CfRichTextSectionClient } from "../cf-rich-text-section/client";
 import { CfImageClient } from "../cf-image/client";
 import {
@@ -22,15 +22,15 @@ import {
   gridVariant,
 } from "./layout";
 
-export interface CfGridClientRenderProps extends CfBaseComponent, Nested {
+export interface CfGridClientUIProps extends CfBaseComponent, Nested {
   showDividers: boolean;
   gridColumnCount: number;
   gridItemsStyle: CfGridItemsStyleTypes;
   verticalAlignment: CfVerticalAlignment;
-  listItems: (CfImageProps | CfRichTextSectionProps)[];
+  listItems: (CfImageProps | CfRichTextSectionUIProps)[];
 }
 
-export const CfGridClientRender = ({
+export const CfGridClientUI = ({
   internalTitle,
   showDividers,
   gridColumnCount,
@@ -42,7 +42,7 @@ export const CfGridClientRender = ({
   id,
   lang,
   preview,
-}: CfGridClientRenderProps) => {
+}: CfGridClientUIProps) => {
   return (
     <Box
       id={generateId(internalTitle)}
@@ -64,7 +64,7 @@ export const CfGridClientRender = ({
             const itemId = item?.sys?.id || "";
             const key = generateId(`${itemId || id}-${index}`);
 
-            const isCfRichText = (i: any): i is CfRichTextSectionProps => {
+            const isCfRichText = (i: any): i is CfRichTextSectionUIProps => {
               return "backgroundColor" in i;
             };
 

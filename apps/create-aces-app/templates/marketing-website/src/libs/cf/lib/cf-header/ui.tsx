@@ -11,7 +11,7 @@ import {
 import { generateId } from "@aces/utils";
 import { Box, Container, H1, H2, H3, H4, H5, H6 } from "@aces/ui";
 
-export interface CfHeaderProps extends CfBaseComponent, Nested {
+export interface CfHeaderUIProps extends CfBaseComponent, Nested {
   headline: string;
   headerType?: CfHeaderType;
   alignment?: CfAlignment;
@@ -28,7 +28,7 @@ const ALIGN = {
 
 const HEADINGS = { H1, H2, H3, H4, H5, H6 };
 
-export const CfHeader = ({
+export const CfHeaderUI = ({
   internalTitle,
   headline,
   headerType = "H2",
@@ -39,7 +39,7 @@ export const CfHeader = ({
   __typename,
   id,
   lang,
-}: CfHeaderProps) => {
+}: CfHeaderUIProps) => {
   const Heading = HEADINGS[headerType] ?? H2;
 
   return (

@@ -4,18 +4,18 @@ import { CfBaseComponent, Nested } from "@aces/types";
 import { generateId } from "@aces/utils";
 import { Box, Container } from "@aces/ui";
 
-export interface CfCodeEmbedProps extends CfBaseComponent, Nested {
+export interface CfCodeEmbedUIProps extends CfBaseComponent, Nested {
   embedCode: string;
 }
 
-export const CfCodeEmbed = ({
+export const CfCodeEmbedUI = ({
   internalTitle,
   embedCode,
   nested,
   __typename,
   id,
   lang,
-}: CfCodeEmbedProps) => {
+}: CfCodeEmbedUIProps) => {
   return (
     <Box
       id={generateId(internalTitle)}

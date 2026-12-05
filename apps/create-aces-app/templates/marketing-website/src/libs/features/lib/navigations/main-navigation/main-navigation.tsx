@@ -4,7 +4,7 @@ import { ContentfulLivePreview } from "@contentful/live-preview";
 
 import { CfBaseComponent } from "@aces/types";
 import { Box, FlexBox, MenuItem } from "@aces/ui";
-import { CfButton, CfButtonProps } from "@aces/cf/lib/cf-button/render";
+import { CfButtonUI, CfButtonUIProps } from "@aces/cf/lib/cf-button/ui";
 
 import {
   CfDropDownMenuType,
@@ -18,7 +18,7 @@ import {
 import { useOptimizedNestedList } from "@aces/optimization/nested";
 
 interface MainNavigationProps extends Pick<CfBaseComponent, "id" | "lang"> {
-  data: (CfMenuItemType | CfDropDownMenuType | CfButtonProps)[];
+  data: (CfMenuItemType | CfDropDownMenuType | CfButtonUIProps)[];
 }
 
 /** Desktop main navigation. Hooks: main-nav, main-nav-button. */
@@ -79,7 +79,7 @@ export const MainNavigation = ({ data, id, lang }: MainNavigationProps) => {
                   data-slot="main-nav-button"
                   className="my-2 px-2"
                 >
-                  <CfButton
+                  <CfButtonUI
                     internalTitle={item.internalTitle}
                     ntExperiencesCollection={item.ntExperiencesCollection}
                     buttonStyle={item.buttonStyle}

@@ -6,10 +6,10 @@ import { useUIState } from "@aces/store";
 import { CfBaseComponent, CfLinkProps, isCfLink } from "@aces/types";
 import { generateId } from "@aces/utils";
 import { Button, ButtonVariant, Icon, IconEnum } from "@aces/ui";
-import { CfLink } from "@aces/cf/lib/cf-link/render";
-import { CfModalClient } from "@aces/cf/lib/cf-modal/index";
+import { CfLink } from "@aces/cf/lib/cf-link/ui";
+import { CfModalClient } from "@aces/cf/lib/cf-modal/client";
 import { useOptimizedNested } from "@aces/optimization/nested";
-import { CfModalProps } from "@aces/cf/lib/cf-modal/render";
+import { CfModalUIProps } from "@aces/cf/lib/cf-modal/ui";
 
 export enum ButtonStyleType {
   Primary = "Primary",
@@ -26,9 +26,9 @@ export const buttonStyles: Record<ButtonStyleType, ButtonVariant> = {
   [ButtonStyleType.KnockoutOutline]: "outline",
 };
 
-export interface CfButtonProps extends CfBaseComponent {
+export interface CfButtonUIProps extends CfBaseComponent {
   title: string;
-  link: CfLinkProps | CfModalProps;
+  link: CfLinkProps | CfModalUIProps;
   buttonStyle: ButtonStyleType;
   rightIcon?: IconEnum;
   fullWidth?: boolean;
@@ -37,7 +37,7 @@ export interface CfButtonProps extends CfBaseComponent {
   className?: string;
 }
 
-export interface CfButtonUiProps extends CfBaseComponent {
+export interface CfButtonViewProps extends CfBaseComponent {
   title: string;
   variant: ButtonVariant;
   rightIcon?: IconEnum;
@@ -47,7 +47,7 @@ export interface CfButtonUiProps extends CfBaseComponent {
   onClick?: () => void;
 }
 
-export const CfButton = (baseline: CfButtonProps) => {
+export const CfButtonUI = (baseline: CfButtonUIProps) => {
   // Optimization: the visitor's variant of this Button (no-op when not optimized).
   const resolved = useOptimizedNested({
     ...baseline,
@@ -77,7 +77,7 @@ export const CfButton = (baseline: CfButtonProps) => {
 
   const { setActiveModal } = useUIState();
 
-  const isCfModal = (link: any): link is CfModalProps => {
+  const isCfModal = (link: any): link is CfModalUIProps => {
     return !!link && "internalTitle" in link;
   };
 
@@ -90,7 +90,7 @@ export const CfButton = (baseline: CfButtonProps) => {
         lang={lang}
         className={fullWidth ? "w-full" : undefined}
       >
-        <CfButtonUi
+        <CfButtonView
           internalTitle={internalTitle}
           title={title}
           variant={variant}
@@ -110,7 +110,7 @@ export const CfButton = (baseline: CfButtonProps) => {
   if (isCfModal(link)) {
     return (
       <>
-        <CfButtonUi
+        <CfButtonView
           internalTitle={internalTitle}
           title={title}
           variant={variant}
@@ -130,7 +130,7 @@ export const CfButton = (baseline: CfButtonProps) => {
   }
 };
 
-const CfButtonUi = ({
+const CfButtonView = ({
   internalTitle,
   title,
   variant,
@@ -142,7 +142,7 @@ const CfButtonUi = ({
   __typename,
   id,
   lang,
-}: CfButtonUiProps) => {
+}: CfButtonViewProps) => {
   return (
     <Button
       id={generateId(internalTitle)}

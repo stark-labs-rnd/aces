@@ -4,7 +4,7 @@ import { CfBaseComponent, Nested } from "@aces/types";
 import { generateId } from "@aces/utils";
 import { Box, Container } from "@aces/ui";
 
-export interface CfVideoProps
+export interface CfVideoUIProps
   extends Omit<CfBaseComponent, "internalTitle">, Nested {
   title?: string;
   url?: string | null;
@@ -22,7 +22,7 @@ const FILE = /\.(mp4|webm|mov|m4v|ogg)(\?|$)/i;
 /** YouTube / Vimeo URLs -> privacy-friendly embeds; files -> <video>. */
 export const videoSource = (
   url?: string | null,
-  file?: CfVideoProps["file"],
+  file?: CfVideoUIProps["file"],
 ): Source | undefined => {
   if (file?.url) return { kind: "file", src: file.url, type: file.contentType };
   if (!url) return undefined;
@@ -46,7 +46,7 @@ export const videoSource = (
   return { kind: "iframe", src: url };
 };
 
-export const CfVideo = ({
+export const CfVideoUI = ({
   title,
   url,
   file,
@@ -56,7 +56,7 @@ export const CfVideo = ({
   __typename,
   id,
   lang,
-}: CfVideoProps) => {
+}: CfVideoUIProps) => {
   const source = videoSource(url, file);
   if (!source) return null;
   const poster = posterImage?.image?.url;

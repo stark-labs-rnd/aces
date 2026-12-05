@@ -4,7 +4,7 @@ import type { CfBaseComponent, CfImageProps, Nested } from "@aces/types";
 import { generateId } from "@aces/utils";
 import { Box, Container, FlexBox, Text } from "@aces/ui";
 
-import { CfImage } from "../cf-image/render";
+import { CfImageUI } from "../cf-image/ui";
 
 export interface CfPersonSummary {
   name: string;
@@ -13,7 +13,7 @@ export interface CfPersonSummary {
   sys?: { id: string };
 }
 
-export interface CfQuoteProps extends CfBaseComponent, Nested {
+export interface CfQuoteUIProps extends CfBaseComponent, Nested {
   quote: string;
   source?: string | null;
   person?: CfPersonSummary | null;
@@ -26,7 +26,7 @@ const Attribution = ({
   person,
   source,
   lang,
-}: Pick<CfQuoteProps, "person" | "source" | "lang">) => {
+}: Pick<CfQuoteUIProps, "person" | "source" | "lang">) => {
   if (!person && !source) return null;
   const personId = person?.sys?.id;
   const live = (fieldId: string) =>
@@ -49,7 +49,7 @@ const Attribution = ({
           data-slot="quote-avatar"
           className="size-14 shrink-0 overflow-hidden [&_img]:size-14 [&_img]:object-cover"
         >
-          <CfImage
+          <CfImageUI
             {...person.profileImage}
             id={person.profileImage.sys?.id ?? ""}
             lang={lang}
@@ -78,7 +78,7 @@ const Attribution = ({
   );
 };
 
-export const CfQuote = ({
+export const CfQuoteUI = ({
   internalTitle,
   quote,
   source,
@@ -88,7 +88,7 @@ export const CfQuote = ({
   __typename,
   id,
   lang,
-}: CfQuoteProps) => {
+}: CfQuoteUIProps) => {
   // Quote marks around the block variant come from the skin (::before/::after).
   const body = (
     <FlexBox

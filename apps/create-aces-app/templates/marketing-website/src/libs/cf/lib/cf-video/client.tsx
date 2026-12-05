@@ -5,7 +5,7 @@ import { useContentfulLiveUpdates } from "@contentful/live-preview/react";
 
 import type { CfFetchById, Nested } from "@aces/types";
 
-import { CfVideo, type CfVideoProps } from "./render";
+import { CfVideoUI, type CfVideoUIProps } from "./ui";
 import { fetchVideoData } from "./services";
 import { VideoSkeleton } from "./skeleton";
 
@@ -17,7 +17,7 @@ export const CfVideoClient = ({
   lang,
   nested,
 }: CfVideoClientProps) => {
-  const [data, setData] = useState<CfVideoProps | null>(null);
+  const [data, setData] = useState<CfVideoUIProps | null>(null);
 
   useEffect(() => {
     fetchVideoData(id, preview, lang)
@@ -29,7 +29,7 @@ export const CfVideoClient = ({
   if (!updatedData) return <VideoSkeleton />;
 
   return (
-    <CfVideo
+    <CfVideoUI
       {...updatedData}
       nested={nested}
       id={id}

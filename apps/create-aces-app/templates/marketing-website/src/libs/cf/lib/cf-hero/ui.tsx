@@ -7,20 +7,20 @@ import { CfBaseComponent, CfImageProps } from "@aces/types";
 import { generateId } from "@aces/utils";
 import { Box, Container, FlexBox, H2, Image, ImageFill, Text } from "@aces/ui";
 
-import { CfButton, CfButtonProps } from "../cf-button/render";
+import { CfButtonUI, CfButtonUIProps } from "../cf-button/ui";
 
-export interface CfHeroProps extends CfBaseComponent {
+export interface CfHeroUIProps extends CfBaseComponent {
   headline?: string;
   subhead?: string;
   buttonsCollection?: {
-    items: CfButtonProps[];
+    items: CfButtonUIProps[];
   };
   image: CfImageProps;
   fullOverlay: boolean;
   slim: boolean;
 }
 
-export const CfHero = ({
+export const CfHeroUI = ({
   internalTitle,
   headline,
   subhead,
@@ -32,7 +32,7 @@ export const CfHero = ({
   id,
   lang,
   preview,
-}: CfHeroProps) => {
+}: CfHeroUIProps) => {
   const hasContent =
     headline ||
     subhead ||
@@ -149,7 +149,7 @@ export const CfHero = ({
                     )}
                   >
                     {buttonsCollection.items.map((button, index) => (
-                      <CfButton
+                      <CfButtonUI
                         key={index}
                         internalTitle={button.internalTitle}
                         ntExperiencesCollection={button.ntExperiencesCollection}

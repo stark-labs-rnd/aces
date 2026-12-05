@@ -2,18 +2,18 @@ import type { CfBaseComponent } from "@aces/types";
 import { generateId } from "@aces/utils";
 import { Box, Container, FlexBox, H2, Slider, SliderBtn } from "@aces/ui";
 
-import { CfQuote, type CfQuoteProps } from "../cf-quote/render";
+import { CfQuoteUI, type CfQuoteUIProps } from "../cf-quote/ui";
 
 export type TestimonialsLayout = "Carousel" | "Grid" | "Single";
 
-export interface CfTestimonialsProps extends CfBaseComponent {
+export interface CfTestimonialsUIProps extends CfBaseComponent {
   headline?: string;
   layout?: TestimonialsLayout | null;
-  quotes: CfQuoteProps[];
+  quotes: CfQuoteUIProps[];
 }
 
 /** 🔷 Testimonials: presents 🌐 Quotes (each linked to a 🌐 Person). */
-export const CfTestimonials = ({
+export const CfTestimonialsUI = ({
   internalTitle,
   headline,
   layout,
@@ -22,12 +22,12 @@ export const CfTestimonials = ({
   id,
   lang,
   preview,
-}: CfTestimonialsProps) => {
+}: CfTestimonialsUIProps) => {
   const sliderId = `${generateId(internalTitle)}-slider`;
   const items = quotes.filter(Boolean);
   const mode: TestimonialsLayout = layout ?? "Carousel";
-  const card = (q: CfQuoteProps, variant: "card" | "block" = "card") => (
-    <CfQuote
+  const card = (q: CfQuoteUIProps, variant: "card" | "block" = "card") => (
+    <CfQuoteUI
       {...q}
       variant={variant}
       nested

@@ -1,45 +1,42 @@
 import "server-only";
 
-import type { CfFetchById, Nested } from "@aces/types";
+import type { ComponentProps } from "react";
 
-import { CfGrid } from "./render";
-import { fetchGridData } from "./services";
+import type { CfRenderProps } from "@aces/types";
+
+import { CfGridClient } from "./client";
+import { CfGridServer } from "./server";
 import { GridSkeleton } from "./skeleton";
+import { CfGridUI } from "./ui";
 
-export interface CfGridServerProps extends CfFetchById, Nested {}
+export type CfGridProps = CfRenderProps<
+  ComponentProps<typeof CfGridServer>,
+  ComponentProps<typeof CfGridClient>,
+  ComponentProps<typeof CfGridUI>
+>;
 
-export const CfGridServer = async ({
-  id,
-  preview,
-  lang,
-  nested,
-}: CfGridServerProps) => {
-  let data;
-
-  try {
-    data = await fetchGridData(id, preview, lang);
-  } catch (error) {
-    console.error("Failed to fetch data:", error);
-    return <GridSkeleton />;
+/**
+ * Grid: the one import for this component. `render` picks the strategy:
+ * "server" (default; fetch on the server, live site), "client" (fetch in the
+ * browser with Live Preview, Draft Mode), "ui" (render data you already have)
+ * or "skeleton". This file is server-only: from a "use client" file import
+ * ./client or ./ui instead.
+ */
+export const CfGrid = (props: CfGridProps) => {
+  switch (props.render) {
+    case "client": {
+      const { render, ...rest } = props;
+      return <CfGridClient {...rest} />;
+    }
+    case "ui": {
+      const { render, ...rest } = props;
+      return <CfGridUI {...rest} />;
+    }
+    case "skeleton":
+      return <GridSkeleton />;
+    default: {
+      const { render, ...rest } = props;
+      return <CfGridServer {...rest} />;
+    }
   }
-
-  if (!data) {
-    return <GridSkeleton />;
-  }
-
-  return (
-    <CfGrid
-      internalTitle={data.internalTitle}
-      showDividers={data.showDividers}
-      gridColumnCount={data.gridColumnCount}
-      gridItemsStyle={data.gridItemsStyle}
-      verticalAlignment={data.verticalAlignment}
-      listItems={data.listItemsCollection.items}
-      __typename={data.__typename}
-      nested={nested}
-      id={id}
-      lang={lang}
-      preview={preview}
-    />
-  );
 };

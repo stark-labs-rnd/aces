@@ -10,7 +10,7 @@ import type { Project } from "./project.js";
  *
  *  - blocks (page body components):
  *    services: the entry query selects `ntExperiencesCollection { ...NtExperience }`
- *    index.tsx: the render is wrapped in <OptimizedBlock data={data} …>
+ *    server.tsx (index.tsx before 1.4): the render is wrapped in <OptimizedBlock data={data} …>
  *    client.tsx: the render is wrapped in <OptimizedBlockClient data={…} …>
  *  - nested components (Button, Hyperlink): the shared `<Type>` fragment
  *    selects its experiences with the variants' `<Type>Fields` inline; the
@@ -185,7 +185,8 @@ const write = (project: Project, file: string, next: string, res: CodeChange) =>
 const optimizeBlock = (project: Project, c: Component, on: boolean, res: CodeChange) => {
   const dir = join(project.paths.cfLib, "lib", c.dir);
   const services = firstExisting(dir, ["services.ts", "services.tsx"]);
-  const index = firstExisting(dir, ["index.tsx"]);
+  // 1.4+: server.tsx; earlier projects keep the server component in index.tsx.
+  const server = firstExisting(dir, ["server.tsx", "index.tsx"]);
   const client = firstExisting(dir, ["client.tsx"]);
 
   if (services) {
@@ -202,7 +203,7 @@ const optimizeBlock = (project: Project, c: Component, on: boolean, res: CodeCha
   } else if (on) res.manual.push(`${c.dir}: no services file; select ntExperiencesCollection where the entry is queried`);
 
   const files: [string | undefined, string, string, (scope: string) => string | undefined][] = [
-    [index, `Cf${c.name}Server`, "OptimizedBlock", (scope) => scope.match(/(\w+) = await \w+/)?.[1]],
+    [server, `Cf${c.name}Server`, "OptimizedBlock", (scope) => scope.match(/(\w+) = await \w+/)?.[1]],
     [client, `Cf${c.name}Client`, "OptimizedBlockClient", (scope) => scope.match(/const (\w+) = useContentfulLiveUpdates/)?.[1]],
   ];
   for (const [file, fn, wrapper, dataVar] of files) {

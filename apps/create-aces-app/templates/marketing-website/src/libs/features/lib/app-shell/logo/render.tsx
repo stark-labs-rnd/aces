@@ -1,7 +1,7 @@
 import { defaultLocale } from "@aces/i18n";
 import { CfImageProps } from "@aces/types";
 import { Box } from "@aces/ui";
-import { CfImage } from "@aces/cf/lib/cf-image/render";
+import { CfImageUI } from "@aces/cf/lib/cf-image/ui";
 
 export type logoVariant = "fullColorLogo" | "knockoutLogo";
 
@@ -44,7 +44,7 @@ export const Logo = ({
       data-variant={variant}
       className={className ?? "w-[180px]"}
     >
-      <CfImage
+      <CfImageUI
         id={logo.sys?.id || ""}
         internalTitle={logo.internalTitle}
         nested={true}

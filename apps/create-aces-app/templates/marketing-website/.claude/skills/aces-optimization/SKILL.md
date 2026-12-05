@@ -82,7 +82,7 @@ the same edit:
         ntExperiencesCollection(limit: 5) { items { ...NtExperience } } # aces:optimization
         …
   ```
-- `index.tsx` (live site): the render is wrapped; the SDK picks the variant on
+- `server.tsx` (live site; `index.tsx` in projects from before 1.4): the render is wrapped; the SDK picks the variant on
   the server and a variant renders through its own component by entry ID.
   ```tsx
   import { OptimizedBlock } from "@aces/optimization/block-server"; // aces:optimization
@@ -99,7 +99,7 @@ the same edit:
 **Nested components** (`nested: true`: Button, Hyperlink): the shared fragment
 in `src/libs/clients/contentful/lib/queries/component-queries.tsx` selects the
 experiences with the variants' fields inline, and the render calls
-`useOptimizedNested` (already in `CfButton`, `CfTextLink` and the navigation):
+`useOptimizedNested` (already in `CfButtonUI`, `CfHyperlinkUI` and the navigation):
 ```graphql
 fragment Button on Button {
   ntExperiencesCollection(limit: 2) { items { ...NtExperience ntVariantsCollection(limit: 3) { items { ... on Button { ...ButtonFields } } } } } # aces:optimization

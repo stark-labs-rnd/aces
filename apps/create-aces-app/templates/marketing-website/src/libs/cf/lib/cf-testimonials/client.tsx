@@ -5,7 +5,7 @@ import { useContentfulLiveUpdates } from "@contentful/live-preview/react";
 
 import type { CfFetchById } from "@aces/types";
 
-import { CfTestimonials } from "./render";
+import { CfTestimonialsUI } from "./ui";
 import { fetchTestimonialsData } from "./services";
 import { TestimonialsSkeleton } from "./skeleton";
 
@@ -31,7 +31,7 @@ export const CfTestimonialsClient = ({
   if (!updatedData) return <TestimonialsSkeleton />;
 
   return (
-    <CfTestimonials
+    <CfTestimonialsUI
       internalTitle={updatedData.internalTitle}
       headline={updatedData.headline}
       quotes={updatedData.quotesCollection?.items ?? []}

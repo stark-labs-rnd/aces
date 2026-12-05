@@ -1,47 +1,42 @@
 import "server-only";
 
-import type { CfAlignment, CfFetchById, Nested } from "@aces/types";
+import type { ComponentProps } from "react";
 
-import { CfHeader } from "./render";
-import { fetchHeaderData } from "./services";
+import type { CfRenderProps } from "@aces/types";
+
+import { CfHeaderClient } from "./client";
+import { CfHeaderServer } from "./server";
 import { HeaderSkeleton } from "./skeleton";
+import { CfHeaderUI } from "./ui";
 
-export interface CfHeaderServerProps extends CfFetchById, Nested {
-  alignment?: CfAlignment;
-}
+export type CfHeaderProps = CfRenderProps<
+  ComponentProps<typeof CfHeaderServer>,
+  ComponentProps<typeof CfHeaderClient>,
+  ComponentProps<typeof CfHeaderUI>
+>;
 
-export const CfHeaderServer = async ({
-  id,
-  preview,
-  lang,
-  nested,
-  alignment,
-}: CfHeaderServerProps) => {
-  let data;
-
-  try {
-    data = await fetchHeaderData(id, preview);
-  } catch (error) {
-    console.error("Failed to fetch data:", error);
-    return <HeaderSkeleton />;
+/**
+ * Header: the one import for this component. `render` picks the strategy:
+ * "server" (default; fetch on the server, live site), "client" (fetch in the
+ * browser with Live Preview, Draft Mode), "ui" (render data you already have)
+ * or "skeleton". This file is server-only: from a "use client" file import
+ * ./client or ./ui instead.
+ */
+export const CfHeader = (props: CfHeaderProps) => {
+  switch (props.render) {
+    case "client": {
+      const { render, ...rest } = props;
+      return <CfHeaderClient {...rest} />;
+    }
+    case "ui": {
+      const { render, ...rest } = props;
+      return <CfHeaderUI {...rest} />;
+    }
+    case "skeleton":
+      return <HeaderSkeleton />;
+    default: {
+      const { render, ...rest } = props;
+      return <CfHeaderServer {...rest} />;
+    }
   }
-
-  if (!data) {
-    return <HeaderSkeleton />;
-  }
-
-  return (
-    <CfHeader
-      internalTitle={data.internalTitle}
-      headline={data.headline}
-      headerType={data.headerType}
-      alignment={alignment ? alignment : data.alignment}
-      containerWidth={data.containerWidth}
-      nested={nested}
-      __typename={data.__typename}
-      id={id}
-      lang={lang}
-      preview={preview}
-    />
-  );
 };

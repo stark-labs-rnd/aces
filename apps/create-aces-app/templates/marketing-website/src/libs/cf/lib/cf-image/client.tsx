@@ -5,7 +5,7 @@ import { useContentfulLiveUpdates } from "@contentful/live-preview/react";
 
 import type { CfFetchById, Nested } from "@aces/types";
 
-import { CfImage, CfImageCover } from "./render";
+import { CfImageUI, CfImageCover } from "./ui";
 import { fetchImageData } from "./services";
 import { ImageSkeleton } from "./skeleton";
 
@@ -38,7 +38,7 @@ export const CfImageClient = ({
   if (!updatedData) return <ImageSkeleton />;
 
   return (
-    <CfImage
+    <CfImageUI
       internalTitle={updatedData.internalTitle}
       image={updatedData.image}
       altText={updatedData.altText}

@@ -5,7 +5,7 @@ import { useContentfulLiveUpdates } from "@contentful/live-preview/react";
 
 import type { CfFetchById } from "@aces/types";
 
-import { CfBanner } from "./render";
+import { CfBannerUI } from "./ui";
 import { fetchBannerData } from "./services";
 import { BannerSkeleton } from "./skeleton";
 
@@ -25,7 +25,7 @@ export const CfBannerClient = ({ id, preview, lang }: CfFetchById) => {
   if (!updatedData) return <BannerSkeleton />;
 
   return (
-    <CfBanner
+    <CfBannerUI
       internalTitle={updatedData.internalTitle}
       headline={updatedData.headline}
       bodyCopy={updatedData.bodyCopy}

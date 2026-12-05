@@ -52,6 +52,10 @@ export const layerWarnings = (project: Project): string[] => {
 };
 
 /** Check config against the code on disk. */
+/** A pre-1.4 cf component: no server.tsx, its index.tsx is the server component. */
+export const isLegacyComponent = (dir: string) =>
+  !existsSync(join(dir, "server.tsx")) && existsSync(join(dir, "index.tsx"));
+
 export const validateProject = (project: Project): Pick<SyncResult, "errors" | "warnings"> => {
   const { config } = project;
   const errors: string[] = [];
@@ -69,13 +73,21 @@ export const validateProject = (project: Project): Pick<SyncResult, "errors" | "
       errors.push(`components.${key}: folder src/libs/cf/lib/${c.dir} does not exist`);
       continue;
     }
-    if (!exportsName(join(dir, "index.tsx"), `Cf${stem}Server`)) {
-      errors.push(`components.${key}: ${c.dir}/index.tsx does not export Cf${stem}Server`);
+    // 1.4 layout: index.tsx (entry, render prop) + server.tsx + client.tsx + ui.tsx.
+    // Pre-1.4 projects have no server.tsx: index.tsx is the server component.
+    const legacy = isLegacyComponent(dir);
+    const serverFile = legacy ? "index.tsx" : "server.tsx";
+    if (!exportsName(join(dir, serverFile), `Cf${stem}Server`)) {
+      errors.push(`components.${key}: ${c.dir}/${serverFile} does not export Cf${stem}Server`);
     }
     if (!exportsName(join(dir, "client.tsx"), `Cf${stem}Client`)) {
       errors.push(`components.${key}: ${c.dir}/client.tsx does not export Cf${stem}Client`);
     }
-    if (!barrel.includes(`"./lib/${c.dir}"`) || !barrel.includes(`"./lib/${c.dir}/client"`)) {
+    if (!legacy && !exportsName(join(dir, "index.tsx"), `Cf${stem}`)) {
+      errors.push(`components.${key}: ${c.dir}/index.tsx does not export the Cf${stem} entry point`);
+    }
+    const barrelPaths = legacy ? ["", "/client"] : ["", "/server", "/client"];
+    if (barrelPaths.some((p) => !barrel.includes(`"./lib/${c.dir}${p}"`))) {
       errors.push(`components.${key}: not exported from src/libs/cf/index.ts`);
     }
   }
@@ -160,11 +172,16 @@ const modelsFromConfig = (project: Project): string | undefined => {
 /** Generated files, from the config. */
 export const generatedFiles = (project: Project): Record<string, string> => {
   // Optimized components resolve their own variants (OptimizedBlock in their
-  // index.tsx / client.tsx), so the registry is the same with or without it.
+  // server.tsx / client.tsx), so the registry is the same with or without it.
   const registry = generateRegistry(
     Object.entries(project.config.components)
       .filter(([, c]) => !c.nested)
-      .map(([key, c]) => ({ key, name: c.name, dir: c.dir })),
+      .map(([key, c]) => ({
+        key,
+        name: c.name,
+        dir: c.dir,
+        legacy: isLegacyComponent(join(project.paths.cfLib, "lib", c.dir)),
+      })),
   );
   const models = modelsFromConfig(project);
   return {

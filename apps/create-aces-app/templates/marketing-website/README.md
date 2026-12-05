@@ -53,7 +53,7 @@ pnpm exec aces setup --yes --space <id> --delivery-token <cda> \
 | `src/styles/skin/` | The Base skin: how each component looks, keyed on `data-slot` hooks. Edit, eject (`aces skin eject <name>`) or remove (`aces skin remove`) |
 | `src/styles/base.css` | Surfaces (`data-surface`), reset, type scale classes (always on) |
 | `src/libs/theme/lib/fonts.ts` | The fonts |
-| `src/libs/cf/lib/cf-*` | Contentful components (`index` server, `client` preview, `render`, `services`, `skeleton`) |
+| `src/libs/cf/lib/cf-*` | Contentful components (`index` entry with a `render` prop, `server`, `client` preview, `ui`, `services`, `skeleton`) |
 | `src/libs/cf/registry` | `server.ts` / `client.ts` are generated from `aces.config.ts` by `aces sync`; don't edit them |
 | `src/libs/ui` | UI primitives (`@aces/ui`, Tailwind + Base UI). Import UI from here only |
 | `src/libs/features` | App shell, navigation, articles, search, draft mode |

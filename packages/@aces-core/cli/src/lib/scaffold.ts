@@ -40,13 +40,56 @@ export const componentNames = (input: string): ComponentNames => {
 const files = (n: ComponentNames): Record<string, string> => ({
   "index.tsx": `import "server-only";
 
+import type { ComponentProps } from "react";
+
+import type { CfRenderProps } from "@aces/types";
+
+import { Cf${n.pascal}Client } from "./client";
+import { Cf${n.pascal}Server } from "./server";
+import { ${n.pascal}Skeleton } from "./skeleton";
+import { Cf${n.pascal}UI } from "./ui";
+
+export type Cf${n.pascal}Props = CfRenderProps<
+  ComponentProps<typeof Cf${n.pascal}Server>,
+  ComponentProps<typeof Cf${n.pascal}Client>,
+  ComponentProps<typeof Cf${n.pascal}UI>
+>;
+
+/**
+ * ${n.display}: the one import for this component. \`render\` picks the strategy:
+ * "server" (default; fetch on the server, live site), "client" (fetch in the
+ * browser with Live Preview, Draft Mode), "ui" (render data you already have)
+ * or "skeleton". This file is server-only: from a "use client" file import
+ * ./client or ./ui instead.
+ */
+export const Cf${n.pascal} = (props: Cf${n.pascal}Props) => {
+  switch (props.render) {
+    case "client": {
+      const { render, ...rest } = props;
+      return <Cf${n.pascal}Client {...rest} />;
+    }
+    case "ui": {
+      const { render, ...rest } = props;
+      return <Cf${n.pascal}UI {...rest} />;
+    }
+    case "skeleton":
+      return <${n.pascal}Skeleton />;
+    default: {
+      const { render, ...rest } = props;
+      return <Cf${n.pascal}Server {...rest} />;
+    }
+  }
+};
+`,
+  "server.tsx": `import "server-only";
+
 import type { CfFetchById } from "@aces/types";
 
-import { Cf${n.pascal} } from "./render";
 import { fetch${n.pascal}Data } from "./services";
 import { ${n.pascal}Skeleton } from "./skeleton";
+import { Cf${n.pascal}UI } from "./ui";
 
-/** Server component (live site). */
+/** Server component (live site): fetch, then render the UI. */
 export const Cf${n.pascal}Server = async ({ id, preview, lang }: CfFetchById) => {
   let data;
   try {
@@ -57,7 +100,7 @@ export const Cf${n.pascal}Server = async ({ id, preview, lang }: CfFetchById) =>
   }
   if (!data) return <${n.pascal}Skeleton />;
 
-  return <Cf${n.pascal} {...data} id={id} lang={lang} preview={preview} />;
+  return <Cf${n.pascal}UI {...data} id={id} lang={lang} preview={preview} />;
 };
 `,
   "client.tsx": `"use client";
@@ -67,13 +110,13 @@ import { useContentfulLiveUpdates } from "@contentful/live-preview/react";
 
 import type { CfFetchById } from "@aces/types";
 
-import { Cf${n.pascal}, type Cf${n.pascal}Props } from "./render";
 import { fetch${n.pascal}Data } from "./services";
 import { ${n.pascal}Skeleton } from "./skeleton";
+import { Cf${n.pascal}UI, type Cf${n.pascal}UIProps } from "./ui";
 
-/** Client component (Draft Mode / Live Preview). */
+/** Client component (Draft Mode / Live Preview): fetch in the browser, live updates. */
 export const Cf${n.pascal}Client = ({ id, preview, lang }: CfFetchById) => {
-  const [data, setData] = useState<Cf${n.pascal}Props | null>(null);
+  const [data, setData] = useState<Cf${n.pascal}UIProps | null>(null);
 
   useEffect(() => {
     fetch${n.pascal}Data(id, preview, lang)
@@ -84,10 +127,10 @@ export const Cf${n.pascal}Client = ({ id, preview, lang }: CfFetchById) => {
   const updated = useContentfulLiveUpdates(data);
   if (!updated) return <${n.pascal}Skeleton />;
 
-  return <Cf${n.pascal} {...updated} id={id} lang={lang} preview={preview} />;
+  return <Cf${n.pascal}UI {...updated} id={id} lang={lang} preview={preview} />;
 };
 `,
-  "render.tsx": `"use client";
+  "ui.tsx": `"use client";
 
 import { ContentfulLivePreview } from "@contentful/live-preview";
 
@@ -95,17 +138,18 @@ import type { CfBaseComponent } from "@aces/types";
 import { Container, H3 } from "@aces/ui";
 import { generateId } from "@aces/utils";
 
-export interface Cf${n.pascal}Props extends CfBaseComponent {
+export interface Cf${n.pascal}UIProps extends CfBaseComponent {
   // TODO: add the fields from the ${n.contentType} content type
 }
 
 /**
- * Markup + layout only. Give parts data-slot hooks; how they work (borders,
- * states) goes in src/styles/structure/${n.kebab}.css and the look (colors,
- * radii, fonts) in the skin or src/styles/custom/, all with tokens; a section
- * with its own background sets data-surface. See "Restyling" in AGENTS.md.
+ * Markup + layout only: renders data it is given, never fetches. Give parts
+ * data-slot hooks; how they work (borders, states) goes in
+ * src/styles/structure/${n.kebab}.css and the look (colors, radii, fonts) in
+ * the skin or src/styles/custom/, all with tokens; a section with its own
+ * background sets data-surface. See "Restyling" in AGENTS.md.
  */
-export const Cf${n.pascal} = ({ internalTitle, __typename, id, lang }: Cf${n.pascal}Props) => (
+export const Cf${n.pascal}UI = ({ internalTitle, __typename, id, lang }: Cf${n.pascal}UIProps) => (
   <section
     id={generateId(internalTitle)}
     data-component={__typename}
@@ -179,6 +223,38 @@ const writeAll = (dir: string, contents: Record<string, string>): string[] => {
   });
 };
 
+/** The entry point's render-mode types (in @aces/types since ACES 1.4). */
+const RENDER_TYPES = `
+/**
+ * How a cf component's entry point (its index.tsx) renders:
+ *  - server: fetch on the server, render HTML (live site; the default)
+ *  - client: fetch in the browser with Live Preview updates (Draft Mode)
+ *  - ui: render data you already have, no fetch
+ *  - skeleton: the loading placeholder
+ */
+export type CfRenderMode = "server" | "client" | "ui" | "skeleton";
+
+/**
+ * Props of a cf component entry point: \`render\` picks the strategy and the
+ * rest of the props follow it (an id to fetch, or the data itself for ui).
+ */
+export type CfRenderProps<Server, Client, UI> =
+  | ({ render?: "server" } & Server)
+  | ({ render: "client" } & Client)
+  | ({ render: "ui" } & UI)
+  | { render: "skeleton" };
+`;
+
+/** Projects from before 1.4 lack CfRenderProps: add it to their cf types. */
+const ensureRenderTypes = (project: Project): string | undefined => {
+  const file = join(project.root, "src/libs/types/lib/cf-types.ts");
+  if (!existsSync(file)) return undefined;
+  const source = readFileSync(file, "utf8");
+  if (source.includes("CfRenderProps")) return undefined;
+  writeFileSync(file, `${source.trimEnd()}\n${RENDER_TYPES}`);
+  return file;
+};
+
 /** Create the component folder and export it from src/libs/cf/index.ts. */
 export const scaffoldComponent = (project: Project, n: ComponentNames): string[] => {
   const dir = join(project.paths.cfLib, "lib", n.dir);
@@ -188,8 +264,10 @@ export const scaffoldComponent = (project: Project, n: ComponentNames): string[]
   }
 
   const created = writeAll(dir, files(n));
+  const types = ensureRenderTypes(project);
+  if (types) created.push(types);
   const base = `./lib/${n.dir}`;
-  const exports = ["", "/client", "/render", "/services", "/skeleton"]
+  const exports = ["", "/server", "/client", "/ui", "/services", "/skeleton"]
     .map((s) => `export * from "${base}${s}";`)
     .join("\n");
   writeFileSync(

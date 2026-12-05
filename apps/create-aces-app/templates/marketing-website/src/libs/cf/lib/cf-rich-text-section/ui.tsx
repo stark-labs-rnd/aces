@@ -17,7 +17,7 @@ import { Box, Container, FlexBox } from "@aces/ui";
 import { CfRichTextRenderClient } from "../cf-rich-text-render/client";
 import type { CfRichTextRenderBaseProps } from "../cf-rich-text-render/shared";
 
-export interface CfRichTextSectionProps
+export interface CfRichTextSectionUIProps
   extends CfBaseComponent, Nested, SmallPadding {
   alignment: CfAlignment;
   containerWidth: CfContainerWidth;
@@ -62,7 +62,7 @@ const BORDER_CLASS: Record<CfBorderSelector, string> = {
   "Top & Bottom": "border-y border-border",
 };
 
-export const CfRichTextSection = ({
+export const CfRichTextSectionUI = ({
   internalTitle,
   alignment,
   containerWidth,
@@ -77,7 +77,7 @@ export const CfRichTextSection = ({
   lang,
   preview,
   RichText = CfRichTextRenderClient,
-}: CfRichTextSectionProps) => {
+}: CfRichTextSectionUIProps) => {
   const isNarrow = containerWidth === "Narrow";
   const surface = backgroundColor ? SURFACE[backgroundColor] : undefined;
 
