@@ -1,10 +1,11 @@
-/* Navigation menus (Base look): heading font on dropdown labels, rounded dropdown panel. */
+/* Navigation menus (Base look): heading font on dropdown labels; the dropdown floats softly. */
 [data-slot="menu-item-label"] {
   font-weight: 400;
 }
 [data-slot="menu-item-label"][data-variant="header"] {
   font-family: var(--font-heading);
+  font-weight: 500;
 }
-[data-slot="submenu"] {
-  border-radius: 10px;
+[data-slot="submenu"][data-shadow] {
+  box-shadow: 0 12px 32px -12px rgb(15 18 32 / 0.25);
 }

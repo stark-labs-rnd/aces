@@ -2,12 +2,14 @@
 
 ## [1.3.0] - 2026-12-05
 
-Unstyled is now naked, not broken.
+Unstyled is now naked, not broken, and Base matches the ACES docs.
 
 ### Changed
-- **The Base skin is split into structure and look.** `src/styles/structure/` (new, in every project) holds how each component works: fills, borders, spacing, hover/focus/selected/disabled states, the hero scrim, the elevation of menus, popups and drawers. It's tokens only, with no look of its own (radii come from `--radius-*`, so square tokens give a square site). `src/styles/skin/` (Base only) is now just the ACES look on top: rounded corners, gradients, shadows, uppercase labels, bullets. Base renders exactly as before.
+- **The Base skin is split into structure and look.** `src/styles/structure/` (new, in every project) holds how each component works: fills, borders, spacing, hover/focus/selected/disabled states, the hero scrim, the elevation of menus, popups and drawers. It's tokens only, with no look of its own (radii come from `--radius-*`, so square tokens give a square site). `src/styles/skin/` (Base only) is now just the ACES look on top: the type scale, button proportions, bullets and other details of the ACES look.
 - **Unstyled (`--skin none`, `aces skin remove`) keeps the structure.** Before, it removed every component style, so buttons had no padding or border, dropdowns no panel and the mobile drawer no background; a brand theme meant rewriting the whole skin. Now an Unstyled site works out of the box: plain black, white and grey, square, system fonts. Theme it with tokens, fonts and your own CSS in `src/styles/custom/`.
 - New layer `aces-structure` below `aces-skin` (`@layer theme, base, aces-structure, aces-skin, components, utilities`). Project CSS and Tailwind classes still win over both.
+
+- **The Base skin now matches the ACES docs.** Geist for headings and body, semibold headings with tracking that tightens as they grow, and a clear step down per level (h1 72 → h2 44 → h3 28 → h4 22 → h5 19 → h6 13 px; h1–h4 scale fluidly on smaller screens, and the hero headline takes the h1 size). One electric blue (#2347ff) on paper white and ink (#0f1220), 10–12px radii, hairline borders instead of shadows, compact medium-weight buttons, sentence-case navigation, tabs and toggles, flat accent bands (no gradients). Before, h1 and h2 were 100 and 80px on the same line height, so the hierarchy collapsed. Projects that keep their own tokens (`aces skin add base` without `--tokens`) keep their colors and fonts; the type scale and button proportions come from the new look files.
 
 ### Added
 - `aces skin add structure`: adds the structure layer to a project created before 1.3 (copies `src/styles/structure/`, adds the layer and its import). `aces skin add base` adds it too when missing, and `aces doctor` warns when it's missing.

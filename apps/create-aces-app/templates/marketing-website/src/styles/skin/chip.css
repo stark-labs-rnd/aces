@@ -1,8 +1,7 @@
-/* Chip (Base look): small semibold label. */
+/* Chip (Base look): small medium-weight label. */
 [data-slot="chip"] {
   font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.05rem;
+  font-weight: 500;
 }
 [data-slot="chip"][data-size="small"] {
   font-size: 0.75rem;

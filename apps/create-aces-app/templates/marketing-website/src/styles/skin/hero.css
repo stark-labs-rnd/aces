@@ -1,7 +1,0 @@
-/* Hero (Base look): the split hero's text box is square on mobile, rounded from md. */
-[data-slot="hero-content"][data-surface="accent"] {
-  border-radius: 0;
-  @variant md {
-    border-radius: calc(var(--radius-base) * 2.5);
-  }
-}

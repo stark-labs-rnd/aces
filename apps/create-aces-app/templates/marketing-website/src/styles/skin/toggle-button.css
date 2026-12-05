@@ -1,7 +1,5 @@
-/* Toggle buttons (Base look): uppercase medium labels. */
+/* Toggle buttons (Base look): medium-weight sentence-case labels. */
 [data-slot="toggle-button"] {
   font-weight: 500;
   line-height: 1.75;
-  letter-spacing: 0.02857em;
-  text-transform: uppercase;
 }

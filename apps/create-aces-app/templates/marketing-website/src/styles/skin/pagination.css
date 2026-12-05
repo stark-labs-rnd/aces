@@ -1,4 +1,0 @@
-/* Pagination (Base look): round items. */
-[data-slot="pagination-item"] {
-  border-radius: 1rem;
-}

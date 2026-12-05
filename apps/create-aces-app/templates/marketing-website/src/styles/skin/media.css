@@ -1,4 +1,0 @@
-/* Media (Base look): softly rounded article image frames. */
-[data-slot="cf-image-cover"] [data-slot="image-cover"] {
-  border-radius: var(--radius-base);
-}

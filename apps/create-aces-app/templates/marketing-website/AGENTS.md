@@ -416,7 +416,7 @@ The site's look has four layers, lowest first. Anything a project adds
 | Tokens | `src/styles/tokens.css`, `src/libs/theme/lib/fonts.ts` | Brand + semantic values: surfaces, action, link, radii, fonts, type scale | Always |
 | Base | `src/styles/base.css`, `prose-base.css` | Surfaces (`data-surface`), reset, `typo-*` classes, readable rich text | Always |
 | Structure | `src/styles/structure/*.css` | How each component works, keyed on `[data-slot]` / `[data-variant]`: fills, borders, spacing, hover/focus/selected states, scrims, elevation of floating panels. Tokens only, no look of its own (radii from `--radius-*`, so square tokens give a square site) | Always (Base and Unstyled) |
-| Skin | `src/styles/skin/*.css` | The ACES look on top: rounded corners, gradients, shadows, uppercase labels, bullets | Base skin only (`ui.skin: "base"`) |
+| Skin | `src/styles/skin/*.css` | The ACES look on top (matches the ACES docs): the type scale and heading tracking, button proportions, hairline cards, bullets | Base skin only (`ui.skin: "base"`) |
 
 **Surfaces.** A section with its own background sets
 `data-surface="page | alt | inverse | accent | overlay"`. That sets its

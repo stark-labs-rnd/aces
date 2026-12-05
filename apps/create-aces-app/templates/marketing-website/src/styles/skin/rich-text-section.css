@@ -1,8 +1,0 @@
-/* Rich Text Section (Base look): "Primary" background as a gradient (primary → primary-light, 270deg). */
-[data-slot="rich-text-section"][data-surface="accent"] {
-  background: linear-gradient(
-    270deg,
-    var(--color-accent) 0%,
-    var(--color-accent-soft) 100%
-  );
-}

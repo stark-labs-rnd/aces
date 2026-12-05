@@ -1,26 +1,17 @@
-/* Navigations (Base look): heading font in the main nav, small uppercase utility, footer and drawer links. */
+/* Navigations (Base look): medium heading-font nav, sentence-case utility, footer and drawer links. */
 [data-slot="main-nav"] [data-slot="menu-link-text"] {
   font-family: var(--font-heading);
-  font-size: var(--text-subtitle2);
+  font-size: 0.90625rem;
+  font-weight: 500;
 }
-[data-slot="secondary-nav"] [data-slot="menu-link-text"] {
-  font-size: var(--text-caption);
-  text-transform: uppercase;
-  letter-spacing: 0.1rem;
-}
-[data-slot="footer-nav"] [data-slot="menu-link-text"] {
-  font-size: var(--text-caption2);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+[data-slot="secondary-nav"] [data-slot="menu-link-text"],
+[data-slot="footer-nav"] [data-slot="menu-link-text"],
+[data-slot="mobile-menu-item"][data-variant="secondary"] {
+  font-size: 0.8125rem;
 }
 [data-slot="privacy-nav"] [data-slot="menu-link-text"] {
   font-size: var(--text-caption2);
 }
-[data-slot="mobile-menu-item"][data-variant="secondary"] {
-  font-size: var(--text-caption2);
-  text-transform: uppercase;
-  letter-spacing: 0.1rem;
-}
 [data-slot="page-breadcrumb"] {
-  font-size: var(--text-body1);
+  font-size: 0.875rem;
 }

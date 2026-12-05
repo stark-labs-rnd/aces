@@ -1,5 +1,5 @@
-/* Tooltip (Base look): small radius, medium weight. */
+/* Tooltip (Base look): ink chip, medium weight. */
 [data-slot="tooltip"] {
-  border-radius: 4px;
+  background: var(--color-inverse);
   font-weight: 500;
 }

@@ -1,4 +1,4 @@
-/* Search (Base look): a lighter top-results band, bold result titles. */
+/* Search (Base look): a lighter top-results band, semibold result titles. */
 [data-slot="search-top-results"][data-surface="alt"] {
   --color-surface: color-mix(
     in srgb,
@@ -7,5 +7,5 @@
   );
 }
 [data-slot="search-result-title"] {
-  font-weight: 700;
+  font-weight: 600;
 }

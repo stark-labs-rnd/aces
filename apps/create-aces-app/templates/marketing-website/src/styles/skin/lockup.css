@@ -1,4 +1,0 @@
-/* Lockup (Base look): rounded media. */
-[data-slot="lockup-media"][data-variant="default"] {
-  border-radius: calc(var(--radius-base) * 2.5);
-}

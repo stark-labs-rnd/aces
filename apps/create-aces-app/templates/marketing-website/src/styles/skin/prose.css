@@ -1,34 +1,24 @@
-/* Rich text (Base look): grey dot bullets, compact list type, larger quotes. */
+/* Rich text (Base look): accent dot bullets, an accent rule on quotes. */
 [data-slot="prose"] ul {
   list-style: none;
   padding-left: 0;
 }
-[data-slot="prose"] li {
+[data-slot="prose"] ul > li {
   position: relative;
-  padding-left: 16px;
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 26px;
-}
-[data-slot="prose"] ol > li {
-  padding-left: 0;
+  padding-left: 18px;
 }
 [data-slot="prose"] ul > li::before {
   content: "";
   position: absolute;
-  top: 0.7em;
-  left: 0;
-  width: 5px;
-  height: 5px;
+  top: 0.8em;
+  left: 2px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  /* #a3a3a3 on white; follows the surface on dark sections. */
-  background-color: color-mix(
-    in srgb,
-    var(--color-on-surface) 36%,
-    transparent
-  );
+  background-color: var(--color-link);
   transform: translateY(-50%);
 }
 [data-slot="prose"] blockquote {
-  font-size: 18px;
+  font-size: 1.125rem;
+  border-left-color: var(--color-link);
 }

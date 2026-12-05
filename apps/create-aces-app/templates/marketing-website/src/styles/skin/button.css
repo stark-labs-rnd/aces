@@ -1,0 +1,27 @@
+/* Buttons (Base look): the ACES docs button. Medium weight, compact, 1px border. */
+[data-slot="button"] {
+  font-weight: 500;
+  line-height: 1;
+  border-width: 1px;
+  letter-spacing: -0.005em;
+}
+[data-slot="button"][data-size="small"] {
+  padding: 10px 14px;
+  font-size: 0.84375rem;
+}
+[data-slot="button"][data-size="medium"] {
+  padding: 14px 18px;
+  font-size: 0.90625rem;
+}
+[data-slot="button"][data-size="large"] {
+  padding: 16px 22px;
+  font-size: 1rem;
+}
+/* Outline: a quiet hairline that darkens on hover. */
+[data-slot="button"][data-variant="outline"] {
+  border-color: var(--color-border);
+  &:hover {
+    border-color: var(--color-on-surface);
+    background: transparent;
+  }
+}

@@ -1,6 +1,7 @@
 /*
- * ACES Base skin: the ACES look on top of the structure (src/styles/structure/):
- * rounded corners, gradients, shadows, uppercase labels, bullets. Imported by
+ * ACES Base skin: the ACES look on top of the structure (src/styles/structure/),
+ * matching the ACES docs: Geist, semibold headings with tight tracking, one
+ * electric blue, hairlines over shadows, compact medium-weight buttons. Imported by
  * src/app/styles.css into layer(aces-skin), above the structure and under
  * Tailwind's utilities, so classes and your own CSS win. Each file targets
  * [data-slot] hooks. Edit freely, eject one file (`aces skin eject <name>`),
@@ -8,7 +9,11 @@
  * keep working, only the ACES look goes.
  */
 
+/* Type */
+@import "./typography.css";
+
 /* UI primitives (src/libs/ui) */
+@import "./button.css";
 @import "./card.css";
 @import "./chip.css";
 @import "./form-controls.css";
@@ -17,20 +22,12 @@
 @import "./tabs.css";
 @import "./toggle-button.css";
 @import "./tooltip.css";
-@import "./pagination.css";
-@import "./skeleton.css";
 @import "./slider.css";
 @import "./display.css";
 
 /* Contentful components (src/libs/cf) */
-@import "./hero.css";
-@import "./banner.css";
-@import "./lockup.css";
-@import "./grid.css";
 @import "./testimonials.css";
-@import "./rich-text-section.css";
 @import "./prose.css";
-@import "./media.css";
 
 /* Features (src/libs/features, src/app) */
 @import "./site-header.css";

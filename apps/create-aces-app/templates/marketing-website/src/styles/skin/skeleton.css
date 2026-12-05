@@ -1,7 +1,0 @@
-/* Skeleton (Base look): softly rounded placeholders. */
-[data-slot="skeleton"] {
-  &[data-variant="rounded"],
-  &[data-variant="text"] {
-    border-radius: 4px;
-  }
-}

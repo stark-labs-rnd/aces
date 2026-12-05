@@ -1,6 +1,4 @@
-/* Tabs (Base look): uppercase medium labels. */
+/* Tabs (Base look): medium-weight sentence-case labels. */
 [data-slot="tab"] {
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.02857em;
 }
