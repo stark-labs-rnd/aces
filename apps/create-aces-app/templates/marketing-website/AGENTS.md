@@ -19,8 +19,10 @@ The human-facing overview is `README.md`.
    tailwind-merge may only be imported inside `src/libs/ui` (ESLint enforces it).
 5. **Look lives in tokens and the skin, never in markup.** Colors, radii,
    fonts and the type scale are tokens (`src/styles/tokens.css`; fonts in
-   `src/libs/theme/lib/fonts.ts`). How each component looks is the skin
-   (`src/styles/skin/`). Components carry structure and `data-slot` hooks.
+   `src/libs/theme/lib/fonts.ts`). How each component works (fills, borders,
+   states) is the structure (`src/styles/structure/`, always present); how it
+   looks on top is the skin (`src/styles/skin/`, Base only) or your own CSS.
+   Components carry layout and `data-slot` hooks.
    See **Restyling** below before changing how anything looks.
 6. **Secrets stay in `.env.local`.** `CF_PREVIEW_SECRET` and
    `NEXT_CF_MANAGEMENT_TOKEN` are server/CLI only. Never prefix them with
@@ -195,7 +197,7 @@ src/app/[lang]/             routes, all locale-prefixed
   [...slug]/page.tsx        every other Page (page type "page")
   articles/, search/        feature routes
 src/app/api/draft/*         Live Preview entry points (secret-checked, enable Draft Mode)
-src/styles/                 tokens.css, base.css, prose-base.css, skin/ (Base skin), custom/ (ejected)
+src/styles/                 tokens.css, base.css, prose-base.css, structure/ (always), skin/ (Base look), custom/ (yours)
 src/libs/                   imported through @aces/* aliases (tsconfig.json)
   cf/                       @aces/cf        Contentful components (cf-*) + generated registry
   clients/contentful/       @aces/contentful GraphQL client, shared queries and fragments
@@ -406,14 +408,15 @@ scale) and the fonts in `src/libs/theme/lib/fonts.ts`. See **Restyling**.
 
 ## Restyling
 
-The site's look has three layers, lowest first. Anything a project adds
+The site's look has four layers, lowest first. Anything a project adds
 (Tailwind classes, its own CSS) beats all of them without `!important`.
 
 | Layer | File(s) | Holds | Present |
 |---|---|---|---|
 | Tokens | `src/styles/tokens.css`, `src/libs/theme/lib/fonts.ts` | Brand + semantic values: surfaces, action, link, radii, fonts, type scale | Always |
 | Base | `src/styles/base.css`, `prose-base.css` | Surfaces (`data-surface`), reset, `typo-*` classes, readable rich text | Always |
-| Skin | `src/styles/skin/*.css` | How each component looks, keyed on `[data-slot]` / `[data-variant]` | Base skin only (`ui.skin: "base"`) |
+| Structure | `src/styles/structure/*.css` | How each component works, keyed on `[data-slot]` / `[data-variant]`: fills, borders, spacing, hover/focus/selected states, scrims, elevation of floating panels. Tokens only, no look of its own (radii from `--radius-*`, so square tokens give a square site) | Always (Base and Unstyled) |
+| Skin | `src/styles/skin/*.css` | The ACES look on top: rounded corners, gradients, shadows, uppercase labels, bullets | Base skin only (`ui.skin: "base"`) |
 
 **Surfaces.** A section with its own background sets
 `data-surface="page | alt | inverse | accent | overlay"`. That sets its
@@ -427,10 +430,13 @@ follow without color props. A light article panel on a dark site is just
 1. **Tokens**: change `tokens.css` values (e.g. `--color-page`, `--color-action`,
    `--radius-control`) and fonts.
 2. **Surfaces**: set `data-surface` on the sections that need a different band.
-3. **Skin**: edit the component's file in `src/styles/skin/` (target its
-   `data-slot` hooks; inspect the DOM to find them). For a big rewrite, run
+3. **Skin**: Base: edit the component's file in `src/styles/skin/` (target its
+   `data-slot` hooks; inspect the DOM to find them), or run
    `pnpm aces skin eject <name>` to move it to `src/styles/custom/` (yours;
-   `skin add/remove` never touch it).
+   `skin add/remove` never touch it). Unstyled: write the brand's look in
+   `src/styles/custom/<component>.css` (import it from `src/app/styles.css`
+   into `layer(aces-skin)`). The structure already makes every component
+   work; you only add the look. Leave `src/styles/structure/` alone.
 4. **Markup**: edit the component's `render.tsx` (the project owns it). Keep
    `services.ts`, `index.tsx` and `client.tsx` (data, Live Preview,
    Optimization) as they are.
@@ -448,9 +454,13 @@ or the skin. No parallel class systems (`.brand-button`): restyle
 give new parts `data-slot` hooks the same way.
 
 **Base skin or Unstyled.** `aces.config.ts` `ui.skin` records which one the
-project uses. `pnpm aces skin remove` (`--tokens` to also reset tokens to
-neutral) deletes the skin; `pnpm aces skin add base` (`--tokens` for the ACES
-colors and fonts) brings it back. Both keep `src/styles/custom/`.
+project uses. Both have the structure, so components always work; Unstyled
+just has no look of its own (neutral tokens, square, system fonts): the
+starting point for a brand. `pnpm aces skin remove` (`--tokens` to also reset
+tokens to neutral) deletes the Base look; `pnpm aces skin add base`
+(`--tokens` for the ACES colors and fonts) brings it back. Both keep
+`src/styles/structure/` and `src/styles/custom/`. A project from before 1.3
+gets the structure with `pnpm aces skin add structure`.
 
 ## Conventions
 

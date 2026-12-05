@@ -1,0 +1,11 @@
+/* Hero: [data-slot="hero"] (data-surface="alt"), data-variant overlay|default, data-size slim|default. */
+
+/* Split hero: the text box sits on the accent surface. */
+[data-slot="hero-content"][data-surface="accent"] {
+  border-radius: var(--radius-card);
+}
+
+/* Full overlay: darken the image under the text so it stays readable. */
+[data-slot="hero-overlay"] {
+  background: color-mix(in srgb, var(--color-black) 40%, transparent);
+}

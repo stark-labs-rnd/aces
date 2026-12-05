@@ -1,13 +1,7 @@
-/* Hero: [data-slot="hero"] (data-surface="alt"), data-variant overlay|default, data-size slim|default. */
-
-/* Split hero: the text box sits on the accent surface; rounded from md. */
+/* Hero (Base look): the split hero's text box is square on mobile, rounded from md. */
 [data-slot="hero-content"][data-surface="accent"] {
+  border-radius: 0;
   @variant md {
     border-radius: calc(var(--radius-base) * 2.5);
   }
-}
-
-/* Full overlay: darken the image under the text. */
-[data-slot="hero-overlay"] {
-  background: color-mix(in srgb, var(--color-black) 40%, transparent);
 }

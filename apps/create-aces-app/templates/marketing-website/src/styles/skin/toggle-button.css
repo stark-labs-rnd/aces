@@ -1,47 +1,7 @@
-/* Toggle buttons: hairline border, muted uppercase label, tinted when selected; groups merge corners. */
+/* Toggle buttons (Base look): uppercase medium labels. */
 [data-slot="toggle-button"] {
-  --color-border: color-mix(in srgb, var(--color-on-surface) 12%, transparent);
-  border-radius: var(--radius-base);
-  color: color-mix(in srgb, var(--color-on-surface) 54%, transparent);
   font-weight: 500;
   line-height: 1.75;
   letter-spacing: 0.02857em;
   text-transform: uppercase;
-  transition: background-color 150ms;
-  &:hover {
-    background: color-mix(in srgb, var(--color-on-surface) 4%, transparent);
-  }
-  &[data-selected] {
-    --color-subtle: color-mix(in srgb, var(--color-on-surface) 8%, transparent);
-    color: color-mix(in srgb, var(--color-on-surface) 87%, transparent);
-  }
-  &[data-selected][data-tone="action"] {
-    --color-subtle: color-mix(in srgb, var(--color-action) 8%, transparent);
-    color: var(--color-action);
-  }
-}
-[data-slot="toggle-button-group"] {
-  border-radius: var(--radius-base);
-}
-[data-slot="toggle-button-group"][data-orientation="horizontal"]
-  > [data-slot="toggle-button"] {
-  &:not(:first-child) {
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-  }
-  &:not(:last-child) {
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
-  }
-}
-[data-slot="toggle-button-group"][data-orientation="vertical"]
-  > [data-slot="toggle-button"] {
-  &:not(:first-child) {
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
-  }
-  &:not(:last-child) {
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
-  }
 }

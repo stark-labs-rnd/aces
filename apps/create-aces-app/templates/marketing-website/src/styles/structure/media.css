@@ -1,0 +1,11 @@
+/* Media: cf-video, cf-image (cover), cf-code-embed. */
+[data-slot="video-frame"] > iframe,
+[data-slot="video-frame"] > video {
+  background: var(--color-black);
+}
+[data-slot="video-transcript"] {
+  font-size: 0.875rem;
+}
+[data-slot="cf-image-cover"] [data-slot="image-cover"] {
+  border-radius: var(--radius-card);
+}

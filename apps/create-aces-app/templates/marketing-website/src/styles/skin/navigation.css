@@ -1,39 +1,13 @@
-/* Navigations (features/navigations) and page breadcrumbs. */
-
-/* Menu links: optional link-color hover (footer, privacy). */
-[data-slot="menu-link-text"] {
-  transition: color 100ms;
-}
-[data-slot="cf-link"]:hover
-  > [data-slot="menu-link"][data-hover-effect]
-  [data-slot="menu-link-text"] {
-  color: var(--color-link);
-}
-
-/* Main navigation (desktop). */
+/* Navigations (Base look): heading font in the main nav, small uppercase utility, footer and drawer links. */
 [data-slot="main-nav"] [data-slot="menu-link-text"] {
   font-family: var(--font-heading);
   font-size: var(--text-subtitle2);
-}
-[data-slot="dropdown-menu-link"] {
-  transition: color 100ms;
-}
-[data-slot="cf-link"]:hover > [data-slot="dropdown-menu-link"] {
-  color: var(--color-link);
-}
-
-/* Secondary (utility) navigation above the main one. */
-[data-slot="secondary-nav"] {
-  border-bottom: 1px solid
-    color-mix(in srgb, var(--color-on-surface) 6%, transparent);
 }
 [data-slot="secondary-nav"] [data-slot="menu-link-text"] {
   font-size: var(--text-caption);
   text-transform: uppercase;
   letter-spacing: 0.1rem;
 }
-
-/* Footer + privacy navigation. */
 [data-slot="footer-nav"] [data-slot="menu-link-text"] {
   font-size: var(--text-caption2);
   text-transform: uppercase;
@@ -42,19 +16,11 @@
 [data-slot="privacy-nav"] [data-slot="menu-link-text"] {
   font-size: var(--text-caption2);
 }
-
-/* Mobile drawer rows. */
 [data-slot="mobile-menu-item"][data-variant="secondary"] {
   font-size: var(--text-caption2);
   text-transform: uppercase;
   letter-spacing: 0.1rem;
 }
-
-/* Page breadcrumbs: link-colored and underlined; current page muted. */
 [data-slot="page-breadcrumb"] {
   font-size: var(--text-body1);
-  color: var(--color-link);
-}
-[data-slot="page-breadcrumb"][data-state="current"] {
-  color: var(--color-muted);
 }

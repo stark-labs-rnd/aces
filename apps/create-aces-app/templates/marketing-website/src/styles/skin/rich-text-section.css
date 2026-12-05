@@ -1,15 +1,8 @@
-/* Rich Text Section (cf-rich-text-section). */
-
-/* "Primary" background: 1.0.1 gradient (primary → primary-light, 270deg). */
+/* Rich Text Section (Base look): "Primary" background as a gradient (primary → primary-light, 270deg). */
 [data-slot="rich-text-section"][data-surface="accent"] {
   background: linear-gradient(
     270deg,
     var(--color-accent) 0%,
     var(--color-accent-soft) 100%
   );
-}
-
-/* Divider lines (Top / Bottom / Top & Bottom): 1.0.1 grey-300. */
-[data-slot="rich-text-section"][data-border] {
-  border-color: var(--color-border);
 }

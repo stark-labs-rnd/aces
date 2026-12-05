@@ -1,14 +1,4 @@
-/* Site footer (features/app-shell): its own band, separated by a top rule. */
-[data-slot="site-footer"] {
-  border-top: 1px solid
-    color-mix(in srgb, var(--color-on-surface) 6%, transparent);
-}
+/* Site footer (Base look): small copyright line. */
 [data-slot="site-footer-copyright"] {
   font-size: 0.875rem;
-}
-[data-slot="socials"] a {
-  transition: color 100ms;
-  &:hover {
-    color: var(--color-link);
-  }
 }

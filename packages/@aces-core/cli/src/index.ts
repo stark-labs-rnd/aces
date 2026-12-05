@@ -160,16 +160,16 @@ page
 
 const skin = program
   .command("skin")
-  .description("The project's look: the ACES Base skin (src/styles/skin/) or Unstyled");
+  .description("The project's look: the ACES Base skin (src/styles/skin/) or Unstyled. Both keep the structure (src/styles/structure/)");
 skin
   .command("add <name>")
-  .description("Add a skin (\"base\"): copy its CSS into src/styles/skin/ and import it")
+  .description("Add the Base skin (\"base\": the ACES look) or the structure layer (\"structure\", for projects from before 1.3)")
   .option("--tokens", "also write the skin's token values (colors, fonts) over src/styles/tokens.css and fonts.ts")
   .option("--overwrite", "replace skin files the project already has")
   .action(skinAddCommand);
 skin
   .command("remove")
-  .description("Go Unstyled: delete src/styles/skin/ and its import (src/styles/custom/ is kept)")
+  .description("Go Unstyled: delete src/styles/skin/ and its import (structure/ and custom/ are kept)")
   .option("--tokens", "also reset src/styles/tokens.css and fonts.ts to the neutral Unstyled values")
   .option("-y, --yes", "don't ask before deleting")
   .action(skinRemoveCommand);

@@ -1,0 +1,12 @@
+/*
+ * Slider (Swiper). Swiper's CSS is unlayered, so bullets are styled through
+ * its custom properties: the action color, the active one light.
+ */
+[data-slot="slider"] {
+  --swiper-pagination-bullet-inactive-color: var(--color-action);
+  --swiper-pagination-color: color-mix(
+    in srgb,
+    var(--color-surface) 75%,
+    transparent
+  );
+}

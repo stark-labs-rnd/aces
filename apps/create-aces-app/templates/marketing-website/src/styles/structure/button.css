@@ -1,4 +1,4 @@
-/* Button: [data-slot="button"] with data-variant + data-size. */
+/* Button: [data-slot="button"] with data-variant + data-size. Fills, borders and states from tokens. */
 [data-slot="button"] {
   font-family: var(--font-heading);
   line-height: 1;

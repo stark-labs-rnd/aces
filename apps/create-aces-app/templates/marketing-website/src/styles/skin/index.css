@@ -1,17 +1,16 @@
 /*
- * ACES Base skin: how every component looks. Imported by src/app/styles.css
- * into layer(aces-skin), under Tailwind's utilities, so classes and your own
- * CSS win. Each file targets [data-slot] hooks and uses tokens only.
- * Edit freely, eject one file (`aces skin eject <name>`), or remove the whole
- * folder (`aces skin remove`) for Unstyled.
+ * ACES Base skin: the ACES look on top of the structure (src/styles/structure/):
+ * rounded corners, gradients, shadows, uppercase labels, bullets. Imported by
+ * src/app/styles.css into layer(aces-skin), above the structure and under
+ * Tailwind's utilities, so classes and your own CSS win. Each file targets
+ * [data-slot] hooks. Edit freely, eject one file (`aces skin eject <name>`),
+ * or remove the whole folder (`aces skin remove`) for Unstyled: components
+ * keep working, only the ACES look goes.
  */
 
 /* UI primitives (src/libs/ui) */
-@import "./button.css";
-@import "./icon-button.css";
 @import "./card.css";
 @import "./chip.css";
-@import "./accordion.css";
 @import "./form-controls.css";
 @import "./menu.css";
 @import "./overlays.css";
@@ -32,7 +31,6 @@
 @import "./rich-text-section.css";
 @import "./prose.css";
 @import "./media.css";
-@import "./hyperlink.css";
 
 /* Features (src/libs/features, src/app) */
 @import "./site-header.css";
@@ -41,4 +39,3 @@
 @import "./articles.css";
 @import "./search.css";
 @import "./pages.css";
-@import "./draft-mode.css";

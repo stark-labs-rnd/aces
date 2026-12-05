@@ -1,0 +1,6 @@
+/* Rich Text Section (cf-rich-text-section). */
+
+/* Divider lines (Top / Bottom / Top & Bottom). */
+[data-slot="rich-text-section"][data-border] {
+  border-color: var(--color-border);
+}

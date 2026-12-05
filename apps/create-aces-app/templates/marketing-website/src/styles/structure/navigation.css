@@ -1,0 +1,31 @@
+/* Navigations (features/navigations) and page breadcrumbs: hover colors, the utility bar rule. */
+
+/* Menu links: optional link-color hover (footer, privacy). */
+[data-slot="menu-link-text"] {
+  transition: color 100ms;
+}
+[data-slot="cf-link"]:hover
+  > [data-slot="menu-link"][data-hover-effect]
+  [data-slot="menu-link-text"] {
+  color: var(--color-link);
+}
+[data-slot="dropdown-menu-link"] {
+  transition: color 100ms;
+}
+[data-slot="cf-link"]:hover > [data-slot="dropdown-menu-link"] {
+  color: var(--color-link);
+}
+
+/* Secondary (utility) navigation above the main one. */
+[data-slot="secondary-nav"] {
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--color-on-surface) 6%, transparent);
+}
+
+/* Page breadcrumbs: link-colored; current page muted. */
+[data-slot="page-breadcrumb"] {
+  color: var(--color-link);
+}
+[data-slot="page-breadcrumb"][data-state="current"] {
+  color: var(--color-muted);
+}

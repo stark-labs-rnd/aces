@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.3.0] - 2026-12-05
+
+Unstyled is now naked, not broken.
+
+### Changed
+- **The Base skin is split into structure and look.** `src/styles/structure/` (new, in every project) holds how each component works: fills, borders, spacing, hover/focus/selected/disabled states, the hero scrim, the elevation of menus, popups and drawers. It's tokens only, with no look of its own (radii come from `--radius-*`, so square tokens give a square site). `src/styles/skin/` (Base only) is now just the ACES look on top: rounded corners, gradients, shadows, uppercase labels, bullets. Base renders exactly as before.
+- **Unstyled (`--skin none`, `aces skin remove`) keeps the structure.** Before, it removed every component style, so buttons had no padding or border, dropdowns no panel and the mobile drawer no background; a brand theme meant rewriting the whole skin. Now an Unstyled site works out of the box: plain black, white and grey, square, system fonts. Theme it with tokens, fonts and your own CSS in `src/styles/custom/`.
+- New layer `aces-structure` below `aces-skin` (`@layer theme, base, aces-structure, aces-skin, components, utilities`). Project CSS and Tailwind classes still win over both.
+
+### Added
+- `aces skin add structure`: adds the structure layer to a project created before 1.3 (copies `src/styles/structure/`, adds the layer and its import). `aces skin add base` adds it too when missing, and `aces doctor` warns when it's missing.
+
+### Upgrading
+- Update `@aces-core/cli`, then run `pnpm aces skin add structure`. Base projects look the same. Unstyled projects gain working component styles; anything you wrote in `src/styles/custom/` still wins. If you had copied the Base skin into `custom/` to get working components, you can now delete the parts that only restored structure.
+
 ## [1.2.2] - 2026-12-02
 
 ### Fixed

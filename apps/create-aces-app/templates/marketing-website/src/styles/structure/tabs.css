@@ -1,0 +1,17 @@
+/* Tabs: muted labels, the active tab and indicator in the action color. */
+[data-slot="tabs"][data-border] {
+  --color-border: color-mix(in srgb, var(--color-on-surface) 6%, transparent);
+}
+[data-slot="tab"] {
+  color: var(--color-muted);
+  &[data-active] {
+    color: var(--color-action);
+  }
+  &:focus-visible {
+    outline: 1px solid var(--color-focus);
+    outline-offset: -1px;
+  }
+}
+[data-slot="tabs-indicator"] {
+  color: var(--color-action);
+}

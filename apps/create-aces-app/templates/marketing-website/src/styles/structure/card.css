@@ -1,0 +1,9 @@
+/* Card: its own surface; the action area tints on hover. */
+[data-slot="card"] {
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  border-radius: var(--radius-card);
+}
+[data-slot="card-action-area"]:hover {
+  background: var(--color-subtle);
+}

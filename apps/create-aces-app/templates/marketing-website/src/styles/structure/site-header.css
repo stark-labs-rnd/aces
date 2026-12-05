@@ -1,0 +1,29 @@
+/*
+ * Site header (features/app-shell): a page-surface band with a bottom rule,
+ * a soft shadow once the page scrolls, the search panel and the mobile drawer.
+ */
+[data-slot="site-header"] {
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--color-on-surface) 6%, transparent);
+}
+[data-slot="site-header-bar"] {
+  background: var(--color-surface);
+  transition: box-shadow 150ms ease-in-out;
+}
+[data-slot="site-header"][data-state="scrolled"] [data-slot="site-header-bar"] {
+  box-shadow: 0 4px 6px rgb(0 0 0 / 0.08);
+}
+
+/* Search panel that slides down under the header. */
+[data-slot="search-drawer"] {
+  box-shadow: 0 12px 12px rgb(0 0 0 / 0.08);
+}
+
+/* Mobile navigation drawer (right side sheet). */
+[data-slot="drawer"]:has([data-slot="mobile-drawer"]) {
+  background: var(--color-page);
+  box-shadow: -8px 4px 4px rgb(0 0 0 / 0.08);
+}
+[data-slot="mobile-drawer-track"] {
+  transition: transform 300ms ease-in-out;
+}
