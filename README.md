@@ -7,13 +7,18 @@ Framework for Contentful + Next.js sites.
 | Path | Package | Purpose |
 |---|---|---|
 | `apps/create-aces-app` | `create-aces-app` | Scaffolds a project from a template |
-| `apps/create-aces-app/templates/brand-site` | — | The Brand Site template (UI, components, features) |
+| `apps/create-aces-app/templates/_shared` | — | Files every template has (plumbing: Contentful client, locales, Draft Mode routes, config) |
+| `apps/create-aces-app/templates/brand-site` | — | The Brand Site template on top of `_shared` (UI, components, features) |
+| `apps/create-aces-app/templates/none` | — | The None template on top of `_shared` (plumbing only: no pages, components or UI) |
 | `packages/@aces-core/core` | `@aces-core/core` | `defineAcesConfig`, locale proxy, metadata, utils |
 | `packages/@aces-core/contentful` | `@aces-core/contentful` | GraphQL client, draft/preview route handlers, Live Preview hooks |
 | `packages/@aces-core/cli` | `@aces-core/cli` | The `aces` command: setup, sync, models, content, previews, component/page-body/page add, doctor |
 
 The packages hold the engine (versioned, identical in every project). The
-template holds the skin (components and UI that each project owns and edits).
+templates hold what each project owns and edits (components and UI for Brand
+Site; only the plumbing for None). Run a template while you work on it with
+`pnpm dev:template <brand-site|none>`, and check them all with
+`pnpm verify:templates` (see [Developing the templates](apps/create-aces-app/README.md#developing-the-templates)).
 Each project is driven by one `aces.config.ts`; see the template's
 [README](apps/create-aces-app/templates/brand-site/README.md) for
 features and [AGENTS.md](apps/create-aces-app/templates/brand-site/AGENTS.md)

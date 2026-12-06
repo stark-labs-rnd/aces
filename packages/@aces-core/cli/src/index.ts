@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { moduleAddCommand, moduleListCommand } from "./commands/module.js";
 import { readFileSync } from "node:fs";
 
 import { Command } from "commander";
@@ -157,6 +158,16 @@ page
   .option("--force", "Allow removing the built-in Article page type")
   .option("-y, --yes", "Don't ask for confirmation")
   .action(pageRemoveCommand);
+
+const mod = program
+  .command("module")
+  .description("Code modules (UI layer, cf components, Metadata, Page Body, Pagination): a None project starts without them; page/component/skin add bring what they need");
+mod.command("list").alias("ls").description("List the modules and whether this project has them").action(moduleListCommand);
+mod
+  .command("add <names...>")
+  .description("Add modules (and the ones they need): files, exports, packages, config and content types")
+  .option("--no-model", "Only add code; don't create content types in Contentful")
+  .action(moduleAddCommand);
 
 const skin = program
   .command("skin")

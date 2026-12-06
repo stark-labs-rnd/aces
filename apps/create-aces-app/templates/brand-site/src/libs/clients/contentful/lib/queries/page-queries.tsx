@@ -1,20 +1,5 @@
 import { gql } from "../client";
-
-export const MetadataFragment = gql`
-  fragment Metadata on Metadata {
-    title
-    description
-    socialTitle
-    socialDescription
-    socialImage {
-      url
-    }
-    searchEngineVisibility
-    searchIndex
-    keywords
-    schema
-  }
-`;
+import { MetadataFragment } from "./metadata-queries";
 
 export const DefaultPageBodyQuery = gql`
   query ($id: String!, $preview: Boolean!, $locale: String) {

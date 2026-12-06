@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { setAllowedValues, setBodyAllowedTypes, setInternalLinkTargets, upsertPreviewEnvironment } from "../lib/contentful.js";
 import { CliError, log } from "../lib/log.js";
 import { loadProject, previewBaseUrl, requireCma, type Project } from "../lib/project.js";
@@ -69,7 +70,7 @@ export const runSync = async (project: Project, opts: SyncOptions = {}) => {
   if (result.errors.length) {
     throw new CliError(`aces.config.ts has ${result.errors.length} problem(s) (above).`);
   }
-  if (!opts.quiet && !result.changed.length) log.ok("Registry up to date");
+  if (!opts.quiet && !result.changed.length) log.ok(existsSync(project.paths.cfLib) ? "Registry up to date" : "Up to date");
 
   if (opts.contentful) await syncContentful(project, { siteUrl: opts.siteUrl });
   return result;

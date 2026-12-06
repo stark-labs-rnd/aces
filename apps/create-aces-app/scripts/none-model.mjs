@@ -13,6 +13,7 @@ import { removeContentTypes } from "@aces-core/core/model";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const from = join(here, "../templates/brand-site/contentful");
+const shared = join(here, "../templates/_shared/contentful");
 const to = join(here, "../templates/none/contentful");
 const KEEP = new Set(["apps", "image", "hyperlink", "dropdownMenu", "button", "internalLink", "externalLink", "metadata"]);
 const STARTER_ENTRIES = new Set(["apps", "image"]);
@@ -51,8 +52,10 @@ if (process.argv.includes("--check")) {
   // The starter's logo asset files.
   for (const a of starter.assets) {
     const url = Object.values(a.fields.file)[0].url.replace(/^\/\//, "");
-    const src = join(from, "assets", url);
-    if (existsSync(src)) {
+    const src = [join(from, "assets", url), join(shared, "assets", url)].find((f) => existsSync(f));
+    // Assets both templates use live in templates/_shared/.
+    if (existsSync(join(here, "../templates/_shared/contentful/assets", url))) continue;
+    if (src) {
       mkdirSync(dirname(join(to, "assets", url)), { recursive: true });
       cpSync(src, join(to, "assets", url));
     }

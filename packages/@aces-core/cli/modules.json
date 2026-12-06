@@ -1,0 +1,186 @@
+{
+  "$comment": "Code modules the CLI adds to a project that lacks them (a None project growing). Files come from the composed Brand Site template at build time (scripts/copy-modules.mjs). A module whose anchor file exists counts as present and is never touched, so Brand Site projects (of any version) are left alone. Paths are project-relative; a trailing / is a folder.",
+  "modules": {
+    "ui": {
+      "title": "UI layer",
+      "description": "@aces/ui primitives (Base UI), hooks, the UI store, theme (breakpoints, fonts) and the structure CSS that makes them work",
+      "anchor": "src/libs/ui/index.ts",
+      "requires": [],
+      "files": [
+        "src/libs/ui/",
+        "src/libs/hooks/",
+        "src/libs/store/README.md",
+        "src/libs/store/lib/ui-store.ts",
+        "src/libs/theme/README.md",
+        "src/libs/theme/index.ts",
+        "src/libs/theme/lib/breakpoints.ts",
+        {
+          "to": "src/libs/theme/lib/fonts.ts",
+          "from": "src/libs/theme/lib/fonts.unstyled.ts"
+        },
+        "src/libs/types/lib/ui-types.ts",
+        "src/styles/prose-base.css"
+      ],
+      "barrels": {
+        "src/libs/store/index.ts": [
+          "export * from \"./lib/ui-store\";"
+        ],
+        "src/libs/types/index.ts": [
+          "export * from \"./lib/ui-types\";"
+        ]
+      },
+      "aliases": {
+        "@aces/ui": [
+          "./src/libs/ui/index.ts"
+        ],
+        "@aces/hooks": [
+          "./src/libs/hooks/index.ts"
+        ],
+        "@aces/store": [
+          "./src/libs/store/index.ts"
+        ],
+        "@aces/theme": [
+          "./src/libs/theme/index.ts"
+        ]
+      },
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "swiper",
+        "tailwind-merge",
+        "zustand"
+      ],
+      "styles": [
+        "prose-base",
+        "structure"
+      ]
+    },
+    "cf": {
+      "title": "cf components",
+      "description": "The cf component layer: registry, Link, Image, Button, Hyperlink, Modal, Rich Text Section and the rich text renderer (Live Preview included)",
+      "anchor": "src/libs/cf/index.ts",
+      "requires": [
+        "ui"
+      ],
+      "files": [
+        "src/libs/cf/README.md",
+        "src/libs/cf/registry/index.ts",
+        "src/libs/cf/registry/types.ts",
+        "src/libs/cf/lib/cf-link/",
+        "src/libs/cf/lib/cf-image/",
+        "src/libs/cf/lib/cf-button/",
+        "src/libs/cf/lib/cf-hyperlink/",
+        "src/libs/cf/lib/cf-modal/",
+        "src/libs/cf/lib/cf-rich-text-section/",
+        "src/libs/cf/lib/cf-rich-text-render/",
+        "src/libs/types/lib/cf-types.ts",
+        "src/libs/types/lib/pages-types.ts",
+        "src/libs/utils/lib/redirect-utils.ts",
+        "src/libs/i18n/locale/en-US/components.json",
+        "src/libs/features/lib/optimization/nested.tsx",
+        "src/libs/features/lib/optimization/dynamic-tag.tsx",
+        "src/libs/features/lib/optimization/dynamic-tag-client.tsx"
+      ],
+      "barrels": {
+        "src/libs/cf/index.ts": {
+          "fromTemplate": [
+            "cf-image",
+            "cf-link",
+            "cf-button",
+            "cf-hyperlink",
+            "cf-rich-text-render",
+            "cf-rich-text-section",
+            "cf-modal"
+          ]
+        },
+        "src/libs/types/index.ts": [
+          "export * from \"./lib/cf-types\";",
+          "export * from \"./lib/pages-types\";"
+        ],
+        "src/libs/utils/index.ts": [
+          "export * from \"./lib/redirect-utils\";"
+        ]
+      },
+      "aliases": {
+        "@aces/cf": [
+          "./src/libs/cf/index.ts"
+        ],
+        "@aces/cf/*": [
+          "./src/libs/cf/*"
+        ]
+      },
+      "dependencies": [
+        "@contentful/live-preview",
+        "@contentful/rich-text-react-renderer"
+      ],
+      "devDependencies": [
+        "@contentful/rich-text-types"
+      ],
+      "components": [
+        "Button",
+        "Hyperlink",
+        "Image",
+        "RichTextSection"
+      ],
+      "contentTypes": [
+        "richTextSection",
+        "modal"
+      ],
+      "optimization": true
+    },
+    "metadata": {
+      "title": "Metadata",
+      "description": "buildMetadata (Next.js Metadata from a 🌐 Metadata entry) and the Metadata fragment",
+      "anchor": "src/libs/features/lib/metadata/index.ts",
+      "requires": [],
+      "files": [
+        "src/libs/features/lib/metadata/",
+        "src/libs/clients/contentful/lib/queries/metadata-queries.tsx",
+        "public/images/og-image.jpg"
+      ],
+      "barrels": {
+        "src/libs/features/index.ts": [
+          "export * from \"./lib/metadata\";"
+        ],
+        "src/libs/clients/contentful/index.ts": [
+          "export * from \"./lib/queries/metadata-queries\";"
+        ]
+      }
+    },
+    "page-body": {
+      "title": "Page Body",
+      "description": "Renders a page type's body (a list of cf components) on the server and in Live Preview",
+      "anchor": "src/libs/features/lib/page-body/index.ts",
+      "requires": [
+        "cf"
+      ],
+      "files": [
+        "src/libs/features/lib/page-body/"
+      ],
+      "barrels": {
+        "src/libs/features/index.ts": [
+          "export * from \"./lib/page-body\";"
+        ]
+      }
+    },
+    "pagination": {
+      "title": "Pagination",
+      "description": "Pagination and Load More for listings",
+      "anchor": "src/libs/features/lib/pagination/index.ts",
+      "requires": [
+        "ui"
+      ],
+      "files": [
+        "src/libs/features/lib/pagination/",
+        "src/libs/i18n/locale/en-US/common.json"
+      ],
+      "barrels": {
+        "src/libs/features/index.ts": [
+          "export * from \"./lib/pagination\";"
+        ]
+      }
+    }
+  }
+}

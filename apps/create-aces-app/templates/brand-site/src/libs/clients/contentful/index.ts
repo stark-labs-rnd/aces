@@ -1,6 +1,7 @@
 export * from "./lib/client";
 
 export * from "./lib/queries/component-queries";
+export * from "./lib/queries/metadata-queries";
 export * from "./lib/queries/page-queries";
 export * from "./lib/queries/search-queries";
 export * from "./lib/queries/tags-queries";

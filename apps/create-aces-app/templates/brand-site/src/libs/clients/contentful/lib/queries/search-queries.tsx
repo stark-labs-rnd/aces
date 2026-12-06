@@ -1,5 +1,5 @@
 import { gql } from "../client";
-import { MetadataFragment } from "./page-queries";
+import { MetadataFragment } from "./metadata-queries";
 
 export const PageSearchResultFragment = gql`
   ${MetadataFragment}

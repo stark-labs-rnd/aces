@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.5.0] - 2026-12-06
+
+Two templates: Brand Site (renamed) and None (plumbing only).
+
+### Added
+- **The None template** (`create-aces-app --template none`): a Next.js app with ACES's plumbing and nothing else. It has the Contentful client and shared fragments (links, buttons, hyperlinks, images), the Apps entry through `getAppShell()`, link resolution (`resolveLink`), the Draft Mode and revalidate routes, locales, and the Optimization stubs. It ships a starter page and a localized 404, and no pages, page types, cf components, UI library, skin or demo content. Its content model is the app shell's: Apps, Image, Hyperlink, Button, Dropdown Menu, Internal/External Link and Metadata. `create-aces-app` doesn't ask about components, styling or demo content for it; Optimization is still offered (root, proxy and SDK only).
+- **Modules on demand** (`aces module list` / `aces module add <names…>`). The UI layer (`ui`), the cf layer (`cf`: registry, Link, Image, Button, Hyperlink, Modal, Rich Text), `metadata`, `page-body` and `pagination` are modules a project can lack. `aces page add`, `aces component add` and `aces skin add base` add the ones they need the first time, with their packages, exports, aliases, config entries and content types, and never overwrite a file. A Brand Site project already has them all, so nothing changes there.
+
+### Changed
+- **The marketing-website template is now Brand Site** (`brand-site`). `--template marketing-website` still works, with a note. With `--yes`, the default is `brand-site` by name.
+- **Internal Link with no page types:** `aces setup` and `aces sync` switch its Page field off (not required, no link rule, since an empty rule isn't valid) and switch it back on with the first `aces page add`. The Specialty Page rule is skipped when the project has no Page type, and `aces sync` writes no registry when there is no cf layer.
+- `aces optimization add` copies only the files a project can use: the block wrappers and nested hooks with the cf layer, and the Dynamic Tags with rich text. It doesn't prompt when nothing can be optimized, and `create-aces-app` offers only optimizable components (page body and nested ones).
+- Link, image and entry data types moved from `cf-types.ts` to `src/libs/types/lib/content-types.ts`, and `MetadataFragment` moved from `page-queries.tsx` to `metadata-queries.tsx`. Both are still exported from the same barrels (`@aces/types`, `@aces/contentful`).
+
+### Upgrading
+- Nothing to do for existing projects: the 1.5 CLI handles both layouts. To pick up the type split, move `CfTypeName`, `CfFetchById`, `CfBaseComponent`, `Nested`, `PageLinkProps`, the link types and `CfImageProps` into `content-types.ts` and export it from `src/libs/types/index.ts` (optional).
+
 ## [1.4.0] - 2026-12-05
 
 One import per component; pick how it renders with `render`.

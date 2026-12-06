@@ -75,7 +75,7 @@ export async function optimizationAddCommand(opts: OptimizationAddOptions) {
 
   let components: string[];
   if (opts.components) components = resolveComponentList(project, opts.components);
-  else if (interactive(opts)) {
+  else if (interactive(opts) && optimizable(project).length) {
     components = await checkbox({
       message: "Which components should be optimized? (you can add more later)",
       choices: optimizable(project).map(([value, name]) => ({ value, name })),

@@ -1,6 +1,6 @@
 {
   "name": "@aces-core/cli",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "ACES framework CLI: project setup, Contentful models/content/previews, component scaffolding, doctor.",
   "keywords": [
     "aces",
@@ -24,13 +24,14 @@
   "type": "module",
   "files": [
     "dist",
-    "templates"
+    "templates",
+    "modules.json"
   ],
   "bin": {
     "aces": "./dist/index.js"
   },
   "scripts": {
-    "build": "rm -rf dist && tsc -p tsconfig.json && chmod +x dist/index.js && node scripts/copy-skin.mjs",
+    "build": "rm -rf dist && tsc -p tsconfig.json && chmod +x dist/index.js && node scripts/copy-skin.mjs && node scripts/copy-modules.mjs",
     "dev": "tsc -p tsconfig.json --watch",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
