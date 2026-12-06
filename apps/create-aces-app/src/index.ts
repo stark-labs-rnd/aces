@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 import { spawnSync } from "node:child_process";
 import {
-  cpSync,
   existsSync,
   readdirSync,
   readFileSync,
@@ -14,6 +13,7 @@ import { checkbox, confirm, input, select } from "@inquirer/prompts";
 import { Command } from "commander";
 import pc from "picocolors";
 
+import { composeTemplate } from "./compose.js";
 import { pruneComponents, readTemplateComponents, applySkin, setAppId, withRequirements } from "./prune.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -64,10 +64,13 @@ const detectPM = (): PM => {
   return "npm";
 };
 
-const TEMPLATE_META = JSON.parse(readFileSync(join(here, "../templates.json"), "utf8")) as Record<
-  string,
-  { title?: string; description?: string }
->;
+/** Per template: label, and which setup questions apply (default: all). */
+interface TemplateMeta {
+  title?: string;
+  description?: string;
+  options?: { components?: boolean; skin?: boolean; demoContent?: boolean };
+}
+const TEMPLATE_META = JSON.parse(readFileSync(join(here, "../templates.json"), "utf8")) as Record<string, TemplateMeta>;
 
 /** The template a non-interactive run uses. */
 const DEFAULT_TEMPLATE = "brand-site";
@@ -88,22 +91,6 @@ const toPackageName = (dir: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9-~._]+/g, "-")
     .replace(/^[-._]+|-+$/g, "") || "aces-app";
-
-/** Files from the template that never belong in a new project. */
-const SKIP = new Set([
-  "node_modules",
-  ".next",
-  ".turbo",
-  "dist",
-  ".DS_Store",
-  "pnpm-lock.yaml",
-  "package-lock.json",
-  "yarn.lock",
-  "tsconfig.tsbuildinfo",
-  "next-env.d.ts",
-]);
-const skipFile = (name: string) =>
-  SKIP.has(name) || (name.startsWith(".env") && name !== ".env.example");
 
 /**
  * Environment for child commands. When we were started by `npm exec` / `npx`
@@ -129,11 +116,9 @@ const run = (cmd: string, args: string[], cwd: string, opts: { quiet?: boolean }
 
 /* ------------------------------------------------------------------ */
 
+/** The template, composed: templates/_shared/ with the template's own files on top. */
 const copyTemplate = (template: string, target: string) => {
-  cpSync(join(TEMPLATES_DIR, template), target, {
-    recursive: true,
-    filter: (src) => !skipFile(basename(src)),
-  });
+  composeTemplate(TEMPLATES_DIR, template, target);
   // npm strips .gitignore from published packages, so the template ships _gitignore.
   if (existsSync(join(target, "_gitignore"))) {
     renameSync(join(target, "_gitignore"), join(target, ".gitignore"));
@@ -278,13 +263,19 @@ async function main(dirArg: string | undefined, opts: Options) {
   }
 
   const pm = opts.pm ?? detectPM();
+  // None: no components to pick, no skin, no demo content.
+  const ask = { components: true, skin: true, demoContent: true, ...TEMPLATE_META[template]?.options };
 
   // Components: --components a,b | all, otherwise ask (all selected by default).
   const components = await readTemplateComponents(join(TEMPLATES_DIR, template));
   // Core components (Image, Rich Text Section) are always installed.
   const available = components.filter((c) => !c.core);
   let selected = available.map((c) => c.id);
-  if (opts.components && opts.components !== "all") {
+  if (!ask.components) {
+    if (opts.components && opts.components !== "all" && opts.components !== "none") {
+      throw new UserError(`The ${template} template has no components to choose (add them later with \`aces component add\`).`);
+    }
+  } else if (opts.components && opts.components !== "all") {
     const wanted = opts.components.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
     const unknown = wanted.filter(
       (w) => !available.some((c) => c.id.toLowerCase() === w || c.title.toLowerCase() === w),
@@ -325,9 +316,13 @@ async function main(dirArg: string | undefined, opts: Options) {
       : toPackageName(target));
   if (!APP_ID.test(appId)) throw new UserError(`Invalid app ID "${appId}" (lowercase letters, numbers and dashes).`);
 
-  // Styling: --skin base|none, otherwise ask (default Unstyled).
-  const skin =
-    opts.skin ??
+  // Styling: --skin base|none, otherwise ask (default Unstyled). None has no UI to style.
+  if (!ask.skin && opts.skin && opts.skin !== "none") {
+    log.warn(`The ${template} template has no skin option; run \`aces skin add base\` in the project later.`);
+  }
+  const skin = !ask.skin
+    ? "none"
+    : opts.skin ??
     (interactive
       ? await select({
           message: "Styling?",
@@ -349,8 +344,9 @@ async function main(dirArg: string | undefined, opts: Options) {
   if (skin !== "base" && skin !== "none") throw new UserError(`Unknown --skin "${skin}" (base or none).`);
 
   // Demo content: --demo-content / --no-demo-content, otherwise ask (default yes).
-  const demoContent =
-    opts.demoContent ??
+  const demoContent = !ask.demoContent
+    ? false
+    : opts.demoContent ??
     (interactive && !opts.skipSetup && opts.install
       ? await confirm({ message: "Include demo content (sample pages and navigation)?", default: true })
       : undefined);
@@ -369,13 +365,15 @@ async function main(dirArg: string | undefined, opts: Options) {
           "  Optimization uses that space and environment; no extra keys are needed.",
       ),
     );
+    // Only what `aces optimization add` can optimize: page body and nested components.
+    const optimizable = components.filter((c) => (withDeps.includes(c.id) || c.core) && (c.nested || c.inPageBody));
+    if (!optimizationComponents && !optimizable.length) optimizationComponents = "none";
     if (!optimizationComponents) {
-      const kept = components.filter((c) => withDeps.includes(c.id) || c.core);
       optimizationComponents =
         (
           await checkbox({
             message: "Which components should be optimized?",
-            choices: kept.map((c) => ({ value: c.id, name: c.title })),
+            choices: optimizable.map((c) => ({ value: c.id, name: c.nested ? `${c.title} (inside other components)` : c.title })),
           })
         ).join(",") || "none";
     }
@@ -383,10 +381,12 @@ async function main(dirArg: string | undefined, opts: Options) {
 
   log.step(`Creating ${pc.cyan(relative(process.cwd(), target) || ".")} from ${template}`);
   copyTemplate(template, target);
-  const removed = await pruneComponents(target, components, withDeps);
+  const removed = ask.components ? await pruneComponents(target, components, withDeps) : [];
   await setAppId(target, appId);
-  await applySkin(target, skin);
-  log.ok(skin === "base" ? "Styling: Base skin" : "Styling: Unstyled (`aces skin add base` adds the Base skin later)");
+  if (ask.skin) {
+    await applySkin(target, skin);
+    log.ok(skin === "base" ? "Styling: Base skin" : "Styling: Unstyled (`aces skin add base` adds the Base skin later)");
+  }
   if (added.length) {
     log.ok(`Added required: ${added.map((id) => available.find((c) => c.id === id)?.title).join(", ")}`);
   }

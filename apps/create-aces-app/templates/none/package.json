@@ -1,0 +1,57 @@
+{
+  "name": "none",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "aces sync && next dev",
+    "build": "aces sync && next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "aces": "aces",
+    "aces:setup": "aces setup",
+    "aces:doctor": "aces doctor",
+    "aces:sync": "aces sync"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@aces-core/contentful": "workspace:*",
+    "@aces-core/core": "workspace:*",
+    "@tailwindcss/postcss": "^4.3.5",
+    "next": "16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@aces-core/cli": "workspace:*",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.16.0",
+    "eslint-config-next": "16.4.6",
+    "prettier": "^3.10.1",
+    "prettier-plugin-organize-imports": "^4.1.0",
+    "typescript": "^6.0.3"
+  },
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "description": "ACES None: Next.js App Router + Contentful plumbing (data fetching, Draft Mode, locales), no pages or components.",
+  "overrides": {
+    "uuid": "^11.1.1",
+    "eslint-plugin-react": {
+      "eslint": "$eslint"
+    },
+    "eslint-plugin-import": {
+      "eslint": "$eslint"
+    },
+    "eslint-plugin-jsx-a11y": {
+      "eslint": "$eslint"
+    }
+  },
+  "resolutions": {
+    "uuid": "^11.1.1"
+  }
+}

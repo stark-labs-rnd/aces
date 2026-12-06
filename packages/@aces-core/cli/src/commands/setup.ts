@@ -8,8 +8,8 @@ import { loadProject, previewBaseUrl, requireCma, writeEnv } from "../lib/projec
 import { generateSecret, previewSecret } from "../lib/secret.js";
 import { printChecks, runChecks } from "./doctor.js";
 import { buildPreviewConfigurations } from "./previews.js";
-import { setAllowedValues, setBodyAllowedTypes, upsertPreviewEnvironment } from "../lib/contentful.js";
-import { internalLinkRule, pageBodyRules, specialtyPageRule } from "../lib/sync.js";
+import { setAllowedValues, setBodyAllowedTypes, setInternalLinkTargets, upsertPreviewEnvironment } from "../lib/contentful.js";
+import { hasPageType, internalLinkRule, pageBodyRules, specialtyPageRule } from "../lib/sync.js";
 import { addExperiencesFields, detectPackageManager } from "../lib/optimization.js";
 
 export interface SetupOptions {
@@ -109,8 +109,16 @@ export async function setupCommand(opts: SetupOptions) {
     for (const rule of pageBodyRules(project)) {
       if (await setBodyAllowedTypes(creds, rule)) log.ok(`${rule.contentType}.${rule.field} matches pageBodies.${project.config.pageTypes[rule.pageType]?.body}`);
     }
-    if (await setBodyAllowedTypes(creds, internalLinkRule(project))) log.ok("internalLink.page links to every page type");
-    if (await setAllowedValues(creds, specialtyPageRule(project))) log.ok("page.specialtyPage matches the page type listings");
+    try {
+      if (await setInternalLinkTargets(creds, internalLinkRule(project))) {
+        log.ok(Object.keys(project.config.pageTypes).length ? "internalLink.page links to every page type" : "internalLink.page: off until the first page type");
+      }
+    } catch (error) {
+      log.warn(`internalLink.page not updated: ${(error as Error).message}`);
+    }
+    if (hasPageType(project) && (await setAllowedValues(creds, specialtyPageRule(project)))) {
+      log.ok("page.specialtyPage matches the page type listings");
+    }
     // Optimized components query ntExperiencesCollection: their types need the field.
     const optimized = Object.entries(project.config.components).filter(([, c]) => c.optimization).map(([k]) => k);
     if (project.config.features.optimization.enabled && optimized.length) {
@@ -122,13 +130,16 @@ export async function setupCommand(opts: SetupOptions) {
     }
   }
   if (opts.content) {
+    // The None template has no demo content (contentful/content.json): its starter is the Apps entry.
+    const hasDemo = existsSync(project.paths.content);
     const demo =
-      opts.demoContent ??
-      (opts.yes
-        ? true
-        : await confirm({ message: "Include demo content (sample pages and navigation)?", default: true }));
+      hasDemo &&
+      (opts.demoContent ??
+        (opts.yes
+          ? true
+          : await confirm({ message: "Include demo content (sample pages and navigation)?", default: true })));
     const file = demo || !existsSync(project.paths.starter) ? project.paths.content : project.paths.starter;
-    log.step(demo ? "Importing demo content" : "Importing starter content (Apps entry + empty Home page)");
+    log.step(demo ? "Importing demo content" : hasPageType(project) ? "Importing starter content (Apps entry + empty Home page)" : "Importing starter content (Apps entry)");
     await importFile(creds, file, "content", existsSync(project.paths.assets) ? project.paths.assets : undefined, project.config.site.appId);
   }
   if (opts.previews) {

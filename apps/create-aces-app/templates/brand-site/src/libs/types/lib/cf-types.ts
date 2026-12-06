@@ -1,19 +1,6 @@
 import { Document } from "@contentful/rich-text-types";
 
-import { PageLinkProps } from "./pages-types";
-import { CSSProperties } from "react";
-
-// SYS && Base Component Types
-
-export type CfTypeName = {
-  __typename: string;
-};
-
-export interface CfFetchById {
-  id: string;
-  preview: boolean;
-  lang: string;
-}
+// Component types (links, images and the entry basics are in content-types.ts)
 
 /**
  * How a cf component's entry point (its index.tsx) renders:
@@ -34,25 +21,9 @@ export type CfRenderProps<Server, Client, UI> =
   | ({ render: "ui" } & UI)
   | { render: "skeleton" };
 
-export interface CfBaseComponent extends CfTypeName {
-  id: string;
-  internalTitle: string;
-  lang: string;
-  preview: boolean;
-  sys?: {
-    id: string;
-  };
-  /** Optimization: the entry's experiences, when its query selects them (nested Button / Hyperlink). */
-  ntExperiencesCollection?: { items: unknown[] } | null;
-}
-
 export interface WithMock {
   mock?: boolean;
   mockData?: React.ReactElement;
-}
-
-export interface Nested {
-  nested?: boolean;
 }
 
 export interface SmallPadding {
@@ -84,43 +55,3 @@ export type CfComponentSpacing = "xs" | "sm" | "md" | "lg" | "xl";
 export type CfRichText = {
   json: Document;
 };
-
-/** 🔗 Internal Link: a page, article or PDF on this site. */
-export interface CfInternalLink {
-  __typename: "InternalLink";
-  internalTitle?: string;
-  page?: PageLinkProps;
-  anchor?: string;
-}
-
-/** 🔗 External Link: another site, mailto: or tel:. */
-export interface CfExternalLink {
-  __typename: "ExternalLink";
-  internalTitle?: string;
-  url: string;
-  openInNewTab?: boolean;
-}
-
-export type CfLinkProps = CfInternalLink | CfExternalLink;
-
-export const isCfLink = (value: unknown): value is CfLinkProps =>
-  !!value &&
-  typeof value === "object" &&
-  ["InternalLink", "ExternalLink"].includes(
-    (value as { __typename?: string }).__typename ?? "",
-  );
-
-export interface CfImageProps extends CfBaseComponent, Nested {
-  image: {
-    url: string;
-    width: number;
-    height: number;
-  };
-  maxWidth?: number;
-  maxHeight?: number;
-  altText?: string;
-  /** Display option: show at the asset's own size (not a CMS field). */
-  nativeImageSize?: boolean;
-  responsive?: boolean;
-  style?: CSSProperties;
-}

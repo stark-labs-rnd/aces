@@ -2,5 +2,10 @@
   "brand-site": {
     "title": "Brand Site",
     "description": "Pages, articles, search and a Page Body component library"
+  },
+  "none": {
+    "title": "None",
+    "description": "Plumbing only: Contentful data fetching, Draft Mode, locales, optional Optimization. No pages, components or UI",
+    "options": { "components": false, "skin": false, "demoContent": false }
   }
 }

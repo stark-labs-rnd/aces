@@ -27,13 +27,3 @@ export enum RouteDirectory {
 }
 
 export type PageLinkTypes = "Page" | "Article" | "PdfDocument";
-
-export interface PageLinkProps {
-  slug: string;
-  specialtyPage?: string;
-  parentPage?: {
-    slug: string;
-    specialtyPage?: string;
-  };
-  __typename: PageLinkTypes;
-}

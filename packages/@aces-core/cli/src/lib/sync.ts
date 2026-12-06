@@ -128,6 +128,8 @@ export const specialtyPageRule = (project: Project) => ({
 type ModelField = {
   id: string;
   type?: string;
+  required?: boolean;
+  disabled?: boolean;
   validations?: Record<string, unknown>[];
   items?: { validations?: Record<string, unknown>[] };
 };
@@ -139,6 +141,25 @@ const setRule = (holder: { validations?: Record<string, unknown>[] }, key: strin
   if (i === -1) validations.push({ [key]: value });
   else validations[i] = { ...validations[i], [key]: value };
   holder.validations = validations;
+};
+
+/**
+ * Internal Link's target rule. No page types yet (the None template): the
+ * page field is switched off, since a link validation can't be empty. The
+ * first page type switches it back on (required).
+ */
+export const setLinkTargets = (field: ModelField, allowed: string[]) => {
+  if (!allowed.length) {
+    field.disabled = true;
+    field.required = false;
+    field.validations = (field.validations ?? []).filter((v) => !Array.isArray(v.linkContentType));
+    return;
+  }
+  if (field.disabled) {
+    field.disabled = false;
+    field.required = true;
+  }
+  setRule(field, "linkContentType", allowed);
 };
 
 /**
@@ -161,7 +182,7 @@ const modelsFromConfig = (project: Project): string | undefined => {
   }
   const link = internalLinkRule(project);
   const linkField = find(link.contentType, link.field);
-  if (linkField) setRule(linkField, "linkContentType", link.allowed.filter((id) => ids.has(id)));
+  if (linkField) setLinkTargets(linkField, link.allowed.filter((id) => ids.has(id)));
   const specialty = specialtyPageRule(project);
   const specialtyField = find(specialty.contentType, specialty.field);
   if (specialtyField) setRule(specialtyField, "in", specialty.values);
@@ -171,6 +192,10 @@ const modelsFromConfig = (project: Project): string | undefined => {
 
 /** Generated files, from the config. */
 export const generatedFiles = (project: Project): Record<string, string> => {
+  const models = modelsFromConfig(project);
+  const modelFile = models ? { [project.paths.models]: models } : {};
+  // No cf layer (the None template, before `aces component add`): no registry.
+  if (!existsSync(project.paths.cfLib)) return modelFile;
   // Optimized components resolve their own variants (OptimizedBlock in their
   // server.tsx / client.tsx), so the registry is the same with or without it.
   const registry = generateRegistry(
@@ -183,11 +208,10 @@ export const generatedFiles = (project: Project): Record<string, string> => {
         legacy: isLegacyComponent(join(project.paths.cfLib, "lib", c.dir)),
       })),
   );
-  const models = modelsFromConfig(project);
   return {
     [project.paths.registry.server]: registry.server,
     [project.paths.registry.client]: registry.client,
-    ...(models ? { [project.paths.models]: models } : {}),
+    ...modelFile,
   };
 };
 
@@ -222,7 +246,14 @@ export const pageBodyRules = (project: Project) => {
     }));
 };
 
-/** Internal Link can point at every page type (plus PDF documents). */
+/** The space has the built-in Page type (specialty pages: Homepage and listings). */
+export const hasPageType = (project: Project) =>
+  Object.values(project.config.pageTypes).some((pt) => pt.contentType === "page");
+
+/**
+ * Internal Link can point at every page type (plus PDF documents where the
+ * model has them; callers keep only the content types that exist).
+ */
 export const internalLinkRule = (project: Project) => ({
   contentType: "internalLink",
   field: "page",
