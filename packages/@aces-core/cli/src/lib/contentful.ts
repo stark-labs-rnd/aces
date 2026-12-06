@@ -344,6 +344,9 @@ export const exportFile = async (
       contentFile: basename(contentFile),
       skipContent: true,
     });
+    // Same formatting as `aces sync` writes, so `aces sync --check` passes
+    // right after an export (contentful-export breaks empty arrays over lines).
+    writeFileSync(contentFile, `${JSON.stringify(JSON.parse(readFileSync(contentFile, "utf8")), null, 2)}\n`);
     return;
   }
 
@@ -506,6 +509,55 @@ export const setBodyAllowedTypes = async (
   if (current.length === allowed.length && current.every((c, i) => c === allowed[i])) return false;
 
   holder.validations = [...validations.filter((v) => v !== rule), { linkContentType: allowed }];
+  const updated = await client.contentType.update(params, ct);
+  await client.contentType.publish(params, updated);
+  return true;
+};
+
+/**
+ * Internal Link targets: the page field links to `allowed` (filtered to the
+ * content types in the space). None of them yet (no page types): the field
+ * is switched off and not required, because an empty link rule isn't valid.
+ * Returns false when nothing changed.
+ */
+export const setInternalLinkTargets = async (
+  creds: CfCredentials,
+  { contentType, field, allowed }: { contentType: string; field: string; allowed: string[] },
+): Promise<boolean> => {
+  const client = cmaClient(creds);
+  const params = { spaceId: creds.spaceId, environmentId: creds.environmentId, contentTypeId: contentType };
+  let ct;
+  try {
+    ct = await client.contentType.get(params);
+  } catch {
+    throw new CliError(`Content type "${contentType}" not found in the space.`);
+  }
+  const target = ct.fields.find((f) => f.id === field);
+  if (!target || target.type !== "Link") throw new CliError(`${contentType}.${field} is not an entry link field.`);
+  const existing = new Set(
+    (await client.contentType.getMany({ spaceId: creds.spaceId, environmentId: creds.environmentId, query: { limit: 1000 } })).items.map(
+      (c) => c.sys.id,
+    ),
+  );
+  const wanted = allowed.filter((id) => existing.has(id));
+  const validations = target.validations ?? [];
+  const rule = validations.find((v) => Array.isArray(v.linkContentType));
+  const current: string[] = rule?.linkContentType ?? [];
+
+  if (!wanted.length) {
+    if (target.disabled && !target.required && !rule) return false;
+    target.disabled = true;
+    target.required = false;
+    target.validations = validations.filter((v) => v !== rule);
+  } else {
+    const same = current.length === wanted.length && current.every((c, i) => c === wanted[i]);
+    if (same && !target.disabled) return false;
+    if (target.disabled) {
+      target.disabled = false;
+      target.required = true;
+    }
+    target.validations = [...validations.filter((v) => v !== rule), { linkContentType: wanted }];
+  }
   const updated = await client.contentType.update(params, ct);
   await client.contentType.publish(params, updated);
   return true;

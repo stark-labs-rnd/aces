@@ -10,6 +10,7 @@ import { confirm, input } from "@inquirer/prompts";
 import { addExperiencesFields, isOptimizationInstalled } from "../lib/optimization.js";
 import { applyOptimizationCode } from "./optimization.js";
 import { requireCma } from "../lib/project.js";
+import { ensureModules } from "../lib/modules.js";
 
 export interface ComponentAddOptions {
   model: boolean;
@@ -45,6 +46,9 @@ export async function componentAddCommand(name: string, opts: ComponentAddOption
     (process.stdin.isTTY
       ? await input({ message: `One-line description of ${n.display} (shown to editors):`, default: `${n.display} component.` })
       : `${n.display} component.`);
+
+  // A None project gets the cf layer (and the UI layer it builds on) first.
+  if ((await ensureModules(project, ["cf"], { model: opts.model })).length) project = await loadProject();
 
   log.step(`Scaffolding ${n.display} (src/libs/cf/lib/${n.dir})`);
   for (const f of scaffoldComponent(project, n)) log.ok(relative(project.root, f));

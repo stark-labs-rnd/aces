@@ -54,7 +54,7 @@ The flags (`--space`, `--delivery-token`, `--preview-token`, `--management-token
 
 | Option | |
 |---|---|
-| `-t, --template <name>` | Template to copy. Default: ask (today only `marketing-website`). |
+| `-t, --template <name>` | Template: `brand-site` or `none`. Default: ask (`brand-site` with `--yes`). `marketing-website` still works as an alias for `brand-site`. |
 | `--skin <base\|none>` | Styling. `base`: the ACES Base skin (a styled starter). `none`: Unstyled, the same components and layout with neutral tokens and system fonts. Default: ask (`none` with `--yes`). Switch later with `aces skin add base` / `aces skin remove`. |
 | `--components <list\|all>` | Page components to include, by key or title. Image and Rich Text are always included, and components others depend on are added for you. |
 | `--app-id <id>` | App ID of the site's Apps entry in Contentful (navigation, logo, footer). Default: the folder name. |
@@ -70,7 +70,16 @@ The flags (`--space`, `--delivery-token`, `--preview-token`, `--management-token
 
 The management token is used only by the CLI. It's written to `.env.local`, which the project's `.gitignore` excludes; don't add it to your host's environment.
 
-## What you get
+## Templates
+
+| Template | For | What it sets up |
+|---|---|---|
+| **Brand Site** (`brand-site`, the default) | A marketing or brand site | Pages, articles, search, a Page Body component library, UI primitives, the Base skin or Unstyled, demo content |
+| **None** (`none`) | An app you build yourself on Contentful | Plumbing only: the Contentful client and shared fragments, the Apps entry (`getAppShell`), link resolution, Draft Mode routes, locales, optional Optimization. No pages, components, UI library or skin; it doesn't ask about components, styling or demo content |
+
+A None project grows with the CLI: `aces page add`, `aces component add` and `aces skin add base` add the code they need (Metadata, the cf layer, the UI layer…) the first time, so the project only holds what it uses. `aces module list` shows what it has.
+
+## What you get (Brand Site)
 
 A Next.js 16 (App Router) project with:
 
@@ -95,6 +104,27 @@ pnpm aces --help                               # every command
 ```
 
 Each project includes a `README.md` and an `AGENTS.md` (architecture, conventions and recipes, written for developers and AI agents).
+
+## Developing the templates
+
+Templates are composed from two layers in `templates/`: `_shared/` (files every template has, unchanged) and the template's own folder on top (`brand-site/`, `none/`). A file at the same path in the template wins; a template never removes a shared file. `src/compose.ts` composes them for `create-aces-app` and the scripts below. A template folder on its own isn't a runnable app.
+
+From the repo root:
+
+```bash
+pnpm dev:template brand-site     # compose into apps/create-aces-app/dev/brand-site, watch the sources, next dev
+pnpm dev:template none
+pnpm build:template none         # compose, then aces sync --check, typecheck, lint and build
+pnpm verify:templates            # scaffold every template like a user (+ None grown with the CLI) and check each
+```
+
+- **Edit the sources**, `templates/_shared/` or `templates/<name>/`. The composed copy in `dev/<name>/` is read-only and git-ignored; the watcher copies each change across and Next hot reloads.
+- **A file both templates need unchanged** goes in `_shared/`; a file one template needs differently lives in each template's folder.
+- **Generated files** (`aces sync`: the cf registry, `contentful/models.json`) are written back to their source.
+- **Contentful:** put a `.env.local` in `templates/<name>/` (git-ignored); it's copied into the dev folder and used by `verify:templates`.
+- **Dependencies** come from the template's workspace package (`templates/<name>/package.json`, installed by `pnpm install` at the root).
+- **None's content model** is derived from Brand Site's: after changing Brand Site's model, run `node scripts/none-model.mjs` (`verify:templates` checks it).
+- **Modules** the CLI adds to a None project are files of the composed Brand Site, listed in `packages/@aces-core/cli/modules.json` and copied at CLI build time.
 
 ## Packages
 

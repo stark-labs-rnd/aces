@@ -8,8 +8,9 @@ import { addSkin, addStructure, ejectSkinFile, removeSkin, skinPaths, skinState,
 import { editConfig, section } from "../lib/config-edit.js";
 import { CliError, log } from "../lib/log.js";
 import { loadProject } from "../lib/project.js";
+import { ensureModules } from "../lib/modules.js";
 
-/** Skins shipped with the CLI (copied from the marketing-website template at build time). */
+/** Skins shipped with the CLI (copied from the brand-site template at build time). */
 const TEMPLATES = join(dirname(fileURLToPath(import.meta.url)), "../../templates/skin");
 
 const tokenFiles = (variant: "base" | "unstyled") => {
@@ -56,6 +57,8 @@ export async function skinAddCommand(name: string, opts: SkinAddOptions) {
       log.ok("src/styles/structure/ already has every file (use --overwrite to replace them)");
     return;
   }
+  // A None project has no UI layer to style yet: add it (it brings the structure).
+  await ensureModules(project, ["ui"]);
   ensureStructure(project.root);
   const source = join(TEMPLATES, "base", "skin");
   if (!existsSync(source)) throw new CliError(`Skin files missing from @aces-core/cli (${source}).`);

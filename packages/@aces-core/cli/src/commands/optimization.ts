@@ -9,6 +9,8 @@ import {
   installOptimizationPackages,
   isOptimizationInstalled,
   setComponentOptimization,
+  experienceApiStatus,
+  NOT_CONNECTED_HINT,
 } from "../lib/optimization.js";
 import { optimizeComponentCode } from "../lib/optimize-code.js";
 import { loadProject, requireCma, type Project } from "../lib/project.js";
@@ -75,7 +77,7 @@ export async function optimizationAddCommand(opts: OptimizationAddOptions) {
 
   let components: string[];
   if (opts.components) components = resolveComponentList(project, opts.components);
-  else if (interactive(opts)) {
+  else if (interactive(opts) && optimizable(project).length) {
     components = await checkbox({
       message: "Which components should be optimized? (you can add more later)",
       choices: optimizable(project).map(([value, name]) => ({ value, name })),
@@ -88,6 +90,11 @@ export async function optimizationAddCommand(opts: OptimizationAddOptions) {
 
   if (!project.env.NEXT_PUBLIC_CF_SPACE) {
     log.warn("NEXT_PUBLIC_CF_SPACE is not set yet (run `aces setup`): Optimization uses the site's Contentful space and environment.");
+  } else {
+    const environment = project.env.NEXT_PUBLIC_CF_ENVIRONMENT || "master";
+    const status = await experienceApiStatus(project.env.NEXT_PUBLIC_CF_SPACE, environment);
+    if (status === "connected") log.ok(`Experience API: environment "${environment}" is connected`);
+    else if (status === "not-connected") log.warn(`Not connected yet: ${NOT_CONNECTED_HINT(environment)}`);
   }
 
   await enableOptimizationConfig(project, { components, consent: opts.consent });

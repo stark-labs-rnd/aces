@@ -1,0 +1,252 @@
+{
+  "entries": [
+    {
+      "metadata": {
+        "tags": [],
+        "concepts": []
+      },
+      "sys": {
+        "space": {
+          "sys": {
+            "type": "Link",
+            "linkType": "Space",
+            "id": "mye01lpc35o8"
+          }
+        },
+        "id": "LOYL9nG1zFTDZr7ev4yNg",
+        "type": "Entry",
+        "createdAt": "2025-07-24T20:15:32.765Z",
+        "updatedAt": "2025-07-24T23:03:49.054Z",
+        "environment": {
+          "sys": {
+            "id": "master",
+            "type": "Link",
+            "linkType": "Environment"
+          }
+        },
+        "publishedVersion": 22,
+        "publishedAt": "2025-07-24T23:03:49.054Z",
+        "firstPublishedAt": "2025-07-24T20:17:18.061Z",
+        "createdBy": {
+          "sys": {
+            "type": "Link",
+            "linkType": "User",
+            "id": "1uYeCiJqupCd3UsVMZRFhQ"
+          }
+        },
+        "updatedBy": {
+          "sys": {
+            "type": "Link",
+            "linkType": "User",
+            "id": "1uYeCiJqupCd3UsVMZRFhQ"
+          }
+        },
+        "publishedCounter": 10,
+        "version": 23,
+        "publishedBy": {
+          "sys": {
+            "type": "Link",
+            "linkType": "User",
+            "id": "1uYeCiJqupCd3UsVMZRFhQ"
+          }
+        },
+        "fieldStatus": {
+          "*": {
+            "en-US": "published"
+          }
+        },
+        "automationTags": [],
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "apps"
+          }
+        },
+        "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/entries/LOYL9nG1zFTDZr7ev4yNg"
+      },
+      "fields": {
+        "appName": {
+          "en-US": "Contentful Web"
+        },
+        "appId": {
+          "en-US": "contentful-web"
+        },
+        "fullColorLogo": {
+          "en-US": {
+            "sys": {
+              "type": "Link",
+              "linkType": "Entry",
+              "id": "38sZGcJbaFaAPRsVQn2VZH"
+            }
+          }
+        }
+      }
+    },
+    {
+      "metadata": {
+        "tags": [],
+        "concepts": []
+      },
+      "sys": {
+        "space": {
+          "sys": {
+            "type": "Link",
+            "linkType": "Space",
+            "id": "mye01lpc35o8"
+          }
+        },
+        "id": "38sZGcJbaFaAPRsVQn2VZH",
+        "type": "Entry",
+        "createdAt": "2025-07-24T20:16:03.198Z",
+        "updatedAt": "2025-07-24T20:16:57.912Z",
+        "environment": {
+          "sys": {
+            "id": "master",
+            "type": "Link",
+            "linkType": "Environment"
+          }
+        },
+        "publishedVersion": 5,
+        "publishedAt": "2025-07-24T20:16:57.912Z",
+        "firstPublishedAt": "2025-07-24T20:16:57.912Z",
+        "createdBy": {
+          "sys": {
+            "type": "Link",
+            "linkType": "User",
+            "id": "1uYeCiJqupCd3UsVMZRFhQ"
+          }
+        },
+        "updatedBy": {
+          "sys": {
+            "type": "Link",
+            "linkType": "User",
+            "id": "1uYeCiJqupCd3UsVMZRFhQ"
+          }
+        },
+        "publishedCounter": 1,
+        "version": 6,
+        "publishedBy": {
+          "sys": {
+            "type": "Link",
+            "linkType": "User",
+            "id": "1uYeCiJqupCd3UsVMZRFhQ"
+          }
+        },
+        "fieldStatus": {
+          "*": {
+            "en-US": "published"
+          }
+        },
+        "automationTags": [],
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "image"
+          }
+        },
+        "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/entries/38sZGcJbaFaAPRsVQn2VZH"
+      },
+      "fields": {
+        "internalTitle": {
+          "en-US": "Contentful Logo - Colored"
+        },
+        "image": {
+          "en-US": {
+            "sys": {
+              "type": "Link",
+              "linkType": "Asset",
+              "id": "27DWbygJDoPl6DSyx1KLhe"
+            }
+          }
+        },
+        "altText": {
+          "en-US": "Contentful Logo"
+        }
+      }
+    }
+  ],
+  "assets": [
+    {
+      "metadata": {
+        "tags": [],
+        "concepts": []
+      },
+      "sys": {
+        "space": {
+          "sys": {
+            "type": "Link",
+            "linkType": "Space",
+            "id": "mye01lpc35o8"
+          }
+        },
+        "id": "27DWbygJDoPl6DSyx1KLhe",
+        "type": "Asset",
+        "createdAt": "2025-07-24T20:16:29.483Z",
+        "updatedAt": "2025-07-24T20:16:37.871Z",
+        "environment": {
+          "sys": {
+            "id": "master",
+            "type": "Link",
+            "linkType": "Environment"
+          }
+        },
+        "publishedVersion": 3,
+        "publishedAt": "2025-07-24T20:16:37.871Z",
+        "firstPublishedAt": "2025-07-24T20:16:37.871Z",
+        "createdBy": {
+          "sys": {
+            "type": "Link",
+            "linkType": "User",
+            "id": "1uYeCiJqupCd3UsVMZRFhQ"
+          }
+        },
+        "updatedBy": {
+          "sys": {
+            "type": "Link",
+            "linkType": "User",
+            "id": "1uYeCiJqupCd3UsVMZRFhQ"
+          }
+        },
+        "publishedCounter": 1,
+        "version": 4,
+        "publishedBy": {
+          "sys": {
+            "type": "Link",
+            "linkType": "User",
+            "id": "1uYeCiJqupCd3UsVMZRFhQ"
+          }
+        },
+        "fieldStatus": {
+          "*": {
+            "en-US": "published"
+          }
+        },
+        "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/assets/27DWbygJDoPl6DSyx1KLhe"
+      },
+      "fields": {
+        "title": {
+          "en-US": "Contentful"
+        },
+        "description": {
+          "en-US": ""
+        },
+        "file": {
+          "en-US": {
+            "url": "//images.ctfassets.net/mye01lpc35o8/27DWbygJDoPl6DSyx1KLhe/1e5950a6ecba7c5773916f5e7ae60a17/Contentful.png",
+            "details": {
+              "size": 12941,
+              "image": {
+                "width": 350,
+                "height": 150
+              }
+            },
+            "fileName": "Contentful.png",
+            "contentType": "image/png"
+          }
+        }
+      }
+    }
+  ]
+}

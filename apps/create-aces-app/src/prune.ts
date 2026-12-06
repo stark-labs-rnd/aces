@@ -22,6 +22,10 @@ export interface TemplateComponent {
   requires?: string[];
   /** Always installed; not offered in the selector. */
   core?: boolean;
+  /** Used inside other components (Button, Hyperlink). */
+  nested?: boolean;
+  /** In one of the template's page bodies. */
+  inPageBody?: boolean;
 }
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -35,6 +39,8 @@ const loadConfig = async (dir: string) => {
 export const readTemplateComponents = async (templateDir: string): Promise<TemplateComponent[]> => {
   const { config } = await loadConfig(templateDir);
   const components = JSON.parse(JSON.stringify(config.components ?? {})) as Record<string, any>;
+  const bodies = JSON.parse(JSON.stringify(config.pageBodies ?? {})) as Record<string, { components?: string[] }>;
+  const inBodies = new Set(Object.values(bodies).flatMap((b) => b.components ?? []));
   return Object.entries(components).map(([id, c]) => ({
     id,
     title: c.title ?? id,
@@ -44,6 +50,8 @@ export const readTemplateComponents = async (templateDir: string): Promise<Templ
     contentTypes: [c.contentType, ...(c.owns ?? [])],
     requires: c.requires ?? [],
     core: Boolean(c.core),
+    nested: Boolean(c.nested),
+    inPageBody: inBodies.has(id),
   }));
 };
 

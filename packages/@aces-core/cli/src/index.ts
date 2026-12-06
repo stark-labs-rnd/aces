@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { moduleAddCommand, moduleListCommand } from "./commands/module.js";
 import { readFileSync } from "node:fs";
 
 import { Command } from "commander";
@@ -158,6 +159,16 @@ page
   .option("-y, --yes", "Don't ask for confirmation")
   .action(pageRemoveCommand);
 
+const mod = program
+  .command("module")
+  .description("Code modules (UI layer, cf components, Metadata, Page Body, Pagination): a None project starts without them; page/component/skin add bring what they need");
+mod.command("list").alias("ls").description("List the modules and whether this project has them").action(moduleListCommand);
+mod
+  .command("add <names...>")
+  .description("Add modules (and the ones they need): files, exports, packages, config and content types")
+  .option("--no-model", "Only add code; don't create content types in Contentful")
+  .action(moduleAddCommand);
+
 const skin = program
   .command("skin")
   .description("The project's look: the ACES Base skin (src/styles/skin/) or Unstyled. Both keep the structure (src/styles/structure/)");
@@ -175,7 +186,7 @@ skin
   .action(skinRemoveCommand);
 skin
   .command("eject <name>")
-  .description("Move one skin file (e.g. hero) to src/styles/custom/ so it is yours")
+  .description("Move one skin file (e.g. button) to src/styles/custom/ so it is yours")
   .action(skinEjectCommand);
 
 program

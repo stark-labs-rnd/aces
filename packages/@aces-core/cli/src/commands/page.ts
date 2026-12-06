@@ -7,7 +7,8 @@ import { ensurePageTypeContentType } from "../lib/contentful.js";
 import { CliError, log } from "../lib/log.js";
 import { loadProject, requireCma } from "../lib/project.js";
 import { pageTypeNames, scaffoldPageType } from "../lib/scaffold.js";
-import { pageBodyRules } from "../lib/sync.js";
+import { ensureModules } from "../lib/modules.js";
+import { hasPageType, pageBodyRules } from "../lib/sync.js";
 import { runSync, syncContentful } from "./sync.js";
 
 export interface PageAddOptions {
@@ -62,6 +63,15 @@ export async function pageAddCommand(name: string, opts: PageAddOptions) {
     if (taken.includes(specialtyPage)) throw new CliError(`Specialty Page "${specialtyPage}" is already used (pass --specialty-page).`);
   }
 
+  if (listing && !hasPageType(project)) {
+    throw new CliError("--listing needs the built-in Page type (listings are Specialty Pages), which this project doesn't have. Add the page type without --listing.");
+  }
+  // A None project grows the code the page type needs: Metadata, a body renderer, Pagination.
+  const added = await ensureModules(project, ["metadata", richText ? "cf" : "page-body", ...(listing ? ["pagination"] : [])], {
+    model: opts.model,
+  });
+  if (added.length) project = await loadProject();
+
   log.step(`Scaffolding ${n.display} (${route}${listing ? ` + ${listing}` : ""})`);
   const created = scaffoldPageType(project, n, {
     key,
@@ -104,5 +114,5 @@ export async function pageAddCommand(name: string, opts: PageAddOptions) {
     allowed: rule?.allowed ?? [],
   });
   await syncContentful(project);
-  log.info("Run `aces models export` to save the model to contentful/models.json.");
+  log.info("Run `aces models export` to save the model to contentful/models.json (`aces previews --site-url <url>` points Live Preview at another host).");
 }

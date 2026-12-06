@@ -1,8 +1,9 @@
-import { setAllowedValues, setBodyAllowedTypes, upsertPreviewEnvironment } from "../lib/contentful.js";
+import { existsSync } from "node:fs";
+import { setAllowedValues, setBodyAllowedTypes, setInternalLinkTargets, upsertPreviewEnvironment } from "../lib/contentful.js";
 import { CliError, log } from "../lib/log.js";
 import { loadProject, previewBaseUrl, requireCma, type Project } from "../lib/project.js";
 import { previewSecret } from "../lib/secret.js";
-import { internalLinkRule, pageBodyRules, specialtyPageRule, syncLocal } from "../lib/sync.js";
+import { hasPageType, internalLinkRule, pageBodyRules, specialtyPageRule, syncLocal } from "../lib/sync.js";
 import { buildPreviewConfigurations } from "./previews.js";
 
 export interface SyncOptions {
@@ -23,16 +24,19 @@ export const syncContentful = async (project: Project, { siteUrl }: { siteUrl?: 
     else log.info(`${label}: up to date`);
   }
   const specialty = specialtyPageRule(project);
-  try {
-    if (await setAllowedValues(creds, specialty)) log.ok(`page.specialtyPage: ${specialty.values.join(", ")}`);
-    else log.info("page.specialtyPage: up to date");
-  } catch (error) {
-    log.warn(`page.specialtyPage not updated: ${(error as Error).message}`);
+  if (hasPageType(project)) {
+    try {
+      if (await setAllowedValues(creds, specialty)) log.ok(`page.specialtyPage: ${specialty.values.join(", ")}`);
+      else log.info("page.specialtyPage: up to date");
+    } catch (error) {
+      log.warn(`page.specialtyPage not updated: ${(error as Error).message}`);
+    }
   }
   const link = internalLinkRule(project);
   try {
-    if (await setBodyAllowedTypes(creds, link)) log.ok(`internalLink.page: links to ${link.allowed.join(", ")}`);
-    else log.info("internalLink.page: up to date");
+    if (await setInternalLinkTargets(creds, link)) {
+      log.ok(Object.keys(project.config.pageTypes).length ? `internalLink.page: links to the page types` : "internalLink.page: off until the first page type");
+    } else log.info("internalLink.page: up to date");
   } catch (error) {
     log.warn(`internalLink.page not updated: ${(error as Error).message}`);
   }
@@ -66,7 +70,7 @@ export const runSync = async (project: Project, opts: SyncOptions = {}) => {
   if (result.errors.length) {
     throw new CliError(`aces.config.ts has ${result.errors.length} problem(s) (above).`);
   }
-  if (!opts.quiet && !result.changed.length) log.ok("Registry up to date");
+  if (!opts.quiet && !result.changed.length) log.ok(existsSync(project.paths.cfLib) ? "Registry up to date" : "Up to date");
 
   if (opts.contentful) await syncContentful(project, { siteUrl: opts.siteUrl });
   return result;

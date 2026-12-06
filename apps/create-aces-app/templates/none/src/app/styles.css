@@ -1,0 +1,15 @@
+/*
+ * Stylesheet entry. Tailwind, the design tokens and the base layer
+ * (surfaces, reset, type scale). Add your own styles here or import them.
+ *
+ *   tokens.css   brand + semantic tokens (Unstyled values: neutral, system fonts)
+ *   base.css     surfaces, reset, type scale
+ *
+ * `aces skin add base` adds the ACES UI layer's structure and the Base skin
+ * (and their imports below).
+ */
+@layer theme, base, aces-structure, aces-skin, components, utilities;
+
+@import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/base.css";

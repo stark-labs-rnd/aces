@@ -1,0 +1,122 @@
+/*
+ * ACES design tokens (Unstyled values: neutral, system fonts, square).
+ * Rebrand a demo here first; the token names are the same as the Base
+ * skin's, so `aces skin add base` works on top of these.
+ *
+ * Components only use the SEMANTIC tokens (surface, on-surface, action,
+ * link, muted, border, radius-*, font-*). Sections switch surface with
+ * data-surface="page|alt|inverse|accent|overlay" (see base.css).
+ */
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-sm: 600px;
+  --breakpoint-md: 960px;
+  --breakpoint-lg: 1080px;
+  --breakpoint-xl: 1440px;
+  --breakpoint-xxl: 1920px;
+
+  /* ── Brand palette (inputs) ─────────────────────────────────────────── */
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --color-primary: #111111;
+  --color-primary-light: #e5e5e5;
+  --color-primary-dark: #000000;
+  --color-primary-contrast: #ffffff;
+
+  --color-secondary: #525252;
+  --color-secondary-light: #e5e5e5;
+  --color-secondary-dark: #262626;
+  --color-secondary-contrast: #ffffff;
+
+  --color-grey-50: #fafafa;
+  --color-grey-100: #f4f4f4;
+  --color-grey-200: #f0f0f0;
+  --color-grey-300: #d4d4d4;
+  --color-grey-400: #a3a3a3;
+  --color-grey-500: #737373;
+  --color-grey-600: #525252;
+  --color-grey-700: #404040;
+  --color-grey-800: #262626;
+  --color-grey-900: #171717;
+  --color-grey-950: #0a0a0a;
+
+  --color-danger: #e94718;
+  --color-success: #5ba64f;
+
+  /* ── Surfaces: each is a background + the text color that sits on it ── */
+  --color-page: var(--color-white);
+  --color-on-page: var(--color-black);
+  --color-alt: #f4f4f4;
+  --color-on-alt: var(--color-black);
+  --color-inverse: #111111;
+  --color-on-inverse: var(--color-white);
+  --color-accent: var(--color-primary);
+  --color-on-accent: var(--color-primary-contrast);
+  /* Light end of accent gradients and hover tints; follows --color-accent. */
+  --color-accent-soft: color-mix(in srgb, var(--color-accent) 35%, white);
+
+  /* The current surface. base.css remaps these inside [data-surface]. */
+  --color-surface: var(--color-page);
+  --color-on-surface: var(--color-on-page);
+
+  /* Interactive color (filled buttons, focus, active states) + links. */
+  --color-action: var(--color-primary);
+  --color-on-action: var(--color-primary-contrast);
+  --color-action-hover: var(--color-primary-dark);
+  --color-link: currentColor;
+  --color-focus: var(--color-primary);
+
+  /* Derived from the current surface (re-declared per surface in base.css). */
+  --color-muted: color-mix(in srgb, var(--color-on-surface) 65%, transparent);
+  --color-border: color-mix(in srgb, var(--color-on-surface) 18%, transparent);
+  --color-subtle: color-mix(in srgb, var(--color-on-surface) 5%, transparent);
+
+  /* ── Shape ──────────────────────────────────────────────────────────── */
+  --radius-control: 0; /* buttons, inputs, chips */
+  --radius-card: 0; /* cards, panels, media */
+  --radius-base: 0; /* small details */
+
+  /* ── Type ───────────────────────────────────────────────────────────── */
+  /* next/font sets --font-heading-face / --font-body-face on <html>. */
+  --font-heading:
+    var(--font-heading-face, ui-sans-serif), system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  --font-body:
+    var(--font-body-face, ui-sans-serif), system-ui, -apple-system, "Segoe UI",
+    Roboto, sans-serif;
+  --font-sans: var(--font-body);
+  --font-weight-heading: 700;
+
+  /* Desktop scale; mobile sizes live in base.css (.typo-*). */
+  --text-h1: 3.5rem;
+  --text-h1--line-height: 1.1;
+  --text-h2: 2.75rem;
+  --text-h2--line-height: 1.15;
+  --text-h3: 2.125rem;
+  --text-h3--line-height: 1.2;
+  --text-h4: 1.75rem;
+  --text-h4--line-height: 1.25;
+  --text-h5: 1.375rem;
+  --text-h5--line-height: 1.3;
+  --text-h6: 0.875rem;
+  --text-h6--line-height: 1.3125rem;
+  --text-subtitle1: 1.125rem;
+  --text-subtitle1--line-height: 1.5rem;
+  --text-subtitle2: 0.875rem;
+  --text-subtitle2--line-height: 1.5rem;
+  --text-body1: 1rem;
+  --text-body1--line-height: 1.3125rem;
+  --text-body2: 1.125rem;
+  --text-body2--line-height: 1.5rem;
+  --text-caption: 0.6875rem;
+  --text-caption--line-height: 0.75rem;
+  --text-caption2: 0.75rem;
+  --text-caption2--line-height: 0.875rem;
+
+  /* ── Layout ─────────────────────────────────────────────────────────── */
+  /* 1 spacing unit = 4px: p-4 = 16px. */
+  --spacing: 4px;
+  --container-page: 1440px;
+  --container-text: 815px;
+}

@@ -78,14 +78,68 @@ export const installOptimizationPackages = (project: Project) => {
   if (res.status !== 0) throw new CliError(`${pm} ${args.join(" ")} failed`);
 };
 
+export type ExperienceApiStatus = "connected" | "not-connected" | "unknown";
+
+/**
+ * Can the Experience API serve this space/environment? Sends a profile request
+ * with no events, which the API rejects (400) for a connected environment and
+ * answers 404 for one that no data bucket is connected to (that 404 is what
+ * makes pages fail). Nothing is created either way. Network errors: unknown.
+ */
+export const experienceApiStatus = async (spaceId: string, environment: string): Promise<ExperienceApiStatus> => {
+  try {
+    const res = await fetch(
+      `https://experience.ninetailed.co/v3/spaces/${encodeURIComponent(spaceId)}/environments/${encodeURIComponent(environment)}/profiles`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ events: [] }),
+        signal: AbortSignal.timeout(5000),
+      },
+    );
+    if (res.status === 404) return "not-connected";
+    return res.status < 500 ? "connected" : "unknown";
+  } catch {
+    return "unknown";
+  }
+};
+
+export const NOT_CONNECTED_HINT = (environment: string) =>
+  `the Experience API answers 404 for environment "${environment}": in Contentful, open the Personalization app's configuration and connect this environment to a data bucket (it can take a minute to go live). Until then pages render default content.`;
+
 /** Files of the earlier registry-wrapper implementation (replaced by app-owned components). */
 const OBSOLETE_FILES = ["wrap-server.tsx", "wrap-client.tsx", "nested-data.ts", "nested-fetchers.ts"];
+
+/**
+ * Implementation files that build on the cf layer (registry, nested Button /
+ * Hyperlink, optimized components) or on rich text (Dynamic Tags): copied
+ * only where the project has it. A None project gets the root, proxy and
+ * SDK clients only.
+ */
+export const OPTIMIZATION_FILES_FOR = {
+  cf: ["block-client.tsx", "block-server.tsx", "nested.tsx", "fragments.ts"],
+  richText: ["dynamic-tag.tsx", "dynamic-tag-client.tsx"],
+  /** Needed by either group. */
+  either: ["entry.ts"],
+};
+export const OPTIMIZATION_TEMPLATES = TEMPLATES;
+
+/** The implementation files this project can use. */
+export const optimizationFiles = (project: Project): string[] => {
+  const hasCf = existsSync(join(project.paths.cfLib, "registry"));
+  const hasRichText = existsSync(join(project.paths.cfLib, "lib/cf-rich-text-render/services.ts"));
+  const { cf, richText, either } = OPTIMIZATION_FILES_FOR;
+  return readdirSync(TEMPLATES).filter(
+    (f) =>
+      (hasCf || !cf.includes(f)) && (hasRichText || !richText.includes(f)) && (hasCf || hasRichText || !either.includes(f)),
+  );
+};
 
 /** Copy the implementation over the stub folder. Returns written file names. */
 export const copyOptimizationFiles = (project: Project): string[] => {
   const dest = optimizationDir(project);
   mkdirSync(dest, { recursive: true });
-  const files = readdirSync(TEMPLATES);
+  const files = optimizationFiles(project);
   for (const f of files) copyFileSync(join(TEMPLATES, f), join(dest, f));
   for (const f of OBSOLETE_FILES) rmSync(join(dest, f), { force: true });
   return files;
