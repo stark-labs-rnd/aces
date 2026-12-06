@@ -54,7 +54,7 @@ The flags (`--space`, `--delivery-token`, `--preview-token`, `--management-token
 
 | Option | |
 |---|---|
-| `-t, --template <name>` | Template to copy. Default: ask (today only `marketing-website`). |
+| `-t, --template <name>` | Template: `brand-site` or `none`. Default: ask (`brand-site` with `--yes`). `marketing-website` still works as an alias for `brand-site`. |
 | `--skin <base\|none>` | Styling. `base`: the ACES Base skin (a styled starter). `none`: Unstyled, the same components and layout with neutral tokens and system fonts. Default: ask (`none` with `--yes`). Switch later with `aces skin add base` / `aces skin remove`. |
 | `--components <list\|all>` | Page components to include, by key or title. Image and Rich Text are always included, and components others depend on are added for you. |
 | `--app-id <id>` | App ID of the site's Apps entry in Contentful (navigation, logo, footer). Default: the folder name. |

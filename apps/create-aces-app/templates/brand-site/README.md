@@ -1,4 +1,4 @@
-# ACES Marketing Website
+# ACES Brand Site
 
 A Next.js 16 + Contentful marketing site built on the **ACES** framework.
 Editors build pages from a library of components in Contentful and see every

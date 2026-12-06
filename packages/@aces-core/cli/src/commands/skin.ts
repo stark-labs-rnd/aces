@@ -9,7 +9,7 @@ import { editConfig, section } from "../lib/config-edit.js";
 import { CliError, log } from "../lib/log.js";
 import { loadProject } from "../lib/project.js";
 
-/** Skins shipped with the CLI (copied from the marketing-website template at build time). */
+/** Skins shipped with the CLI (copied from the brand-site template at build time). */
 const TEMPLATES = join(dirname(fileURLToPath(import.meta.url)), "../../templates/skin");
 
 const tokenFiles = (variant: "base" | "unstyled") => {

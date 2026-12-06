@@ -69,6 +69,11 @@ const TEMPLATE_META = JSON.parse(readFileSync(join(here, "../templates.json"), "
   { title?: string; description?: string }
 >;
 
+/** The template a non-interactive run uses. */
+const DEFAULT_TEMPLATE = "brand-site";
+/** Old template names that still work. */
+const TEMPLATE_ALIASES: Record<string, string> = { "marketing-website": "brand-site" };
+
 const listTemplates = () =>
   readdirSync(TEMPLATES_DIR, { withFileTypes: true })
     .filter((d) => d.isDirectory() && existsSync(join(TEMPLATES_DIR, d.name, "aces.config.ts")))
@@ -255,16 +260,18 @@ async function main(dirArg: string | undefined, opts: Options) {
 
   const templates = listTemplates();
   if (!templates.length) throw new UserError(`No templates found in ${TEMPLATES_DIR}`);
+  if (opts.template && TEMPLATE_ALIASES[opts.template]) {
+    log.warn(`Template "${opts.template}" is now "${TEMPLATE_ALIASES[opts.template]}"; use --template ${TEMPLATE_ALIASES[opts.template]}.`);
+    opts.template = TEMPLATE_ALIASES[opts.template];
+  }
   const template =
     opts.template ||
     (!interactive
-      ? templates[0].name
+      ? DEFAULT_TEMPLATE
       : await select({
           message: "Which template?",
-          choices: [
-            ...templates.map((t) => ({ value: t.name, name: t.title, description: t.description })),
-            { value: "", name: "More coming soon", disabled: " " },
-          ],
+          default: DEFAULT_TEMPLATE,
+          choices: templates.map((t) => ({ value: t.name, name: t.title, description: t.description })),
         }));
   if (!templates.some((t) => t.name === template)) {
     throw new UserError(`Unknown template "${template}". Available: ${templates.map((t) => t.name).join(", ")}`);
@@ -477,7 +484,7 @@ const program = new Command()
   .description("Create an ACES (Contentful + Next.js) project")
   .version(VERSION)
   .argument("[dir]", "project folder")
-  .option("-t, --template <name>", "template (default: marketing-website)")
+  .option("-t, --template <name>", "template: brand-site or none (default: ask / brand-site)")
   .option("--pm <manager>", "package manager: pnpm, npm, yarn, bun (default: the one running this)")
   .option("--no-install", "skip installing dependencies (and setup)")
   .option("--no-git", "skip git init")

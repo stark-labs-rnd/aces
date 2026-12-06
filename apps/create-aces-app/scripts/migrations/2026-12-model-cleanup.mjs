@@ -1,6 +1,6 @@
-// One-time cleanup of the marketing-website content model + seed content.
+// One-time cleanup of the brand-site content model + seed content.
 // Run from apps/create-aces-app after `pnpm build`:
-//   node scripts/migrations/2026-12-model-cleanup.mjs templates/marketing-website
+//   node scripts/migrations/2026-12-model-cleanup.mjs templates/brand-site
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {

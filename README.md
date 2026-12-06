@@ -7,7 +7,7 @@ Framework for Contentful + Next.js sites.
 | Path | Package | Purpose |
 |---|---|---|
 | `apps/create-aces-app` | `create-aces-app` | Scaffolds a project from a template |
-| `apps/create-aces-app/templates/marketing-website` | — | The marketing website template (UI, components, features) |
+| `apps/create-aces-app/templates/brand-site` | — | The Brand Site template (UI, components, features) |
 | `packages/@aces-core/core` | `@aces-core/core` | `defineAcesConfig`, locale proxy, metadata, utils |
 | `packages/@aces-core/contentful` | `@aces-core/contentful` | GraphQL client, draft/preview route handlers, Live Preview hooks |
 | `packages/@aces-core/cli` | `@aces-core/cli` | The `aces` command: setup, sync, models, content, previews, component/page-body/page add, doctor |
@@ -15,8 +15,8 @@ Framework for Contentful + Next.js sites.
 The packages hold the engine (versioned, identical in every project). The
 template holds the skin (components and UI that each project owns and edits).
 Each project is driven by one `aces.config.ts`; see the template's
-[README](apps/create-aces-app/templates/marketing-website/README.md) for
-features and [AGENTS.md](apps/create-aces-app/templates/marketing-website/AGENTS.md)
+[README](apps/create-aces-app/templates/brand-site/README.md) for
+features and [AGENTS.md](apps/create-aces-app/templates/brand-site/AGENTS.md)
 for architecture, conventions and recipes.
 
 ## Create a project
@@ -39,7 +39,7 @@ depend on are added automatically.
 
 | Option | |
 |---|---|
-| `--template <name>` | Template (default: ask; today only `marketing-website`) |
+| `--template <name>` | Template: `brand-site` or `none` (default: ask; `brand-site` with `--yes`) |
 | `--components <list\|all>` | Page components to include (default: ask, all checked) |
 | `--app-id <id>` | App ID for the Apps entry (default: ask / the folder name) |
 | `--demo-content` / `--no-demo-content` | Demo pages and navigation, or a minimal starter |
