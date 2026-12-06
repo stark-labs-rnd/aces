@@ -114,5 +114,5 @@ export async function pageAddCommand(name: string, opts: PageAddOptions) {
     allowed: rule?.allowed ?? [],
   });
   await syncContentful(project);
-  log.info("Run `aces previews` to add its Live Preview URL, and `aces models export` to save the model to contentful/models.json.");
+  log.info("Run `aces models export` to save the model to contentful/models.json (`aces previews --site-url <url>` points Live Preview at another host).");
 }

@@ -1,7 +1,25 @@
 import { defaultLocale } from "@aces/i18n";
 
-import { cfClient, cfPreviewClient } from "../client";
-import { EntryQuery } from "../queries/component-queries";
+import { cfClient, cfPreviewClient, gql } from "../client";
+
+/** Any entry's id and type, for Live Preview of a single entry (/draft/entries). */
+export const EntryQuery = gql`
+  query ($id: String!, $preview: Boolean!, $locale: String!) {
+    entryCollection(
+      where: { sys: { id: $id } }
+      limit: 1
+      preview: $preview
+      locale: $locale
+    ) {
+      items {
+        sys {
+          id
+        }
+        __typename
+      }
+    }
+  }
+`;
 
 export const fetchEntryData = async (
   id: string,

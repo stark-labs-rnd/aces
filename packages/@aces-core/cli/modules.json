@@ -59,7 +59,7 @@
     },
     "cf": {
       "title": "cf components",
-      "description": "The cf component layer: registry, Link, Image, Button, Hyperlink, Modal, Rich Text Section and the rich text renderer (Live Preview included)",
+      "description": "The cf component layer: registry, Link, Image, Button, Hyperlink, Modal, Rich Text Section, the rich text renderer and Live Preview of single entries (/api/draft/entries)",
       "anchor": "src/libs/cf/index.ts",
       "requires": [
         "ui"
@@ -81,7 +81,11 @@
         "src/libs/i18n/locale/en-US/components.json",
         "src/libs/features/lib/optimization/nested.tsx",
         "src/libs/features/lib/optimization/dynamic-tag.tsx",
-        "src/libs/features/lib/optimization/dynamic-tag-client.tsx"
+        "src/libs/features/lib/optimization/dynamic-tag-client.tsx",
+        "src/app/api/draft/entries/route.ts",
+        "src/app/[lang]/draft/entries/page.tsx",
+        "src/libs/features/lib/draft-mode/entry-preview.tsx",
+        "src/libs/clients/contentful/lib/services/component-services.ts"
       ],
       "barrels": {
         "src/libs/cf/index.ts": {
@@ -101,6 +105,12 @@
         ],
         "src/libs/utils/index.ts": [
           "export * from \"./lib/redirect-utils\";"
+        ],
+        "src/libs/features/index.ts": [
+          "export * from \"./lib/draft-mode/entry-preview\";"
+        ],
+        "src/libs/clients/contentful/index.ts": [
+          "export * from \"./lib/services/component-services\";"
         ]
       },
       "aliases": {
