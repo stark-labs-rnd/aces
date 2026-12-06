@@ -374,7 +374,6 @@
               {
                 "linkContentType": [
                   "hyperlink",
-                  "dropdownMenu",
                   "button"
                 ]
               }
@@ -619,111 +618,6 @@
           "disabled": false,
           "omitted": false,
           "linkType": "Entry"
-        }
-      ]
-    },
-    {
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "mye01lpc35o8"
-          }
-        },
-        "id": "dropdownMenu",
-        "type": "ContentType",
-        "createdAt": "2025-07-24T20:14:21.044Z",
-        "updatedAt": "2025-07-24T20:14:29.971Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "publishedVersion": 1,
-        "publishedAt": "2025-07-24T20:14:29.971Z",
-        "firstPublishedAt": "2025-07-24T20:14:29.971Z",
-        "createdBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "updatedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "publishedCounter": 1,
-        "version": 2,
-        "publishedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "1uYeCiJqupCd3UsVMZRFhQ"
-          }
-        },
-        "urn": "crn:contentful:::content:spaces/mye01lpc35o8/environments/master/content_types/dropdownMenu"
-      },
-      "displayField": "internalTitle",
-      "name": "🔷 Dropdown Menu",
-      "description": "A navigation item that opens a list of links.",
-      "fields": [
-        {
-          "id": "internalTitle",
-          "name": "Internal Title",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "unique": true
-            }
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "title",
-          "name": "Title",
-          "type": "Symbol",
-          "localized": true,
-          "required": true,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "menuItems",
-          "name": "Menu Items",
-          "type": "Array",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "size": {
-                "max": 12
-              }
-            }
-          ],
-          "disabled": false,
-          "omitted": false,
-          "items": {
-            "type": "Link",
-            "validations": [
-              {
-                "linkContentType": [
-                  "hyperlink"
-                ]
-              }
-            ],
-            "linkType": "Entry"
-          }
         }
       ]
     },
@@ -1603,89 +1497,6 @@
         {
           "fieldId": "link",
           "widgetId": "entryLinkEditor",
-          "widgetNamespace": "builtin"
-        }
-      ]
-    },
-    {
-      "sys": {
-        "id": "default",
-        "type": "EditorInterface",
-        "space": {
-          "sys": {
-            "id": "mye01lpc35o8",
-            "type": "Link",
-            "linkType": "Space"
-          }
-        },
-        "version": 2,
-        "createdAt": "2025-07-24T20:14:30.112Z",
-        "createdBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "updatedAt": "2025-07-24T20:14:45.230Z",
-        "updatedBy": {
-          "sys": {
-            "id": "1uYeCiJqupCd3UsVMZRFhQ",
-            "type": "Link",
-            "linkType": "User"
-          }
-        },
-        "contentType": {
-          "sys": {
-            "id": "dropdownMenu",
-            "type": "Link",
-            "linkType": "ContentType"
-          }
-        },
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        }
-      },
-      "sidebar": [
-        {
-          "widgetId": "publication-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "widgetId": "content-preview-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "widgetId": "incoming-links-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "widgetId": "translation-widget",
-          "widgetNamespace": "sidebar-builtin"
-        },
-        {
-          "widgetId": "versions-widget",
-          "widgetNamespace": "sidebar-builtin"
-        }
-      ],
-      "controls": [
-        {
-          "fieldId": "internalTitle",
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "title",
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "menuItems",
-          "widgetId": "entryLinksEditor",
           "widgetNamespace": "builtin"
         }
       ]

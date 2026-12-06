@@ -60,8 +60,8 @@ content types), so the project only ever holds what it uses:
 
 The None model holds the content types the app shell and links need: 🌐 Apps
 (the site's logos, navigations and footer), 🌐 Image, 🔷 Hyperlink, 🔷 Button,
-🔷 Dropdown Menu, 🌐 Internal Link and 🌐 External Link, plus 🌐 Metadata for
-the page types you add. Internal Link's **Page** field is off until the first
+🌐 Internal Link and 🌐 External Link, plus 🌐 Metadata for the SEO of the page
+types you add. Internal Link's **Page** field is off until the first
 page type exists; `aces page add` switches it on and points it at the page
 type.
 

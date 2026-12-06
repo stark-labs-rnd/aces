@@ -98,7 +98,7 @@ const noneChecks = (dir: string): string[] => {
   for (const d of deps) if (/^@base-ui|^lucide|^swiper|^zustand|rich-text|live-preview/.test(d)) problems.push(`depends on ${d}`);
   const models = JSON.parse(readFileSync(join(dir, "contentful/models.json"), "utf8"));
   for (const ct of models.contentTypes) {
-    if (["page", "article", "pdfDocument", "hero", "richTextSection"].includes(ct.sys.id)) problems.push(`model has ${ct.sys.id}`);
+    if (["page", "article", "pdfDocument", "hero", "richTextSection", "dropdownMenu"].includes(ct.sys.id)) problems.push(`model has ${ct.sys.id}`);
   }
   if (JSON.stringify(models).includes('"linkContentType":[]')) problems.push("model has an empty linkContentType");
   return problems;

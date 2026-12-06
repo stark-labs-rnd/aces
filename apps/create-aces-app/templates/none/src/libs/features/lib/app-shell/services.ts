@@ -30,15 +30,6 @@ export interface AppShellButton {
   rightIcon?: string;
 }
 
-/** A Dropdown Menu entry: a title and Hyperlinks. */
-export interface AppShellDropdown {
-  __typename: "DropdownMenu";
-  sys?: { id: string };
-  internalTitle: string;
-  title: string;
-  menuItemsCollection: { items: AppShellLink[] };
-}
-
 /** Everything the Apps entry holds for the site chrome (header + footer). */
 export interface AppShell {
   /** Apps entry id (Live Preview `entryId`). */
@@ -48,7 +39,7 @@ export interface AppShell {
     knockoutLogo: CfImageProps;
   };
   navigations: {
-    main: (AppShellLink | AppShellDropdown | AppShellButton)[];
+    main: (AppShellLink | AppShellButton)[];
     secondary: (AppShellLink | AppShellButton)[];
     footer: AppShellLink[];
     privacy: AppShellLink[];
@@ -67,19 +58,6 @@ export const AppShellQuery = gql`
   ${ImageFragment}
   ${HyperlinkFragment}
   ${ButtonFragment}
-
-  fragment DropdownMenu on DropdownMenu {
-    internalTitle
-    title
-    menuItemsCollection(limit: 12) {
-      items {
-        ...Hyperlink
-      }
-    }
-    sys {
-      id
-    }
-  }
 
   query ($appId: String!, $preview: Boolean!, $lang: String!) {
     appsCollection(
@@ -101,7 +79,6 @@ export const AppShellQuery = gql`
         mainNavigationCollection(limit: 8) {
           items {
             ...Hyperlink
-            ...DropdownMenu
             ...Button
           }
         }

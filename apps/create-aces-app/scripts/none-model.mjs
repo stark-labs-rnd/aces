@@ -1,7 +1,7 @@
 // The None template's content model and starter content, derived from Brand
 // Site's: only the types the app shell and links need (Apps, Image, Hyperlink,
-// Dropdown Menu, Button, Internal/External Link) plus Metadata, which page
-// types added with `aces page add` link to. Internal Link has no page types to
+// Button, Internal/External Link) plus Metadata, which page types added with
+// `aces page add` link to (their SEO). Internal Link has no page types to
 // point at yet, so its page field is off (see @aces-core/cli setLinkTargets).
 //
 //   node scripts/none-model.mjs          write templates/none/contentful/*
@@ -15,7 +15,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const from = join(here, "../templates/brand-site/contentful");
 const shared = join(here, "../templates/_shared/contentful");
 const to = join(here, "../templates/none/contentful");
-const KEEP = new Set(["apps", "image", "hyperlink", "dropdownMenu", "button", "internalLink", "externalLink", "metadata"]);
+const KEEP = new Set(["apps", "image", "hyperlink", "button", "internalLink", "externalLink", "metadata"]);
 const STARTER_ENTRIES = new Set(["apps", "image"]);
 
 const read = (f) => JSON.parse(readFileSync(join(from, f), "utf8"));

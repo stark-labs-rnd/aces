@@ -132,7 +132,7 @@
     },
     "metadata": {
       "title": "Metadata",
-      "description": "buildMetadata (Next.js Metadata from a 🌐 Metadata entry) and the Metadata fragment",
+      "description": "buildMetadata (Next.js Metadata from a 🌐 Metadata entry), the Metadata fragment and the Metadata content type",
       "anchor": "src/libs/features/lib/metadata/index.ts",
       "requires": [],
       "files": [
@@ -147,7 +147,10 @@
         "src/libs/clients/contentful/index.ts": [
           "export * from \"./lib/queries/metadata-queries\";"
         ]
-      }
+      },
+      "contentTypes": [
+        "metadata"
+      ]
     },
     "page-body": {
       "title": "Page Body",
