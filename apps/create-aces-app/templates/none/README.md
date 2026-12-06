@@ -25,7 +25,7 @@ Working on this codebase (or pointing an AI agent at it)? Read
 ## Quick start
 
 ```bash
-pnpm aces:setup     # App ID, .env.local, content model + the Apps entry, Live Preview URLs
+pnpm aces:setup     # App ID, .env.local, content model + the Apps entry
 pnpm dev            # http://localhost:3000
 pnpm aces:doctor    # checks env and the Contentful space
 ```
@@ -67,8 +67,9 @@ type.
 
 ## After deploying
 
-Live Preview URLs point at `http://localhost:3000` until you tell them where
-the site lives. Set `site.url` in `aces.config.ts` (or pass `--site-url`), then
+Once the project has page types, `aces previews` writes their Live Preview
+URLs (None starts without any). They point at `http://localhost:3000` until you
+tell them where the site lives. Set `site.url` in `aces.config.ts` (or pass `--site-url`), then
 run `pnpm aces previews`.
 
 ## Environment

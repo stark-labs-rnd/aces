@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import pc from "picocolors";
 import { skinProblems } from "@aces-core/core/skin";
 
@@ -5,7 +7,13 @@ import { cmaClient } from "../lib/contentful.js";
 import { loadProject, type Project } from "../lib/project.js";
 import { previewSecret } from "../lib/secret.js";
 import { layerWarnings, syncLocal } from "../lib/sync.js";
-import { EXPERIENCE_TYPE, EXPERIENCES_FIELD, isOptimizationInstalled } from "../lib/optimization.js";
+import {
+  EXPERIENCE_TYPE,
+  EXPERIENCES_FIELD,
+  experienceApiStatus,
+  isOptimizationInstalled,
+  NOT_CONNECTED_HINT,
+} from "../lib/optimization.js";
 import { isComponentCodeOptimized } from "../lib/optimize-code.js";
 
 type Status = "ok" | "warn" | "fail";
@@ -52,9 +60,13 @@ export const runChecks = async (project: Project): Promise<Check[]> => {
       : { name: "Layered Content Modeling", status: "ok" },
   );
 
-  const skin = skinProblems(project.root, config.ui.skin ?? "none");
+  // The skin styles the UI layer; a project without one (None) has nothing to check.
+  const hasUi = existsSync(join(project.root, "src/libs/ui"));
+  const skin = hasUi ? skinProblems(project.root, config.ui.skin ?? "none") : [];
   checks.push(
-    skin.length
+    !hasUi
+      ? { name: "Skin", status: "ok", detail: "no UI layer (style from src/styles/tokens.css)" }
+      : skin.length
       ? { name: "Skin", status: "warn", detail: skin.join("; ") }
       : { name: "Skin", status: "ok", detail: config.ui.skin === "none" ? "Unstyled (structure only)" : "Base (structure + ACES look)" },
   );
@@ -76,6 +88,17 @@ export const runChecks = async (project: Project): Promise<Check[]> => {
       : { name: "Preview secret", status: "fail", detail: "CF_PREVIEW_SECRET not set" },
   );
   const optimized = Object.entries(config.components).filter(([, c]) => c.optimization);
+  if (config.features.optimization.enabled && env.NEXT_PUBLIC_CF_SPACE) {
+    const environment = env.NEXT_PUBLIC_CF_ENVIRONMENT || "master";
+    const status = await experienceApiStatus(env.NEXT_PUBLIC_CF_SPACE, environment);
+    checks.push(
+      status === "connected"
+        ? { name: "Experience API", status: "ok", detail: `environment "${environment}" connected` }
+        : status === "not-connected"
+          ? { name: "Experience API", status: "fail", detail: NOT_CONNECTED_HINT(environment) }
+          : { name: "Experience API", status: "warn", detail: "couldn't reach the Experience API to check the connection" },
+    );
+  }
   if (config.features.optimization.enabled) {
     checks.push(
       !isOptimizationInstalled(project)

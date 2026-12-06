@@ -3,8 +3,10 @@ import Script from "next/script";
 
 import { optimizationEnabled, optimizationSettings } from "./config";
 import { OptimizationPreviewRoot } from "./preview-root";
+import { OptimizationFallbackRoot } from "./client";
 import { SingleSdkGuard } from "./sdk-guard";
 import { RequestNextAppAutoPageTracker, RequestOptimizationRoot } from "./server";
+import { warnOptimizationUnavailable } from "./unavailable";
 
 /**
  * Contentful Optimization root (installed by `aces optimization add`). It
@@ -29,6 +31,9 @@ const ForgetForeignVisitor = () => {
   // page renders on the client (e.g. not-found). beforeInteractive runs it
   // before the SDK starts; it is rendered from the root layout.
   return (
+    // App Router has no pages/_document; Next.js documents beforeInteractive in
+    // the root layout for this case. The rule only knows the Pages Router.
+    // eslint-disable-next-line @next/next/no-before-interactive-script-outside-document
     <Script id="aces-forget-foreign-visitor" strategy="beforeInteractive">
       {code}
     </Script>
@@ -56,14 +61,35 @@ export const OptimizationRoot = ({
   return (
     <>
       <ForgetForeignVisitor />
-      <RequestOptimizationRoot>
-        <SingleSdkGuard />
-        {/* The tracker reads search params and renders nothing. */}
-        <Suspense fallback={null}>
-          <RequestNextAppAutoPageTracker />
-        </Suspense>
-        {children}
-      </RequestOptimizationRoot>
+      <LiveRoot>{children}</LiveRoot>
     </>
   );
+};
+
+/**
+ * The request root asks the Experience API for the visitor's profile while it
+ * renders. When that fails (the environment isn't connected to a data bucket
+ * yet, a connection that is still going live, an outage) the page renders the
+ * baseline instead of a 500: optimized components show their default content
+ * and the browser SDK retries on its own. Called as a function so the failure
+ * can be caught here.
+ */
+const LiveRoot = async ({ children }: { children: ReactNode }) => {
+  const content = (
+    <>
+      <SingleSdkGuard />
+      {/* The tracker reads search params and renders nothing. */}
+      <Suspense fallback={null}>
+        <RequestNextAppAutoPageTracker />
+      </Suspense>
+      {children}
+    </>
+  );
+  const fallback = <OptimizationFallbackRoot>{children}</OptimizationFallbackRoot>;
+  try {
+    return await RequestOptimizationRoot({ children: content });
+  } catch (error) {
+    warnOptimizationUnavailable(error);
+    return fallback;
+  }
 };

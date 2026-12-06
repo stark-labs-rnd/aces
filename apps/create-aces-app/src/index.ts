@@ -14,13 +14,13 @@ import { Command } from "commander";
 import pc from "picocolors";
 
 import { composeTemplate } from "./compose.js";
+import { rewriteDocsForPackageManager, type PM } from "./pm-docs.js";
 import { pruneComponents, readTemplateComponents, applySkin, setAppId, withRequirements } from "./prune.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const TEMPLATES_DIR = join(here, "../templates");
 const VERSION = JSON.parse(readFileSync(join(here, "../package.json"), "utf8")).version as string;
 
-type PM = "pnpm" | "npm" | "yarn" | "bun";
 
 interface Options {
   template?: string;
@@ -395,6 +395,7 @@ async function main(dirArg: string | undefined, opts: Options) {
   if (local) writeFileSync(join(target, ".gitignore"), `${readFileSync(join(target, ".gitignore"), "utf8")}\n# create-aces-app --local\n.aces-local/\n`);
   rewritePackageJson(target, pm, local);
   if (pm === "pnpm") writePnpmWorkspace(target, local);
+  rewriteDocsForPackageManager(target, pm);
   log.ok("Project files");
 
   if (opts.git && run("git", ["init", "-q"], target, { quiet: true })) {

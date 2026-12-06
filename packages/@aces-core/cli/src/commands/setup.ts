@@ -7,7 +7,7 @@ import { editConfig, section } from "../lib/config-edit.js";
 import { loadProject, previewBaseUrl, requireCma, writeEnv } from "../lib/project.js";
 import { generateSecret, previewSecret } from "../lib/secret.js";
 import { printChecks, runChecks } from "./doctor.js";
-import { buildPreviewConfigurations } from "./previews.js";
+import { buildPreviewConfigurations, hasPreviewablePages, NO_PAGES_HINT } from "./previews.js";
 import { setAllowedValues, setBodyAllowedTypes, setInternalLinkTargets, upsertPreviewEnvironment } from "../lib/contentful.js";
 import { hasPageType, internalLinkRule, pageBodyRules, specialtyPageRule } from "../lib/sync.js";
 import { addExperiencesFields, detectPackageManager } from "../lib/optimization.js";
@@ -142,7 +142,9 @@ export async function setupCommand(opts: SetupOptions) {
     log.step(demo ? "Importing demo content" : hasPageType(project) ? "Importing starter content (Apps entry + empty Home page)" : "Importing starter content (Apps entry)");
     await importFile(creds, file, "content", existsSync(project.paths.assets) ? project.paths.assets : undefined, project.config.site.appId);
   }
-  if (opts.previews) {
+  if (opts.previews && !hasPreviewablePages(project)) {
+    log.info(NO_PAGES_HINT);
+  } else if (opts.previews) {
     log.step("Live Preview URLs");
     const configs = await buildPreviewConfigurations(project, previewBaseUrl(project, opts.siteUrl), values.CF_PREVIEW_SECRET);
     log.ok(`Preview environment ${await upsertPreviewEnvironment(creds, configs)}`);

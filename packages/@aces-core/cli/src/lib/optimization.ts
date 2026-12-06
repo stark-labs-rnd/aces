@@ -78,6 +78,35 @@ export const installOptimizationPackages = (project: Project) => {
   if (res.status !== 0) throw new CliError(`${pm} ${args.join(" ")} failed`);
 };
 
+export type ExperienceApiStatus = "connected" | "not-connected" | "unknown";
+
+/**
+ * Can the Experience API serve this space/environment? Sends a profile request
+ * with no events, which the API rejects (400) for a connected environment and
+ * answers 404 for one that no data bucket is connected to (that 404 is what
+ * makes pages fail). Nothing is created either way. Network errors: unknown.
+ */
+export const experienceApiStatus = async (spaceId: string, environment: string): Promise<ExperienceApiStatus> => {
+  try {
+    const res = await fetch(
+      `https://experience.ninetailed.co/v3/spaces/${encodeURIComponent(spaceId)}/environments/${encodeURIComponent(environment)}/profiles`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ events: [] }),
+        signal: AbortSignal.timeout(5000),
+      },
+    );
+    if (res.status === 404) return "not-connected";
+    return res.status < 500 ? "connected" : "unknown";
+  } catch {
+    return "unknown";
+  }
+};
+
+export const NOT_CONNECTED_HINT = (environment: string) =>
+  `the Experience API answers 404 for environment "${environment}": in Contentful, open the Personalization app's configuration and connect this environment to a data bucket (it can take a minute to go live). Until then pages render default content.`;
+
 /** Files of the earlier registry-wrapper implementation (replaced by app-owned components). */
 const OBSOLETE_FILES = ["wrap-server.tsx", "wrap-client.tsx", "nested-data.ts", "nested-fetchers.ts"];
 

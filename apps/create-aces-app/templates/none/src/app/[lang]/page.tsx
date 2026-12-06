@@ -12,15 +12,18 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   const { isEnabled } = await draftMode();
   const { appId } = acesConfig.site;
-  const shell = await getAppShell(appId, isEnabled, lang).catch(() => null);
+  // The real error, not a guess: a missing Apps entry, a bad token, or a
+  // content type the queries reference that isn't in Contentful yet (e.g.
+  // after `aces page add --no-model`, until `aces models import`).
+  const shell = await getAppShell(appId, isEnabled, lang).catch((error: Error) => error);
 
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center gap-6 p-8">
       <h1>{acesConfig.site.name}</h1>
       <p>
-        {shell
-          ? `Connected to Contentful: the Apps entry "${appId}" has ${shell.navigations.main.length} main navigation item(s).`
-          : `Not connected yet: no Apps entry "${appId}" (run \`pnpm aces setup\`).`}
+        {shell instanceof Error
+          ? `Couldn't read the Apps entry "${appId}": ${shell.message} (\`aces doctor\` checks the setup).`
+          : `Connected to Contentful: the Apps entry "${appId}" has ${shell.navigations.main.length} main navigation item(s).`}
       </p>
       <ul className="flex list-disc flex-col gap-2 pl-6">
         <li>

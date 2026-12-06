@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { bindNextjsAppRouterClientOptimization } from "@contentful/optimization-nextjs/app-router/client";
 
 import { consentGranted, optimizationApi, optimizationSettings } from "./config";
@@ -17,3 +18,12 @@ export const previewOptimization = bindNextjsAppRouterClientOptimization({
   consent: { clientDefaults: { consent: consentGranted, persistenceConsent: consentGranted } },
   liveUpdates: true,
 });
+
+/**
+ * Live site, when the server couldn't reach the Experience API (see LiveRoot
+ * in root.tsx): a browser-only root, so client components that read
+ * Optimization still have a provider and render their baseline.
+ */
+export const OptimizationFallbackRoot = ({ children }: { children: ReactNode }) => (
+  <previewOptimization.OptimizationRoot>{children}</previewOptimization.OptimizationRoot>
+);

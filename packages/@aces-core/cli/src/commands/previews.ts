@@ -4,6 +4,15 @@ import { upsertPreviewEnvironment, type PreviewConfiguration } from "../lib/cont
 import { CliError } from "../lib/log.js";
 import { previewSecret } from "../lib/secret.js";
 
+/**
+ * Live Preview is for pages: a project without page types (the None template
+ * until `aces page add`) has no route to preview, so nothing is written.
+ */
+export const hasPreviewablePages = (project: Awaited<ReturnType<typeof loadProject>>) =>
+  Object.keys(project.config.pageTypes).length > 0;
+
+export const NO_PAGES_HINT = "No page types yet, so no Live Preview URLs: `aces page add` adds the first, then run `aces previews`.";
+
 /** Live Preview URLs from aces.config.ts: page types, contentful.previews, components. */
 export const buildPreviewConfigurations = (
   project: Awaited<ReturnType<typeof loadProject>>,
@@ -39,6 +48,10 @@ export const buildPreviewConfigurations = (
 
 export async function previewsCommand(opts: { siteUrl?: string }) {
   const project = await loadProject();
+  if (!hasPreviewablePages(project)) {
+    log.info(NO_PAGES_HINT);
+    return;
+  }
   const creds = requireCma(project.env);
   const siteUrl = previewBaseUrl(project, opts.siteUrl);
   const secret = previewSecret(project.env);

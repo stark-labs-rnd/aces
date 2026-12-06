@@ -12,10 +12,16 @@ Two templates: Brand Site (renamed) and None (plumbing only).
 - **The marketing-website template is now Brand Site** (`brand-site`). `--template marketing-website` still works, with a note. With `--yes`, the default is `brand-site` by name.
 - **Internal Link with no page types:** `aces setup` and `aces sync` switch its Page field off (not required, no link rule, since an empty rule isn't valid) and switch it back on with the first `aces page add`. The Specialty Page rule is skipped when the project has no Page type, and `aces sync` writes no registry when there is no cf layer.
 - `aces optimization add` copies only the files a project can use: the block wrappers and nested hooks with the cf layer, and the Dynamic Tags with rich text. It doesn't prompt when nothing can be optimized, and `create-aces-app` offers only optimizable components (page body and nested ones).
+- **Optimization falls back to default content.** When the Experience API can't serve the site (an environment not connected to a data bucket, a connection still going live, an outage), the root and optimized blocks render the baseline and log one warning, instead of a 500 on every page. `aces doctor` and `aces optimization add` check the connection (an "Experience API" check) and say how to connect it.
+- **Live Preview starts with the first page type.** `aces setup` and `aces previews` write no Live Preview URLs for a project without page types (None), and `aces page add` says to run `aces previews`. None's Apps preview page lists the Apps entry's logos, navigations, socials and copyright.
+- `aces doctor` checks the skin only when the project has a UI layer, so a None project no longer gets a "structure missing" warning.
+- Projects created with npm, yarn or bun get commands for that package manager in the README, AGENTS.md, skills, `aces.config.ts` and the starter page.
+- None's starter page shows the real error when it can't read the Apps entry.
 - Link, image and entry data types moved from `cf-types.ts` to `src/libs/types/lib/content-types.ts`, and `MetadataFragment` moved from `page-queries.tsx` to `metadata-queries.tsx`. Both are still exported from the same barrels (`@aces/types`, `@aces/contentful`).
 
 ### Upgrading
-- Nothing to do for existing projects: the 1.5 CLI handles both layouts. To pick up the type split, move `CfTypeName`, `CfFetchById`, `CfBaseComponent`, `Nested`, `PageLinkProps`, the link types and `CfImageProps` into `content-types.ts` and export it from `src/libs/types/index.ts` (optional).
+- Optimization: run `aces optimization add` again to pick up the fallback (it copies `unavailable.ts` and the updated `root.tsx`, `block-server.tsx` and `client.tsx`).
+- Nothing else to do for existing projects: the 1.5 CLI handles both layouts. To pick up the type split, move `CfTypeName`, `CfFetchById`, `CfBaseComponent`, `Nested`, `PageLinkProps`, the link types and `CfImageProps` into `content-types.ts` and export it from `src/libs/types/index.ts` (optional).
 
 ## [1.4.0] - 2026-12-05
 

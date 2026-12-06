@@ -69,7 +69,7 @@ const shell = await getAppShell(acesConfig.site.appId, isEnabled, lang);
 
 | Command | Does |
 |---|---|
-| `setup` | App ID, `.env.local`, content model, starter content (the Apps entry), Live Preview URLs |
+| `setup` | App ID, `.env.local`, content model, starter content (the Apps entry). Live Preview URLs once there are page types |
 | `sync [--check] [--contentful]` | Check the config against the code, regenerate what derives from it, push rules to Contentful |
 | `page add <name>` | A page type: route, services, Live Preview, content type (adds Metadata + a body renderer) |
 | `component add <name>` | A cf component (adds the cf and UI layers the first time) |
@@ -77,7 +77,7 @@ const shell = await getAppShell(acesConfig.site.appId, isEnabled, lang);
 | `skin add base` | The ACES Base skin (adds the UI layer) |
 | `optimization add` | Contentful Optimization |
 | `models import` / `models export` | The content model ↔ `contentful/models.json` |
-| `previews [--site-url]` | Live Preview URLs |
+| `previews [--site-url]` | Live Preview URLs (none until the first page type) |
 | `doctor` | Checks env and the Contentful space |
 
 ## Conventions
