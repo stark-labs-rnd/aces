@@ -344,6 +344,9 @@ export const exportFile = async (
       contentFile: basename(contentFile),
       skipContent: true,
     });
+    // Same formatting as `aces sync` writes, so `aces sync --check` passes
+    // right after an export (contentful-export breaks empty arrays over lines).
+    writeFileSync(contentFile, `${JSON.stringify(JSON.parse(readFileSync(contentFile, "utf8")), null, 2)}\n`);
     return;
   }
 

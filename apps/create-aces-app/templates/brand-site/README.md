@@ -115,7 +115,7 @@ Preview URLs to Contentful.
 |---|---|---|
 | `skin add base` | Adds the ACES Base skin to `src/styles/skin/` and imports it; sets `ui.skin: "base"` | `--tokens` (also write the Base colors and fonts) `--overwrite` |
 | `skin remove` | Unstyled: deletes `src/styles/skin/` and its import; sets `ui.skin: "none"`. `src/styles/custom/` is kept | `--tokens` (also reset tokens and fonts to neutral) `--yes` |
-| `skin eject <name>` | Moves one skin file (e.g. `hero`) to `src/styles/custom/`, which the project owns | |
+| `skin eject <name>` | Moves one skin file (e.g. `button`) to `src/styles/custom/`, which the project owns | |
 
 **Optimization**
 

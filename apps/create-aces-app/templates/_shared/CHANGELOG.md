@@ -6,6 +6,8 @@ Two templates: Brand Site (renamed) and None (plumbing only).
 
 ### Added
 - **The None template** (`create-aces-app --template none`): a Next.js app with ACES's plumbing and nothing else. It has the Contentful client and shared fragments (links, buttons, hyperlinks, images), the Apps entry through `getAppShell()`, link resolution (`resolveLink`), the Draft Mode and revalidate routes, locales, and the Optimization stubs. It ships a starter page and a localized 404, and no pages, page types, cf components, UI library, skin or demo content. Its content model is the app shell's: Apps, Image, Hyperlink, Button, Internal/External Link and Metadata (for the SEO of page types you add). `create-aces-app` doesn't ask about components, styling or demo content for it; Optimization is still offered (root, proxy and SDK only).
+- **`aces models export`** writes contentful/models.json in the same format as `aces sync`, so `aces sync --check` passes right after an export.
+- **Names keep acronyms typed in capitals:** `aces component add "QA Card"` titles it "QA Card" (code names stay `QaCard`, `qaCard`).
 - **Modules on demand** (`aces module list` / `aces module add <names…>`). The UI layer (`ui`), the cf layer (`cf`: registry, Link, Image, Button, Hyperlink, Modal, Rich Text, and Live Preview of single entries at `/api/draft/entries`), `metadata`, `page-body` and `pagination` are modules a project can lack. `aces page add`, `aces component add` and `aces skin add base` add the ones they need the first time, with their packages, exports, aliases, config entries and content types, and never overwrite a file. A Brand Site project already has them all, so nothing changes there.
 
 ### Changed

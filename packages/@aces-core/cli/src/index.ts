@@ -186,7 +186,7 @@ skin
   .action(skinRemoveCommand);
 skin
   .command("eject <name>")
-  .description("Move one skin file (e.g. hero) to src/styles/custom/ so it is yours")
+  .description("Move one skin file (e.g. button) to src/styles/custom/ so it is yours")
   .action(skinEjectCommand);
 
 program

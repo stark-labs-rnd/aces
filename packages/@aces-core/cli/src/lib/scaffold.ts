@@ -28,7 +28,8 @@ export const componentNames = (input: string): ComponentNames => {
   const pascal = words.map(cap).join("");
   const kebab = words.map((w) => w.toLowerCase()).join("-");
   return {
-    display: words.map(cap).join(" "),
+    // Acronyms typed in capitals (QA, FAQ, CTA) stay that way in titles; code names are PascalCase.
+    display: words.map((w) => (/^[A-Z0-9]{2,}$/.test(w) ? w : cap(w))).join(" "),
     pascal,
     camel: pascal.charAt(0).toLowerCase() + pascal.slice(1),
     contentType: pascal.charAt(0).toLowerCase() + pascal.slice(1),
