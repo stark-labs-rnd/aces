@@ -1,5 +1,22 @@
 # Changelog
 
+## [Unreleased]
+
+Fixes from the LifeLabs demo build.
+
+### Added
+- **Query on links:** 🔗 Internal Link and 🔗 External Link have an optional **Query** field (a query string without the `?`, e.g. `test=abc&ref=email`). `resolveLink()` adds it with `withQuery()` from `@aces-core/core/utils`: a `?` only when there is a query (a typed leading `?` is ignored), before the `#anchor`, and joined with `&` when an External Link URL already has a query. A CTA can now deep-link into an app route with parameters (`/book?test=psa-test`).
+
+### Fixed
+- **Header and Banner render in the page's locale.** `cf-header/server.tsx` and `cf-banner/server.tsx` fetched without `lang`, so both showed en-US on localized pages. A test (`pnpm test` in create-aces-app) fails when a template cf `server.tsx` or `client.tsx` calls its fetch without `lang`.
+- **Optimization keeps a visitor the site just created.** The proxy's visitor check asks a 404 again once, after `VISITOR_RECHECK_DELAY_MS` (1000 ms, in the new `visitor-check.ts`), before dropping the id. A profile created moments earlier (login, booking, location) can still answer 404, and dropping it lost the visitor's variant.
+- **`aces doctor` proves the Experience API connection.** It sends one real page event (one anonymous `aces-doctor` probe profile) instead of an empty batch, whose 400 passed for an environment whose connection never went live. Only a 2xx is ok; 404 `ERR_CONFIG_NOT_FOUND` fails ("the connection isn't live yet": re-save it, then wait); any other 4xx is a warning (nothing proven).
+
+### Upgrading
+- Query on links: add the `query` field to `internalLink` and `externalLink` in `contentful/models.json` (copy them from the template, or run `scripts/migrations/2026-12-link-query.mjs <project>` from create-aces-app), then `aces models import`. Select `query` in the `InternalLink` / `ExternalLink` fragments, add `query?: string | null` to `CfInternalLink` / `CfExternalLink`, and wrap the hrefs in `resolveLink()` with `withQuery(…, link.query)` (needs `@aces-core/core` with `withQuery`).
+- Header and Banner: pass `lang` as the third argument to `fetchHeaderData` / `fetchBannerData` in their `server.tsx`.
+- Optimization: run `aces optimization add` again to pick up `visitor-check.ts` and the updated `proxy.ts`.
+
 ## [1.5.0] - 2026-12-06
 
 Two templates: Brand Site (renamed) and None (plumbing only).
