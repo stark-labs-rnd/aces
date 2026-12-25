@@ -78,34 +78,94 @@ export const installOptimizationPackages = (project: Project) => {
   if (res.status !== 0) throw new CliError(`${pm} ${args.join(" ")} failed`);
 };
 
-export type ExperienceApiStatus = "connected" | "not-connected" | "unknown";
+export type ExperienceApiStatus = "connected" | "not-connected" | "rejected" | "unknown";
 
-/**
- * Can the Experience API serve this space/environment? Sends a profile request
- * with no events, which the API rejects (400) for a connected environment and
- * answers 404 for one that no data bucket is connected to (that 404 is what
- * makes pages fail). Nothing is created either way. Network errors: unknown.
- */
-export const experienceApiStatus = async (spaceId: string, environment: string): Promise<ExperienceApiStatus> => {
+export interface ExperienceApiCheck {
+  status: ExperienceApiStatus;
+  /** HTTP status of the probe, when there was a response. */
+  httpStatus?: number;
+  /** The API's error code or message, for "not-connected" / "rejected". */
+  detail?: string;
+}
+
+/** One page view, as the browser SDK sends it. The probe profile is anonymous and tagged "aces-doctor". */
+export const probePageEvent = (now = new Date().toISOString()) => {
+  const page = { title: "aces doctor", path: "/aces-doctor", url: "https://aces-doctor.invalid/aces-doctor", referrer: "", search: "", query: {} };
+  return {
+    type: "page",
+    channel: "server",
+    messageId: crypto.randomUUID(),
+    originalTimestamp: now,
+    timestamp: now,
+    sentAt: now,
+    properties: page,
+    context: {
+      campaign: {},
+      gdpr: { isConsentGiven: true },
+      library: { name: "aces-doctor", version: "1" },
+      locale: "en-US",
+      page,
+      userAgent: "aces-doctor",
+    },
+  };
+};
+
+const errorCode = async (res: Response): Promise<string | undefined> => {
   try {
-    const res = await fetch(
-      `https://experience.ninetailed.co/v3/spaces/${encodeURIComponent(spaceId)}/environments/${encodeURIComponent(environment)}/profiles`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ events: [] }),
-        signal: AbortSignal.timeout(5000),
-      },
-    );
-    if (res.status === 404) return "not-connected";
-    return res.status < 500 ? "connected" : "unknown";
+    const text = await res.text();
+    try {
+      const json = JSON.parse(text);
+      return json?.error?.code ?? json?.code ?? json?.message ?? json?.error?.message ?? text.slice(0, 200);
+    } catch {
+      return text.slice(0, 200) || undefined;
+    }
   } catch {
-    return "unknown";
+    return undefined;
   }
 };
 
+/**
+ * Can the Experience API serve this space/environment? Sends one real page
+ * event (it creates one anonymous probe profile), because only a config that
+ * exists answers 2xx: an empty batch gets a 400 validation error even from an
+ * environment whose connection never went live. 404 (ERR_CONFIG_NOT_FOUND)
+ * means no live connection, which is what makes pages fall back to default
+ * content. Any other 4xx means the API rejected the probe, which proves
+ * nothing. Network errors and 5xx: unknown.
+ */
+export const checkExperienceApi = async (
+  spaceId: string,
+  environment: string,
+  doFetch: typeof fetch = fetch,
+): Promise<ExperienceApiCheck> => {
+  try {
+    const res = await doFetch(
+      `https://experience.ninetailed.co/v3/spaces/${encodeURIComponent(spaceId)}/environments/${encodeURIComponent(environment)}/profiles?locale=en-US`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ events: [probePageEvent()] }),
+        signal: AbortSignal.timeout(8000),
+      },
+    );
+    if (res.ok) return { status: "connected", httpStatus: res.status };
+    if (res.status === 404) return { status: "not-connected", httpStatus: 404, detail: await errorCode(res) };
+    if (res.status < 500) return { status: "rejected", httpStatus: res.status, detail: await errorCode(res) };
+    return { status: "unknown", httpStatus: res.status };
+  } catch {
+    return { status: "unknown" };
+  }
+};
+
+/** Status only (kept for callers that don't need the details). */
+export const experienceApiStatus = async (spaceId: string, environment: string): Promise<ExperienceApiStatus> =>
+  (await checkExperienceApi(spaceId, environment)).status;
+
 export const NOT_CONNECTED_HINT = (environment: string) =>
-  `the Experience API answers 404 for environment "${environment}": in Contentful, open the Personalization app's configuration and connect this environment to a data bucket (it can take a minute to go live). Until then pages render default content.`;
+  `the Experience API answers 404 (ERR_CONFIG_NOT_FOUND) for environment "${environment}": the connection isn't live yet. Re-save it in the Personalization app's configuration (same data bucket), or connect this environment to a data bucket if it has none, then wait a minute and run aces doctor again. Until then pages render default content.`;
+
+export const REJECTED_HINT = (check: ExperienceApiCheck) =>
+  `the Experience API rejected the probe page event (${check.httpStatus}${check.detail ? `: ${check.detail}` : ""}), so the connection couldn't be confirmed`;
 
 /** Files of the earlier registry-wrapper implementation (replaced by app-owned components). */
 const OBSOLETE_FILES = ["wrap-server.tsx", "wrap-client.tsx", "nested-data.ts", "nested-fetchers.ts"];
@@ -261,3 +321,21 @@ export const addExperiencesFields = async (project: Project, creds: CfCredential
 export const APP_INSTALL_HINT =
   "Optimization needs the Contentful Personalization app. Install it on this space from the Contentful Marketplace " +
   "(Apps → Marketplace → Contentful Personalization). Optimization uses this project's Contentful space and environment; no extra keys.";
+
+/** The `aces doctor` row for a connection check. Only a 2xx from a real event is "ok". */
+export const experienceApiDoctorCheck = (
+  check: ExperienceApiCheck,
+  environment: string,
+): { name: string; status: "ok" | "warn" | "fail"; detail?: string } => {
+  const name = "Experience API";
+  switch (check.status) {
+    case "connected":
+      return { name, status: "ok", detail: `environment "${environment}" connected (a page event was accepted)` };
+    case "not-connected":
+      return { name, status: "fail", detail: NOT_CONNECTED_HINT(environment) };
+    case "rejected":
+      return { name, status: "warn", detail: REJECTED_HINT(check) };
+    default:
+      return { name, status: "warn", detail: "couldn't reach the Experience API to check the connection" };
+  }
+};

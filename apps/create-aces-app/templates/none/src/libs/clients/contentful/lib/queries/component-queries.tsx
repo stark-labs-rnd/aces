@@ -21,6 +21,7 @@ export const LinkFragment = gql`
   fragment InternalLink on InternalLink {
     internalTitle
     anchor
+    query
     ${pageTypeNames.length ? "page { __typename ...PageTypeLink }" : ""}
   }
 
@@ -28,6 +29,7 @@ export const LinkFragment = gql`
     internalTitle
     url
     openInNewTab
+    query
   }
 `;
 

@@ -49,6 +49,8 @@ export interface CfInternalLink {
   internalTitle?: string;
   page?: PageLinkProps;
   anchor?: string;
+  /** Query string without the leading ?, e.g. "test=abc&ref=email"; added before the #anchor. */
+  query?: string | null;
 }
 
 /** 🔗 External Link: another site, mailto: or tel:. */
@@ -57,6 +59,8 @@ export interface CfExternalLink {
   internalTitle?: string;
   url: string;
   openInNewTab?: boolean;
+  /** Query string without the leading ?; joined to the URL's own query with &. */
+  query?: string | null;
 }
 
 export type CfLinkProps = CfInternalLink | CfExternalLink;

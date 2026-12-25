@@ -4,7 +4,7 @@ import {
   type PageLinkProps,
   RouteDirectory,
 } from "@aces/types";
-import { specialtyPagePath } from "@aces/utils";
+import { specialtyPagePath, withQuery } from "@aces/utils";
 
 export interface ResolvedLink {
   href: string;
@@ -42,14 +42,14 @@ export const resolveLink = (link?: CfLinkProps | null): ResolvedLink => {
   if (link?.__typename === "ExternalLink" && link.url) {
     const newTab = link.openInNewTab !== false && /^https?:/.test(link.url);
     return {
-      href: link.url,
+      href: withQuery(link.url, link.query),
       external: true,
       ...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : {}),
     };
   }
   if (link?.__typename === "InternalLink" && link.page) {
     return {
-      href: `${pagePath(link.page)}${link.anchor ? `#${link.anchor}` : ""}`,
+      href: withQuery(`${pagePath(link.page)}${link.anchor ? `#${link.anchor}` : ""}`, link.query),
       external: false,
     };
   }
