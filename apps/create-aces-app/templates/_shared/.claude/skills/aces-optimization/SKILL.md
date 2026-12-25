@@ -156,11 +156,19 @@ audience shows as active in Contentful but visitors get the baseline; the
 Experience API returns `experiences: []`. Wait and reload; nothing in the site
 needs to change.
 
+Troubleshooting: every Experience API call answers 404 `ERR_CONFIG_NOT_FOUND`
+(pages show default content): the environment's connection to a data bucket
+isn't live. `aces doctor` proves it with one real page event (its "Experience
+API" row fails). Re-save the same connection in the Personalization app's
+configuration (no change needed) and check again after a minute; a connection
+that stays 404 for more than a few minutes rarely goes live by itself.
+
 Troubleshooting: "Experience API request … may not be retried" with a 404
 means the browser sent a visitor id from another space (the `ctfl-opt-aid`
 cookie is shared by every site on the host, e.g. two dev servers on
 localhost). The Optimization proxy (`withOptimization` in `src/proxy.ts`) checks
-unknown ids once and drops foreign ones; if the error appears, check that
+unknown ids (a 404 is retried once after `VISITOR_RECHECK_DELAY_MS`, for a
+profile created moments ago) and drops foreign ones; if the error appears, check that
 `src/proxy.ts` still wraps the app proxy with it. To keep two local builds
 apart, open one on `127.0.0.1` instead of `localhost`.
 

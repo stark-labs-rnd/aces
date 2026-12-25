@@ -138,8 +138,9 @@ experiences**; editors (or a harness) do that in Contentful.
   off (`previewPanel: false`) a **Reset visitor** button does the same.
 - **Visitor cookie:** the SDK's `ctfl-opt-aid` can't be renamed, so sites on the
   same host (two dev servers on localhost:3000 / :3001) share it. The proxy
-  checks an unknown visitor id once against this space (Experience API 404 =
-  foreign or stale) and drops it, so the page starts a fresh visitor instead
+  checks an unknown visitor id against this space (Experience API 404 =
+  foreign or stale; a 404 is asked again once after a second, since a profile
+  created moments ago can still 404) and drops it, so the page starts a fresh visitor instead
   of failing; a known id is remembered in `aces-opt-verified` together with
   the space/environment it was checked against. The SDK also keeps the id in
   localStorage: the Optimization root clears that stored state before the SDK

@@ -95,6 +95,7 @@ export async function optimizationAddCommand(opts: OptimizationAddOptions) {
     const status = await experienceApiStatus(project.env.NEXT_PUBLIC_CF_SPACE, environment);
     if (status === "connected") log.ok(`Experience API: environment "${environment}" is connected`);
     else if (status === "not-connected") log.warn(`Not connected yet: ${NOT_CONNECTED_HINT(environment)}`);
+    else if (status === "rejected") log.warn("Experience API: couldn't confirm the connection (it rejected the probe event); `aces doctor` shows why.");
   }
 
   await enableOptimizationConfig(project, { components, consent: opts.consent });
