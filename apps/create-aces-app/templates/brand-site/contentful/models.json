@@ -2979,6 +2979,23 @@
           ],
           "disabled": false,
           "omitted": false
+        },
+        {
+          "id": "query",
+          "name": "Query",
+          "type": "Symbol",
+          "localized": false,
+          "required": false,
+          "validations": [
+            {
+              "regexp": {
+                "pattern": "^\\??[^\\s#?]+$"
+              },
+              "message": "A query string like test=abc&ref=email: no spaces, # or extra ?"
+            }
+          ],
+          "disabled": false,
+          "omitted": false
         }
       ]
     },
@@ -3030,6 +3047,23 @@
           "defaultValue": {
             "en-US": true
           },
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "query",
+          "name": "Query",
+          "type": "Symbol",
+          "localized": false,
+          "required": false,
+          "validations": [
+            {
+              "regexp": {
+                "pattern": "^\\??[^\\s#?]+$"
+              },
+              "message": "A query string like test=abc&ref=email: no spaces, # or extra ?"
+            }
+          ],
           "disabled": false,
           "omitted": false
         }
@@ -6136,6 +6170,82 @@
           "fieldId": "mediaBleed",
           "widgetId": "boolean",
           "widgetNamespace": "builtin"
+        }
+      ]
+    },
+    {
+      "sys": {
+        "id": "default",
+        "type": "EditorInterface",
+        "contentType": {
+          "sys": {
+            "id": "internalLink",
+            "type": "Link",
+            "linkType": "ContentType"
+          }
+        }
+      },
+      "controls": [
+        {
+          "fieldId": "internalTitle",
+          "widgetId": "singleLine",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "page",
+          "widgetId": "entryLinkEditor",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "anchor",
+          "widgetId": "singleLine",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "query",
+          "widgetId": "singleLine",
+          "widgetNamespace": "builtin",
+          "settings": {
+            "helpText": "Optional query string, without the leading ?. It's added to the URL for you (e.g. test=abc&ref=email)."
+          }
+        }
+      ]
+    },
+    {
+      "sys": {
+        "id": "default",
+        "type": "EditorInterface",
+        "contentType": {
+          "sys": {
+            "id": "externalLink",
+            "type": "Link",
+            "linkType": "ContentType"
+          }
+        }
+      },
+      "controls": [
+        {
+          "fieldId": "internalTitle",
+          "widgetId": "singleLine",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "url",
+          "widgetId": "singleLine",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "openInNewTab",
+          "widgetId": "boolean",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "query",
+          "widgetId": "singleLine",
+          "widgetNamespace": "builtin",
+          "settings": {
+            "helpText": "Optional query string, without the leading ?. It's added to the URL for you (e.g. test=abc&ref=email)."
+          }
         }
       ]
     }
