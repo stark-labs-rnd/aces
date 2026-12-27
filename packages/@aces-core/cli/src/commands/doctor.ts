@@ -10,9 +10,9 @@ import { layerWarnings, syncLocal } from "../lib/sync.js";
 import {
   EXPERIENCE_TYPE,
   EXPERIENCES_FIELD,
-  experienceApiStatus,
+  checkExperienceApi,
+  experienceApiDoctorCheck,
   isOptimizationInstalled,
-  NOT_CONNECTED_HINT,
 } from "../lib/optimization.js";
 import { isComponentCodeOptimized } from "../lib/optimize-code.js";
 
@@ -90,14 +90,7 @@ export const runChecks = async (project: Project): Promise<Check[]> => {
   const optimized = Object.entries(config.components).filter(([, c]) => c.optimization);
   if (config.features.optimization.enabled && env.NEXT_PUBLIC_CF_SPACE) {
     const environment = env.NEXT_PUBLIC_CF_ENVIRONMENT || "master";
-    const status = await experienceApiStatus(env.NEXT_PUBLIC_CF_SPACE, environment);
-    checks.push(
-      status === "connected"
-        ? { name: "Experience API", status: "ok", detail: `environment "${environment}" connected` }
-        : status === "not-connected"
-          ? { name: "Experience API", status: "fail", detail: NOT_CONNECTED_HINT(environment) }
-          : { name: "Experience API", status: "warn", detail: "couldn't reach the Experience API to check the connection" },
-    );
+    checks.push(experienceApiDoctorCheck(await checkExperienceApi(env.NEXT_PUBLIC_CF_SPACE, environment), environment));
   }
   if (config.features.optimization.enabled) {
     checks.push(

@@ -48,6 +48,7 @@ export const LinkFragment = gql`
   fragment InternalLink on InternalLink {
     internalTitle
     anchor
+    query
     page {
       ...PageLink
       ...ArticleLink
@@ -60,6 +61,7 @@ export const LinkFragment = gql`
     internalTitle
     url
     openInNewTab
+    query
   }
 `;
 

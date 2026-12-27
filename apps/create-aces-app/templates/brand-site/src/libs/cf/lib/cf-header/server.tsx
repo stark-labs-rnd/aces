@@ -20,7 +20,7 @@ export const CfHeaderServer = async ({
   let data;
 
   try {
-    data = await fetchHeaderData(id, preview);
+    data = await fetchHeaderData(id, preview, lang);
   } catch (error) {
     console.error("Failed to fetch data:", error);
     return <HeaderSkeleton />;

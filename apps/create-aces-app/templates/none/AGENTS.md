@@ -49,7 +49,7 @@ overview is `README.md`.
 | Routes | `src/app/[lang]/…` | The root layout reads the locale from the proxy's header; `[lang]` only accepts configured locales. The starter page (`page.tsx`) and the catch-all (`[...slug]`, a 404) are yours to replace. |
 | Data | `src/libs/clients/contentful` (`@aces/contentful`) | `cfClient` (published) and `cfPreviewClient` (Draft Mode), `gql`, and the shared fragments: `LinkFragment`, `ButtonFragment`, `HyperlinkFragment`, `ImageFragment`. |
 | App shell | `src/libs/features/lib/app-shell` (`@aces/features`) | `getAppShell(appId, preview, lang)`: the Apps entry whose `appId` is `aces.config.ts` `site.appId`, cached per request. Build your header and footer from it. |
-| Links | `src/libs/utils/lib/links.ts` (`@aces/utils`) | `resolveLink(link)` turns an Internal or External Link into `{ href, target, rel, external }`; `pagePath(entry)` uses each page type's `route`. |
+| Links | `src/libs/utils/lib/links.ts` (`@aces/utils`) | `resolveLink(link)` turns an Internal or External Link into `{ href, target, rel, external }`, adding the link's optional Query (`test=abc&ref=email`, no `?`) before any #anchor; `pagePath(entry)` uses each page type's `route`. |
 | Locales | `src/libs/i18n` (`@aces/i18n`), `src/proxy.ts` | `locales`, `defaultLocale`, `getLocale(lang, namespace)` for UI strings in `locale/<locale>/<namespace>.json`. |
 | Draft Mode | `src/app/api/draft/*`, `src/app/api/disable-draft` | `aces setup` / `aces previews` point Live Preview at these. Page types use `api/draft/page-type`. |
 | Optimization | `src/libs/features/lib/optimization` | Pass-through stubs until `aces optimization add`. |

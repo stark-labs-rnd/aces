@@ -10,7 +10,7 @@ export const CfBannerServer = async ({ id, preview, lang }: CfFetchById) => {
   let data;
 
   try {
-    data = await fetchBannerData(id, preview);
+    data = await fetchBannerData(id, preview, lang);
   } catch (error) {
     console.error("Failed to fetch data:", error);
     return <BannerSkeleton />;

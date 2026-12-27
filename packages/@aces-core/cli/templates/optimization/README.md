@@ -22,6 +22,7 @@ selects its experiences in its own GraphQL query and wraps its own render.
 | `dynamic-tag.tsx` / `dynamic-tag-client.tsx` | Dynamic Tags in rich text: the visitor's value from the profile (server: in the first HTML), else the tag's fallback |
 | `contentful.ts` | Preview API client for the preview panel's audience / experience lists |
 | `proxy.ts` | Adds Optimization request context to the app proxy (`src/proxy.ts`); drops foreign visitor ids |
+| `visitor-check.ts` | Checks a visitor id with the Experience API, asking a 404 again once after `VISITOR_RECHECK_DELAY_MS` (a profile created moments ago) before the proxy drops it |
 
 Flicker-free by design: on the live site variants are resolved on the server
 and kept by the browser (`preserve-server`), and there is no Suspense fallback

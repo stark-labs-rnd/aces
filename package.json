@@ -12,6 +12,7 @@
     "build": "turbo run build --filter=!./apps/create-aces-app/templates/*",
     "typecheck": "turbo run typecheck --filter=!./apps/create-aces-app/templates/*",
     "lint": "turbo run lint --filter=!./apps/create-aces-app/templates/*",
+    "test": "turbo run test --filter=!./apps/create-aces-app/templates/*",
     "build:packages": "pnpm -r --filter \"./packages/**\" --filter create-aces-app build",
     "publish:core": "pnpm --filter @aces-core/core build && pnpm --filter @aces-core/core publish --access public --no-git-checks",
     "publish:contentful": "pnpm --filter @aces-core/contentful build && pnpm --filter @aces-core/contentful publish --access public --no-git-checks",
