@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-27
+
 Fixes from the LifeLabs demo build.
 
 ### Added
